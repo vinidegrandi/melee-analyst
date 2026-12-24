@@ -1,16 +1,42 @@
 import fs from "node:fs";
 import path from "node:path";
 import { coach } from "./advice.js";
-import { analyzeReplay, sameCode, sumTotals } from "./analyze.js";
+import { analyzeReplay, sameCode, sumTotals, VERSION } from "./analyze.js";
 import { explainResult } from "./matchup.js";
+import { moveName } from "./names.js";
+import { moveCard } from "./moves.js";
 import { styleReport } from "./style.js";
 import { describeDeath, toMarkdown } from "./markdown.js";
 
 const RECENT = 20;
 
+function clipsFor(item, momentos) {
+  if (!item.momentos) return [];
+  const [group, key] = item.momentos.split(".");
+  return (key ? momentos[group]?.[key] : momentos[group]) ?? [];
+}
+
+/** Derrota em que nenhum número ficou ruim: resta estudar o que mais matou. */
+function lossFallback({ dele, minhasMortes }) {
+  const [move, count] = Object.entries(dele.golpesQueMatam).sort((a, b) => b[1] - a[1])[0] ?? [];
+  if (!move) return [];
+  return [{
+    tipo: "erro", titulo: "O golpe que mais te matou",
+    evidencia: `Seus números foram bons, mas ${moveName(move)} tirou ${count} de ${minhasMortes.length} vidas.`,
+    treino: "Assista a essas mortes e procure o que veio logo antes: de onde ele chegou e o que você estava fazendo.",
+    trechos: minhasMortes.filter((d) => d.golpe === move).map((d) => d.trecho),
+  }];
+}
+
 export function buildReport(game) {
   const conselhos = coach({ meus: game.meus, dele: game.dele, personagem: game.eu.personagem });
-  return { ...game, conselhos, explicacao: explainResult(game, conselhos), mortesTexto: game.minhasMortes.map(describeDeath) };
+  for (const item of [...conselhos.erros, ...conselhos.acertos]) item.trechos = clipsFor(item, game.momentos);
+  if (game.resultado === "derrota" && !conselhos.erros.length) conselhos.prioridades.push(...lossFallback(game));
+  // Os golpes do oponente que mais pesaram, para a pessoa estudar com o frame data ao lado.
+  const weight = { ...game.dele.golpesQueAbrem };
+  for (const [move, n] of Object.entries(game.dele.golpesQueMatam)) weight[move] = (weight[move] ?? 0) + n * 3;
+  const golpes = Object.entries(weight).sort((a, b) => b[1] - a[1]).map(([move]) => moveCard(game.oponente.personagem, move)).filter(Boolean).slice(0, 4);
+  return { ...game, golpes, conselhos, explicacao: explainResult(game, conselhos), mortes: game.minhasMortes.map((d) => ({ texto: describeDeath(d), trecho: d.trecho })) };
 }
 
 /** Guarda a análise de cada partida em disco, para comparar uma com a outra. */
@@ -23,7 +49,8 @@ export class History {
     for (const file of fs.readdirSync(this.folder).filter((f) => f.endsWith(".json"))) {
       try {
         const game = JSON.parse(fs.readFileSync(path.join(this.folder, file), "utf8"));
-        this.games.set(game.arquivo, game);
+        // Análise de uma versão antiga: fica de fora e é refeita a partir do replay.
+        if (game.versao === VERSION) this.games.set(game.arquivo, game);
       } catch {
         console.error(`Análise ilegível, vou refazer: ${file}`);
       }

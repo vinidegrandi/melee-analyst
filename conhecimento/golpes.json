@@ -1,0 +1,8725 @@
+{
+ "Captain Falcon": {
+  "neutral-b": {
+   "inicio": 52,
+   "fim": 56,
+   "total": 99,
+   "iasa": 65,
+   "dano": [
+    27,
+    25,
+    23
+   ],
+   "imagem": "https://i.fightcore.gg/beta/captainfalcon/neutralb.gif",
+   "video": "https://i.fightcore.gg/beta/captainfalcon/neutralb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 5,
+    "Peach": 5
+   }
+  },
+  "side-b": {
+   "inicio": 15,
+   "fim": 34,
+   "total": 79,
+   "dano": [
+    7
+   ],
+   "imagem": "https://i.fightcore.gg/beta/captainfalcon/sideb.gif",
+   "video": "https://i.fightcore.gg/beta/captainfalcon/sideb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 44,
+    "Peach": 45
+   }
+  },
+  "down-b": {
+   "inicio": 14,
+   "fim": 32,
+   "total": 64,
+   "dano": [
+    15,
+    12,
+    9
+   ],
+   "imagem": "https://i.fightcore.gg/beta/captainfalcon/downb.gif",
+   "video": "https://i.fightcore.gg/beta/captainfalcon/downb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 49,
+    "Peach": 50
+   }
+  },
+  "dash": {
+   "inicio": 7,
+   "fim": 16,
+   "total": 39,
+   "iasa": 38,
+   "dano": [
+    10,
+    7
+   ],
+   "noEscudo": -24,
+   "imagem": "https://i.fightcore.gg/beta/captainfalcon/dattack.gif",
+   "video": "https://i.fightcore.gg/beta/captainfalcon/dattack.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 91,
+    "Peach": 92
+   }
+  },
+  "uthrow": {
+   "total": 43,
+   "dano": [
+    4
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "ftilt": {
+   "inicio": 9,
+   "fim": 11,
+   "total": 29,
+   "dano": [
+    11
+   ],
+   "noEscudo": -14,
+   "imagem": "https://i.fightcore.gg/beta/captainfalcon/ftilt.gif",
+   "video": "https://i.fightcore.gg/beta/captainfalcon/ftilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 83,
+    "Peach": 85
+   }
+  },
+  "utilt": {
+   "inicio": 17,
+   "fim": 21,
+   "total": 39,
+   "iasa": 38,
+   "dano": [
+    13
+   ],
+   "noEscudo": -13,
+   "imagem": "https://i.fightcore.gg/beta/captainfalcon/utilt.gif",
+   "video": "https://i.fightcore.gg/beta/captainfalcon/utilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 48,
+    "Peach": 49
+   }
+  },
+  "dtilt": {
+   "inicio": 10,
+   "fim": 15,
+   "total": 35,
+   "iasa": 35,
+   "dano": [
+    12
+   ],
+   "noEscudo": -17,
+   "imagem": "https://i.fightcore.gg/beta/captainfalcon/dtilt.gif",
+   "video": "https://i.fightcore.gg/beta/captainfalcon/dtilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 91,
+    "Peach": 93
+   }
+  },
+  "fsmash": {
+   "inicio": 18,
+   "fim": 21,
+   "total": 64,
+   "iasa": 60,
+   "dano": [
+    20
+   ],
+   "noEscudo": -31,
+   "imagem": "https://i.fightcore.gg/beta/captainfalcon/fsmash.gif",
+   "video": "https://i.fightcore.gg/beta/captainfalcon/fsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 27,
+    "Peach": 28
+   }
+  },
+  "usmash": {
+   "inicio": 21,
+   "fim": 28,
+   "total": 54,
+   "iasa": 40,
+   "dano": [
+    14,
+    13,
+    12,
+    8
+   ],
+   "noEscudo": -5,
+   "nota": "vários acertos: vantagem calculada no último",
+   "imagem": "https://i.fightcore.gg/beta/captainfalcon/usmash.gif",
+   "video": "https://i.fightcore.gg/beta/captainfalcon/usmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 33,
+    "Peach": 34
+   }
+  },
+  "dsmash": {
+   "inicio": 19,
+   "fim": 32,
+   "total": 49,
+   "iasa": 45,
+   "dano": [
+    18,
+    16
+   ],
+   "noEscudo": -6,
+   "nota": "vários acertos: vantagem calculada no último",
+   "imagem": "https://i.fightcore.gg/beta/captainfalcon/dsmash.gif",
+   "video": "https://i.fightcore.gg/beta/captainfalcon/dsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 30,
+    "Peach": 30
+   }
+  },
+  "nair": {
+   "inicio": 7,
+   "fim": 29,
+   "total": 44,
+   "aterrissagem": 7,
+   "aterrissagemSemL": 15,
+   "dano": [
+    7,
+    6,
+    5
+   ],
+   "noEscudo": -2,
+   "imagem": "https://i.fightcore.gg/beta/captainfalcon/nair.gif",
+   "video": "https://i.fightcore.gg/beta/captainfalcon/nair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 85,
+    "Peach": 86
+   }
+  },
+  "fair": {
+   "inicio": 14,
+   "fim": 30,
+   "total": 39,
+   "iasa": 36,
+   "aterrissagem": 9,
+   "aterrissagemSemL": 19,
+   "dano": [
+    18,
+    6
+   ],
+   "noEscudo": 1,
+   "imagem": "https://i.fightcore.gg/beta/captainfalcon/fair.gif",
+   "video": "https://i.fightcore.gg/beta/captainfalcon/fair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 34,
+    "Peach": 34
+   }
+  },
+  "bair": {
+   "inicio": 10,
+   "fim": 17,
+   "total": 35,
+   "iasa": 29,
+   "aterrissagem": 9,
+   "aterrissagemSemL": 18,
+   "dano": [
+    14,
+    8
+   ],
+   "noEscudo": -1,
+   "imagem": "https://i.fightcore.gg/beta/captainfalcon/bair.gif",
+   "video": "https://i.fightcore.gg/beta/captainfalcon/bair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 54,
+    "Peach": 55
+   }
+  },
+  "uair": {
+   "inicio": 6,
+   "fim": 13,
+   "total": 33,
+   "iasa": 30,
+   "aterrissagem": 7,
+   "aterrissagemSemL": 15,
+   "dano": [
+    13,
+    12,
+    10
+   ],
+   "noEscudo": 0,
+   "imagem": "https://i.fightcore.gg/beta/captainfalcon/uair.gif",
+   "video": "https://i.fightcore.gg/beta/captainfalcon/uair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 68,
+    "Peach": 70
+   }
+  },
+  "dair": {
+   "inicio": 16,
+   "fim": 20,
+   "total": 44,
+   "iasa": 38,
+   "aterrissagem": 12,
+   "aterrissagemSemL": 24,
+   "dano": [
+    16
+   ],
+   "noEscudo": -3,
+   "imagem": "https://i.fightcore.gg/beta/captainfalcon/dair.gif",
+   "video": "https://i.fightcore.gg/beta/captainfalcon/dair.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "pummel": {
+   "dano": [
+    3
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "up-b": {
+   "inicio": 13,
+   "fim": 33,
+   "total": 64,
+   "dano": [
+    12,
+    8,
+    6
+   ],
+   "imagem": "https://i.fightcore.gg/beta/captainfalcon/upb.gif",
+   "video": "https://i.fightcore.gg/beta/captainfalcon/upb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 63,
+    "Peach": 65
+   }
+  },
+  "fthrow": {
+   "total": 39,
+   "dano": [
+    5
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "bthrow": {
+   "total": 49,
+   "dano": [
+    5
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "dthrow": {
+   "total": 39,
+   "dano": [
+    7
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "jab": {
+   "inicio": 3,
+   "fim": 5,
+   "total": 21,
+   "iasa": 16,
+   "dano": [
+    2
+   ],
+   "noEscudo": -10,
+   "imagem": "https://i.fightcore.gg/beta/captainfalcon/jab1.gif",
+   "video": "https://i.fightcore.gg/beta/captainfalcon/jab1.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "agarrão": {
+   "inicio": 7,
+   "fim": 8,
+   "total": 30,
+   "imagem": "https://i.fightcore.gg/beta/captainfalcon/grab.gif",
+   "video": "https://i.fightcore.gg/beta/captainfalcon/grab.webm",
+   "fonte": "https://www.fightcore.gg"
+  }
+ },
+ "Roy": {
+  "dash": {
+   "inicio": 12,
+   "fim": 15,
+   "total": 57,
+   "iasa": 40,
+   "dano": [
+    12,
+    6
+   ],
+   "noEscudo": -20,
+   "imagem": "https://i.fightcore.gg/beta/roy/dattack.gif",
+   "video": "https://i.fightcore.gg/beta/roy/dattack.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 57,
+    "Peach": 58
+   }
+  },
+  "ftilt": {
+   "inicio": 9,
+   "fim": 13,
+   "total": 40,
+   "iasa": 40,
+   "dano": [
+    12,
+    10,
+    7
+   ],
+   "noEscudo": -23,
+   "imagem": "https://i.fightcore.gg/beta/roy/ftilt.gif",
+   "video": "https://i.fightcore.gg/beta/roy/ftilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 52,
+    "Peach": 53
+   }
+  },
+  "utilt": {
+   "inicio": 7,
+   "fim": 13,
+   "total": 45,
+   "iasa": 40,
+   "dano": [
+    10,
+    9,
+    8,
+    6
+   ],
+   "noEscudo": -26,
+   "imagem": "https://i.fightcore.gg/beta/roy/utilt.gif",
+   "video": "https://i.fightcore.gg/beta/roy/utilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 51,
+    "Peach": 52
+   }
+  },
+  "dtilt": {
+   "inicio": 8,
+   "fim": 10,
+   "total": 57,
+   "iasa": 20,
+   "dano": [
+    12,
+    10,
+    6
+   ],
+   "noEscudo": -4,
+   "imagem": "https://i.fightcore.gg/beta/roy/dtilt.gif",
+   "video": "https://i.fightcore.gg/beta/roy/dtilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 42,
+    "Peach": 43
+   }
+  },
+  "fsmash": {
+   "inicio": 12,
+   "fim": 14,
+   "total": 57,
+   "iasa": 54,
+   "dano": [
+    20,
+    12
+   ],
+   "noEscudo": -31,
+   "imagem": "https://i.fightcore.gg/beta/roy/fsmash.gif",
+   "video": "https://i.fightcore.gg/beta/roy/fsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 6,
+    "Peach": 6
+   }
+  },
+  "usmash": {
+   "inicio": 15,
+   "fim": 24,
+   "total": 62,
+   "iasa": 46,
+   "dano": [
+    10,
+    2
+   ],
+   "noEscudo": -28,
+   "imagem": "https://i.fightcore.gg/beta/roy/usmash.gif",
+   "video": "https://i.fightcore.gg/beta/roy/usmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 28,
+    "Peach": 28
+   }
+  },
+  "dsmash": {
+   "inicio": 6,
+   "fim": 25,
+   "total": 74,
+   "iasa": 72,
+   "dano": [
+    21,
+    16,
+    14,
+    8
+   ],
+   "noEscudo": -39,
+   "nota": "vários acertos: vantagem calculada no último",
+   "imagem": "https://i.fightcore.gg/beta/roy/dsmash.gif",
+   "video": "https://i.fightcore.gg/beta/roy/dsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 33,
+    "Peach": 34
+   }
+  },
+  "nair": {
+   "inicio": 7,
+   "fim": 20,
+   "total": 57,
+   "iasa": 50,
+   "aterrissagem": 10,
+   "aterrissagemSemL": 20,
+   "dano": [
+    8,
+    6,
+    4
+   ],
+   "noEscudo": -5,
+   "imagem": "https://i.fightcore.gg/beta/roy/nair.gif",
+   "video": "https://i.fightcore.gg/beta/roy/nair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 84,
+    "Peach": 86
+   }
+  },
+  "fair": {
+   "inicio": 5,
+   "fim": 7,
+   "total": 38,
+   "iasa": 35,
+   "aterrissagem": 10,
+   "aterrissagemSemL": 20,
+   "dano": [
+    8,
+    5
+   ],
+   "noEscudo": -5,
+   "imagem": "https://i.fightcore.gg/beta/roy/fair.gif",
+   "video": "https://i.fightcore.gg/beta/roy/fair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 139,
+    "Peach": 142
+   }
+  },
+  "bair": {
+   "inicio": 8,
+   "fim": 10,
+   "total": 45,
+   "iasa": 43,
+   "aterrissagem": 12,
+   "aterrissagemSemL": 24,
+   "dano": [
+    9,
+    6
+   ],
+   "noEscudo": -6,
+   "imagem": "https://i.fightcore.gg/beta/roy/bair.gif",
+   "video": "https://i.fightcore.gg/beta/roy/bair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 125,
+    "Peach": 127
+   }
+  },
+  "uair": {
+   "inicio": 5,
+   "fim": 10,
+   "total": 52,
+   "iasa": 49,
+   "aterrissagem": 9,
+   "aterrissagemSemL": 18,
+   "dano": [
+    9,
+    6
+   ],
+   "noEscudo": -3,
+   "imagem": "https://i.fightcore.gg/beta/roy/uair.gif",
+   "video": "https://i.fightcore.gg/beta/roy/uair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 142,
+    "Peach": 145
+   }
+  },
+  "dair": {
+   "inicio": 7,
+   "fim": 10,
+   "total": 68,
+   "iasa": 64,
+   "aterrissagem": 16,
+   "aterrissagemSemL": 32,
+   "dano": [
+    9,
+    6
+   ],
+   "noEscudo": -10,
+   "imagem": "https://i.fightcore.gg/beta/roy/dair.gif",
+   "video": "https://i.fightcore.gg/beta/roy/dair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 107,
+    "Peach": 109
+   }
+  },
+  "pummel": {
+   "dano": [
+    3
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "fthrow": {
+   "total": 31,
+   "dano": [
+    5
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "bthrow": {
+   "total": 44,
+   "dano": [
+    5
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "down-b": {
+   "inicio": 8,
+   "fim": 20,
+   "total": 59,
+   "dano": [
+    1
+   ],
+   "imagem": "https://i.fightcore.gg/beta/roy/downb.gif",
+   "video": "https://i.fightcore.gg/beta/roy/downb.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "neutral-b": {
+   "inicio": 16,
+   "fim": 21,
+   "total": 45,
+   "dano": [
+    50,
+    6
+   ],
+   "imagem": "https://i.fightcore.gg/beta/roy/neutralb.gif",
+   "video": "https://i.fightcore.gg/beta/roy/neutralb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": -1,
+    "Peach": -1
+   }
+  },
+  "side-b": {
+   "inicio": 6,
+   "fim": 8,
+   "total": 29,
+   "dano": [
+    5,
+    4
+   ],
+   "imagem": "https://i.fightcore.gg/beta/roy/sideb.gif",
+   "video": "https://i.fightcore.gg/beta/roy/sideb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 250,
+    "Peach": 250
+   }
+  },
+  "up-b": {
+   "inicio": 9,
+   "fim": 21,
+   "total": 48,
+   "dano": [
+    5,
+    3,
+    2,
+    1
+   ],
+   "imagem": "https://i.fightcore.gg/beta/roy/upb.gif",
+   "video": "https://i.fightcore.gg/beta/roy/upb.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "uthrow": {
+   "total": 44,
+   "dano": [
+    5
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "dthrow": {
+   "total": 42,
+   "dano": [
+    6
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "jab": {
+   "inicio": 4,
+   "fim": 7,
+   "total": 31,
+   "iasa": 26,
+   "dano": [
+    6,
+    5,
+    3
+   ],
+   "noEscudo": -17,
+   "imagem": "https://i.fightcore.gg/beta/roy/jab1.gif",
+   "video": "https://i.fightcore.gg/beta/roy/jab1.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 214,
+    "Peach": 217
+   }
+  },
+  "agarrão": {
+   "inicio": 7,
+   "fim": 8,
+   "total": 30,
+   "imagem": "https://i.fightcore.gg/beta/roy/grab.gif",
+   "video": "https://i.fightcore.gg/beta/roy/grab.webm",
+   "fonte": "https://www.fightcore.gg"
+  }
+ },
+ "Pichu": {
+  "usmash": {
+   "inicio": 9,
+   "fim": 11,
+   "total": 43,
+   "iasa": 41,
+   "dano": [
+    16
+   ],
+   "noEscudo": -22,
+   "imagem": "https://i.fightcore.gg/beta/pichu/usmash.gif",
+   "video": "https://i.fightcore.gg/beta/pichu/usmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 20,
+    "Peach": 20
+   }
+  },
+  "dsmash": {
+   "inicio": 7,
+   "fim": 13,
+   "total": 54,
+   "dano": [
+    13
+   ],
+   "noEscudo": -40,
+   "imagem": "https://i.fightcore.gg/beta/pichu/dsmash.gif",
+   "video": "https://i.fightcore.gg/beta/pichu/dsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 85,
+    "Peach": 87
+   }
+  },
+  "nair": {
+   "inicio": 3,
+   "fim": 28,
+   "total": 39,
+   "aterrissagem": 6,
+   "aterrissagemSemL": 12,
+   "dano": [
+    12,
+    9
+   ],
+   "noEscudo": 1,
+   "imagem": "https://i.fightcore.gg/beta/pichu/nair.gif",
+   "video": "https://i.fightcore.gg/beta/pichu/nair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 68,
+    "Peach": 69
+   }
+  },
+  "fair": {
+   "inicio": 10,
+   "fim": 24,
+   "total": 39,
+   "aterrissagem": 7,
+   "aterrissagemSemL": 15,
+   "dano": [
+    2
+   ],
+   "noEscudo": -5,
+   "imagem": "https://i.fightcore.gg/beta/pichu/fair.gif",
+   "video": "https://i.fightcore.gg/beta/pichu/fair.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "bair": {
+   "inicio": 4,
+   "fim": 37,
+   "total": 59,
+   "aterrissagem": 9,
+   "aterrissagemSemL": 18,
+   "dano": [
+    9
+   ],
+   "noEscudo": -3,
+   "imagem": "https://i.fightcore.gg/beta/pichu/bair.gif",
+   "video": "https://i.fightcore.gg/beta/pichu/bair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 90,
+    "Peach": 92
+   }
+  },
+  "uair": {
+   "inicio": 4,
+   "fim": 9,
+   "total": 27,
+   "aterrissagem": 9,
+   "aterrissagemSemL": 18,
+   "dano": [
+    4
+   ],
+   "noEscudo": -6,
+   "imagem": "https://i.fightcore.gg/beta/pichu/uair.gif",
+   "video": "https://i.fightcore.gg/beta/pichu/uair.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "dair": {
+   "inicio": 14,
+   "fim": 26,
+   "total": 57,
+   "iasa": 48,
+   "aterrissagem": 13,
+   "aterrissagemSemL": 26,
+   "dano": [
+    12
+   ],
+   "noEscudo": -6,
+   "imagem": "https://i.fightcore.gg/beta/pichu/dair.gif",
+   "video": "https://i.fightcore.gg/beta/pichu/dair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 66,
+    "Peach": 67
+   }
+  },
+  "pummel": {
+   "dano": [
+    3
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "fthrow": {
+   "total": 43,
+   "dano": [
+    2
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "bthrow": {
+   "total": 49,
+   "dano": [
+    9
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "uthrow": {
+   "total": 43,
+   "dano": [
+    5
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "dthrow": {
+   "total": 47,
+   "dano": [
+    5
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "fsmash": {
+   "inicio": 16,
+   "fim": 33,
+   "total": 49,
+   "dano": [
+    6,
+    2
+   ],
+   "noEscudo": -31,
+   "imagem": "https://i.fightcore.gg/beta/pichu/fsmash.gif",
+   "video": "https://i.fightcore.gg/beta/pichu/fsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": -1,
+    "Peach": -1
+   }
+  },
+  "dtilt": {
+   "inicio": 7,
+   "fim": 9,
+   "total": 21,
+   "iasa": 19,
+   "dano": [
+    7
+   ],
+   "noEscudo": -6,
+   "imagem": "https://i.fightcore.gg/beta/pichu/dtilt.gif",
+   "video": "https://i.fightcore.gg/beta/pichu/dtilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 126,
+    "Peach": 128
+   }
+  },
+  "ftilt": {
+   "inicio": 5,
+   "fim": 14,
+   "total": 29,
+   "dano": [
+    8
+   ],
+   "noEscudo": -19,
+   "imagem": "https://i.fightcore.gg/beta/pichu/ftilt.gif",
+   "video": "https://i.fightcore.gg/beta/pichu/ftilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 114,
+    "Peach": 116
+   }
+  },
+  "side-b": {
+   "inicio": 5,
+   "fim": 40,
+   "total": 70,
+   "dano": [
+    39,
+    7,
+    4
+   ],
+   "imagem": "https://i.fightcore.gg/beta/pichu/sideb.gif",
+   "video": "https://i.fightcore.gg/beta/pichu/sideb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": -1,
+    "Peach": -1
+   }
+  },
+  "down-b": {
+   "inicio": 20,
+   "fim": 49,
+   "total": 109,
+   "dano": [
+    13,
+    4
+   ],
+   "imagem": "https://i.fightcore.gg/beta/pichu/downb.gif",
+   "video": "https://i.fightcore.gg/beta/pichu/downb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 15,
+    "Peach": 15
+   }
+  },
+  "neutral-b": {
+   "inicio": 18,
+   "fim": 117,
+   "total": 57,
+   "dano": [
+    7
+   ],
+   "imagem": "https://i.fightcore.gg/beta/pichu/neutralb.gif",
+   "video": "https://i.fightcore.gg/beta/pichu/neutralb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 250,
+    "Peach": 250
+   }
+  },
+  "dash": {
+   "inicio": 5,
+   "fim": 16,
+   "total": 49,
+   "dano": [
+    8
+   ],
+   "noEscudo": -39,
+   "imagem": "https://i.fightcore.gg/beta/pichu/dattack.gif",
+   "video": "https://i.fightcore.gg/beta/pichu/dattack.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 120,
+    "Peach": 122
+   }
+  },
+  "utilt": {
+   "inicio": 7,
+   "fim": 14,
+   "total": 23,
+   "dano": [
+    6
+   ],
+   "noEscudo": -12,
+   "imagem": "https://i.fightcore.gg/beta/pichu/utilt.gif",
+   "video": "https://i.fightcore.gg/beta/pichu/utilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 96,
+    "Peach": 97
+   }
+  },
+  "up-b": {
+   "inicio": 13,
+   "fim": 71,
+   "total": 158,
+   "imagem": "https://i.fightcore.gg/beta/pichu/upb.gif",
+   "video": "https://i.fightcore.gg/beta/pichu/upb.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "jab": {
+   "inicio": 2,
+   "fim": 3,
+   "total": 21,
+   "dano": [
+    2
+   ],
+   "noEscudo": -17,
+   "imagem": "https://i.fightcore.gg/beta/pichu/jab1.gif",
+   "video": "https://i.fightcore.gg/beta/pichu/jab1.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "agarrão": {
+   "inicio": 7,
+   "fim": 8,
+   "total": 30,
+   "imagem": "https://i.fightcore.gg/beta/pichu/grab.gif",
+   "video": "https://i.fightcore.gg/beta/pichu/grab.webm",
+   "fonte": "https://www.fightcore.gg"
+  }
+ },
+ "Ness": {
+  "fthrow": {
+   "total": 52,
+   "dano": [
+    11
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "bthrow": {
+   "total": 52,
+   "dano": [
+    11
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "uthrow": {
+   "total": 55,
+   "dano": [
+    10
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "dthrow": {
+   "total": 49,
+   "dano": [
+    1
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "pummel": {
+   "dano": [
+    3
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "dair": {
+   "inicio": 20,
+   "fim": 28,
+   "total": 59,
+   "aterrissagem": 14,
+   "aterrissagemSemL": 28,
+   "dano": [
+    12
+   ],
+   "noEscudo": -7,
+   "imagem": "https://i.fightcore.gg/beta/ness/dair.gif",
+   "video": "https://i.fightcore.gg/beta/ness/dair.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "up-b": {
+   "inicio": 19,
+   "fim": 139,
+   "total": 193,
+   "dano": [
+    8,
+    1
+   ],
+   "imagem": "https://i.fightcore.gg/beta/ness/upb.gif",
+   "video": "https://i.fightcore.gg/beta/ness/upb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 101,
+    "Peach": 103
+   }
+  },
+  "neutral-b": {
+   "inicio": 64,
+   "fim": 77,
+   "total": 109,
+   "dano": [
+    36,
+    35,
+    34,
+    33,
+    32,
+    31,
+    30,
+    29,
+    28,
+    27,
+    26,
+    25,
+    24,
+    23,
+    22,
+    21,
+    20,
+    19,
+    18,
+    17,
+    16,
+    15,
+    14,
+    13,
+    12,
+    11
+   ],
+   "imagem": "https://i.fightcore.gg/beta/ness/neutralb.gif",
+   "video": "https://i.fightcore.gg/beta/ness/neutralb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 7,
+    "Peach": 8
+   }
+  },
+  "side-b": {
+   "inicio": 20,
+   "fim": 40,
+   "total": 69,
+   "dano": [
+    3,
+    2
+   ],
+   "imagem": "https://i.fightcore.gg/beta/ness/sideb.gif",
+   "video": "https://i.fightcore.gg/beta/ness/sideb.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "dash": {
+   "inicio": 8,
+   "fim": 22,
+   "total": 41,
+   "iasa": 40,
+   "dano": [
+    5,
+    4
+   ],
+   "noEscudo": -14,
+   "nota": "vários acertos: vantagem calculada no último",
+   "imagem": "https://i.fightcore.gg/beta/ness/dattack.gif",
+   "video": "https://i.fightcore.gg/beta/ness/dattack.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 124,
+    "Peach": 126
+   }
+  },
+  "ftilt": {
+   "inicio": 7,
+   "fim": 11,
+   "total": 34,
+   "dano": [
+    11
+   ],
+   "noEscudo": -21,
+   "imagem": "https://i.fightcore.gg/beta/ness/ftilt.gif",
+   "video": "https://i.fightcore.gg/beta/ness/ftilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 81,
+    "Peach": 82
+   }
+  },
+  "utilt": {
+   "inicio": 5,
+   "fim": 9,
+   "total": 39,
+   "iasa": 32,
+   "dano": [
+    7
+   ],
+   "noEscudo": -21,
+   "imagem": "https://i.fightcore.gg/beta/ness/utilt.gif",
+   "video": "https://i.fightcore.gg/beta/ness/utilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 58,
+    "Peach": 59
+   }
+  },
+  "dtilt": {
+   "inicio": 3,
+   "fim": 5,
+   "total": 13,
+   "dano": [
+    3
+   ],
+   "noEscudo": -7,
+   "imagem": "https://i.fightcore.gg/beta/ness/dtilt.gif",
+   "video": "https://i.fightcore.gg/beta/ness/dtilt.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "fsmash": {
+   "inicio": 16,
+   "fim": 17,
+   "total": 49,
+   "dano": [
+    24,
+    22,
+    20,
+    18
+   ],
+   "noEscudo": -21,
+   "imagem": "https://i.fightcore.gg/beta/ness/fsmash.gif",
+   "video": "https://i.fightcore.gg/beta/ness/fsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 24,
+    "Peach": 25
+   }
+  },
+  "usmash": {
+   "inicio": 12,
+   "fim": 31,
+   "total": 49,
+   "iasa": 49,
+   "dano": [
+    9,
+    6
+   ],
+   "noEscudo": -30,
+   "imagem": "https://i.fightcore.gg/beta/ness/usmash.gif",
+   "video": "https://i.fightcore.gg/beta/ness/usmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 29,
+    "Peach": 30
+   }
+  },
+  "dsmash": {
+   "inicio": 12,
+   "fim": 31,
+   "total": 61,
+   "iasa": 59,
+   "dano": [
+    11,
+    7
+   ],
+   "noEscudo": -40,
+   "imagem": "https://i.fightcore.gg/beta/ness/dsmash.gif",
+   "video": "https://i.fightcore.gg/beta/ness/dsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 34,
+    "Peach": 35
+   }
+  },
+  "nair": {
+   "inicio": 5,
+   "fim": 23,
+   "total": 39,
+   "aterrissagem": 11,
+   "aterrissagemSemL": 22,
+   "dano": [
+    11,
+    8
+   ],
+   "noEscudo": -5,
+   "imagem": "https://i.fightcore.gg/beta/ness/nair.gif",
+   "video": "https://i.fightcore.gg/beta/ness/nair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 78,
+    "Peach": 79
+   }
+  },
+  "fair": {
+   "inicio": 8,
+   "fim": 21,
+   "total": 41,
+   "iasa": 40,
+   "aterrissagem": 9,
+   "aterrissagemSemL": 18,
+   "dano": [
+    5,
+    3,
+    2
+   ],
+   "noEscudo": -5,
+   "imagem": "https://i.fightcore.gg/beta/ness/fair.gif",
+   "video": "https://i.fightcore.gg/beta/ness/fair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 96,
+    "Peach": 97
+   }
+  },
+  "bair": {
+   "inicio": 10,
+   "fim": 19,
+   "total": 39,
+   "iasa": 36,
+   "aterrissagem": 9,
+   "aterrissagemSemL": 18,
+   "dano": [
+    16,
+    10
+   ],
+   "noEscudo": 0,
+   "imagem": "https://i.fightcore.gg/beta/ness/bair.gif",
+   "video": "https://i.fightcore.gg/beta/ness/bair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 47,
+    "Peach": 48
+   }
+  },
+  "uair": {
+   "inicio": 8,
+   "fim": 11,
+   "total": 45,
+   "iasa": 42,
+   "aterrissagem": 9,
+   "aterrissagemSemL": 18,
+   "dano": [
+    13
+   ],
+   "noEscudo": -2,
+   "imagem": "https://i.fightcore.gg/beta/ness/uair.gif",
+   "video": "https://i.fightcore.gg/beta/ness/uair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 58,
+    "Peach": 59
+   }
+  },
+  "down-b": {
+   "inicio": 10,
+   "fim": 39,
+   "total": 59,
+   "imagem": "https://i.fightcore.gg/beta/ness/downb.gif",
+   "video": "https://i.fightcore.gg/beta/ness/downb.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "jab": {
+   "inicio": 3,
+   "fim": 4,
+   "total": 19,
+   "dano": [
+    3
+   ],
+   "noEscudo": -13,
+   "imagem": "https://i.fightcore.gg/beta/ness/jab1.gif",
+   "video": "https://i.fightcore.gg/beta/ness/jab1.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "agarrão": {
+   "inicio": 8,
+   "fim": 9,
+   "total": 30,
+   "imagem": "https://i.fightcore.gg/beta/ness/grab.gif",
+   "video": "https://i.fightcore.gg/beta/ness/grab.webm",
+   "fonte": "https://www.fightcore.gg"
+  }
+ },
+ "Mr. Game & Watch": {
+  "fair": {
+   "inicio": 10,
+   "fim": 32,
+   "total": 44,
+   "aterrissagem": 12,
+   "aterrissagemSemL": 25,
+   "dano": [
+    16,
+    6
+   ],
+   "noEscudo": -3,
+   "imagem": "https://i.fightcore.gg/beta/mrgame&watch/fair.gif",
+   "video": "https://i.fightcore.gg/beta/mrgame&watch/fair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 54,
+    "Peach": 55
+   }
+  },
+  "bair": {
+   "inicio": 10,
+   "fim": 24,
+   "total": 39,
+   "aterrissagemSemL": 18,
+   "dano": [
+    3
+   ],
+   "imagem": "https://i.fightcore.gg/beta/mrgame&watch/bair.gif",
+   "video": "https://i.fightcore.gg/beta/mrgame&watch/bair.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "uair": {
+   "inicio": 7,
+   "fim": 22,
+   "total": 39,
+   "aterrissagemSemL": 15,
+   "dano": [
+    9,
+    7
+   ],
+   "imagem": "https://i.fightcore.gg/beta/mrgame&watch/uair.gif",
+   "video": "https://i.fightcore.gg/beta/mrgame&watch/uair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 48,
+    "Peach": 48
+   }
+  },
+  "dair": {
+   "inicio": 12,
+   "fim": 38,
+   "total": 49,
+   "aterrissagem": 10,
+   "aterrissagemSemL": 20,
+   "dano": [
+    14,
+    13
+   ],
+   "noEscudo": -2,
+   "imagem": "https://i.fightcore.gg/beta/mrgame&watch/dair.gif",
+   "video": "https://i.fightcore.gg/beta/mrgame&watch/dair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 60,
+    "Peach": 61
+   }
+  },
+  "pummel": {
+   "dano": [
+    3
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "fthrow": {
+   "total": 27,
+   "dano": [
+    8
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "bthrow": {
+   "total": 66,
+   "dano": [
+    8
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "uthrow": {
+   "total": 39,
+   "dano": [
+    8
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "dthrow": {
+   "total": 39,
+   "dano": [
+    8
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "nair": {
+   "inicio": 20,
+   "fim": 29,
+   "total": 44,
+   "aterrissagemSemL": 15,
+   "dano": [
+    16
+   ],
+   "imagem": "https://i.fightcore.gg/beta/mrgame&watch/nair.gif",
+   "video": "https://i.fightcore.gg/beta/mrgame&watch/nair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 44,
+    "Peach": 45
+   }
+  },
+  "dsmash": {
+   "inicio": 15,
+   "fim": 19,
+   "total": 34,
+   "dano": [
+    16,
+    10
+   ],
+   "noEscudo": -10,
+   "imagem": "https://i.fightcore.gg/beta/mrgame&watch/dsmash.gif",
+   "video": "https://i.fightcore.gg/beta/mrgame&watch/dsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 20,
+    "Peach": 20
+   }
+  },
+  "fsmash": {
+   "inicio": 13,
+   "fim": 33,
+   "total": 44,
+   "iasa": 42,
+   "dano": [
+    18,
+    14,
+    6
+   ],
+   "noEscudo": -18,
+   "imagem": "https://i.fightcore.gg/beta/mrgame&watch/fsmash.gif",
+   "video": "https://i.fightcore.gg/beta/mrgame&watch/fsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 20,
+    "Peach": 21
+   }
+  },
+  "neutral-b": {
+   "inicio": 18,
+   "fim": 21,
+   "total": 49,
+   "dano": [
+    5,
+    4
+   ],
+   "imagem": "https://i.fightcore.gg/beta/mrgame&watch/neutralb.gif",
+   "video": "https://i.fightcore.gg/beta/mrgame&watch/neutralb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 250,
+    "Peach": 250
+   }
+  },
+  "side-b": {
+   "inicio": 16,
+   "fim": 29,
+   "total": 49,
+   "dano": [
+    32,
+    14,
+    12,
+    8,
+    6,
+    4,
+    3,
+    2
+   ],
+   "imagem": "https://i.fightcore.gg/beta/mrgame&watch/sideb.gif",
+   "video": "https://i.fightcore.gg/beta/mrgame&watch/sideb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": -1,
+    "Peach": -1
+   }
+  },
+  "up-b": {
+   "inicio": 1,
+   "fim": 37,
+   "total": 39,
+   "dano": [
+    6
+   ],
+   "imagem": "https://i.fightcore.gg/beta/mrgame&watch/upb.gif",
+   "video": "https://i.fightcore.gg/beta/mrgame&watch/upb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 110,
+    "Peach": 111
+   }
+  },
+  "down-b": {
+   "inicio": 2,
+   "fim": 37,
+   "total": 49,
+   "dano": [
+    167,
+    117,
+    50,
+    41,
+    36,
+    32,
+    27,
+    23,
+    19,
+    14,
+    9,
+    5
+   ],
+   "imagem": "https://i.fightcore.gg/beta/mrgame&watch/downb.gif",
+   "video": "https://i.fightcore.gg/beta/mrgame&watch/downb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": -1,
+    "Peach": -1
+   }
+  },
+  "dash": {
+   "inicio": 6,
+   "fim": 29,
+   "total": 37,
+   "dano": [
+    9
+   ],
+   "noEscudo": -25,
+   "imagem": "https://i.fightcore.gg/beta/mrgame&watch/dattack.gif",
+   "video": "https://i.fightcore.gg/beta/mrgame&watch/dattack.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 171,
+    "Peach": 174
+   }
+  },
+  "ftilt": {
+   "inicio": 13,
+   "fim": 30,
+   "total": 44,
+   "iasa": 42,
+   "dano": [
+    10
+   ],
+   "noEscudo": -22,
+   "imagem": "https://i.fightcore.gg/beta/mrgame&watch/ftilt.gif",
+   "video": "https://i.fightcore.gg/beta/mrgame&watch/ftilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 92,
+    "Peach": 94
+   }
+  },
+  "utilt": {
+   "inicio": 9,
+   "fim": 29,
+   "dano": [
+    9
+   ],
+   "imagem": "https://i.fightcore.gg/beta/mrgame&watch/utilt.gif",
+   "video": "https://i.fightcore.gg/beta/mrgame&watch/utilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 55,
+    "Peach": 56
+   }
+  },
+  "dtilt": {
+   "inicio": 6,
+   "fim": 13,
+   "total": 29,
+   "iasa": 26,
+   "dano": [
+    12,
+    9
+   ],
+   "noEscudo": -12,
+   "imagem": "https://i.fightcore.gg/beta/mrgame&watch/dtilt.gif",
+   "video": "https://i.fightcore.gg/beta/mrgame&watch/dtilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 23,
+    "Peach": 23
+   }
+  },
+  "usmash": {
+   "inicio": 24,
+   "fim": 28,
+   "total": 44,
+   "iasa": 40,
+   "dano": [
+    18
+   ],
+   "noEscudo": -5,
+   "imagem": "https://i.fightcore.gg/beta/mrgame&watch/usmash.gif",
+   "video": "https://i.fightcore.gg/beta/mrgame&watch/usmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 25,
+    "Peach": 26
+   }
+  },
+  "jab": {
+   "inicio": 4,
+   "fim": 6,
+   "total": 17,
+   "iasa": 16,
+   "dano": [
+    3
+   ],
+   "noEscudo": -8,
+   "imagem": "https://i.fightcore.gg/beta/mrgame&watch/jab1.gif",
+   "video": "https://i.fightcore.gg/beta/mrgame&watch/jab1.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "agarrão": {
+   "inicio": 7,
+   "fim": 8,
+   "total": 30,
+   "imagem": "https://i.fightcore.gg/beta/mrgame&watch/grab.gif",
+   "video": "https://i.fightcore.gg/beta/mrgame&watch/grab.webm",
+   "fonte": "https://www.fightcore.gg"
+  }
+ },
+ "Mewtwo": {
+  "dair": {
+   "inicio": 18,
+   "fim": 21,
+   "total": 57,
+   "iasa": 47,
+   "aterrissagem": 14,
+   "aterrissagemSemL": 28,
+   "dano": [
+    16,
+    15,
+    14
+   ],
+   "noEscudo": -5,
+   "imagem": "https://i.fightcore.gg/beta/mewtwo/dair.gif",
+   "video": "https://i.fightcore.gg/beta/mewtwo/dair.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "pummel": {
+   "dano": [
+    3
+   ],
+   "imagem": "https://i.fightcore.gg/melee/moves/mewtwo/pummel.gif",
+   "video": "https://i.fightcore.gg/beta/mewtwo/pummel.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "side-b": {
+   "inicio": 12,
+   "fim": 15,
+   "total": 55,
+   "dano": [
+    10
+   ],
+   "imagem": "https://i.fightcore.gg/beta/mewtwo/sideb.gif",
+   "video": "https://i.fightcore.gg/beta/mewtwo/sideb.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "fthrow": {
+   "total": 74,
+   "dano": [
+    5
+   ],
+   "imagem": "https://i.fightcore.gg/melee/moves/mewtwo/fthrow.gif",
+   "video": "https://i.fightcore.gg/beta/mewtwo/fthrow.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "bthrow": {
+   "total": 49,
+   "dano": [
+    11
+   ],
+   "imagem": "https://i.fightcore.gg/melee/moves/mewtwo/bthrow.gif",
+   "video": "https://i.fightcore.gg/beta/mewtwo/bthrow.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "uthrow": {
+   "total": 69,
+   "dano": [
+    12
+   ],
+   "imagem": "https://i.fightcore.gg/melee/moves/mewtwo/uthrow.gif",
+   "video": "https://i.fightcore.gg/beta/mewtwo/uthrow.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "dthrow": {
+   "total": 49,
+   "dano": [
+    5
+   ],
+   "imagem": "https://i.fightcore.gg/melee/moves/mewtwo/dthrow.gif",
+   "video": "https://i.fightcore.gg/beta/mewtwo/dthrow.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "uair": {
+   "inicio": 9,
+   "fim": 11,
+   "total": 37,
+   "iasa": 35,
+   "aterrissagem": 10,
+   "aterrissagemSemL": 20,
+   "dano": [
+    14,
+    12,
+    10
+   ],
+   "noEscudo": -2,
+   "imagem": "https://i.fightcore.gg/beta/mewtwo/uair.gif",
+   "video": "https://i.fightcore.gg/beta/mewtwo/uair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 71,
+    "Peach": 72
+   }
+  },
+  "bair": {
+   "inicio": 12,
+   "fim": 15,
+   "total": 31,
+   "aterrissagem": 14,
+   "aterrissagemSemL": 28,
+   "dano": [
+    13,
+    11,
+    9
+   ],
+   "noEscudo": -7,
+   "imagem": "https://i.fightcore.gg/beta/mewtwo/bair.gif",
+   "video": "https://i.fightcore.gg/beta/mewtwo/bair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 77,
+    "Peach": 79
+   }
+  },
+  "nair": {
+   "inicio": 5,
+   "fim": 42,
+   "total": 54,
+   "iasa": 42,
+   "aterrissagem": 13,
+   "aterrissagemSemL": 26,
+   "dano": [
+    4,
+    2,
+    1
+   ],
+   "noEscudo": -10,
+   "imagem": "https://i.fightcore.gg/beta/mewtwo/nair.gif",
+   "video": "https://i.fightcore.gg/beta/mewtwo/nair.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "neutral-b": {
+   "inicio": 17,
+   "fim": 17,
+   "total": 26,
+   "dano": [
+    25,
+    20,
+    17,
+    14,
+    11,
+    8,
+    5,
+    3,
+    2
+   ],
+   "imagem": "https://i.fightcore.gg/beta/mewtwo/neutralb.gif",
+   "video": "https://i.fightcore.gg/beta/mewtwo/neutralb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 15,
+    "Peach": 16
+   }
+  },
+  "down-b": {
+   "inicio": 15,
+   "fim": 21,
+   "total": 41,
+   "dano": [
+    1
+   ],
+   "imagem": "https://i.fightcore.gg/beta/mewtwo/downb.gif",
+   "video": "https://i.fightcore.gg/beta/mewtwo/downb.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "dash": {
+   "inicio": 10,
+   "fim": 29,
+   "total": 49,
+   "iasa": 38,
+   "dano": [
+    9,
+    6
+   ],
+   "noEscudo": -21,
+   "imagem": "https://i.fightcore.gg/beta/mewtwo/dattack.gif",
+   "video": "https://i.fightcore.gg/beta/mewtwo/dattack.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 50,
+    "Peach": 51
+   }
+  },
+  "ftilt": {
+   "inicio": 6,
+   "fim": 8,
+   "total": 31,
+   "iasa": 29,
+   "dano": [
+    10,
+    8,
+    5
+   ],
+   "noEscudo": -16,
+   "imagem": "https://i.fightcore.gg/beta/mewtwo/ftilt.gif",
+   "video": "https://i.fightcore.gg/beta/mewtwo/ftilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 81,
+    "Peach": 82
+   }
+  },
+  "utilt": {
+   "inicio": 6,
+   "fim": 11,
+   "total": 31,
+   "iasa": 28,
+   "dano": [
+    10,
+    8,
+    6,
+    5
+   ],
+   "noEscudo": -15,
+   "imagem": "https://i.fightcore.gg/beta/mewtwo/utilt.gif",
+   "video": "https://i.fightcore.gg/beta/mewtwo/utilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 26,
+    "Peach": 27
+   }
+  },
+  "dtilt": {
+   "inicio": 5,
+   "fim": 7,
+   "total": 29,
+   "iasa": 20,
+   "dano": [
+    9,
+    8,
+    5
+   ],
+   "noEscudo": -8,
+   "imagem": "https://i.fightcore.gg/beta/mewtwo/dtilt.gif",
+   "video": "https://i.fightcore.gg/beta/mewtwo/dtilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 90,
+    "Peach": 92
+   }
+  },
+  "fsmash": {
+   "inicio": 18,
+   "fim": 19,
+   "total": 59,
+   "iasa": 52,
+   "dano": [
+    20,
+    12
+   ],
+   "noEscudo": -23,
+   "imagem": "https://i.fightcore.gg/beta/mewtwo/fsmash.gif",
+   "video": "https://i.fightcore.gg/beta/mewtwo/fsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 49,
+    "Peach": 50
+   }
+  },
+  "usmash": {
+   "inicio": 9,
+   "fim": 34,
+   "total": 79,
+   "iasa": 70,
+   "dano": [
+    10,
+    1
+   ],
+   "noEscudo": -30,
+   "nota": "vários acertos: vantagem calculada no último",
+   "imagem": "https://i.fightcore.gg/beta/mewtwo/usmash.gif",
+   "video": "https://i.fightcore.gg/beta/mewtwo/usmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 45,
+    "Peach": 46
+   }
+  },
+  "dsmash": {
+   "inicio": 20,
+   "fim": 21,
+   "total": 59,
+   "iasa": 38,
+   "dano": [
+    15
+   ],
+   "noEscudo": -9,
+   "imagem": "https://i.fightcore.gg/beta/mewtwo/dsmash.gif",
+   "video": "https://i.fightcore.gg/beta/mewtwo/dsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 47,
+    "Peach": 48
+   }
+  },
+  "fair": {
+   "inicio": 5,
+   "fim": 7,
+   "total": 39,
+   "iasa": 36,
+   "aterrissagem": 12,
+   "aterrissagemSemL": 25,
+   "dano": [
+    14
+   ],
+   "noEscudo": -4,
+   "imagem": "https://i.fightcore.gg/beta/mewtwo/fair.gif",
+   "video": "https://i.fightcore.gg/beta/mewtwo/fair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 37,
+    "Peach": 38
+   }
+  },
+  "up-b": {
+   "inicio": 7,
+   "fim": 17,
+   "total": 32,
+   "imagem": "https://i.fightcore.gg/beta/mewtwo/upb.gif",
+   "video": "https://i.fightcore.gg/beta/mewtwo/upb.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "jab": {
+   "inicio": 8,
+   "fim": 8,
+   "total": 29,
+   "iasa": 26,
+   "dano": [
+    6
+   ],
+   "noEscudo": -13,
+   "imagem": "https://i.fightcore.gg/beta/mewtwo/jab1.gif",
+   "video": "https://i.fightcore.gg/beta/mewtwo/jab1.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "agarrão": {
+   "inicio": 7,
+   "fim": 8,
+   "total": 30,
+   "imagem": "https://i.fightcore.gg/beta/mewtwo/grab.gif",
+   "video": "https://i.fightcore.gg/beta/mewtwo/grab.webm",
+   "fonte": "https://www.fightcore.gg"
+  }
+ },
+ "Link": {
+  "pummel": {
+   "dano": [
+    3
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "fthrow": {
+   "total": 39,
+   "dano": [
+    3
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "bthrow": {
+   "total": 39,
+   "dano": [
+    3
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "uthrow": {
+   "total": 49,
+   "dano": [
+    4
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "dthrow": {
+   "total": 49,
+   "dano": [
+    2
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "dair": {
+   "inicio": 13,
+   "fim": 64,
+   "total": 89,
+   "iasa": 80,
+   "aterrissagem": 25,
+   "aterrissagemSemL": 50,
+   "dano": [
+    22,
+    20,
+    19
+   ],
+   "noEscudo": -14,
+   "imagem": "https://i.fightcore.gg/beta/link/dair.gif",
+   "video": "https://i.fightcore.gg/beta/link/dair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 16,
+    "Peach": 17
+   }
+  },
+  "uair": {
+   "inicio": 5,
+   "fim": 49,
+   "total": 69,
+   "iasa": 60,
+   "aterrissagem": 15,
+   "aterrissagemSemL": 30,
+   "dano": [
+    16,
+    12
+   ],
+   "noEscudo": -6,
+   "imagem": "https://i.fightcore.gg/beta/link/uair.gif",
+   "video": "https://i.fightcore.gg/beta/link/uair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 53,
+    "Peach": 54
+   }
+  },
+  "fair": {
+   "inicio": 14,
+   "fim": 33,
+   "total": 55,
+   "aterrissagem": 7,
+   "aterrissagemSemL": 15,
+   "dano": [
+    13,
+    8
+   ],
+   "noEscudo": 0,
+   "imagem": "https://i.fightcore.gg/beta/link/fair.gif",
+   "video": "https://i.fightcore.gg/beta/link/fair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 73,
+    "Peach": 74
+   }
+  },
+  "up-b": {
+   "inicio": 8,
+   "fim": 41,
+   "total": 79,
+   "dano": [
+    15,
+    5
+   ],
+   "imagem": "https://i.fightcore.gg/beta/link/upb.gif",
+   "video": "https://i.fightcore.gg/beta/link/upb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 43,
+    "Peach": 44
+   }
+  },
+  "neutral-b": {
+   "inicio": 18,
+   "fim": 78,
+   "total": 42,
+   "dano": [
+    18,
+    14,
+    13,
+    12,
+    11,
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    1
+   ],
+   "imagem": "https://i.fightcore.gg/beta/link/neutralb.gif",
+   "video": "https://i.fightcore.gg/beta/link/neutralb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 119,
+    "Peach": 121
+   }
+  },
+  "side-b": {
+   "inicio": 27,
+   "fim": 168,
+   "total": 45,
+   "dano": [
+    17,
+    15,
+    6,
+    3
+   ],
+   "imagem": "https://i.fightcore.gg/beta/link/sideb.gif",
+   "video": "https://i.fightcore.gg/beta/link/sideb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 122,
+    "Peach": 124
+   }
+  },
+  "down-b": {
+   "inicio": 39,
+   "fim": 316,
+   "total": 316,
+   "dano": [
+    8,
+    7,
+    6,
+    4,
+    1
+   ],
+   "imagem": "https://i.fightcore.gg/beta/link/downb.gif",
+   "video": "https://i.fightcore.gg/beta/link/downb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 235,
+    "Peach": 238
+   }
+  },
+  "dash": {
+   "inicio": 7,
+   "fim": 12,
+   "total": 53,
+   "iasa": 40,
+   "dano": [
+    12,
+    11,
+    9
+   ],
+   "noEscudo": -25,
+   "imagem": "https://i.fightcore.gg/beta/link/dattack.gif",
+   "video": "https://i.fightcore.gg/beta/link/dattack.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 75,
+    "Peach": 77
+   }
+  },
+  "ftilt": {
+   "inicio": 16,
+   "fim": 19,
+   "total": 39,
+   "dano": [
+    15,
+    14,
+    13
+   ],
+   "noEscudo": -15,
+   "imagem": "https://i.fightcore.gg/beta/link/ftilt.gif",
+   "video": "https://i.fightcore.gg/beta/link/ftilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 71,
+    "Peach": 72
+   }
+  },
+  "utilt": {
+   "inicio": 9,
+   "fim": 15,
+   "total": 29,
+   "dano": [
+    9
+   ],
+   "noEscudo": -14,
+   "imagem": "https://i.fightcore.gg/beta/link/utilt.gif",
+   "video": "https://i.fightcore.gg/beta/link/utilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 53,
+    "Peach": 54
+   }
+  },
+  "dtilt": {
+   "inicio": 14,
+   "fim": 16,
+   "total": 39,
+   "iasa": 30,
+   "dano": [
+    11
+   ],
+   "noEscudo": -9,
+   "imagem": "https://i.fightcore.gg/beta/link/dtilt.gif",
+   "video": "https://i.fightcore.gg/beta/link/dtilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 52,
+    "Peach": 53
+   }
+  },
+  "fsmash": {
+   "inicio": 15,
+   "fim": 18,
+   "total": 49,
+   "dano": [
+    14,
+    13
+   ],
+   "noEscudo": -26,
+   "imagem": "https://i.fightcore.gg/beta/link/fsmash.gif",
+   "video": "https://i.fightcore.gg/beta/link/fsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 59,
+    "Peach": 60
+   }
+  },
+  "usmash": {
+   "inicio": 11,
+   "fim": 43,
+   "total": 60,
+   "iasa": 52,
+   "dano": [
+    10,
+    9,
+    4,
+    2
+   ],
+   "noEscudo": -4,
+   "nota": "vários acertos: vantagem calculada no último",
+   "imagem": "https://i.fightcore.gg/beta/link/usmash.gif",
+   "video": "https://i.fightcore.gg/beta/link/usmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 11,
+    "Peach": 12
+   }
+  },
+  "dsmash": {
+   "inicio": 9,
+   "fim": 23,
+   "total": 49,
+   "iasa": 42,
+   "dano": [
+    17,
+    16,
+    13,
+    11
+   ],
+   "noEscudo": -11,
+   "nota": "vários acertos: vantagem calculada no último",
+   "imagem": "https://i.fightcore.gg/beta/link/dsmash.gif",
+   "video": "https://i.fightcore.gg/beta/link/dsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 43,
+    "Peach": 44
+   }
+  },
+  "nair": {
+   "inicio": 4,
+   "fim": 39,
+   "total": 41,
+   "iasa": 36,
+   "aterrissagem": 7,
+   "aterrissagemSemL": 15,
+   "dano": [
+    11,
+    9,
+    8
+   ],
+   "noEscudo": -1,
+   "imagem": "https://i.fightcore.gg/beta/link/nair.gif",
+   "video": "https://i.fightcore.gg/beta/link/nair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 78,
+    "Peach": 79
+   }
+  },
+  "bair": {
+   "inicio": 6,
+   "fim": 23,
+   "total": 39,
+   "iasa": 30,
+   "aterrissagem": 7,
+   "aterrissagemSemL": 15,
+   "dano": [
+    7
+   ],
+   "noEscudo": -2,
+   "imagem": "https://i.fightcore.gg/beta/link/bair.gif",
+   "video": "https://i.fightcore.gg/beta/link/bair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 122,
+    "Peach": 124
+   }
+  },
+  "jab": {
+   "inicio": 6,
+   "fim": 8,
+   "total": 24,
+   "iasa": 20,
+   "dano": [
+    5
+   ],
+   "noEscudo": -9,
+   "imagem": "https://i.fightcore.gg/beta/link/jab1.gif",
+   "video": "https://i.fightcore.gg/beta/link/jab1.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 250,
+    "Peach": 250
+   }
+  },
+  "agarrão": {
+   "inicio": 11,
+   "fim": 17,
+   "total": 85,
+   "imagem": "https://i.fightcore.gg/beta/link/grab.gif",
+   "video": "https://i.fightcore.gg/beta/link/grab.webm",
+   "fonte": "https://www.fightcore.gg"
+  }
+ },
+ "Bowser": {
+  "up-b": {
+   "inicio": 5,
+   "fim": 46,
+   "total": 79,
+   "dano": [
+    13,
+    5,
+    3
+   ],
+   "imagem": "https://i.fightcore.gg/beta/bowser/upb.gif",
+   "video": "https://i.fightcore.gg/beta/bowser/upb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 4,
+    "Peach": 4
+   }
+  },
+  "down-b": {
+   "inicio": 42,
+   "fim": 47,
+   "total": 106,
+   "dano": [
+    21,
+    8
+   ],
+   "imagem": "https://i.fightcore.gg/beta/bowser/downb.gif",
+   "video": "https://i.fightcore.gg/beta/bowser/downb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 29,
+    "Peach": 29
+   }
+  },
+  "neutral-b": {
+   "inicio": 23,
+   "fim": 62,
+   "total": 92,
+   "dano": [
+    2
+   ],
+   "imagem": "https://i.fightcore.gg/beta/bowser/neutralb.gif",
+   "video": "https://i.fightcore.gg/beta/bowser/neutralb.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "dash": {
+   "inicio": 10,
+   "fim": 17,
+   "total": 59,
+   "iasa": 56,
+   "dano": [
+    11,
+    8
+   ],
+   "noEscudo": -39,
+   "imagem": "https://i.fightcore.gg/beta/bowser/dattack.gif",
+   "video": "https://i.fightcore.gg/beta/bowser/dattack.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": -1,
+    "Peach": -1
+   }
+  },
+  "ftilt": {
+   "inicio": 12,
+   "fim": 16,
+   "total": 47,
+   "iasa": 37,
+   "dano": [
+    14,
+    13,
+    12
+   ],
+   "noEscudo": -16,
+   "imagem": "https://i.fightcore.gg/beta/bowser/ftilt.gif",
+   "video": "https://i.fightcore.gg/beta/bowser/ftilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 50,
+    "Peach": 51
+   }
+  },
+  "utilt": {
+   "inicio": 7,
+   "fim": 10,
+   "total": 54,
+   "iasa": 50,
+   "dano": [
+    13
+   ],
+   "noEscudo": -35,
+   "imagem": "https://i.fightcore.gg/beta/bowser/utilt.gif",
+   "video": "https://i.fightcore.gg/beta/bowser/utilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 30,
+    "Peach": 31
+   }
+  },
+  "dtilt": {
+   "inicio": 14,
+   "fim": 31,
+   "total": 59,
+   "iasa": 55,
+   "dano": [
+    13,
+    10
+   ],
+   "noEscudo": -21,
+   "nota": "vários acertos: vantagem calculada no último",
+   "imagem": "https://i.fightcore.gg/beta/bowser/dtilt.gif",
+   "video": "https://i.fightcore.gg/beta/bowser/dtilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 64,
+    "Peach": 65
+   }
+  },
+  "fsmash": {
+   "inicio": 29,
+   "fim": 33,
+   "total": 69,
+   "iasa": 66,
+   "dano": [
+    24
+   ],
+   "noEscudo": -24,
+   "imagem": "https://i.fightcore.gg/beta/bowser/fsmash.gif",
+   "video": "https://i.fightcore.gg/beta/bowser/fsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 12,
+    "Peach": 13
+   }
+  },
+  "usmash": {
+   "inicio": 16,
+   "fim": 30,
+   "total": 59,
+   "iasa": 53,
+   "dano": [
+    20,
+    17,
+    12
+   ],
+   "noEscudo": -15,
+   "nota": "vários acertos: vantagem calculada no último",
+   "imagem": "https://i.fightcore.gg/beta/bowser/usmash.gif",
+   "video": "https://i.fightcore.gg/beta/bowser/usmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 25,
+    "Peach": 26
+   }
+  },
+  "dsmash": {
+   "inicio": 14,
+   "fim": 32,
+   "total": 69,
+   "iasa": 68,
+   "dano": [
+    10,
+    2
+   ],
+   "noEscudo": -29,
+   "nota": "vários acertos: vantagem calculada no último",
+   "imagem": "https://i.fightcore.gg/beta/bowser/dsmash.gif",
+   "video": "https://i.fightcore.gg/beta/bowser/dsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 33,
+    "Peach": 34
+   }
+  },
+  "nair": {
+   "inicio": 8,
+   "fim": 23,
+   "total": 49,
+   "iasa": 48,
+   "aterrissagem": 7,
+   "aterrissagemSemL": 15,
+   "dano": [
+    13
+   ],
+   "noEscudo": 0,
+   "imagem": "https://i.fightcore.gg/beta/bowser/nair.gif",
+   "video": "https://i.fightcore.gg/beta/bowser/nair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 82,
+    "Peach": 83
+   }
+  },
+  "fair": {
+   "inicio": 8,
+   "fim": 11,
+   "total": 45,
+   "iasa": 42,
+   "aterrissagem": 15,
+   "aterrissagemSemL": 30,
+   "dano": [
+    14,
+    12,
+    11
+   ],
+   "noEscudo": -7,
+   "imagem": "https://i.fightcore.gg/beta/bowser/fair.gif",
+   "video": "https://i.fightcore.gg/beta/bowser/fair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 44,
+    "Peach": 44
+   }
+  },
+  "bair": {
+   "inicio": 9,
+   "fim": 17,
+   "total": 49,
+   "aterrissagem": 17,
+   "aterrissagemSemL": 35,
+   "dano": [
+    13,
+    9
+   ],
+   "noEscudo": -10,
+   "imagem": "https://i.fightcore.gg/beta/bowser/bair.gif",
+   "video": "https://i.fightcore.gg/beta/bowser/bair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 76,
+    "Peach": 78
+   }
+  },
+  "uair": {
+   "inicio": 22,
+   "fim": 25,
+   "total": 47,
+   "iasa": 45,
+   "aterrissagem": 15,
+   "aterrissagemSemL": 30,
+   "dano": [
+    17
+   ],
+   "noEscudo": -6,
+   "imagem": "https://i.fightcore.gg/beta/bowser/uair.gif",
+   "video": "https://i.fightcore.gg/beta/bowser/uair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 19,
+    "Peach": 20
+   }
+  },
+  "dair": {
+   "inicio": 14,
+   "fim": 39,
+   "total": 79,
+   "iasa": 78,
+   "aterrissagem": 20,
+   "aterrissagemSemL": 40,
+   "dano": [
+    3
+   ],
+   "noEscudo": -17,
+   "imagem": "https://i.fightcore.gg/beta/bowser/dair.gif",
+   "video": "https://i.fightcore.gg/beta/bowser/dair.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "side-b": {
+   "inicio": 16,
+   "fim": 18,
+   "total": 59,
+   "dano": [
+    12,
+    11,
+    10,
+    4
+   ],
+   "imagem": "https://i.fightcore.gg/beta/bowser/sideb.gif",
+   "video": "https://i.fightcore.gg/beta/bowser/sideb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 13,
+    "Peach": 13
+   }
+  },
+  "pummel": {
+   "dano": [
+    3
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "bthrow": {
+   "total": 39,
+   "dano": [
+    10
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "fthrow": {
+   "total": 59,
+   "dano": [
+    10
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "uthrow": {
+   "total": 43,
+   "dano": [
+    1
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "dthrow": {
+   "total": 39,
+   "dano": [
+    12
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "jab": {
+   "inicio": 7,
+   "fim": 9,
+   "total": 24,
+   "iasa": 21,
+   "dano": [
+    5
+   ],
+   "noEscudo": -9,
+   "imagem": "https://i.fightcore.gg/beta/bowser/jab1.gif",
+   "video": "https://i.fightcore.gg/beta/bowser/jab1.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "agarrão": {
+   "inicio": 9,
+   "fim": 10,
+   "total": 40,
+   "imagem": "https://i.fightcore.gg/beta/bowser/grab.gif",
+   "video": "https://i.fightcore.gg/beta/bowser/grab.webm",
+   "fonte": "https://www.fightcore.gg"
+  }
+ },
+ "Kirby": {
+  "fthrow": {
+   "total": 61,
+   "dano": [
+    8
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "bthrow": {
+   "total": 49,
+   "dano": [
+    8
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "uthrow": {
+   "total": 79,
+   "dano": [
+    10
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "dthrow": {
+   "total": 87,
+   "dano": [
+    1
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "pummel": {
+   "dano": [
+    3
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "neutral-b": {
+   "inicio": 17,
+   "fim": 60,
+   "total": 79,
+   "dano": [
+    18
+   ],
+   "imagem": "https://i.fightcore.gg/beta/kirby/neutralb.gif",
+   "video": "https://i.fightcore.gg/beta/kirby/neutralb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 103,
+    "Peach": 105
+   }
+  },
+  "dash": {
+   "inicio": 9,
+   "fim": 43,
+   "total": 63,
+   "iasa": 60,
+   "dano": [
+    8,
+    5
+   ],
+   "noEscudo": -45,
+   "imagem": "https://i.fightcore.gg/beta/kirby/dattack.gif",
+   "video": "https://i.fightcore.gg/beta/kirby/dattack.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 69,
+    "Peach": 70
+   }
+  },
+  "ftilt": {
+   "inicio": 5,
+   "fim": 8,
+   "total": 32,
+   "iasa": 28,
+   "dano": [
+    11
+   ],
+   "noEscudo": -16,
+   "imagem": "https://i.fightcore.gg/beta/kirby/ftilt.gif",
+   "video": "https://i.fightcore.gg/beta/kirby/ftilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 85,
+    "Peach": 87
+   }
+  },
+  "utilt": {
+   "inicio": 4,
+   "fim": 7,
+   "total": 23,
+   "dano": [
+    8,
+    6
+   ],
+   "noEscudo": -14,
+   "imagem": "https://i.fightcore.gg/beta/kirby/utilt.gif",
+   "video": "https://i.fightcore.gg/beta/kirby/utilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 58,
+    "Peach": 59
+   }
+  },
+  "dtilt": {
+   "inicio": 4,
+   "fim": 7,
+   "total": 29,
+   "dano": [
+    10
+   ],
+   "noEscudo": -19,
+   "imagem": "https://i.fightcore.gg/beta/kirby/dtilt.gif",
+   "video": "https://i.fightcore.gg/beta/kirby/dtilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 250,
+    "Peach": 250
+   }
+  },
+  "fsmash": {
+   "inicio": 13,
+   "fim": 21,
+   "total": 49,
+   "dano": [
+    15,
+    13
+   ],
+   "noEscudo": -28,
+   "imagem": "https://i.fightcore.gg/beta/kirby/fsmash.gif",
+   "video": "https://i.fightcore.gg/beta/kirby/fsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 49,
+    "Peach": 50
+   }
+  },
+  "usmash": {
+   "inicio": 13,
+   "fim": 23,
+   "total": 49,
+   "dano": [
+    15,
+    14,
+    13,
+    12
+   ],
+   "noEscudo": -28,
+   "imagem": "https://i.fightcore.gg/beta/kirby/usmash.gif",
+   "video": "https://i.fightcore.gg/beta/kirby/usmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 30,
+    "Peach": 31
+   }
+  },
+  "dsmash": {
+   "inicio": 7,
+   "fim": 22,
+   "total": 55,
+   "iasa": 50,
+   "dano": [
+    14,
+    12,
+    10
+   ],
+   "noEscudo": -34,
+   "imagem": "https://i.fightcore.gg/beta/kirby/dsmash.gif",
+   "video": "https://i.fightcore.gg/beta/kirby/dsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 46,
+    "Peach": 47
+   }
+  },
+  "nair": {
+   "inicio": 10,
+   "fim": 34,
+   "total": 79,
+   "iasa": 50,
+   "aterrissagem": 7,
+   "aterrissagemSemL": 15,
+   "dano": [
+    12,
+    10,
+    8,
+    6
+   ],
+   "noEscudo": 0,
+   "imagem": "https://i.fightcore.gg/beta/kirby/nair.gif",
+   "video": "https://i.fightcore.gg/beta/kirby/nair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 102,
+    "Peach": 103
+   }
+  },
+  "fair": {
+   "inicio": 10,
+   "fim": 26,
+   "total": 49,
+   "iasa": 40,
+   "aterrissagem": 10,
+   "aterrissagemSemL": 20,
+   "dano": [
+    8,
+    5
+   ],
+   "noEscudo": -5,
+   "imagem": "https://i.fightcore.gg/beta/kirby/fair.gif",
+   "video": "https://i.fightcore.gg/beta/kirby/fair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 60,
+    "Peach": 61
+   }
+  },
+  "bair": {
+   "inicio": 6,
+   "fim": 20,
+   "total": 43,
+   "iasa": 36,
+   "aterrissagem": 7,
+   "aterrissagemSemL": 15,
+   "dano": [
+    14,
+    10
+   ],
+   "noEscudo": 1,
+   "imagem": "https://i.fightcore.gg/beta/kirby/bair.gif",
+   "video": "https://i.fightcore.gg/beta/kirby/bair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 62,
+    "Peach": 64
+   }
+  },
+  "uair": {
+   "inicio": 11,
+   "fim": 13,
+   "total": 39,
+   "iasa": 36,
+   "aterrissagem": 7,
+   "aterrissagemSemL": 15,
+   "dano": [
+    15
+   ],
+   "noEscudo": 1,
+   "imagem": "https://i.fightcore.gg/beta/kirby/uair.gif",
+   "video": "https://i.fightcore.gg/beta/kirby/uair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 41,
+    "Peach": 42
+   }
+  },
+  "dair": {
+   "inicio": 18,
+   "fim": 34,
+   "total": 59,
+   "iasa": 55,
+   "aterrissagem": 10,
+   "aterrissagemSemL": 20,
+   "dano": [
+    3
+   ],
+   "noEscudo": -7,
+   "imagem": "https://i.fightcore.gg/beta/kirby/dair.gif",
+   "video": "https://i.fightcore.gg/beta/kirby/dair.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "side-b": {
+   "inicio": 22,
+   "fim": 28,
+   "total": 59,
+   "dano": [
+    23,
+    16
+   ],
+   "imagem": "https://i.fightcore.gg/beta/kirby/sideb.gif",
+   "video": "https://i.fightcore.gg/beta/kirby/sideb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 6,
+    "Peach": 6
+   }
+  },
+  "up-b": {
+   "inicio": 2,
+   "fim": 26,
+   "total": 34,
+   "dano": [
+    8,
+    6,
+    2
+   ],
+   "imagem": "https://i.fightcore.gg/beta/kirby/upb.gif",
+   "video": "https://i.fightcore.gg/beta/kirby/upb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 250,
+    "Peach": 250
+   }
+  },
+  "down-b": {
+   "inicio": 30,
+   "fim": 47,
+   "total": 78,
+   "dano": [
+    18
+   ],
+   "imagem": "https://i.fightcore.gg/beta/kirby/downb.gif",
+   "video": "https://i.fightcore.gg/beta/kirby/downb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 36,
+    "Peach": 37
+   }
+  },
+  "jab": {
+   "inicio": 3,
+   "fim": 4,
+   "total": 17,
+   "iasa": 16,
+   "dano": [
+    3
+   ],
+   "noEscudo": -9,
+   "imagem": "https://i.fightcore.gg/beta/kirby/jab1.gif",
+   "video": "https://i.fightcore.gg/beta/kirby/jab1.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "agarrão": {
+   "inicio": 7,
+   "fim": 8,
+   "total": 30,
+   "imagem": "https://i.fightcore.gg/beta/kirby/grab.gif",
+   "video": "https://i.fightcore.gg/beta/kirby/grab.webm",
+   "fonte": "https://www.fightcore.gg"
+  }
+ },
+ "Ganondorf": {
+  "neutral-b": {
+   "inicio": 70,
+   "fim": 72,
+   "total": 119,
+   "iasa": 117,
+   "dano": [
+    34,
+    32,
+    30
+   ],
+   "imagem": "https://i.fightcore.gg/beta/ganondorf/neutralb.gif",
+   "video": "https://i.fightcore.gg/beta/ganondorf/neutralb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": -1,
+    "Peach": -1
+   }
+  },
+  "side-b": {
+   "inicio": 15,
+   "fim": 34,
+   "total": 79,
+   "dano": [
+    17,
+    16
+   ],
+   "imagem": "https://i.fightcore.gg/beta/ganondorf/sideb.gif",
+   "video": "https://i.fightcore.gg/beta/ganondorf/sideb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 31,
+    "Peach": 32
+   }
+  },
+  "up-b": {
+   "inicio": 13,
+   "fim": 33,
+   "total": 64,
+   "dano": [
+    15,
+    1
+   ],
+   "imagem": "https://i.fightcore.gg/beta/ganondorf/upb.gif",
+   "video": "https://i.fightcore.gg/beta/ganondorf/upb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 47,
+    "Peach": 48
+   }
+  },
+  "down-b": {
+   "inicio": 14,
+   "fim": 34,
+   "total": 77,
+   "dano": [
+    15,
+    12
+   ],
+   "imagem": "https://i.fightcore.gg/beta/ganondorf/downb.gif",
+   "video": "https://i.fightcore.gg/beta/ganondorf/downb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 26,
+    "Peach": 26
+   }
+  },
+  "dash": {
+   "inicio": 7,
+   "fim": 16,
+   "total": 39,
+   "iasa": 38,
+   "dano": [
+    14,
+    10
+   ],
+   "noEscudo": -22,
+   "imagem": "https://i.fightcore.gg/beta/ganondorf/dattack.gif",
+   "video": "https://i.fightcore.gg/beta/ganondorf/dattack.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 54,
+    "Peach": 55
+   }
+  },
+  "ftilt": {
+   "inicio": 9,
+   "fim": 11,
+   "total": 29,
+   "dano": [
+    13,
+    12,
+    11
+   ],
+   "noEscudo": -13,
+   "imagem": "https://i.fightcore.gg/beta/ganondorf/ftilt.gif",
+   "video": "https://i.fightcore.gg/beta/ganondorf/ftilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 60,
+    "Peach": 61
+   }
+  },
+  "dtilt": {
+   "inicio": 10,
+   "fim": 12,
+   "total": 35,
+   "iasa": 35,
+   "dano": [
+    12
+   ],
+   "noEscudo": -17,
+   "imagem": "https://i.fightcore.gg/beta/ganondorf/dtilt.gif",
+   "video": "https://i.fightcore.gg/beta/ganondorf/dtilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 56,
+    "Peach": 57
+   }
+  },
+  "utilt": {
+   "inicio": 81,
+   "fim": 83,
+   "total": 114,
+   "iasa": 113,
+   "dano": [
+    27
+   ],
+   "noEscudo": -17,
+   "imagem": "https://i.fightcore.gg/beta/ganondorf/utilt.gif",
+   "video": "https://i.fightcore.gg/beta/ganondorf/utilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": -1,
+    "Peach": -1
+   }
+  },
+  "fsmash": {
+   "inicio": 20,
+   "fim": 24,
+   "total": 66,
+   "iasa": 60,
+   "dano": [
+    22
+   ],
+   "noEscudo": -28,
+   "imagem": "https://i.fightcore.gg/beta/ganondorf/fsmash.gif",
+   "video": "https://i.fightcore.gg/beta/ganondorf/fsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 21,
+    "Peach": 22
+   }
+  },
+  "usmash": {
+   "inicio": 21,
+   "fim": 29,
+   "total": 54,
+   "iasa": 40,
+   "dano": [
+    22,
+    19
+   ],
+   "noEscudo": -3,
+   "nota": "vários acertos: vantagem calculada no último",
+   "imagem": "https://i.fightcore.gg/beta/ganondorf/usmash.gif",
+   "video": "https://i.fightcore.gg/beta/ganondorf/usmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 16,
+    "Peach": 17
+   }
+  },
+  "dsmash": {
+   "inicio": 19,
+   "fim": 32,
+   "total": 49,
+   "iasa": 47,
+   "dano": [
+    14,
+    12,
+    8
+   ],
+   "noEscudo": -9,
+   "nota": "vários acertos: vantagem calculada no último",
+   "imagem": "https://i.fightcore.gg/beta/ganondorf/dsmash.gif",
+   "video": "https://i.fightcore.gg/beta/ganondorf/dsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 16,
+    "Peach": 16
+   }
+  },
+  "nair": {
+   "inicio": 7,
+   "fim": 21,
+   "total": 44,
+   "aterrissagem": 12,
+   "aterrissagemSemL": 25,
+   "dano": [
+    12
+   ],
+   "noEscudo": -5,
+   "imagem": "https://i.fightcore.gg/beta/ganondorf/nair.gif",
+   "video": "https://i.fightcore.gg/beta/ganondorf/nair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 37,
+    "Peach": 38
+   }
+  },
+  "fair": {
+   "inicio": 14,
+   "fim": 19,
+   "total": 44,
+   "iasa": 35,
+   "aterrissagem": 12,
+   "aterrissagemSemL": 25,
+   "dano": [
+    17
+   ],
+   "noEscudo": -3,
+   "imagem": "https://i.fightcore.gg/beta/ganondorf/fair.gif",
+   "video": "https://i.fightcore.gg/beta/ganondorf/fair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 23,
+    "Peach": 23
+   }
+  },
+  "bair": {
+   "inicio": 10,
+   "fim": 15,
+   "total": 35,
+   "iasa": 29,
+   "aterrissagem": 12,
+   "aterrissagemSemL": 25,
+   "dano": [
+    16
+   ],
+   "noEscudo": -3,
+   "imagem": "https://i.fightcore.gg/beta/ganondorf/bair.gif",
+   "video": "https://i.fightcore.gg/beta/ganondorf/bair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 37,
+    "Peach": 38
+   }
+  },
+  "uair": {
+   "inicio": 6,
+   "fim": 16,
+   "total": 33,
+   "iasa": 30,
+   "aterrissagem": 12,
+   "aterrissagemSemL": 25,
+   "dano": [
+    13,
+    12,
+    10,
+    8,
+    6
+   ],
+   "noEscudo": -5,
+   "imagem": "https://i.fightcore.gg/beta/ganondorf/uair.gif",
+   "video": "https://i.fightcore.gg/beta/ganondorf/uair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 46,
+    "Peach": 47
+   }
+  },
+  "dair": {
+   "inicio": 16,
+   "fim": 20,
+   "total": 44,
+   "iasa": 38,
+   "aterrissagem": 17,
+   "aterrissagemSemL": 35,
+   "dano": [
+    22
+   ],
+   "noEscudo": -6,
+   "imagem": "https://i.fightcore.gg/beta/ganondorf/dair.gif",
+   "video": "https://i.fightcore.gg/beta/ganondorf/dair.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "pummel": {
+   "dano": [
+    3
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "fthrow": {
+   "total": 39,
+   "dano": [
+    5
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "bthrow": {
+   "total": 49,
+   "dano": [
+    5
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "uthrow": {
+   "total": 43,
+   "dano": [
+    4
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "dthrow": {
+   "total": 39,
+   "dano": [
+    7
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "jab": {
+   "inicio": 3,
+   "fim": 5,
+   "total": 21,
+   "iasa": 19,
+   "dano": [
+    8,
+    7
+   ],
+   "noEscudo": -10,
+   "imagem": "https://i.fightcore.gg/beta/ganondorf/jab1.gif",
+   "video": "https://i.fightcore.gg/beta/ganondorf/jab1.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 88,
+    "Peach": 89
+   }
+  },
+  "agarrão": {
+   "inicio": 7,
+   "fim": 8,
+   "total": 30,
+   "imagem": "https://i.fightcore.gg/beta/ganondorf/grab.gif",
+   "video": "https://i.fightcore.gg/beta/ganondorf/grab.webm",
+   "fonte": "https://www.fightcore.gg"
+  }
+ },
+ "Donkey Kong": {
+  "pummel": {
+   "dano": [
+    3
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "bthrow": {
+   "total": 39,
+   "dano": [
+    11
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "uthrow": {
+   "total": 43,
+   "dano": [
+    9
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "dthrow": {
+   "total": 59,
+   "dano": [
+    7
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "dair": {
+   "inicio": 18,
+   "fim": 23,
+   "total": 54,
+   "aterrissagem": 15,
+   "aterrissagemSemL": 31,
+   "dano": [
+    16,
+    13
+   ],
+   "noEscudo": -6,
+   "imagem": "https://i.fightcore.gg/beta/donkeykong/dair.gif",
+   "video": "https://i.fightcore.gg/beta/donkeykong/dair.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "bair": {
+   "inicio": 7,
+   "fim": 15,
+   "total": 39,
+   "iasa": 32,
+   "aterrissagem": 7,
+   "aterrissagemSemL": 15,
+   "dano": [
+    13,
+    9
+   ],
+   "noEscudo": 0,
+   "imagem": "https://i.fightcore.gg/beta/donkeykong/bair.gif",
+   "video": "https://i.fightcore.gg/beta/donkeykong/bair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 68,
+    "Peach": 70
+   }
+  },
+  "neutral-b": {
+   "inicio": 17,
+   "fim": 21,
+   "total": 46,
+   "dano": [
+    30,
+    18,
+    12,
+    10
+   ],
+   "imagem": "https://i.fightcore.gg/beta/donkeykong/neutralb.gif",
+   "video": "https://i.fightcore.gg/beta/donkeykong/neutralb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 13,
+    "Peach": 14
+   }
+  },
+  "side-b": {
+   "inicio": 20,
+   "fim": 21,
+   "total": 59,
+   "dano": [
+    5
+   ],
+   "imagem": "https://i.fightcore.gg/beta/donkeykong/sideb.gif",
+   "video": "https://i.fightcore.gg/beta/donkeykong/sideb.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "up-b": {
+   "inicio": 3,
+   "fim": 58,
+   "total": 84,
+   "dano": [
+    12,
+    8,
+    3
+   ],
+   "imagem": "https://i.fightcore.gg/beta/donkeykong/upb.gif",
+   "video": "https://i.fightcore.gg/beta/donkeykong/upb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 28,
+    "Peach": 28
+   }
+  },
+  "down-b": {
+   "inicio": 19,
+   "fim": 31,
+   "total": 60,
+   "dano": [
+    11
+   ],
+   "imagem": "https://i.fightcore.gg/beta/donkeykong/downb.gif",
+   "video": "https://i.fightcore.gg/beta/donkeykong/downb.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "dash": {
+   "inicio": 9,
+   "fim": 20,
+   "total": 54,
+   "dano": [
+    11,
+    9
+   ],
+   "noEscudo": -39,
+   "imagem": "https://i.fightcore.gg/beta/donkeykong/dattack.gif",
+   "video": "https://i.fightcore.gg/beta/donkeykong/dattack.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 4,
+    "Peach": 5
+   }
+  },
+  "ftilt": {
+   "inicio": 8,
+   "fim": 11,
+   "total": 33,
+   "dano": [
+    10
+   ],
+   "noEscudo": -19,
+   "imagem": "https://i.fightcore.gg/beta/donkeykong/ftilt.gif",
+   "video": "https://i.fightcore.gg/beta/donkeykong/ftilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 92,
+    "Peach": 94
+   }
+  },
+  "utilt": {
+   "inicio": 6,
+   "fim": 11,
+   "total": 39,
+   "dano": [
+    11,
+    10,
+    9
+   ],
+   "noEscudo": -27,
+   "imagem": "https://i.fightcore.gg/beta/donkeykong/utilt.gif",
+   "video": "https://i.fightcore.gg/beta/donkeykong/utilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 41,
+    "Peach": 42
+   }
+  },
+  "dtilt": {
+   "inicio": 6,
+   "fim": 9,
+   "total": 22,
+   "dano": [
+    7
+   ],
+   "noEscudo": -11,
+   "imagem": "https://i.fightcore.gg/beta/donkeykong/dtilt.gif",
+   "video": "https://i.fightcore.gg/beta/donkeykong/dtilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 170,
+    "Peach": 173
+   }
+  },
+  "fsmash": {
+   "inicio": 22,
+   "fim": 23,
+   "total": 54,
+   "dano": [
+    21,
+    20,
+    19,
+    18
+   ],
+   "noEscudo": -21,
+   "imagem": "https://i.fightcore.gg/beta/donkeykong/fsmash.gif",
+   "video": "https://i.fightcore.gg/beta/donkeykong/fsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 29,
+    "Peach": 29
+   }
+  },
+  "usmash": {
+   "inicio": 14,
+   "fim": 16,
+   "total": 53,
+   "dano": [
+    18
+   ],
+   "noEscudo": -29,
+   "imagem": "https://i.fightcore.gg/beta/donkeykong/usmash.gif",
+   "video": "https://i.fightcore.gg/beta/donkeykong/usmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 27,
+    "Peach": 28
+   }
+  },
+  "dsmash": {
+   "inicio": 10,
+   "fim": 13,
+   "total": 55,
+   "dano": [
+    16,
+    14
+   ],
+   "noEscudo": -36,
+   "imagem": "https://i.fightcore.gg/beta/donkeykong/dsmash.gif",
+   "video": "https://i.fightcore.gg/beta/donkeykong/dsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 33,
+    "Peach": 34
+   }
+  },
+  "nair": {
+   "inicio": 10,
+   "fim": 26,
+   "total": 43,
+   "iasa": 39,
+   "aterrissagem": 10,
+   "aterrissagemSemL": 20,
+   "dano": [
+    12,
+    10
+   ],
+   "noEscudo": -3,
+   "imagem": "https://i.fightcore.gg/beta/donkeykong/nair.gif",
+   "video": "https://i.fightcore.gg/beta/donkeykong/nair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 85,
+    "Peach": 86
+   }
+  },
+  "fair": {
+   "inicio": 25,
+   "fim": 29,
+   "total": 59,
+   "aterrissagem": 15,
+   "aterrissagemSemL": 30,
+   "dano": [
+    16
+   ],
+   "noEscudo": -6,
+   "imagem": "https://i.fightcore.gg/beta/donkeykong/fair.gif",
+   "video": "https://i.fightcore.gg/beta/donkeykong/fair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 44,
+    "Peach": 45
+   }
+  },
+  "uair": {
+   "inicio": 6,
+   "fim": 8,
+   "total": 44,
+   "iasa": 38,
+   "aterrissagem": 12,
+   "aterrissagemSemL": 25,
+   "dano": [
+    14
+   ],
+   "noEscudo": -4,
+   "imagem": "https://i.fightcore.gg/beta/donkeykong/uair.gif",
+   "video": "https://i.fightcore.gg/beta/donkeykong/uair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 52,
+    "Peach": 53
+   }
+  },
+  "jab": {
+   "inicio": 5,
+   "fim": 7,
+   "total": 24,
+   "dano": [
+    4
+   ],
+   "noEscudo": -16,
+   "imagem": "https://i.fightcore.gg/beta/donkeykong/jab1.gif",
+   "video": "https://i.fightcore.gg/beta/donkeykong/jab1.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "agarrão": {
+   "inicio": 8,
+   "fim": 9,
+   "total": 30,
+   "imagem": "https://i.fightcore.gg/beta/donkeykong/grab.gif",
+   "video": "https://i.fightcore.gg/beta/donkeykong/grab.webm",
+   "fonte": "https://www.fightcore.gg"
+  }
+ },
+ "Mario": {
+  "side-b": {
+   "inicio": 12,
+   "fim": 14,
+   "total": 35,
+   "dano": [
+    10,
+    8
+   ],
+   "imagem": "https://i.fightcore.gg/beta/mario/sideb.gif",
+   "video": "https://i.fightcore.gg/beta/mario/sideb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 95,
+    "Peach": 96
+   }
+  },
+  "up-b": {
+   "inicio": 3,
+   "fim": 24,
+   "total": 37,
+   "dano": [
+    5,
+    3,
+    1
+   ],
+   "imagem": "https://i.fightcore.gg/beta/mario/upb.gif",
+   "video": "https://i.fightcore.gg/beta/mario/upb.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "down-b": {
+   "inicio": 8,
+   "fim": 39,
+   "total": 79,
+   "dano": [
+    5,
+    2,
+    1
+   ],
+   "imagem": "https://i.fightcore.gg/beta/mario/downb.gif",
+   "video": "https://i.fightcore.gg/beta/mario/downb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 60,
+    "Peach": 61
+   }
+  },
+  "neutral-b": {
+   "inicio": 14,
+   "fim": 89,
+   "total": 43,
+   "dano": [
+    6
+   ],
+   "imagem": "https://i.fightcore.gg/beta/mario/neutralb.gif",
+   "video": "https://i.fightcore.gg/beta/mario/neutralb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 250,
+    "Peach": 250
+   }
+  },
+  "dash": {
+   "inicio": 6,
+   "fim": 25,
+   "total": 48,
+   "iasa": 38,
+   "dano": [
+    9,
+    7
+   ],
+   "noEscudo": -25,
+   "imagem": "https://i.fightcore.gg/beta/mario/dattack.gif",
+   "video": "https://i.fightcore.gg/beta/mario/dattack.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 90,
+    "Peach": 92
+   }
+  },
+  "dthrow": {
+   "total": 39,
+   "dano": [
+    6
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "dair": {
+   "inicio": 10,
+   "fim": 29,
+   "total": 38,
+   "iasa": 38,
+   "aterrissagem": 11,
+   "aterrissagemSemL": 23,
+   "dano": [
+    2
+   ],
+   "noEscudo": -9,
+   "imagem": "https://i.fightcore.gg/beta/mario/dair.gif",
+   "video": "https://i.fightcore.gg/beta/mario/dair.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "ftilt": {
+   "inicio": 5,
+   "fim": 7,
+   "total": 32,
+   "dano": [
+    9
+   ],
+   "noEscudo": -21,
+   "imagem": "https://i.fightcore.gg/beta/mario/ftilt.gif",
+   "video": "https://i.fightcore.gg/beta/mario/ftilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 107,
+    "Peach": 109
+   }
+  },
+  "utilt": {
+   "inicio": 4,
+   "fim": 12,
+   "total": 30,
+   "iasa": 30,
+   "dano": [
+    8
+   ],
+   "noEscudo": -20,
+   "imagem": "https://i.fightcore.gg/beta/mario/utilt.gif",
+   "video": "https://i.fightcore.gg/beta/mario/utilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 68,
+    "Peach": 69
+   }
+  },
+  "dtilt": {
+   "inicio": 5,
+   "fim": 8,
+   "total": 34,
+   "dano": [
+    9,
+    8
+   ],
+   "noEscudo": -23,
+   "imagem": "https://i.fightcore.gg/beta/mario/dtilt.gif",
+   "video": "https://i.fightcore.gg/beta/mario/dtilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 136,
+    "Peach": 138
+   }
+  },
+  "fsmash": {
+   "inicio": 12,
+   "fim": 16,
+   "total": 41,
+   "dano": [
+    18,
+    11,
+    10
+   ],
+   "noEscudo": -19,
+   "imagem": "https://i.fightcore.gg/beta/mario/fsmash.gif",
+   "video": "https://i.fightcore.gg/beta/mario/fsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 36,
+    "Peach": 37
+   }
+  },
+  "usmash": {
+   "inicio": 9,
+   "fim": 11,
+   "total": 39,
+   "dano": [
+    15
+   ],
+   "noEscudo": -22,
+   "imagem": "https://i.fightcore.gg/beta/mario/usmash.gif",
+   "video": "https://i.fightcore.gg/beta/mario/usmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 42,
+    "Peach": 43
+   }
+  },
+  "dsmash": {
+   "inicio": 5,
+   "fim": 14,
+   "total": 37,
+   "dano": [
+    16,
+    12,
+    10
+   ],
+   "noEscudo": -16,
+   "nota": "vários acertos: vantagem calculada no último",
+   "imagem": "https://i.fightcore.gg/beta/mario/dsmash.gif",
+   "video": "https://i.fightcore.gg/beta/mario/dsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 49,
+    "Peach": 50
+   }
+  },
+  "nair": {
+   "inicio": 3,
+   "fim": 32,
+   "total": 45,
+   "aterrissagem": 8,
+   "aterrissagemSemL": 16,
+   "dano": [
+    12,
+    8
+   ],
+   "noEscudo": -1,
+   "imagem": "https://i.fightcore.gg/beta/mario/nair.gif",
+   "video": "https://i.fightcore.gg/beta/mario/nair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 66,
+    "Peach": 67
+   }
+  },
+  "fair": {
+   "inicio": 18,
+   "fim": 22,
+   "total": 74,
+   "iasa": 60,
+   "aterrissagem": 10,
+   "aterrissagemSemL": 21,
+   "dano": [
+    15
+   ],
+   "noEscudo": -2,
+   "imagem": "https://i.fightcore.gg/beta/mario/fair.gif",
+   "video": "https://i.fightcore.gg/beta/mario/fair.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "bair": {
+   "inicio": 6,
+   "fim": 17,
+   "total": 28,
+   "aterrissagem": 7,
+   "aterrissagemSemL": 15,
+   "dano": [
+    11,
+    9
+   ],
+   "noEscudo": -1,
+   "imagem": "https://i.fightcore.gg/beta/mario/bair.gif",
+   "video": "https://i.fightcore.gg/beta/mario/bair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 83,
+    "Peach": 85
+   }
+  },
+  "uair": {
+   "inicio": 4,
+   "fim": 9,
+   "total": 33,
+   "iasa": 30,
+   "aterrissagem": 7,
+   "aterrissagemSemL": 15,
+   "dano": [
+    11
+   ],
+   "noEscudo": -1,
+   "imagem": "https://i.fightcore.gg/beta/mario/uair.gif",
+   "video": "https://i.fightcore.gg/beta/mario/uair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 93,
+    "Peach": 95
+   }
+  },
+  "pummel": {
+   "dano": [
+    3
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "fthrow": {
+   "total": 27,
+   "dano": [
+    9
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "bthrow": {
+   "total": 66,
+   "dano": [
+    12
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "uthrow": {
+   "total": 39,
+   "dano": [
+    8
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "jab": {
+   "inicio": 2,
+   "fim": 3,
+   "total": 15,
+   "dano": [
+    3
+   ],
+   "noEscudo": -10,
+   "imagem": "https://i.fightcore.gg/beta/mario/jab1.gif",
+   "video": "https://i.fightcore.gg/beta/mario/jab1.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "agarrão": {
+   "inicio": 7,
+   "fim": 8,
+   "total": 30,
+   "imagem": "https://i.fightcore.gg/beta/mario/grab.gif",
+   "video": "https://i.fightcore.gg/beta/mario/grab.webm",
+   "fonte": "https://www.fightcore.gg"
+  }
+ },
+ "Dr. Mario": {
+  "side-b": {
+   "inicio": 12,
+   "fim": 14,
+   "total": 35,
+   "dano": [
+    12,
+    10
+   ],
+   "imagem": "https://i.fightcore.gg/beta/drmario/sideb.gif",
+   "video": "https://i.fightcore.gg/beta/drmario/sideb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 78,
+    "Peach": 79
+   }
+  },
+  "up-b": {
+   "inicio": 3,
+   "fim": 21,
+   "total": 37,
+   "dano": [
+    5,
+    3,
+    2
+   ],
+   "imagem": "https://i.fightcore.gg/beta/drmario/upb.gif",
+   "video": "https://i.fightcore.gg/beta/drmario/upb.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "down-b": {
+   "inicio": 8,
+   "fim": 39,
+   "total": 79,
+   "dano": [
+    4,
+    3,
+    2
+   ],
+   "imagem": "https://i.fightcore.gg/beta/drmario/downb.gif",
+   "video": "https://i.fightcore.gg/beta/drmario/downb.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "neutral-b": {
+   "inicio": 14,
+   "fim": 89,
+   "total": 43,
+   "dano": [
+    8
+   ],
+   "imagem": "https://i.fightcore.gg/beta/drmario/neutralb.gif",
+   "video": "https://i.fightcore.gg/beta/drmario/neutralb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 250,
+    "Peach": 250
+   }
+  },
+  "dash": {
+   "inicio": 6,
+   "fim": 25,
+   "total": 43,
+   "iasa": 38,
+   "dano": [
+    9,
+    8
+   ],
+   "noEscudo": -25,
+   "imagem": "https://i.fightcore.gg/beta/drmario/dattack.gif",
+   "video": "https://i.fightcore.gg/beta/drmario/dattack.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 128,
+    "Peach": 130
+   }
+  },
+  "ftilt": {
+   "inicio": 4,
+   "fim": 8,
+   "total": 29,
+   "dano": [
+    8
+   ],
+   "noEscudo": -20,
+   "imagem": "https://i.fightcore.gg/beta/drmario/ftilt.gif",
+   "video": "https://i.fightcore.gg/beta/drmario/ftilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 114,
+    "Peach": 116
+   }
+  },
+  "utilt": {
+   "inicio": 4,
+   "fim": 13,
+   "total": 30,
+   "iasa": 30,
+   "dano": [
+    10,
+    8
+   ],
+   "noEscudo": -19,
+   "imagem": "https://i.fightcore.gg/beta/drmario/utilt.gif",
+   "video": "https://i.fightcore.gg/beta/drmario/utilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 66,
+    "Peach": 67
+   }
+  },
+  "dtilt": {
+   "inicio": 5,
+   "fim": 8,
+   "total": 34,
+   "dano": [
+    9
+   ],
+   "noEscudo": -23,
+   "imagem": "https://i.fightcore.gg/beta/drmario/dtilt.gif",
+   "video": "https://i.fightcore.gg/beta/drmario/dtilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 117,
+    "Peach": 119
+   }
+  },
+  "usmash": {
+   "inicio": 9,
+   "fim": 11,
+   "total": 39,
+   "dano": [
+    16,
+    13
+   ],
+   "noEscudo": -21,
+   "imagem": "https://i.fightcore.gg/beta/drmario/usmash.gif",
+   "video": "https://i.fightcore.gg/beta/drmario/usmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 37,
+    "Peach": 37
+   }
+  },
+  "fsmash": {
+   "inicio": 12,
+   "fim": 16,
+   "total": 41,
+   "dano": [
+    19
+   ],
+   "noEscudo": -19,
+   "imagem": "https://i.fightcore.gg/beta/drmario/fsmash.gif",
+   "video": "https://i.fightcore.gg/beta/drmario/fsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 28,
+    "Peach": 29
+   }
+  },
+  "dsmash": {
+   "inicio": 5,
+   "fim": 15,
+   "total": 37,
+   "dano": [
+    18,
+    17,
+    15,
+    13
+   ],
+   "noEscudo": -15,
+   "nota": "vários acertos: vantagem calculada no último",
+   "imagem": "https://i.fightcore.gg/beta/drmario/dsmash.gif",
+   "video": "https://i.fightcore.gg/beta/drmario/dsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 36,
+    "Peach": 37
+   }
+  },
+  "nair": {
+   "inicio": 3,
+   "fim": 31,
+   "total": 45,
+   "aterrissagem": 9,
+   "aterrissagemSemL": 18,
+   "dano": [
+    14,
+    10
+   ],
+   "noEscudo": -1,
+   "imagem": "https://i.fightcore.gg/beta/drmario/nair.gif",
+   "video": "https://i.fightcore.gg/beta/drmario/nair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 54,
+    "Peach": 55
+   }
+  },
+  "fair": {
+   "inicio": 18,
+   "fim": 22,
+   "total": 74,
+   "iasa": 60,
+   "aterrissagem": 12,
+   "aterrissagemSemL": 25,
+   "dano": [
+    17,
+    16
+   ],
+   "noEscudo": -3,
+   "imagem": "https://i.fightcore.gg/beta/drmario/fair.gif",
+   "video": "https://i.fightcore.gg/beta/drmario/fair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 19,
+    "Peach": 20
+   }
+  },
+  "bair": {
+   "inicio": 6,
+   "fim": 16,
+   "total": 28,
+   "aterrissagem": 9,
+   "aterrissagemSemL": 18,
+   "dano": [
+    8,
+    7
+   ],
+   "noEscudo": -4,
+   "imagem": "https://i.fightcore.gg/beta/drmario/bair.gif",
+   "video": "https://i.fightcore.gg/beta/drmario/bair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 114,
+    "Peach": 116
+   }
+  },
+  "uair": {
+   "inicio": 4,
+   "fim": 9,
+   "total": 33,
+   "iasa": 30,
+   "aterrissagem": 9,
+   "aterrissagemSemL": 18,
+   "dano": [
+    10
+   ],
+   "noEscudo": -3,
+   "imagem": "https://i.fightcore.gg/beta/drmario/uair.gif",
+   "video": "https://i.fightcore.gg/beta/drmario/uair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 103,
+    "Peach": 105
+   }
+  },
+  "dair": {
+   "inicio": 10,
+   "fim": 32,
+   "total": 38,
+   "iasa": 38,
+   "aterrissagem": 12,
+   "aterrissagemSemL": 24,
+   "dano": [
+    3
+   ],
+   "noEscudo": -9,
+   "imagem": "https://i.fightcore.gg/beta/drmario/dair.gif",
+   "video": "https://i.fightcore.gg/beta/drmario/dair.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "pummel": {
+   "dano": [
+    3
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "fthrow": {
+   "total": 27,
+   "dano": [
+    9
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "bthrow": {
+   "total": 66,
+   "dano": [
+    12
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "uthrow": {
+   "total": 39,
+   "dano": [
+    8
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "dthrow": {
+   "total": 39,
+   "dano": [
+    6
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "jab": {
+   "inicio": 2,
+   "fim": 3,
+   "total": 15,
+   "dano": [
+    4
+   ],
+   "noEscudo": -10,
+   "imagem": "https://i.fightcore.gg/beta/drmario/jab1.gif",
+   "video": "https://i.fightcore.gg/beta/drmario/jab1.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "agarrão": {
+   "inicio": 7,
+   "fim": 8,
+   "total": 30,
+   "imagem": "https://i.fightcore.gg/beta/drmario/grab.gif",
+   "video": "https://i.fightcore.gg/beta/drmario/grab.webm",
+   "fonte": "https://www.fightcore.gg"
+  }
+ },
+ "Luigi": {
+  "dsmash": {
+   "inicio": 5,
+   "fim": 15,
+   "total": 37,
+   "dano": [
+    17
+   ],
+   "noEscudo": -14,
+   "nota": "vários acertos: vantagem calculada no último",
+   "imagem": "https://i.fightcore.gg/beta/luigi/dsmash.gif",
+   "video": "https://i.fightcore.gg/beta/luigi/dsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 40,
+    "Peach": 41
+   }
+  },
+  "nair": {
+   "inicio": 3,
+   "fim": 31,
+   "total": 45,
+   "aterrissagem": 7,
+   "aterrissagemSemL": 15,
+   "dano": [
+    15,
+    8
+   ],
+   "noEscudo": 1,
+   "imagem": "https://i.fightcore.gg/beta/luigi/nair.gif",
+   "video": "https://i.fightcore.gg/beta/luigi/nair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 49,
+    "Peach": 50
+   }
+  },
+  "fair": {
+   "inicio": 7,
+   "fim": 10,
+   "total": 34,
+   "iasa": 33,
+   "aterrissagem": 12,
+   "aterrissagemSemL": 25,
+   "dano": [
+    12
+   ],
+   "noEscudo": -5,
+   "imagem": "https://i.fightcore.gg/beta/luigi/fair.gif",
+   "video": "https://i.fightcore.gg/beta/luigi/fair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 44,
+    "Peach": 45
+   }
+  },
+  "bair": {
+   "inicio": 6,
+   "fim": 17,
+   "total": 28,
+   "aterrissagem": 7,
+   "aterrissagemSemL": 15,
+   "dano": [
+    11
+   ],
+   "noEscudo": -1,
+   "imagem": "https://i.fightcore.gg/beta/luigi/bair.gif",
+   "video": "https://i.fightcore.gg/beta/luigi/bair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 81,
+    "Peach": 82
+   }
+  },
+  "uair": {
+   "inicio": 5,
+   "fim": 7,
+   "total": 33,
+   "iasa": 30,
+   "aterrissagem": 7,
+   "aterrissagemSemL": 15,
+   "dano": [
+    13
+   ],
+   "noEscudo": 0,
+   "imagem": "https://i.fightcore.gg/beta/luigi/uair.gif",
+   "video": "https://i.fightcore.gg/beta/luigi/uair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 77,
+    "Peach": 79
+   }
+  },
+  "dair": {
+   "inicio": 10,
+   "fim": 14,
+   "total": 32,
+   "iasa": 29,
+   "aterrissagem": 9,
+   "aterrissagemSemL": 18,
+   "dano": [
+    16
+   ],
+   "noEscudo": 0,
+   "imagem": "https://i.fightcore.gg/beta/luigi/dair.gif",
+   "video": "https://i.fightcore.gg/beta/luigi/dair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 44,
+    "Peach": 45
+   }
+  },
+  "pummel": {
+   "dano": [
+    3
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "fthrow": {
+   "total": 27,
+   "dano": [
+    8
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "bthrow": {
+   "total": 66,
+   "dano": [
+    10
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "uthrow": {
+   "total": 39,
+   "dano": [
+    7
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "dthrow": {
+   "total": 39,
+   "dano": [
+    7
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "usmash": {
+   "inicio": 9,
+   "fim": 11,
+   "total": 39,
+   "dano": [
+    17
+   ],
+   "noEscudo": -21,
+   "imagem": "https://i.fightcore.gg/beta/luigi/usmash.gif",
+   "video": "https://i.fightcore.gg/beta/luigi/usmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 31,
+    "Peach": 32
+   }
+  },
+  "fsmash": {
+   "inicio": 12,
+   "fim": 13,
+   "total": 41,
+   "dano": [
+    13
+   ],
+   "noEscudo": -22,
+   "imagem": "https://i.fightcore.gg/beta/luigi/fsmash.gif",
+   "video": "https://i.fightcore.gg/beta/luigi/fsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 36,
+    "Peach": 37
+   }
+  },
+  "utilt": {
+   "inicio": 4,
+   "fim": 12,
+   "total": 29,
+   "dano": [
+    9
+   ],
+   "noEscudo": -19,
+   "imagem": "https://i.fightcore.gg/beta/luigi/utilt.gif",
+   "video": "https://i.fightcore.gg/beta/luigi/utilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 55,
+    "Peach": 56
+   }
+  },
+  "side-b": {
+   "inicio": 23,
+   "fim": 62,
+   "total": 92,
+   "dano": [
+    26,
+    25,
+    9,
+    5
+   ],
+   "imagem": "https://i.fightcore.gg/beta/luigi/sideb.gif",
+   "video": "https://i.fightcore.gg/beta/luigi/sideb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 15,
+    "Peach": 16
+   }
+  },
+  "up-b": {
+   "inicio": 5,
+   "fim": 23,
+   "total": 39,
+   "dano": [
+    25,
+    1
+   ],
+   "imagem": "https://i.fightcore.gg/beta/luigi/upb.gif",
+   "video": "https://i.fightcore.gg/beta/luigi/upb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": null,
+    "Peach": 0
+   }
+  },
+  "down-b": {
+   "inicio": 6,
+   "fim": 43,
+   "total": 79,
+   "dano": [
+    12,
+    8
+   ],
+   "imagem": "https://i.fightcore.gg/beta/luigi/downb.gif",
+   "video": "https://i.fightcore.gg/beta/luigi/downb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 54,
+    "Peach": 55
+   }
+  },
+  "neutral-b": {
+   "inicio": 17,
+   "fim": 67,
+   "total": 46,
+   "dano": [
+    6
+   ],
+   "imagem": "https://i.fightcore.gg/beta/luigi/neutralb.gif",
+   "video": "https://i.fightcore.gg/beta/luigi/neutralb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 250,
+    "Peach": 250
+   }
+  },
+  "dash": {
+   "inicio": 4,
+   "fim": 37,
+   "total": 63,
+   "iasa": 59,
+   "dano": [
+    2
+   ],
+   "noEscudo": -19,
+   "nota": "vários acertos: vantagem calculada no último",
+   "imagem": "https://i.fightcore.gg/beta/luigi/dattack.gif",
+   "video": "https://i.fightcore.gg/beta/luigi/dattack.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "ftilt": {
+   "inicio": 4,
+   "fim": 8,
+   "total": 32,
+   "iasa": 32,
+   "dano": [
+    10
+   ],
+   "noEscudo": -21,
+   "imagem": "https://i.fightcore.gg/beta/luigi/ftilt.gif",
+   "video": "https://i.fightcore.gg/beta/luigi/ftilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 101,
+    "Peach": 103
+   }
+  },
+  "dtilt": {
+   "inicio": 5,
+   "fim": 8,
+   "total": 34,
+   "dano": [
+    9
+   ],
+   "noEscudo": -23,
+   "imagem": "https://i.fightcore.gg/beta/luigi/dtilt.gif",
+   "video": "https://i.fightcore.gg/beta/luigi/dtilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 136,
+    "Peach": 138
+   }
+  },
+  "jab": {
+   "inicio": 2,
+   "fim": 3,
+   "total": 15,
+   "dano": [
+    3
+   ],
+   "noEscudo": -10,
+   "imagem": "https://i.fightcore.gg/beta/luigi/jab1.gif",
+   "video": "https://i.fightcore.gg/beta/luigi/jab1.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "agarrão": {
+   "inicio": 7,
+   "fim": 8,
+   "total": 30,
+   "imagem": "https://i.fightcore.gg/beta/luigi/grab.gif",
+   "video": "https://i.fightcore.gg/beta/luigi/grab.webm",
+   "fonte": "https://www.fightcore.gg"
+  }
+ },
+ "Yoshi": {
+  "pummel": {
+   "dano": [
+    3
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "neutral-b": {
+   "inicio": 17,
+   "fim": 21,
+   "total": 39,
+   "dano": [
+    7
+   ],
+   "imagem": "https://i.fightcore.gg/beta/yoshi/neutralb.gif",
+   "video": "https://i.fightcore.gg/beta/yoshi/neutralb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 144,
+    "Peach": 146
+   }
+  },
+  "fthrow": {
+   "total": 39,
+   "dano": [
+    6
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "bthrow": {
+   "total": 43,
+   "dano": [
+    6
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "uthrow": {
+   "total": 43,
+   "dano": [
+    5
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "dthrow": {
+   "total": 43,
+   "dano": [
+    4
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "dair": {
+   "inicio": 18,
+   "fim": 44,
+   "total": 59,
+   "iasa": 53,
+   "aterrissagem": 13,
+   "aterrissagemSemL": 26,
+   "dano": [
+    4
+   ],
+   "noEscudo": -10,
+   "imagem": "https://i.fightcore.gg/beta/yoshi/dair.gif",
+   "video": "https://i.fightcore.gg/beta/yoshi/dair.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "uair": {
+   "inicio": 5,
+   "fim": 6,
+   "total": 39,
+   "iasa": 39,
+   "aterrissagem": 9,
+   "aterrissagemSemL": 19,
+   "dano": [
+    13
+   ],
+   "noEscudo": -2,
+   "imagem": "https://i.fightcore.gg/beta/yoshi/uair.gif",
+   "video": "https://i.fightcore.gg/beta/yoshi/uair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 55,
+    "Peach": 56
+   }
+  },
+  "fair": {
+   "inicio": 19,
+   "fim": 21,
+   "total": 49,
+   "iasa": 44,
+   "aterrissagem": 10,
+   "aterrissagemSemL": 21,
+   "dano": [
+    17
+   ],
+   "noEscudo": -1,
+   "imagem": "https://i.fightcore.gg/beta/yoshi/fair.gif",
+   "video": "https://i.fightcore.gg/beta/yoshi/fair.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "bair": {
+   "inicio": 10,
+   "fim": 30,
+   "total": 39,
+   "iasa": 38,
+   "aterrissagem": 7,
+   "aterrissagemSemL": 15,
+   "dano": [
+    7,
+    6,
+    5,
+    4
+   ],
+   "noEscudo": -2,
+   "imagem": "https://i.fightcore.gg/beta/yoshi/bair.gif",
+   "video": "https://i.fightcore.gg/beta/yoshi/bair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 129,
+    "Peach": 131
+   }
+  },
+  "side-b": {
+   "dano": [
+    13,
+    12,
+    11,
+    10,
+    9,
+    8,
+    7,
+    6,
+    5,
+    4
+   ],
+   "imagem": "https://i.fightcore.gg/beta/yoshi/sideb.gif",
+   "video": "https://i.fightcore.gg/beta/yoshi/sideb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 68,
+    "Peach": 70
+   }
+  },
+  "down-b": {
+   "inicio": 27,
+   "fim": 52,
+   "total": 76,
+   "dano": [
+    16,
+    1
+   ],
+   "imagem": "https://i.fightcore.gg/beta/yoshi/downb.gif",
+   "video": "https://i.fightcore.gg/beta/yoshi/downb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 23,
+    "Peach": 24
+   }
+  },
+  "up-b": {
+   "inicio": 18,
+   "fim": 74,
+   "total": 54,
+   "dano": [
+    12,
+    10
+   ],
+   "imagem": "https://i.fightcore.gg/beta/yoshi/upb.gif",
+   "video": "https://i.fightcore.gg/beta/yoshi/upb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 149,
+    "Peach": 152
+   }
+  },
+  "dash": {
+   "inicio": 10,
+   "fim": 23,
+   "total": 43,
+   "iasa": 42,
+   "dano": [
+    9,
+    8
+   ],
+   "noEscudo": -25,
+   "imagem": "https://i.fightcore.gg/beta/yoshi/dattack.gif",
+   "video": "https://i.fightcore.gg/beta/yoshi/dattack.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 96,
+    "Peach": 98
+   }
+  },
+  "ftilt": {
+   "inicio": 6,
+   "fim": 8,
+   "total": 29,
+   "dano": [
+    12
+   ],
+   "noEscudo": -16,
+   "imagem": "https://i.fightcore.gg/beta/yoshi/ftilt.gif",
+   "video": "https://i.fightcore.gg/beta/yoshi/ftilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 66,
+    "Peach": 67
+   }
+  },
+  "utilt": {
+   "inicio": 8,
+   "fim": 12,
+   "total": 29,
+   "dano": [
+    10
+   ],
+   "noEscudo": -15,
+   "imagem": "https://i.fightcore.gg/beta/yoshi/utilt.gif",
+   "video": "https://i.fightcore.gg/beta/yoshi/utilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 103,
+    "Peach": 105
+   }
+  },
+  "dtilt": {
+   "inicio": 8,
+   "fim": 10,
+   "total": 23,
+   "dano": [
+    10
+   ],
+   "noEscudo": -9,
+   "imagem": "https://i.fightcore.gg/beta/yoshi/dtilt.gif",
+   "video": "https://i.fightcore.gg/beta/yoshi/dtilt.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "fsmash": {
+   "inicio": 14,
+   "fim": 16,
+   "total": 47,
+   "iasa": 44,
+   "dano": [
+    16
+   ],
+   "noEscudo": -20,
+   "imagem": "https://i.fightcore.gg/beta/yoshi/fsmash.gif",
+   "video": "https://i.fightcore.gg/beta/yoshi/fsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 40,
+    "Peach": 41
+   }
+  },
+  "usmash": {
+   "inicio": 11,
+   "fim": 15,
+   "total": 43,
+   "iasa": 40,
+   "dano": [
+    14
+   ],
+   "noEscudo": -20,
+   "imagem": "https://i.fightcore.gg/beta/yoshi/usmash.gif",
+   "video": "https://i.fightcore.gg/beta/yoshi/usmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 43,
+    "Peach": 44
+   }
+  },
+  "dsmash": {
+   "inicio": 6,
+   "fim": 22,
+   "total": 49,
+   "dano": [
+    14,
+    12
+   ],
+   "noEscudo": -21,
+   "nota": "vários acertos: vantagem calculada no último",
+   "imagem": "https://i.fightcore.gg/beta/yoshi/dsmash.gif",
+   "video": "https://i.fightcore.gg/beta/yoshi/dsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 48,
+    "Peach": 49
+   }
+  },
+  "nair": {
+   "inicio": 3,
+   "fim": 33,
+   "total": 47,
+   "iasa": 45,
+   "aterrissagem": 7,
+   "aterrissagemSemL": 15,
+   "dano": [
+    14,
+    10
+   ],
+   "noEscudo": 1,
+   "imagem": "https://i.fightcore.gg/beta/yoshi/nair.gif",
+   "video": "https://i.fightcore.gg/beta/yoshi/nair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 58,
+    "Peach": 59
+   }
+  },
+  "jab": {
+   "inicio": 3,
+   "fim": 5,
+   "total": 17,
+   "dano": [
+    3
+   ],
+   "noEscudo": -11,
+   "imagem": "https://i.fightcore.gg/beta/yoshi/jab1.gif",
+   "video": "https://i.fightcore.gg/beta/yoshi/jab1.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "agarrão": {
+   "inicio": 19,
+   "fim": 23,
+   "total": 79,
+   "imagem": "https://i.fightcore.gg/beta/yoshi/grab.gif",
+   "video": "https://i.fightcore.gg/beta/yoshi/grab.webm",
+   "fonte": "https://www.fightcore.gg"
+  }
+ },
+ "Ice Climbers": {
+  "usmash": {
+   "inicio": 14,
+   "fim": 18,
+   "total": 49,
+   "iasa": 44,
+   "dano": [
+    11
+   ],
+   "noEscudo": -23,
+   "imagem": "https://i.fightcore.gg/beta/iceclimbers/usmash.gif",
+   "video": "https://i.fightcore.gg/beta/iceclimbers/usmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 26,
+    "Peach": 27
+   }
+  },
+  "dsmash": {
+   "inicio": 6,
+   "fim": 11,
+   "total": 39,
+   "iasa": 36,
+   "dano": [
+    12
+   ],
+   "noEscudo": -22,
+   "imagem": "https://i.fightcore.gg/beta/iceclimbers/dsmash.gif",
+   "video": "https://i.fightcore.gg/beta/iceclimbers/dsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 31,
+    "Peach": 32
+   }
+  },
+  "nair": {
+   "inicio": 6,
+   "fim": 23,
+   "total": 49,
+   "iasa": 46,
+   "aterrissagem": 10,
+   "aterrissagemSemL": 20,
+   "dano": [
+    8
+   ],
+   "noEscudo": -5,
+   "imagem": "https://i.fightcore.gg/beta/iceclimbers/nair.gif",
+   "video": "https://i.fightcore.gg/beta/iceclimbers/nair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 101,
+    "Peach": 103
+   }
+  },
+  "fair": {
+   "inicio": 19,
+   "fim": 22,
+   "total": 59,
+   "iasa": 55,
+   "aterrissagem": 10,
+   "aterrissagemSemL": 20,
+   "dano": [
+    11,
+    10,
+    9
+   ],
+   "noEscudo": -4,
+   "imagem": "https://i.fightcore.gg/beta/iceclimbers/fair.gif",
+   "video": "https://i.fightcore.gg/beta/iceclimbers/fair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 59,
+    "Peach": 60
+   }
+  },
+  "bair": {
+   "inicio": 8,
+   "fim": 11,
+   "total": 39,
+   "iasa": 36,
+   "aterrissagem": 10,
+   "aterrissagemSemL": 20,
+   "dano": [
+    12,
+    11
+   ],
+   "noEscudo": -3,
+   "imagem": "https://i.fightcore.gg/beta/iceclimbers/bair.gif",
+   "video": "https://i.fightcore.gg/beta/iceclimbers/bair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 48,
+    "Peach": 49
+   }
+  },
+  "uair": {
+   "inicio": 6,
+   "fim": 23,
+   "total": 39,
+   "iasa": 30,
+   "aterrissagem": 16,
+   "aterrissagemSemL": 32,
+   "dano": [
+    9,
+    7
+   ],
+   "noEscudo": -10,
+   "imagem": "https://i.fightcore.gg/beta/iceclimbers/uair.gif",
+   "video": "https://i.fightcore.gg/beta/iceclimbers/uair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 64,
+    "Peach": 65
+   }
+  },
+  "dair": {
+   "inicio": 3,
+   "fim": 52,
+   "total": 65,
+   "iasa": 64,
+   "aterrissagem": 12,
+   "aterrissagemSemL": 25,
+   "dano": [
+    9
+   ],
+   "noEscudo": -6,
+   "imagem": "https://i.fightcore.gg/beta/iceclimbers/dair.gif",
+   "video": "https://i.fightcore.gg/beta/iceclimbers/dair.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "fsmash": {
+   "inicio": 13,
+   "fim": 14,
+   "total": 47,
+   "iasa": 47,
+   "dano": [
+    14,
+    10
+   ],
+   "noEscudo": -25,
+   "imagem": "https://i.fightcore.gg/beta/iceclimbers/fsmash.gif",
+   "video": "https://i.fightcore.gg/beta/iceclimbers/fsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 34,
+    "Peach": 35
+   }
+  },
+  "pummel": {
+   "dano": [
+    3
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "fthrow": {
+   "total": 49,
+   "dano": [
+    6
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "bthrow": {
+   "total": 39,
+   "dano": [
+    7
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "uthrow": {
+   "total": 59,
+   "dano": [
+    6
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "dthrow": {
+   "total": 49,
+   "dano": [
+    6
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "dtilt": {
+   "inicio": 8,
+   "fim": 11,
+   "total": 34,
+   "iasa": 29,
+   "dano": [
+    5
+   ],
+   "noEscudo": -16,
+   "imagem": "https://i.fightcore.gg/beta/iceclimbers/dtilt.gif",
+   "video": "https://i.fightcore.gg/beta/iceclimbers/dtilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 132,
+    "Peach": 134
+   }
+  },
+  "utilt": {
+   "inicio": 8,
+   "fim": 26,
+   "total": 49,
+   "iasa": 42,
+   "dano": [
+    7,
+    1
+   ],
+   "noEscudo": -10,
+   "nota": "vários acertos: vantagem calculada no último",
+   "imagem": "https://i.fightcore.gg/beta/iceclimbers/utilt.gif",
+   "video": "https://i.fightcore.gg/beta/iceclimbers/utilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 85,
+    "Peach": 86
+   }
+  },
+  "ftilt": {
+   "inicio": 6,
+   "fim": 9,
+   "total": 31,
+   "iasa": 28,
+   "dano": [
+    8
+   ],
+   "noEscudo": -16,
+   "imagem": "https://i.fightcore.gg/beta/iceclimbers/ftilt.gif",
+   "video": "https://i.fightcore.gg/beta/iceclimbers/ftilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 93,
+    "Peach": 95
+   }
+  },
+  "neutral-b": {
+   "inicio": 15,
+   "fim": 20,
+   "total": 59,
+   "dano": [
+    9,
+    5
+   ],
+   "imagem": "https://i.fightcore.gg/beta/iceclimbers/neutralb.gif",
+   "video": "https://i.fightcore.gg/beta/iceclimbers/neutralb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 50,
+    "Peach": 51
+   }
+  },
+  "side-b": {
+   "inicio": 12,
+   "fim": 55,
+   "total": 89,
+   "dano": [
+    4,
+    2
+   ],
+   "imagem": "https://i.fightcore.gg/beta/iceclimbers/sideb.gif",
+   "video": "https://i.fightcore.gg/beta/iceclimbers/sideb.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "down-b": {
+   "inicio": 16,
+   "fim": 66,
+   "total": 79,
+   "dano": [
+    3,
+    2,
+    1
+   ],
+   "imagem": "https://i.fightcore.gg/beta/iceclimbers/downb.gif",
+   "video": "https://i.fightcore.gg/beta/iceclimbers/downb.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "dash": {
+   "inicio": 11,
+   "fim": 12,
+   "total": 41,
+   "iasa": 38,
+   "dano": [
+    9
+   ],
+   "noEscudo": -20,
+   "imagem": "https://i.fightcore.gg/beta/iceclimbers/dattack.gif",
+   "video": "https://i.fightcore.gg/beta/iceclimbers/dattack.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 60,
+    "Peach": 61
+   }
+  },
+  "up-b": {
+   "inicio": 17,
+   "fim": 59,
+   "total": 89,
+   "dano": [
+    16
+   ],
+   "imagem": "https://i.fightcore.gg/beta/iceclimbers/upb.gif",
+   "video": "https://i.fightcore.gg/beta/iceclimbers/upb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 44,
+    "Peach": 45
+   }
+  },
+  "jab": {
+   "inicio": 4,
+   "fim": 7,
+   "total": 29,
+   "iasa": 16,
+   "dano": [
+    2
+   ],
+   "noEscudo": -9,
+   "imagem": "https://i.fightcore.gg/beta/iceclimbers/jab1.gif",
+   "video": "https://i.fightcore.gg/beta/iceclimbers/jab1.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "agarrão": {
+   "inicio": 7,
+   "fim": 8,
+   "total": 30,
+   "imagem": "https://i.fightcore.gg/beta/iceclimbers/grab.gif",
+   "video": "https://i.fightcore.gg/beta/iceclimbers/grab.webm",
+   "fonte": "https://www.fightcore.gg"
+  }
+ },
+ "Pikachu": {
+  "side-b": {
+   "inicio": 5,
+   "fim": 40,
+   "total": 70,
+   "dano": [
+    29,
+    9,
+    4
+   ],
+   "imagem": "https://i.fightcore.gg/beta/pikachu/sideb.gif",
+   "video": "https://i.fightcore.gg/beta/pikachu/sideb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 13,
+    "Peach": 14
+   }
+  },
+  "up-b": {
+   "inicio": 13,
+   "total": 149,
+   "dano": [
+    3,
+    2
+   ],
+   "imagem": "https://i.fightcore.gg/beta/pikachu/upb.gif",
+   "video": "https://i.fightcore.gg/beta/pikachu/upb.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "down-b": {
+   "inicio": 20,
+   "fim": 49,
+   "total": 109,
+   "dano": [
+    17,
+    10
+   ],
+   "imagem": "https://i.fightcore.gg/beta/pikachu/downb.gif",
+   "video": "https://i.fightcore.gg/beta/pikachu/downb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": -1,
+    "Peach": -1
+   }
+  },
+  "neutral-b": {
+   "inicio": 18,
+   "fim": 117,
+   "total": 57,
+   "dano": [
+    7
+   ],
+   "imagem": "https://i.fightcore.gg/beta/pikachu/neutralb.gif",
+   "video": "https://i.fightcore.gg/beta/pikachu/neutralb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 250,
+    "Peach": 250
+   }
+  },
+  "dash": {
+   "inicio": 5,
+   "fim": 16,
+   "total": 49,
+   "dano": [
+    8
+   ],
+   "noEscudo": -39,
+   "imagem": "https://i.fightcore.gg/beta/pikachu/dattack.gif",
+   "video": "https://i.fightcore.gg/beta/pikachu/dattack.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 120,
+    "Peach": 122
+   }
+  },
+  "ftilt": {
+   "inicio": 5,
+   "fim": 14,
+   "total": 29,
+   "dano": [
+    8
+   ],
+   "noEscudo": -19,
+   "imagem": "https://i.fightcore.gg/beta/pikachu/ftilt.gif",
+   "video": "https://i.fightcore.gg/beta/pikachu/ftilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 114,
+    "Peach": 116
+   }
+  },
+  "dthrow": {
+   "total": 47,
+   "dano": [
+    5
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "utilt": {
+   "inicio": 7,
+   "fim": 14,
+   "total": 23,
+   "dano": [
+    7,
+    6
+   ],
+   "noEscudo": -11,
+   "imagem": "https://i.fightcore.gg/beta/pikachu/utilt.gif",
+   "video": "https://i.fightcore.gg/beta/pikachu/utilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 56,
+    "Peach": 57
+   }
+  },
+  "dtilt": {
+   "inicio": 7,
+   "fim": 9,
+   "total": 21,
+   "iasa": 19,
+   "dano": [
+    7
+   ],
+   "noEscudo": -6,
+   "imagem": "https://i.fightcore.gg/beta/pikachu/dtilt.gif",
+   "video": "https://i.fightcore.gg/beta/pikachu/dtilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 126,
+    "Peach": 128
+   }
+  },
+  "fsmash": {
+   "inicio": 16,
+   "fim": 23,
+   "total": 49,
+   "dano": [
+    21,
+    19,
+    18
+   ],
+   "noEscudo": -22,
+   "imagem": "https://i.fightcore.gg/beta/pikachu/fsmash.gif",
+   "video": "https://i.fightcore.gg/beta/pikachu/fsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 28,
+    "Peach": 29
+   }
+  },
+  "usmash": {
+   "inicio": 8,
+   "fim": 17,
+   "total": 43,
+   "iasa": 41,
+   "dano": [
+    19,
+    18,
+    17,
+    13,
+    7
+   ],
+   "noEscudo": -22,
+   "imagem": "https://i.fightcore.gg/beta/pikachu/usmash.gif",
+   "video": "https://i.fightcore.gg/beta/pikachu/usmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 15,
+    "Peach": 16
+   }
+  },
+  "dsmash": {
+   "inicio": 7,
+   "fim": 25,
+   "total": 54,
+   "iasa": 51,
+   "dano": [
+    3,
+    2
+   ],
+   "noEscudo": -22,
+   "nota": "vários acertos: vantagem calculada no último",
+   "imagem": "https://i.fightcore.gg/beta/pikachu/dsmash.gif",
+   "video": "https://i.fightcore.gg/beta/pikachu/dsmash.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "nair": {
+   "inicio": 3,
+   "fim": 28,
+   "total": 39,
+   "aterrissagem": 7,
+   "aterrissagemSemL": 15,
+   "dano": [
+    12,
+    9
+   ],
+   "noEscudo": 0,
+   "imagem": "https://i.fightcore.gg/beta/pikachu/nair.gif",
+   "video": "https://i.fightcore.gg/beta/pikachu/nair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 68,
+    "Peach": 69
+   }
+  },
+  "fair": {
+   "inicio": 10,
+   "fim": 24,
+   "total": 39,
+   "aterrissagem": 10,
+   "aterrissagemSemL": 20,
+   "dano": [
+    2
+   ],
+   "noEscudo": -8,
+   "imagem": "https://i.fightcore.gg/beta/pikachu/fair.gif",
+   "video": "https://i.fightcore.gg/beta/pikachu/fair.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "bair": {
+   "inicio": 4,
+   "fim": 37,
+   "total": 59,
+   "aterrissagem": 15,
+   "aterrissagemSemL": 30,
+   "dano": [
+    12,
+    9
+   ],
+   "noEscudo": -8,
+   "imagem": "https://i.fightcore.gg/beta/pikachu/bair.gif",
+   "video": "https://i.fightcore.gg/beta/pikachu/bair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 66,
+    "Peach": 67
+   }
+  },
+  "uair": {
+   "inicio": 3,
+   "fim": 8,
+   "total": 27,
+   "aterrissagem": 13,
+   "aterrissagemSemL": 26,
+   "dano": [
+    4
+   ],
+   "noEscudo": -10,
+   "imagem": "https://i.fightcore.gg/beta/pikachu/uair.gif",
+   "video": "https://i.fightcore.gg/beta/pikachu/uair.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "dair": {
+   "inicio": 14,
+   "fim": 26,
+   "total": 57,
+   "iasa": 48,
+   "aterrissagem": 20,
+   "aterrissagemSemL": 40,
+   "dano": [
+    12
+   ],
+   "noEscudo": -13,
+   "imagem": "https://i.fightcore.gg/beta/pikachu/dair.gif",
+   "video": "https://i.fightcore.gg/beta/pikachu/dair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 66,
+    "Peach": 67
+   }
+  },
+  "pummel": {
+   "dano": [
+    3
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "fthrow": {
+   "total": 43,
+   "dano": [
+    2
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "bthrow": {
+   "total": 49,
+   "dano": [
+    9
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "uthrow": {
+   "total": 43,
+   "dano": [
+    5
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "jab": {
+   "inicio": 2,
+   "fim": 3,
+   "total": 21,
+   "dano": [
+    2
+   ],
+   "noEscudo": -17,
+   "imagem": "https://i.fightcore.gg/beta/pikachu/jab1.gif",
+   "video": "https://i.fightcore.gg/beta/pikachu/jab1.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "agarrão": {
+   "inicio": 7,
+   "fim": 8,
+   "total": 30,
+   "imagem": "https://i.fightcore.gg/beta/pikachu/grab.gif",
+   "video": "https://i.fightcore.gg/beta/pikachu/grab.webm",
+   "fonte": "https://www.fightcore.gg"
+  }
+ },
+ "Peach": {
+  "up-b": {
+   "inicio": 6,
+   "fim": 29,
+   "total": 40,
+   "dano": [
+    5,
+    1
+   ],
+   "imagem": "https://i.fightcore.gg/beta/peach/upb.gif",
+   "video": "https://i.fightcore.gg/beta/peach/upb.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "down-b": {
+   "inicio": 29,
+   "fim": 29,
+   "total": 29,
+   "dano": [
+    2
+   ],
+   "imagem": "https://i.fightcore.gg/beta/peach/downb.gif",
+   "video": "https://i.fightcore.gg/beta/peach/downb.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "dash": {
+   "inicio": 6,
+   "fim": 20,
+   "total": 37,
+   "iasa": 36,
+   "dano": [
+    12,
+    9,
+    8,
+    7
+   ],
+   "noEscudo": -22,
+   "imagem": "https://i.fightcore.gg/beta/peach/dattack.gif",
+   "video": "https://i.fightcore.gg/beta/peach/dattack.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 38,
+    "Peach": 39
+   }
+  },
+  "neutral-b": {
+   "inicio": 10,
+   "fim": 30,
+   "total": 64,
+   "dano": [
+    3
+   ],
+   "imagem": "https://i.fightcore.gg/beta/peach/neutralb.gif",
+   "video": "https://i.fightcore.gg/beta/peach/neutralb.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "ftilt": {
+   "inicio": 6,
+   "fim": 13,
+   "total": 41,
+   "iasa": 37,
+   "dano": [
+    13,
+    11,
+    10,
+    6
+   ],
+   "noEscudo": -23,
+   "imagem": "https://i.fightcore.gg/beta/peach/ftilt.gif",
+   "video": "https://i.fightcore.gg/beta/peach/ftilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 60,
+    "Peach": 61
+   }
+  },
+  "utilt": {
+   "inicio": 9,
+   "fim": 13,
+   "total": 39,
+   "iasa": 37,
+   "dano": [
+    12
+   ],
+   "noEscudo": -20,
+   "imagem": "https://i.fightcore.gg/beta/peach/utilt.gif",
+   "video": "https://i.fightcore.gg/beta/peach/utilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 66,
+    "Peach": 67
+   }
+  },
+  "side-b": {
+   "inicio": 21,
+   "fim": 31,
+   "total": 46,
+   "dano": [
+    18,
+    16
+   ],
+   "imagem": "https://i.fightcore.gg/beta/peach/sideb.gif",
+   "video": "https://i.fightcore.gg/beta/peach/sideb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 3,
+    "Peach": 3
+   }
+  },
+  "dtilt": {
+   "inicio": 12,
+   "fim": 13,
+   "total": 27,
+   "iasa": 26,
+   "dano": [
+    12
+   ],
+   "noEscudo": -6,
+   "imagem": "https://i.fightcore.gg/beta/peach/dtilt.gif",
+   "video": "https://i.fightcore.gg/beta/peach/dtilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 71,
+    "Peach": 72
+   }
+  },
+  "fsmash": {
+   "inicio": 15,
+   "fim": 18,
+   "total": 47,
+   "dano": [
+    17,
+    15,
+    13,
+    12
+   ],
+   "noEscudo": -23,
+   "imagem": "https://i.fightcore.gg/beta/peach/fsmash.gif",
+   "video": "https://i.fightcore.gg/beta/peach/fsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 40,
+    "Peach": 41
+   }
+  },
+  "usmash": {
+   "inicio": 13,
+   "fim": 22,
+   "total": 44,
+   "dano": [
+    19,
+    15,
+    8
+   ],
+   "noEscudo": -21,
+   "imagem": "https://i.fightcore.gg/beta/peach/usmash.gif",
+   "video": "https://i.fightcore.gg/beta/peach/usmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 20,
+    "Peach": 21
+   }
+  },
+  "dsmash": {
+   "inicio": 5,
+   "fim": 22,
+   "total": 39,
+   "dano": [
+    14,
+    12
+   ],
+   "noEscudo": -10,
+   "nota": "vários acertos: vantagem calculada no último",
+   "imagem": "https://i.fightcore.gg/beta/peach/dsmash.gif",
+   "video": "https://i.fightcore.gg/beta/peach/dsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 54,
+    "Peach": 55
+   }
+  },
+  "nair": {
+   "inicio": 3,
+   "fim": 23,
+   "total": 49,
+   "iasa": 42,
+   "aterrissagem": 8,
+   "aterrissagemSemL": 17,
+   "dano": [
+    14,
+    10,
+    9
+   ],
+   "noEscudo": 0,
+   "imagem": "https://i.fightcore.gg/beta/peach/nair.gif",
+   "video": "https://i.fightcore.gg/beta/peach/nair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 54,
+    "Peach": 55
+   },
+   "noEscudoFloatCancel": 3
+  },
+  "fair": {
+   "inicio": 16,
+   "fim": 20,
+   "total": 54,
+   "iasa": 51,
+   "aterrissagem": 12,
+   "aterrissagemSemL": 25,
+   "dano": [
+    15
+   ],
+   "noEscudo": -4,
+   "imagem": "https://i.fightcore.gg/beta/peach/fair.gif",
+   "video": "https://i.fightcore.gg/beta/peach/fair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 38,
+    "Peach": 39
+   },
+   "noEscudoFloatCancel": 4
+  },
+  "bair": {
+   "inicio": 6,
+   "fim": 22,
+   "total": 44,
+   "iasa": 38,
+   "aterrissagem": 7,
+   "aterrissagemSemL": 15,
+   "dano": [
+    14,
+    10
+   ],
+   "noEscudo": 1,
+   "imagem": "https://i.fightcore.gg/beta/peach/bair.gif",
+   "video": "https://i.fightcore.gg/beta/peach/bair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 71,
+    "Peach": 72
+   },
+   "noEscudoFloatCancel": 4
+  },
+  "uair": {
+   "inicio": 7,
+   "fim": 11,
+   "total": 35,
+   "iasa": 34,
+   "aterrissagem": 7,
+   "aterrissagemSemL": 15,
+   "dano": [
+    14,
+    12,
+    11
+   ],
+   "noEscudo": 1,
+   "imagem": "https://i.fightcore.gg/beta/peach/uair.gif",
+   "video": "https://i.fightcore.gg/beta/peach/uair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 54,
+    "Peach": 55
+   },
+   "noEscudoFloatCancel": 4
+  },
+  "dair": {
+   "inicio": 12,
+   "fim": 31,
+   "total": 39,
+   "iasa": 36,
+   "aterrissagem": 7,
+   "aterrissagemSemL": 15,
+   "dano": [
+    3
+   ],
+   "noEscudo": -4,
+   "imagem": "https://i.fightcore.gg/beta/peach/dair.gif",
+   "video": "https://i.fightcore.gg/beta/peach/dair.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "pummel": {
+   "dano": [
+    3
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "fthrow": {
+   "total": 33,
+   "dano": [
+    2
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "bthrow": {
+   "total": 49,
+   "dano": [
+    2
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "uthrow": {
+   "total": 49,
+   "dano": [
+    2
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "dthrow": {
+   "total": 64,
+   "fonte": "https://www.fightcore.gg"
+  },
+  "jab": {
+   "inicio": 2,
+   "fim": 3,
+   "total": 19,
+   "iasa": 16,
+   "dano": [
+    3
+   ],
+   "noEscudo": -10,
+   "imagem": "https://i.fightcore.gg/beta/peach/jab1.gif",
+   "video": "https://i.fightcore.gg/beta/peach/jab1.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "agarrão": {
+   "inicio": 7,
+   "fim": 8,
+   "total": 30,
+   "imagem": "https://i.fightcore.gg/beta/peach/grab.gif",
+   "video": "https://i.fightcore.gg/beta/peach/grab.webm",
+   "fonte": "https://www.fightcore.gg"
+  }
+ },
+ "Sheik": {
+  "side-b": {
+   "inicio": 22,
+   "fim": 65,
+   "total": 75,
+   "dano": [
+    5,
+    3
+   ],
+   "imagem": "https://i.fightcore.gg/beta/sheik/sideb.gif",
+   "video": "https://i.fightcore.gg/beta/sheik/sideb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 250,
+    "Peach": 250
+   }
+  },
+  "neutral-b": {
+   "inicio": 4,
+   "fim": 19,
+   "total": 40,
+   "dano": [
+    3
+   ],
+   "imagem": "https://i.fightcore.gg/beta/sheik/neutralb.gif",
+   "video": "https://i.fightcore.gg/beta/sheik/neutralb.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "up-b": {
+   "inicio": 36,
+   "fim": 42,
+   "total": 94,
+   "dano": [
+    12
+   ],
+   "imagem": "https://i.fightcore.gg/beta/sheik/upb.gif",
+   "video": "https://i.fightcore.gg/beta/sheik/upb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 34,
+    "Peach": 35
+   }
+  },
+  "dash": {
+   "inicio": 6,
+   "fim": 12,
+   "total": 37,
+   "iasa": 36,
+   "dano": [
+    10,
+    7
+   ],
+   "noEscudo": -23,
+   "imagem": "https://i.fightcore.gg/beta/sheik/dattack.gif",
+   "video": "https://i.fightcore.gg/beta/sheik/dattack.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 65,
+    "Peach": 66
+   }
+  },
+  "ftilt": {
+   "inicio": 5,
+   "fim": 10,
+   "total": 29,
+   "iasa": 27,
+   "dano": [
+    7
+   ],
+   "noEscudo": -16,
+   "imagem": "https://i.fightcore.gg/beta/sheik/ftilt.gif",
+   "video": "https://i.fightcore.gg/beta/sheik/ftilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 85,
+    "Peach": 86
+   }
+  },
+  "utilt": {
+   "inicio": 5,
+   "fim": 24,
+   "total": 33,
+   "iasa": 26,
+   "dano": [
+    8,
+    4
+   ],
+   "noEscudo": -3,
+   "nota": "vários acertos: vantagem calculada no último",
+   "imagem": "https://i.fightcore.gg/beta/sheik/utilt.gif",
+   "video": "https://i.fightcore.gg/beta/sheik/utilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 90,
+    "Peach": 91
+   }
+  },
+  "dtilt": {
+   "inicio": 5,
+   "fim": 8,
+   "total": 29,
+   "iasa": 28,
+   "dano": [
+    8
+   ],
+   "noEscudo": -17,
+   "imagem": "https://i.fightcore.gg/beta/sheik/dtilt.gif",
+   "video": "https://i.fightcore.gg/beta/sheik/dtilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 109,
+    "Peach": 111
+   }
+  },
+  "fsmash": {
+   "inicio": 12,
+   "fim": 29,
+   "total": 50,
+   "iasa": 46,
+   "dano": [
+    10,
+    5
+   ],
+   "noEscudo": -12,
+   "nota": "vários acertos: vantagem calculada no último",
+   "imagem": "https://i.fightcore.gg/beta/sheik/fsmash.gif",
+   "video": "https://i.fightcore.gg/beta/sheik/fsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 81,
+    "Peach": 82
+   }
+  },
+  "usmash": {
+   "inicio": 12,
+   "fim": 16,
+   "total": 47,
+   "iasa": 40,
+   "dano": [
+    17,
+    13
+   ],
+   "noEscudo": -18,
+   "nota": "vários acertos: vantagem calculada no último",
+   "imagem": "https://i.fightcore.gg/beta/sheik/usmash.gif",
+   "video": "https://i.fightcore.gg/beta/sheik/usmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 17,
+    "Peach": 17
+   }
+  },
+  "dsmash": {
+   "inicio": 5,
+   "fim": 24,
+   "total": 49,
+   "iasa": 46,
+   "dano": [
+    13,
+    10
+   ],
+   "noEscudo": -17,
+   "nota": "vários acertos: vantagem calculada no último",
+   "imagem": "https://i.fightcore.gg/beta/sheik/dsmash.gif",
+   "video": "https://i.fightcore.gg/beta/sheik/dsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 65,
+    "Peach": 66
+   }
+  },
+  "nair": {
+   "inicio": 3,
+   "fim": 30,
+   "total": 48,
+   "iasa": 42,
+   "aterrissagem": 8,
+   "aterrissagemSemL": 16,
+   "dano": [
+    14,
+    10,
+    9
+   ],
+   "noEscudo": 0,
+   "imagem": "https://i.fightcore.gg/beta/sheik/nair.gif",
+   "video": "https://i.fightcore.gg/beta/sheik/nair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 71,
+    "Peach": 72
+   }
+  },
+  "fair": {
+   "inicio": 5,
+   "fim": 7,
+   "total": 33,
+   "aterrissagem": 8,
+   "aterrissagemSemL": 16,
+   "dano": [
+    13
+   ],
+   "noEscudo": -1,
+   "imagem": "https://i.fightcore.gg/beta/sheik/fair.gif",
+   "video": "https://i.fightcore.gg/beta/sheik/fair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 77,
+    "Peach": 79
+   }
+  },
+  "bair": {
+   "inicio": 4,
+   "fim": 19,
+   "total": 37,
+   "aterrissagem": 8,
+   "aterrissagemSemL": 16,
+   "dano": [
+    14,
+    10,
+    9,
+    8,
+    7,
+    6
+   ],
+   "noEscudo": 0,
+   "imagem": "https://i.fightcore.gg/beta/sheik/bair.gif",
+   "video": "https://i.fightcore.gg/beta/sheik/bair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 61,
+    "Peach": 62
+   }
+  },
+  "uair": {
+   "inicio": 5,
+   "fim": 20,
+   "total": 39,
+   "iasa": 37,
+   "aterrissagem": 12,
+   "aterrissagemSemL": 24,
+   "dano": [
+    12,
+    9
+   ],
+   "noEscudo": -5,
+   "imagem": "https://i.fightcore.gg/beta/sheik/uair.gif",
+   "video": "https://i.fightcore.gg/beta/sheik/uair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 54,
+    "Peach": 55
+   }
+  },
+  "dair": {
+   "inicio": 15,
+   "fim": 33,
+   "total": 48,
+   "aterrissagem": 10,
+   "aterrissagemSemL": 20,
+   "dano": [
+    11
+   ],
+   "noEscudo": -4,
+   "imagem": "https://i.fightcore.gg/beta/sheik/dair.gif",
+   "video": "https://i.fightcore.gg/beta/sheik/dair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 73,
+    "Peach": 74
+   }
+  },
+  "pummel": {
+   "dano": [
+    3
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "fthrow": {
+   "total": 47,
+   "dano": [
+    6
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "bthrow": {
+   "total": 47,
+   "dano": [
+    5
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "uthrow": {
+   "total": 57,
+   "dano": [
+    6
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "dthrow": {
+   "total": 57,
+   "dano": [
+    5
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "down-b": {
+   "inicio": 27,
+   "fim": 36,
+   "total": 62,
+   "imagem": "https://i.fightcore.gg/beta/sheik/downb.gif",
+   "video": "https://i.fightcore.gg/beta/sheik/downb.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "jab": {
+   "inicio": 2,
+   "fim": 3,
+   "total": 17,
+   "iasa": 16,
+   "dano": [
+    4
+   ],
+   "noEscudo": -10,
+   "imagem": "https://i.fightcore.gg/beta/sheik/jab1.gif",
+   "video": "https://i.fightcore.gg/beta/sheik/jab1.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "agarrão": {
+   "inicio": 7,
+   "fim": 8,
+   "total": 30,
+   "imagem": "https://i.fightcore.gg/beta/sheik/grab.gif",
+   "video": "https://i.fightcore.gg/beta/sheik/grab.webm",
+   "fonte": "https://www.fightcore.gg"
+  }
+ },
+ "Samus": {
+  "fthrow": {
+   "total": 41,
+   "dano": [
+    9
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "bthrow": {
+   "total": 41,
+   "dano": [
+    8
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "uthrow": {
+   "total": 41,
+   "fonte": "https://www.fightcore.gg"
+  },
+  "dthrow": {
+   "total": 41,
+   "dano": [
+    6
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "pummel": {
+   "dano": [
+    3
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "dair": {
+   "inicio": 18,
+   "fim": 22,
+   "total": 54,
+   "iasa": 49,
+   "aterrissagem": 7,
+   "aterrissagemSemL": 15,
+   "dano": [
+    16
+   ],
+   "noEscudo": 2,
+   "imagem": "https://i.fightcore.gg/beta/samus/dair.gif",
+   "video": "https://i.fightcore.gg/beta/samus/dair.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "up-b": {
+   "inicio": 4,
+   "fim": 33,
+   "total": 49,
+   "dano": [
+    2,
+    1
+   ],
+   "imagem": "https://i.fightcore.gg/beta/samus/upb.gif",
+   "video": "https://i.fightcore.gg/beta/samus/upb.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "neutral-b": {
+   "inicio": 14,
+   "fim": 83,
+   "total": 44,
+   "dano": [
+    25,
+    21,
+    18,
+    14,
+    11,
+    8,
+    5,
+    3
+   ],
+   "imagem": "https://i.fightcore.gg/beta/samus/neutralb.gif",
+   "video": "https://i.fightcore.gg/beta/samus/neutralb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 14,
+    "Peach": 14
+   }
+  },
+  "side-b": {
+   "inicio": 22,
+   "fim": 98,
+   "total": 49,
+   "dano": [
+    12,
+    5
+   ],
+   "imagem": "https://i.fightcore.gg/beta/samus/sideb.gif",
+   "video": "https://i.fightcore.gg/beta/samus/sideb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 56,
+    "Peach": 57
+   }
+  },
+  "down-b": {
+   "inicio": 10,
+   "fim": 83,
+   "total": 53,
+   "dano": [
+    4
+   ],
+   "imagem": "https://i.fightcore.gg/beta/samus/downb.gif",
+   "video": "https://i.fightcore.gg/beta/samus/downb.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "nair": {
+   "inicio": 5,
+   "fim": 29,
+   "total": 49,
+   "iasa": 40,
+   "aterrissagem": 7,
+   "aterrissagemSemL": 15,
+   "dano": [
+    14,
+    10
+   ],
+   "noEscudo": 1,
+   "imagem": "https://i.fightcore.gg/beta/samus/nair.gif",
+   "video": "https://i.fightcore.gg/beta/samus/nair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 62,
+    "Peach": 64
+   }
+  },
+  "dash": {
+   "inicio": 7,
+   "fim": 16,
+   "total": 37,
+   "dano": [
+    13,
+    9
+   ],
+   "noEscudo": -23,
+   "imagem": "https://i.fightcore.gg/beta/samus/dattack.gif",
+   "video": "https://i.fightcore.gg/beta/samus/dattack.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 54,
+    "Peach": 55
+   }
+  },
+  "ftilt": {
+   "inicio": 6,
+   "fim": 8,
+   "total": 31,
+   "iasa": 30,
+   "dano": [
+    10
+   ],
+   "noEscudo": -17,
+   "imagem": "https://i.fightcore.gg/beta/samus/ftilt.gif",
+   "video": "https://i.fightcore.gg/beta/samus/ftilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 92,
+    "Peach": 94
+   }
+  },
+  "utilt": {
+   "inicio": 14,
+   "fim": 17,
+   "total": 39,
+   "iasa": 35,
+   "dano": [
+    13,
+    12
+   ],
+   "noEscudo": -13,
+   "imagem": "https://i.fightcore.gg/beta/samus/utilt.gif",
+   "video": "https://i.fightcore.gg/beta/samus/utilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 47,
+    "Peach": 48
+   }
+  },
+  "dtilt": {
+   "inicio": 6,
+   "fim": 8,
+   "total": 39,
+   "dano": [
+    14
+   ],
+   "noEscudo": -25,
+   "imagem": "https://i.fightcore.gg/beta/samus/dtilt.gif",
+   "video": "https://i.fightcore.gg/beta/samus/dtilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 26,
+    "Peach": 27
+   }
+  },
+  "fsmash": {
+   "inicio": 10,
+   "fim": 13,
+   "total": 43,
+   "dano": [
+    14
+   ],
+   "noEscudo": -25,
+   "imagem": "https://i.fightcore.gg/beta/samus/fsmash.gif",
+   "video": "https://i.fightcore.gg/beta/samus/fsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 43,
+    "Peach": 44
+   }
+  },
+  "usmash": {
+   "inicio": 12,
+   "fim": 29,
+   "total": 59,
+   "iasa": 58,
+   "dano": [
+    6,
+    5,
+    4
+   ],
+   "noEscudo": -25,
+   "nota": "vários acertos: vantagem calculada no último",
+   "imagem": "https://i.fightcore.gg/beta/samus/usmash.gif",
+   "video": "https://i.fightcore.gg/beta/samus/usmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 61,
+    "Peach": 62
+   }
+  },
+  "dsmash": {
+   "inicio": 6,
+   "fim": 16,
+   "total": 48,
+   "iasa": 45,
+   "dano": [
+    16,
+    15
+   ],
+   "noEscudo": -22,
+   "nota": "vários acertos: vantagem calculada no último",
+   "imagem": "https://i.fightcore.gg/beta/samus/dsmash.gif",
+   "video": "https://i.fightcore.gg/beta/samus/dsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": -1,
+    "Peach": -1
+   }
+  },
+  "fair": {
+   "inicio": 4,
+   "fim": 31,
+   "total": 55,
+   "iasa": 50,
+   "aterrissagem": 7,
+   "aterrissagemSemL": 15,
+   "dano": [
+    5
+   ],
+   "noEscudo": -3,
+   "imagem": "https://i.fightcore.gg/beta/samus/fair.gif",
+   "video": "https://i.fightcore.gg/beta/samus/fair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 151,
+    "Peach": 153
+   }
+  },
+  "bair": {
+   "inicio": 9,
+   "fim": 12,
+   "total": 39,
+   "iasa": 37,
+   "aterrissagem": 7,
+   "aterrissagemSemL": 15,
+   "dano": [
+    14,
+    10
+   ],
+   "noEscudo": 1,
+   "imagem": "https://i.fightcore.gg/beta/samus/bair.gif",
+   "video": "https://i.fightcore.gg/beta/samus/bair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 36,
+    "Peach": 36
+   }
+  },
+  "uair": {
+   "inicio": 5,
+   "fim": 21,
+   "total": 39,
+   "iasa": 39,
+   "aterrissagem": 7,
+   "aterrissagemSemL": 15,
+   "dano": [
+    4,
+    3,
+    1
+   ],
+   "noEscudo": -4,
+   "imagem": "https://i.fightcore.gg/beta/samus/uair.gif",
+   "video": "https://i.fightcore.gg/beta/samus/uair.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "jab": {
+   "inicio": 3,
+   "fim": 4,
+   "total": 17,
+   "dano": [
+    3
+   ],
+   "noEscudo": -11,
+   "imagem": "https://i.fightcore.gg/beta/samus/jab1.gif",
+   "video": "https://i.fightcore.gg/beta/samus/jab1.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "agarrão": {
+   "inicio": 18,
+   "fim": 37,
+   "total": 94,
+   "imagem": "https://i.fightcore.gg/beta/samus/grab.gif",
+   "video": "https://i.fightcore.gg/beta/samus/grab.webm",
+   "fonte": "https://www.fightcore.gg"
+  }
+ },
+ "Jigglypuff": {
+  "down-b": {
+   "inicio": 1,
+   "fim": 1,
+   "total": 249,
+   "dano": [
+    28
+   ],
+   "imagem": "https://i.fightcore.gg/beta/jigglypuff/downb.gif",
+   "video": "https://i.fightcore.gg/beta/jigglypuff/downb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": -1,
+    "Peach": -1
+   }
+  },
+  "dash": {
+   "inicio": 4,
+   "fim": 14,
+   "total": 39,
+   "iasa": 39,
+   "dano": [
+    12,
+    8
+   ],
+   "noEscudo": -27,
+   "imagem": "https://i.fightcore.gg/beta/jigglypuff/dattack.gif",
+   "video": "https://i.fightcore.gg/beta/jigglypuff/dattack.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 70,
+    "Peach": 71
+   }
+  },
+  "ftilt": {
+   "inicio": 6,
+   "fim": 9,
+   "total": 27,
+   "dano": [
+    10
+   ],
+   "noEscudo": -15,
+   "imagem": "https://i.fightcore.gg/beta/jigglypuff/ftilt.gif",
+   "video": "https://i.fightcore.gg/beta/jigglypuff/ftilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 94,
+    "Peach": 96
+   }
+  },
+  "utilt": {
+   "inicio": 8,
+   "fim": 14,
+   "total": 23,
+   "dano": [
+    9,
+    8
+   ],
+   "noEscudo": -9,
+   "imagem": "https://i.fightcore.gg/beta/jigglypuff/utilt.gif",
+   "video": "https://i.fightcore.gg/beta/jigglypuff/utilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 50,
+    "Peach": 51
+   }
+  },
+  "dtilt": {
+   "inicio": 10,
+   "fim": 12,
+   "total": 39,
+   "iasa": 30,
+   "dano": [
+    10
+   ],
+   "noEscudo": -13,
+   "imagem": "https://i.fightcore.gg/beta/jigglypuff/dtilt.gif",
+   "video": "https://i.fightcore.gg/beta/jigglypuff/dtilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 250,
+    "Peach": 250
+   }
+  },
+  "fsmash": {
+   "inicio": 12,
+   "fim": 20,
+   "total": 44,
+   "dano": [
+    17,
+    13
+   ],
+   "noEscudo": -23,
+   "imagem": "https://i.fightcore.gg/beta/jigglypuff/fsmash.gif",
+   "video": "https://i.fightcore.gg/beta/jigglypuff/fsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 35,
+    "Peach": 36
+   }
+  },
+  "usmash": {
+   "inicio": 7,
+   "fim": 10,
+   "total": 54,
+   "iasa": 45,
+   "dano": [
+    15,
+    14
+   ],
+   "noEscudo": -29,
+   "imagem": "https://i.fightcore.gg/beta/jigglypuff/usmash.gif",
+   "video": "https://i.fightcore.gg/beta/jigglypuff/usmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 42,
+    "Peach": 43
+   }
+  },
+  "dsmash": {
+   "inicio": 9,
+   "fim": 10,
+   "total": 54,
+   "iasa": 48,
+   "dano": [
+    12
+   ],
+   "noEscudo": -31,
+   "imagem": "https://i.fightcore.gg/beta/jigglypuff/dsmash.gif",
+   "video": "https://i.fightcore.gg/beta/jigglypuff/dsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 95,
+    "Peach": 96
+   }
+  },
+  "nair": {
+   "inicio": 6,
+   "fim": 28,
+   "total": 49,
+   "aterrissagem": 10,
+   "aterrissagemSemL": 20,
+   "dano": [
+    12,
+    9
+   ],
+   "noEscudo": -3,
+   "imagem": "https://i.fightcore.gg/beta/jigglypuff/nair.gif",
+   "video": "https://i.fightcore.gg/beta/jigglypuff/nair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 120,
+    "Peach": 122
+   }
+  },
+  "fair": {
+   "inicio": 7,
+   "fim": 22,
+   "total": 39,
+   "iasa": 35,
+   "aterrissagem": 10,
+   "aterrissagemSemL": 20,
+   "dano": [
+    12,
+    10,
+    7
+   ],
+   "noEscudo": -3,
+   "imagem": "https://i.fightcore.gg/beta/jigglypuff/fair.gif",
+   "video": "https://i.fightcore.gg/beta/jigglypuff/fair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 75,
+    "Peach": 77
+   }
+  },
+  "bair": {
+   "inicio": 9,
+   "fim": 12,
+   "total": 39,
+   "iasa": 31,
+   "aterrissagem": 10,
+   "aterrissagemSemL": 20,
+   "dano": [
+    12
+   ],
+   "noEscudo": -3,
+   "imagem": "https://i.fightcore.gg/beta/jigglypuff/bair.gif",
+   "video": "https://i.fightcore.gg/beta/jigglypuff/bair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 75,
+    "Peach": 77
+   }
+  },
+  "uair": {
+   "inicio": 9,
+   "fim": 12,
+   "total": 39,
+   "iasa": 38,
+   "aterrissagem": 10,
+   "aterrissagemSemL": 20,
+   "dano": [
+    12
+   ],
+   "noEscudo": -3,
+   "imagem": "https://i.fightcore.gg/beta/jigglypuff/uair.gif",
+   "video": "https://i.fightcore.gg/beta/jigglypuff/uair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 56,
+    "Peach": 57
+   }
+  },
+  "dair": {
+   "inicio": 5,
+   "fim": 27,
+   "total": 49,
+   "aterrissagem": 15,
+   "aterrissagemSemL": 30,
+   "dano": [
+    2
+   ],
+   "noEscudo": -13,
+   "imagem": "https://i.fightcore.gg/beta/jigglypuff/dair.gif",
+   "video": "https://i.fightcore.gg/beta/jigglypuff/dair.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "pummel": {
+   "dano": [
+    3
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "up-b": {
+   "inicio": 28,
+   "fim": 125,
+   "total": 179,
+   "imagem": "https://i.fightcore.gg/beta/jigglypuff/upb.gif",
+   "video": "https://i.fightcore.gg/beta/jigglypuff/upb.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "fthrow": {
+   "total": 35,
+   "dano": [
+    7
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "side-b": {
+   "inicio": 12,
+   "fim": 27,
+   "total": 45,
+   "dano": [
+    13
+   ],
+   "imagem": "https://i.fightcore.gg/beta/jigglypuff/sideb.gif",
+   "video": "https://i.fightcore.gg/beta/jigglypuff/sideb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 51,
+    "Peach": 52
+   }
+  },
+  "neutral-b": {
+   "dano": [
+    10
+   ],
+   "imagem": "https://i.fightcore.gg/melee/moves/jigglypuff/neutralb.gif",
+   "video": "https://i.fightcore.gg/beta/jigglypuff/neutralb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 53,
+    "Peach": 54
+   }
+  },
+  "uthrow": {
+   "total": 41,
+   "dano": [
+    11
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "dthrow": {
+   "total": 84,
+   "dano": [
+    3,
+    1
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "bthrow": {
+   "total": 49,
+   "dano": [
+    10
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "jab": {
+   "inicio": 5,
+   "fim": 6,
+   "total": 17,
+   "iasa": 16,
+   "dano": [
+    3
+   ],
+   "noEscudo": -7,
+   "imagem": "https://i.fightcore.gg/beta/jigglypuff/jab1.gif",
+   "video": "https://i.fightcore.gg/beta/jigglypuff/jab1.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "agarrão": {
+   "inicio": 7,
+   "fim": 8,
+   "total": 30,
+   "imagem": "https://i.fightcore.gg/beta/jigglypuff/grab.gif",
+   "video": "https://i.fightcore.gg/beta/jigglypuff/grab.webm",
+   "fonte": "https://www.fightcore.gg"
+  }
+ },
+ "Marth": {
+  "dthrow": {
+   "total": 42,
+   "dano": [
+    5
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "uthrow": {
+   "total": 44,
+   "dano": [
+    4
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "bthrow": {
+   "total": 44,
+   "dano": [
+    4
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "fthrow": {
+   "total": 31,
+   "dano": [
+    4
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "down-b": {
+   "inicio": 5,
+   "fim": 29,
+   "total": 59,
+   "dano": [
+    7
+   ],
+   "imagem": "https://i.fightcore.gg/beta/marth/downb.gif",
+   "video": "https://i.fightcore.gg/beta/marth/downb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 93,
+    "Peach": 95
+   }
+  },
+  "dash": {
+   "inicio": 12,
+   "fim": 15,
+   "total": 49,
+   "iasa": 40,
+   "dano": [
+    12,
+    11,
+    9
+   ],
+   "noEscudo": -20,
+   "imagem": "https://i.fightcore.gg/beta/marth/dattack.gif",
+   "video": "https://i.fightcore.gg/beta/marth/dattack.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 57,
+    "Peach": 58
+   }
+  },
+  "ftilt": {
+   "inicio": 7,
+   "fim": 10,
+   "total": 35,
+   "dano": [
+    13,
+    9
+   ],
+   "noEscudo": -21,
+   "imagem": "https://i.fightcore.gg/beta/marth/ftilt.gif",
+   "video": "https://i.fightcore.gg/beta/marth/ftilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 47,
+    "Peach": 48
+   }
+  },
+  "utilt": {
+   "inicio": 6,
+   "fim": 12,
+   "total": 39,
+   "iasa": 32,
+   "dano": [
+    13,
+    12,
+    10,
+    9,
+    8
+   ],
+   "noEscudo": -18,
+   "imagem": "https://i.fightcore.gg/beta/marth/utilt.gif",
+   "video": "https://i.fightcore.gg/beta/marth/utilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 33,
+    "Peach": 34
+   }
+  },
+  "dtilt": {
+   "inicio": 7,
+   "fim": 9,
+   "total": 49,
+   "iasa": 20,
+   "dano": [
+    10,
+    9,
+    8
+   ],
+   "noEscudo": -6,
+   "imagem": "https://i.fightcore.gg/beta/marth/dtilt.gif",
+   "video": "https://i.fightcore.gg/beta/marth/dtilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 164,
+    "Peach": 167
+   }
+  },
+  "fsmash": {
+   "inicio": 10,
+   "fim": 13,
+   "total": 49,
+   "iasa": 48,
+   "dano": [
+    20,
+    14
+   ],
+   "noEscudo": -27,
+   "imagem": "https://i.fightcore.gg/beta/marth/fsmash.gif",
+   "video": "https://i.fightcore.gg/beta/marth/fsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 3,
+    "Peach": 4
+   }
+  },
+  "usmash": {
+   "inicio": 13,
+   "fim": 16,
+   "total": 54,
+   "iasa": 46,
+   "dano": [
+    18,
+    15,
+    8
+   ],
+   "noEscudo": -22,
+   "imagem": "https://i.fightcore.gg/beta/marth/usmash.gif",
+   "video": "https://i.fightcore.gg/beta/marth/usmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 20,
+    "Peach": 20
+   }
+  },
+  "dsmash": {
+   "inicio": 5,
+   "fim": 22,
+   "total": 64,
+   "iasa": 62,
+   "dano": [
+    16,
+    11
+   ],
+   "noEscudo": -32,
+   "nota": "vários acertos: vantagem calculada no último",
+   "imagem": "https://i.fightcore.gg/beta/marth/dsmash.gif",
+   "video": "https://i.fightcore.gg/beta/marth/dsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 7,
+    "Peach": 8
+   }
+  },
+  "nair": {
+   "inicio": 6,
+   "fim": 21,
+   "total": 49,
+   "aterrissagem": 7,
+   "aterrissagemSemL": 15,
+   "dano": [
+    10,
+    4
+   ],
+   "noEscudo": -1,
+   "imagem": "https://i.fightcore.gg/beta/marth/nair.gif",
+   "video": "https://i.fightcore.gg/beta/marth/nair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 67,
+    "Peach": 68
+   }
+  },
+  "fair": {
+   "inicio": 4,
+   "fim": 7,
+   "total": 33,
+   "iasa": 30,
+   "aterrissagem": 7,
+   "aterrissagemSemL": 15,
+   "dano": [
+    13,
+    10,
+    9
+   ],
+   "noEscudo": 0,
+   "imagem": "https://i.fightcore.gg/beta/marth/fair.gif",
+   "video": "https://i.fightcore.gg/beta/marth/fair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 70,
+    "Peach": 71
+   }
+  },
+  "bair": {
+   "inicio": 7,
+   "fim": 11,
+   "total": 39,
+   "iasa": 35,
+   "aterrissagem": 12,
+   "aterrissagemSemL": 24,
+   "dano": [
+    13,
+    10,
+    9
+   ],
+   "noEscudo": -5,
+   "imagem": "https://i.fightcore.gg/beta/marth/bair.gif",
+   "video": "https://i.fightcore.gg/beta/marth/bair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 85,
+    "Peach": 87
+   }
+  },
+  "uair": {
+   "inicio": 5,
+   "fim": 8,
+   "total": 45,
+   "aterrissagem": 7,
+   "aterrissagemSemL": 15,
+   "dano": [
+    13,
+    10,
+    9
+   ],
+   "noEscudo": 0,
+   "imagem": "https://i.fightcore.gg/beta/marth/uair.gif",
+   "video": "https://i.fightcore.gg/beta/marth/uair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 72,
+    "Peach": 74
+   }
+  },
+  "dair": {
+   "inicio": 6,
+   "fim": 9,
+   "total": 59,
+   "aterrissagem": 16,
+   "aterrissagemSemL": 32,
+   "dano": [
+    13,
+    10,
+    9
+   ],
+   "noEscudo": -9,
+   "imagem": "https://i.fightcore.gg/beta/marth/dair.gif",
+   "video": "https://i.fightcore.gg/beta/marth/dair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 97,
+    "Peach": 98
+   }
+  },
+  "pummel": {
+   "dano": [
+    3
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "up-b": {
+   "inicio": 5,
+   "fim": 11,
+   "total": 39,
+   "dano": [
+    13,
+    10
+   ],
+   "imagem": "https://i.fightcore.gg/beta/marth/upb.gif",
+   "video": "https://i.fightcore.gg/beta/marth/upb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 21,
+    "Peach": 22
+   }
+  },
+  "side-b": {
+   "inicio": 6,
+   "fim": 8,
+   "total": 29,
+   "dano": [
+    4
+   ],
+   "imagem": "https://i.fightcore.gg/beta/marth/sideb.gif",
+   "video": "https://i.fightcore.gg/beta/marth/sideb.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "neutral-b": {
+   "inicio": 16,
+   "fim": 20,
+   "total": 29,
+   "dano": [
+    28,
+    7
+   ],
+   "imagem": "https://i.fightcore.gg/beta/marth/neutralb.gif",
+   "video": "https://i.fightcore.gg/beta/marth/neutralb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": null,
+    "Peach": 0
+   }
+  },
+  "jab": {
+   "inicio": 4,
+   "fim": 7,
+   "total": 27,
+   "iasa": 26,
+   "dano": [
+    6,
+    4
+   ],
+   "noEscudo": -17,
+   "imagem": "https://i.fightcore.gg/beta/marth/jab1.gif",
+   "video": "https://i.fightcore.gg/beta/marth/jab1.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 214,
+    "Peach": 217
+   }
+  },
+  "agarrão": {
+   "inicio": 7,
+   "fim": 8,
+   "total": 30,
+   "imagem": "https://i.fightcore.gg/beta/marth/grab.gif",
+   "video": "https://i.fightcore.gg/beta/marth/grab.webm",
+   "fonte": "https://www.fightcore.gg"
+  }
+ },
+ "Fox": {
+  "uthrow": {
+   "total": 38,
+   "dano": [
+    2
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "dash": {
+   "inicio": 4,
+   "fim": 17,
+   "total": 39,
+   "iasa": 36,
+   "dano": [
+    7,
+    5
+   ],
+   "noEscudo": -26,
+   "imagem": "https://i.fightcore.gg/beta/fox/dattack.gif",
+   "video": "https://i.fightcore.gg/beta/fox/dattack.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 106,
+    "Peach": 108
+   }
+  },
+  "ftilt": {
+   "inicio": 5,
+   "fim": 8,
+   "total": 26,
+   "dano": [
+    9
+   ],
+   "noEscudo": -15,
+   "imagem": "https://i.fightcore.gg/beta/fox/ftilt.gif",
+   "video": "https://i.fightcore.gg/beta/fox/ftilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 114,
+    "Peach": 116
+   }
+  },
+  "utilt": {
+   "inicio": 5,
+   "fim": 11,
+   "total": 23,
+   "iasa": 23,
+   "dano": [
+    12,
+    9
+   ],
+   "noEscudo": -10,
+   "imagem": "https://i.fightcore.gg/beta/fox/utilt.gif",
+   "video": "https://i.fightcore.gg/beta/fox/utilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 40,
+    "Peach": 41
+   }
+  },
+  "dtilt": {
+   "inicio": 7,
+   "fim": 9,
+   "total": 29,
+   "iasa": 28,
+   "dano": [
+    10
+   ],
+   "noEscudo": -14,
+   "imagem": "https://i.fightcore.gg/beta/fox/dtilt.gif",
+   "video": "https://i.fightcore.gg/beta/fox/dtilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 54,
+    "Peach": 55
+   }
+  },
+  "fsmash": {
+   "inicio": 12,
+   "fim": 22,
+   "total": 39,
+   "dano": [
+    15,
+    12
+   ],
+   "noEscudo": -19,
+   "imagem": "https://i.fightcore.gg/beta/fox/fsmash.gif",
+   "video": "https://i.fightcore.gg/beta/fox/fsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 53,
+    "Peach": 54
+   }
+  },
+  "usmash": {
+   "inicio": 7,
+   "fim": 17,
+   "total": 41,
+   "dano": [
+    18,
+    13
+   ],
+   "noEscudo": -24,
+   "imagem": "https://i.fightcore.gg/beta/fox/usmash.gif",
+   "video": "https://i.fightcore.gg/beta/fox/usmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 23,
+    "Peach": 24
+   }
+  },
+  "dsmash": {
+   "inicio": 6,
+   "fim": 10,
+   "total": 49,
+   "iasa": 46,
+   "dano": [
+    15,
+    12
+   ],
+   "noEscudo": -31,
+   "imagem": "https://i.fightcore.gg/beta/fox/dsmash.gif",
+   "video": "https://i.fightcore.gg/beta/fox/dsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 91,
+    "Peach": 93
+   }
+  },
+  "nair": {
+   "inicio": 4,
+   "fim": 31,
+   "total": 49,
+   "iasa": 42,
+   "aterrissagem": 7,
+   "aterrissagemSemL": 15,
+   "dano": [
+    12,
+    9
+   ],
+   "noEscudo": 0,
+   "imagem": "https://i.fightcore.gg/beta/fox/nair.gif",
+   "video": "https://i.fightcore.gg/beta/fox/nair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 75,
+    "Peach": 77
+   }
+  },
+  "fair": {
+   "inicio": 6,
+   "fim": 45,
+   "total": 59,
+   "iasa": 53,
+   "aterrissagem": 11,
+   "aterrissagemSemL": 22,
+   "dano": [
+    7,
+    6,
+    5,
+    4,
+    3
+   ],
+   "noEscudo": -6,
+   "imagem": "https://i.fightcore.gg/beta/fox/fair.gif",
+   "video": "https://i.fightcore.gg/beta/fox/fair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 129,
+    "Peach": 131
+   }
+  },
+  "bair": {
+   "inicio": 4,
+   "fim": 19,
+   "total": 39,
+   "iasa": 38,
+   "aterrissagem": 10,
+   "aterrissagemSemL": 20,
+   "dano": [
+    15,
+    9
+   ],
+   "noEscudo": -2,
+   "imagem": "https://i.fightcore.gg/beta/fox/bair.gif",
+   "video": "https://i.fightcore.gg/beta/fox/bair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 65,
+    "Peach": 66
+   }
+  },
+  "uair": {
+   "inicio": 8,
+   "fim": 14,
+   "total": 39,
+   "aterrissagem": 9,
+   "aterrissagemSemL": 18,
+   "dano": [
+    13,
+    5
+   ],
+   "noEscudo": -2,
+   "imagem": "https://i.fightcore.gg/beta/fox/uair.gif",
+   "video": "https://i.fightcore.gg/beta/fox/uair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 32,
+    "Peach": 33
+   }
+  },
+  "dair": {
+   "inicio": 5,
+   "fim": 27,
+   "total": 49,
+   "aterrissagem": 9,
+   "aterrissagemSemL": 18,
+   "dano": [
+    3,
+    2
+   ],
+   "noEscudo": -6,
+   "imagem": "https://i.fightcore.gg/beta/fox/dair.gif",
+   "video": "https://i.fightcore.gg/beta/fox/dair.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "pummel": {
+   "dano": [
+    3
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "fthrow": {
+   "total": 33,
+   "dano": [
+    4
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "bthrow": {
+   "total": 38,
+   "dano": [
+    2
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "dthrow": {
+   "total": 43,
+   "dano": [
+    1
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "side-b": {
+   "inicio": 22,
+   "fim": 25,
+   "total": 63,
+   "dano": [
+    7
+   ],
+   "imagem": "https://i.fightcore.gg/beta/fox/sideb.gif",
+   "video": "https://i.fightcore.gg/beta/fox/sideb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 159,
+    "Peach": 161
+   }
+  },
+  "down-b": {
+   "inicio": 1,
+   "fim": 1,
+   "total": 3,
+   "dano": [
+    5
+   ],
+   "imagem": "https://i.fightcore.gg/beta/fox/downb.gif",
+   "video": "https://i.fightcore.gg/beta/fox/downb.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "neutral-b": {
+   "inicio": 10,
+   "fim": 44,
+   "total": 36,
+   "dano": [
+    3
+   ],
+   "imagem": "https://i.fightcore.gg/beta/fox/neutralb.gif",
+   "video": "https://i.fightcore.gg/beta/fox/neutralb.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "up-b": {
+   "inicio": 20,
+   "fim": 72,
+   "total": 92,
+   "dano": [
+    14,
+    2
+   ],
+   "imagem": "https://i.fightcore.gg/beta/fox/upb.gif",
+   "video": "https://i.fightcore.gg/beta/fox/upb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 54,
+    "Peach": 55
+   }
+  },
+  "jab": {
+   "inicio": 2,
+   "fim": 3,
+   "total": 17,
+   "iasa": 16,
+   "dano": [
+    4
+   ],
+   "noEscudo": -10,
+   "imagem": "https://i.fightcore.gg/beta/fox/jab1.gif",
+   "video": "https://i.fightcore.gg/beta/fox/jab1.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "agarrão": {
+   "inicio": 7,
+   "fim": 8,
+   "total": 30,
+   "imagem": "https://i.fightcore.gg/beta/fox/grab.gif",
+   "video": "https://i.fightcore.gg/beta/fox/grab.webm",
+   "fonte": "https://www.fightcore.gg"
+  }
+ },
+ "Falco": {
+  "dtilt": {
+   "inicio": 7,
+   "fim": 9,
+   "total": 29,
+   "iasa": 28,
+   "dano": [
+    13
+   ],
+   "noEscudo": -13,
+   "imagem": "https://i.fightcore.gg/beta/falco/dtilt.gif",
+   "video": "https://i.fightcore.gg/beta/falco/dtilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 38,
+    "Peach": 39
+   }
+  },
+  "fsmash": {
+   "inicio": 12,
+   "fim": 21,
+   "total": 39,
+   "dano": [
+    17,
+    14
+   ],
+   "noEscudo": -18,
+   "imagem": "https://i.fightcore.gg/beta/falco/fsmash.gif",
+   "video": "https://i.fightcore.gg/beta/falco/fsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 32,
+    "Peach": 33
+   }
+  },
+  "usmash": {
+   "inicio": 7,
+   "fim": 15,
+   "total": 43,
+   "dano": [
+    14,
+    12
+   ],
+   "noEscudo": -28,
+   "imagem": "https://i.fightcore.gg/beta/falco/usmash.gif",
+   "video": "https://i.fightcore.gg/beta/falco/usmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 50,
+    "Peach": 51
+   }
+  },
+  "dsmash": {
+   "inicio": 6,
+   "fim": 10,
+   "total": 49,
+   "iasa": 46,
+   "dano": [
+    16,
+    13
+   ],
+   "noEscudo": -30,
+   "imagem": "https://i.fightcore.gg/beta/falco/dsmash.gif",
+   "video": "https://i.fightcore.gg/beta/falco/dsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 76,
+    "Peach": 78
+   }
+  },
+  "nair": {
+   "inicio": 4,
+   "fim": 31,
+   "total": 49,
+   "iasa": 42,
+   "aterrissagem": 7,
+   "aterrissagemSemL": 15,
+   "dano": [
+    12,
+    9
+   ],
+   "noEscudo": 0,
+   "imagem": "https://i.fightcore.gg/beta/falco/nair.gif",
+   "video": "https://i.fightcore.gg/beta/falco/nair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 75,
+    "Peach": 77
+   }
+  },
+  "fair": {
+   "inicio": 6,
+   "fim": 45,
+   "total": 59,
+   "iasa": 53,
+   "aterrissagem": 11,
+   "aterrissagemSemL": 22,
+   "dano": [
+    9,
+    8,
+    7,
+    5,
+    3
+   ],
+   "noEscudo": -5,
+   "imagem": "https://i.fightcore.gg/beta/falco/fair.gif",
+   "video": "https://i.fightcore.gg/beta/falco/fair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 102,
+    "Peach": 104
+   }
+  },
+  "bair": {
+   "inicio": 4,
+   "fim": 19,
+   "total": 39,
+   "iasa": 38,
+   "aterrissagem": 10,
+   "aterrissagemSemL": 20,
+   "dano": [
+    15,
+    9
+   ],
+   "noEscudo": -2,
+   "imagem": "https://i.fightcore.gg/beta/falco/bair.gif",
+   "video": "https://i.fightcore.gg/beta/falco/bair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 65,
+    "Peach": 66
+   }
+  },
+  "uair": {
+   "inicio": 8,
+   "fim": 14,
+   "total": 39,
+   "iasa": 36,
+   "aterrissagem": 9,
+   "aterrissagemSemL": 18,
+   "dano": [
+    10,
+    6
+   ],
+   "noEscudo": -3,
+   "imagem": "https://i.fightcore.gg/beta/falco/uair.gif",
+   "video": "https://i.fightcore.gg/beta/falco/uair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 60,
+    "Peach": 62
+   }
+  },
+  "dair": {
+   "inicio": 5,
+   "fim": 24,
+   "total": 49,
+   "aterrissagem": 9,
+   "aterrissagemSemL": 18,
+   "dano": [
+    12,
+    9
+   ],
+   "noEscudo": -2,
+   "imagem": "https://i.fightcore.gg/beta/falco/dair.gif",
+   "video": "https://i.fightcore.gg/beta/falco/dair.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "pummel": {
+   "dano": [
+    3
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "fthrow": {
+   "total": 33,
+   "dano": [
+    4
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "bthrow": {
+   "total": 38,
+   "dano": [
+    2
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "uthrow": {
+   "total": 38,
+   "dano": [
+    2
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "dthrow": {
+   "total": 43,
+   "dano": [
+    1
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "utilt": {
+   "inicio": 5,
+   "fim": 11,
+   "total": 23,
+   "iasa": 23,
+   "dano": [
+    9
+   ],
+   "noEscudo": -11,
+   "imagem": "https://i.fightcore.gg/beta/falco/utilt.gif",
+   "video": "https://i.fightcore.gg/beta/falco/utilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 60,
+    "Peach": 61
+   }
+  },
+  "ftilt": {
+   "inicio": 5,
+   "fim": 9,
+   "total": 26,
+   "dano": [
+    9
+   ],
+   "noEscudo": -15,
+   "imagem": "https://i.fightcore.gg/beta/falco/ftilt.gif",
+   "video": "https://i.fightcore.gg/beta/falco/ftilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 114,
+    "Peach": 116
+   }
+  },
+  "up-b": {
+   "inicio": 43,
+   "fim": 64,
+   "total": 84,
+   "dano": [
+    16
+   ],
+   "imagem": "https://i.fightcore.gg/beta/falco/upb.gif",
+   "video": "https://i.fightcore.gg/beta/falco/upb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 20,
+    "Peach": 20
+   }
+  },
+  "down-b": {
+   "inicio": 1,
+   "fim": 1,
+   "total": 3,
+   "dano": [
+    8
+   ],
+   "imagem": "https://i.fightcore.gg/beta/falco/downb.gif",
+   "video": "https://i.fightcore.gg/beta/falco/downb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": -1,
+    "Peach": -1
+   }
+  },
+  "neutral-b": {
+   "inicio": 23,
+   "fim": 122,
+   "total": 57,
+   "dano": [
+    3
+   ],
+   "imagem": "https://i.fightcore.gg/beta/falco/neutralb.gif",
+   "video": "https://i.fightcore.gg/beta/falco/neutralb.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "side-b": {
+   "inicio": 18,
+   "fim": 21,
+   "total": 59,
+   "dano": [
+    7
+   ],
+   "imagem": "https://i.fightcore.gg/beta/falco/sideb.gif",
+   "video": "https://i.fightcore.gg/beta/falco/sideb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 80,
+    "Peach": 81
+   }
+  },
+  "dash": {
+   "inicio": 4,
+   "fim": 17,
+   "total": 39,
+   "iasa": 36,
+   "dano": [
+    9,
+    6
+   ],
+   "noEscudo": -25,
+   "imagem": "https://i.fightcore.gg/beta/falco/dattack.gif",
+   "video": "https://i.fightcore.gg/beta/falco/dattack.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 83,
+    "Peach": 85
+   }
+  },
+  "jab": {
+   "inicio": 2,
+   "fim": 3,
+   "total": 17,
+   "iasa": 16,
+   "dano": [
+    4
+   ],
+   "noEscudo": -10,
+   "imagem": "https://i.fightcore.gg/beta/falco/jab1.gif",
+   "video": "https://i.fightcore.gg/beta/falco/jab1.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "agarrão": {
+   "inicio": 7,
+   "fim": 8,
+   "total": 30,
+   "imagem": "https://i.fightcore.gg/beta/falco/grab.gif",
+   "video": "https://i.fightcore.gg/beta/falco/grab.webm",
+   "fonte": "https://www.fightcore.gg"
+  }
+ },
+ "Young Link": {
+  "neutral-b": {
+   "inicio": 14,
+   "fim": 46,
+   "total": 38,
+   "dano": [
+    15,
+    12,
+    11,
+    10,
+    9,
+    8,
+    1
+   ],
+   "imagem": "https://i.fightcore.gg/beta/younglink/neutralb.gif",
+   "video": "https://i.fightcore.gg/beta/younglink/neutralb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 167,
+    "Peach": 170
+   }
+  },
+  "side-b": {
+   "inicio": 27,
+   "fim": 167,
+   "total": 45,
+   "dano": [
+    19,
+    17,
+    7,
+    2
+   ],
+   "imagem": "https://i.fightcore.gg/beta/younglink/sideb.gif",
+   "video": "https://i.fightcore.gg/beta/younglink/sideb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 107,
+    "Peach": 109
+   }
+  },
+  "down-b": {
+   "inicio": 16,
+   "fim": 40,
+   "dano": [
+    9,
+    8,
+    7,
+    2
+   ],
+   "imagem": "https://i.fightcore.gg/beta/younglink/downb.gif",
+   "video": "https://i.fightcore.gg/beta/younglink/downb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 250,
+    "Peach": 250
+   }
+  },
+  "dash": {
+   "inicio": 7,
+   "fim": 12,
+   "total": 53,
+   "iasa": 40,
+   "dano": [
+    11,
+    10
+   ],
+   "noEscudo": -26,
+   "imagem": "https://i.fightcore.gg/beta/younglink/dattack.gif",
+   "video": "https://i.fightcore.gg/beta/younglink/dattack.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 83,
+    "Peach": 85
+   }
+  },
+  "ftilt": {
+   "inicio": 11,
+   "fim": 13,
+   "total": 33,
+   "dano": [
+    12,
+    11,
+    10
+   ],
+   "noEscudo": -15,
+   "imagem": "https://i.fightcore.gg/beta/younglink/ftilt.gif",
+   "video": "https://i.fightcore.gg/beta/younglink/ftilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 80,
+    "Peach": 82
+   }
+  },
+  "utilt": {
+   "inicio": 9,
+   "fim": 15,
+   "total": 29,
+   "dano": [
+    8
+   ],
+   "noEscudo": -15,
+   "imagem": "https://i.fightcore.gg/beta/younglink/utilt.gif",
+   "video": "https://i.fightcore.gg/beta/younglink/utilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 70,
+    "Peach": 71
+   }
+  },
+  "dtilt": {
+   "inicio": 14,
+   "fim": 16,
+   "total": 39,
+   "iasa": 32,
+   "dano": [
+    10,
+    9,
+    7
+   ],
+   "noEscudo": -11,
+   "imagem": "https://i.fightcore.gg/beta/younglink/dtilt.gif",
+   "video": "https://i.fightcore.gg/beta/younglink/dtilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 85,
+    "Peach": 86
+   }
+  },
+  "fsmash": {
+   "inicio": 15,
+   "fim": 17,
+   "total": 49,
+   "dano": [
+    10
+   ],
+   "noEscudo": -28,
+   "imagem": "https://i.fightcore.gg/beta/younglink/fsmash.gif",
+   "video": "https://i.fightcore.gg/beta/younglink/fsmash.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "usmash": {
+   "inicio": 11,
+   "fim": 44,
+   "total": 60,
+   "iasa": 52,
+   "dano": [
+    9,
+    8,
+    7,
+    3,
+    2
+   ],
+   "noEscudo": -2,
+   "nota": "vários acertos: vantagem calculada no último",
+   "imagem": "https://i.fightcore.gg/beta/younglink/usmash.gif",
+   "video": "https://i.fightcore.gg/beta/younglink/usmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 63,
+    "Peach": 64
+   }
+  },
+  "dsmash": {
+   "inicio": 9,
+   "fim": 11,
+   "total": 23,
+   "iasa": 42,
+   "dano": [
+    13,
+    12,
+    7,
+    6
+   ],
+   "noEscudo": -13,
+   "nota": "vários acertos: vantagem calculada no último",
+   "imagem": "https://i.fightcore.gg/beta/younglink/dsmash.gif",
+   "video": "https://i.fightcore.gg/beta/younglink/dsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 60,
+    "Peach": 61
+   }
+  },
+  "nair": {
+   "inicio": 4,
+   "fim": 27,
+   "total": 39,
+   "iasa": 36,
+   "aterrissagem": 7,
+   "aterrissagemSemL": 15,
+   "dano": [
+    12,
+    8
+   ],
+   "noEscudo": 0,
+   "imagem": "https://i.fightcore.gg/beta/younglink/nair.gif",
+   "video": "https://i.fightcore.gg/beta/younglink/nair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 71,
+    "Peach": 72
+   }
+  },
+  "fair": {
+   "inicio": 14,
+   "fim": 33,
+   "total": 55,
+   "iasa": 47,
+   "aterrissagem": 7,
+   "aterrissagemSemL": 15,
+   "dano": [
+    12,
+    11,
+    9,
+    8,
+    7,
+    5
+   ],
+   "noEscudo": 0,
+   "imagem": "https://i.fightcore.gg/beta/younglink/fair.gif",
+   "video": "https://i.fightcore.gg/beta/younglink/fair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 80,
+    "Peach": 82
+   }
+  },
+  "bair": {
+   "inicio": 6,
+   "fim": 23,
+   "total": 39,
+   "iasa": 30,
+   "aterrissagem": 7,
+   "aterrissagemSemL": 15,
+   "dano": [
+    7
+   ],
+   "noEscudo": -2,
+   "imagem": "https://i.fightcore.gg/beta/younglink/bair.gif",
+   "video": "https://i.fightcore.gg/beta/younglink/bair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 122,
+    "Peach": 124
+   }
+  },
+  "uair": {
+   "inicio": 5,
+   "fim": 49,
+   "total": 69,
+   "aterrissagem": 15,
+   "aterrissagemSemL": 30,
+   "dano": [
+    15,
+    12
+   ],
+   "noEscudo": -7,
+   "imagem": "https://i.fightcore.gg/beta/younglink/uair.gif",
+   "video": "https://i.fightcore.gg/beta/younglink/uair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 58,
+    "Peach": 59
+   }
+  },
+  "dair": {
+   "inicio": 13,
+   "fim": 64,
+   "total": 89,
+   "iasa": 80,
+   "aterrissagem": 25,
+   "aterrissagemSemL": 50,
+   "dano": [
+    21,
+    17,
+    16,
+    14
+   ],
+   "noEscudo": -14,
+   "imagem": "https://i.fightcore.gg/beta/younglink/dair.gif",
+   "video": "https://i.fightcore.gg/beta/younglink/dair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 26,
+    "Peach": 27
+   }
+  },
+  "up-b": {
+   "inicio": 8,
+   "fim": 44,
+   "total": 79,
+   "dano": [
+    3,
+    1
+   ],
+   "imagem": "https://i.fightcore.gg/beta/younglink/upb.gif",
+   "video": "https://i.fightcore.gg/beta/younglink/upb.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "pummel": {
+   "dano": [
+    3
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "fthrow": {
+   "total": 39,
+   "dano": [
+    3
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "bthrow": {
+   "total": 39,
+   "dano": [
+    3
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "uthrow": {
+   "total": 49,
+   "dano": [
+    4
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "dthrow": {
+   "total": 49,
+   "dano": [
+    2
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "jab": {
+   "inicio": 6,
+   "fim": 8,
+   "total": 23,
+   "iasa": 20,
+   "dano": [
+    3
+   ],
+   "noEscudo": -10,
+   "imagem": "https://i.fightcore.gg/beta/younglink/jab1.gif",
+   "video": "https://i.fightcore.gg/beta/younglink/jab1.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "agarrão": {
+   "inicio": 11,
+   "fim": 14,
+   "total": 85,
+   "imagem": "https://i.fightcore.gg/beta/younglink/grab.gif",
+   "video": "https://i.fightcore.gg/beta/younglink/grab.webm",
+   "fonte": "https://www.fightcore.gg"
+  }
+ },
+ "Zelda": {
+  "uthrow": {
+   "total": 49,
+   "dano": [
+    11
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "dthrow": {
+   "total": 64,
+   "dano": [
+    2
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "bthrow": {
+   "total": 49,
+   "dano": [
+    11
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "fthrow": {
+   "total": 49,
+   "dano": [
+    12
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "neutral-b": {
+   "inicio": 12,
+   "fim": 27,
+   "total": 59,
+   "dano": [
+    5,
+    4,
+    2,
+    1
+   ],
+   "imagem": "https://i.fightcore.gg/beta/zelda/neutralb.gif",
+   "video": "https://i.fightcore.gg/beta/zelda/neutralb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 94,
+    "Peach": 95
+   }
+  },
+  "up-b": {
+   "inicio": 10,
+   "fim": 11,
+   "total": 114,
+   "dano": [
+    4
+   ],
+   "imagem": "https://i.fightcore.gg/beta/zelda/upb.gif",
+   "video": "https://i.fightcore.gg/beta/zelda/upb.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "side-b": {
+   "inicio": 60,
+   "fim": 62,
+   "total": 77,
+   "dano": [
+    8
+   ],
+   "imagem": "https://i.fightcore.gg/beta/zelda/sideb.gif",
+   "video": "https://i.fightcore.gg/beta/zelda/sideb.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 146,
+    "Peach": 148
+   }
+  },
+  "dash": {
+   "inicio": 6,
+   "fim": 13,
+   "total": 37,
+   "iasa": 36,
+   "dano": [
+    13,
+    9,
+    8,
+    7
+   ],
+   "noEscudo": -22,
+   "imagem": "https://i.fightcore.gg/beta/zelda/dattack.gif",
+   "video": "https://i.fightcore.gg/beta/zelda/dattack.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 34,
+    "Peach": 35
+   }
+  },
+  "ftilt": {
+   "inicio": 12,
+   "fim": 14,
+   "total": 37,
+   "iasa": 37,
+   "dano": [
+    13,
+    12,
+    11
+   ],
+   "noEscudo": -17,
+   "imagem": "https://i.fightcore.gg/beta/zelda/ftilt.gif",
+   "video": "https://i.fightcore.gg/beta/zelda/ftilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 41,
+    "Peach": 42
+   }
+  },
+  "utilt": {
+   "inicio": 10,
+   "fim": 24,
+   "total": 43,
+   "iasa": 40,
+   "dano": [
+    11
+   ],
+   "noEscudo": -23,
+   "imagem": "https://i.fightcore.gg/beta/zelda/utilt.gif",
+   "video": "https://i.fightcore.gg/beta/zelda/utilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 24,
+    "Peach": 24
+   }
+  },
+  "dtilt": {
+   "inicio": 5,
+   "fim": 7,
+   "total": 31,
+   "iasa": 30,
+   "dano": [
+    8,
+    7
+   ],
+   "noEscudo": -19,
+   "imagem": "https://i.fightcore.gg/beta/zelda/dtilt.gif",
+   "video": "https://i.fightcore.gg/beta/zelda/dtilt.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 151,
+    "Peach": 154
+   }
+  },
+  "fsmash": {
+   "inicio": 16,
+   "fim": 24,
+   "total": 39,
+   "dano": [
+    14,
+    1
+   ],
+   "noEscudo": -7,
+   "nota": "vários acertos: vantagem calculada no último",
+   "imagem": "https://i.fightcore.gg/beta/zelda/fsmash.gif",
+   "video": "https://i.fightcore.gg/beta/zelda/fsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 30,
+    "Peach": 31
+   }
+  },
+  "usmash": {
+   "inicio": 5,
+   "fim": 34,
+   "total": 56,
+   "iasa": 51,
+   "dano": [
+    5,
+    1
+   ],
+   "noEscudo": -12,
+   "nota": "vários acertos: vantagem calculada no último",
+   "imagem": "https://i.fightcore.gg/beta/zelda/usmash.gif",
+   "video": "https://i.fightcore.gg/beta/zelda/usmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 51,
+    "Peach": 52
+   }
+  },
+  "dsmash": {
+   "inicio": 4,
+   "fim": 16,
+   "total": 39,
+   "iasa": 32,
+   "dano": [
+    11
+   ],
+   "noEscudo": -12,
+   "nota": "vários acertos: vantagem calculada no último",
+   "imagem": "https://i.fightcore.gg/beta/zelda/dsmash.gif",
+   "video": "https://i.fightcore.gg/beta/zelda/dsmash.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 84,
+    "Peach": 86
+   }
+  },
+  "nair": {
+   "inicio": 6,
+   "fim": 31,
+   "total": 49,
+   "iasa": 42,
+   "aterrissagem": 9,
+   "aterrissagemSemL": 18,
+   "dano": [
+    5,
+    3,
+    2
+   ],
+   "noEscudo": -5,
+   "imagem": "https://i.fightcore.gg/beta/zelda/nair.gif",
+   "video": "https://i.fightcore.gg/beta/zelda/nair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 78,
+    "Peach": 79
+   }
+  },
+  "fair": {
+   "inicio": 8,
+   "fim": 11,
+   "total": 39,
+   "iasa": 36,
+   "aterrissagem": 9,
+   "aterrissagemSemL": 18,
+   "dano": [
+    20,
+    10
+   ],
+   "noEscudo": 1,
+   "imagem": "https://i.fightcore.gg/beta/zelda/fair.gif",
+   "video": "https://i.fightcore.gg/beta/zelda/fair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 25,
+    "Peach": 26
+   }
+  },
+  "bair": {
+   "inicio": 5,
+   "fim": 8,
+   "total": 35,
+   "iasa": 33,
+   "aterrissagem": 9,
+   "aterrissagemSemL": 18,
+   "dano": [
+    20,
+    10
+   ],
+   "noEscudo": 1,
+   "imagem": "https://i.fightcore.gg/beta/zelda/bair.gif",
+   "video": "https://i.fightcore.gg/beta/zelda/bair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 25,
+    "Peach": 26
+   }
+  },
+  "uair": {
+   "inicio": 14,
+   "fim": 16,
+   "total": 54,
+   "aterrissagem": 12,
+   "aterrissagemSemL": 25,
+   "dano": [
+    13
+   ],
+   "noEscudo": -5,
+   "imagem": "https://i.fightcore.gg/beta/zelda/uair.gif",
+   "video": "https://i.fightcore.gg/beta/zelda/uair.webm",
+   "fonte": "https://www.fightcore.gg",
+   "agachar": {
+    "Marth": 60,
+    "Peach": 61
+   }
+  },
+  "dair": {
+   "inicio": 14,
+   "fim": 17,
+   "total": 43,
+   "iasa": 43,
+   "aterrissagem": 12,
+   "aterrissagemSemL": 24,
+   "dano": [
+    8,
+    7
+   ],
+   "noEscudo": -7,
+   "imagem": "https://i.fightcore.gg/beta/zelda/dair.gif",
+   "video": "https://i.fightcore.gg/beta/zelda/dair.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "pummel": {
+   "dano": [
+    3
+   ],
+   "fonte": "https://www.fightcore.gg"
+  },
+  "down-b": {
+   "inicio": 34,
+   "fim": 43,
+   "total": 69,
+   "imagem": "https://i.fightcore.gg/beta/zelda/downb.gif",
+   "video": "https://i.fightcore.gg/beta/zelda/downb.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "jab": {
+   "inicio": 11,
+   "fim": 15,
+   "total": 29,
+   "iasa": 27,
+   "dano": [
+    2
+   ],
+   "noEscudo": -9,
+   "nota": "vários acertos: vantagem calculada no último",
+   "imagem": "https://i.fightcore.gg/beta/zelda/jab1.gif",
+   "video": "https://i.fightcore.gg/beta/zelda/jab1.webm",
+   "fonte": "https://www.fightcore.gg"
+  },
+  "agarrão": {
+   "inicio": 12,
+   "fim": 13,
+   "total": 30,
+   "imagem": "https://i.fightcore.gg/melee/moves/zelda/grab.gif",
+   "video": "https://i.fightcore.gg/beta/zelda/grab.webm",
+   "fonte": "https://www.fightcore.gg"
+  }
+ }
+}

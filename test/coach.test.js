@@ -8,6 +8,10 @@ import { coach } from "../src/advice.js";
 import { analyzeReplay, emptyTotals, sumTotals } from "../src/analyze.js";
 import { buildReport } from "../src/coach.js";
 import { toMarkdown } from "../src/markdown.js";
+import { Animations } from "../src/clip/animations.js";
+import { buildClip } from "../src/clip/clip.js";
+import { PlaybackDolphin } from "../src/clip/dolphin.js";
+import { characterMoves, charactersWithMoves, moveCard } from "../src/moves.js";
 import { startServer } from "../src/server.js";
 import { MIN_GAMES, styleReport } from "../src/style.js";
 import { replay } from "./fixtures.js";
@@ -91,6 +95,60 @@ test("o relatório mostra os dois lados e neutraliza o nome do oponente", async 
   assert.ok(!text.includes("[x](http"));
 });
 
+test("cada morte e cada conselho apontam para um trecho do replay", async () => {
+  const report = buildReport(analyzeReplay(await peachLoss(), "AITC#138"));
+  assert.equal(report.mortes.length, 4);
+  for (const { trecho } of report.mortes) assert.ok(trecho.ate > trecho.de);
+  assert.ok(report.conselhos.acertos[0].trechos.length > 0);
+  assert.equal(report.conselhos.prioridades[0].trechos.length, 2, "uma derrota sempre tem algo para estudar");
+  assert.ok(report.golpes.length > 0 && report.golpes.every((m) => m.personagem === "Fox"));
+});
+
+test("o trecho traz desenho, posição e plataformas de cada quadro", { timeout: 60_000 }, async () => {
+  const file = await peachLoss();
+  const { minhasMortes, eu } = analyzeReplay(file, "AITC#138");
+  const { de, ate } = minhasMortes[0].trecho;
+  const animations = new Animations(path.join(import.meta.dirname, "replays"));
+  const clip = await buildClip({ file, from: de, to: ate, me: eu.indice, animations });
+  assert.equal(clip.quadros.length, ate - de + 1);
+  const drawn = clip.quadros.flatMap((q) => q.l);
+  assert.ok(drawn.filter((p) => p.d >= 0).length / drawn.length > 0.9);
+  assert.ok(clip.desenhos.every((d) => /^m/i.test(d)));
+  assert.equal(clip.quadros[0].p.length, 2);
+  const active = drawn.filter((p) => p.golpe?.ativo);
+  assert.ok(active.length > 0);
+  assert.ok(active.every(({ golpe: g }) => g.quadro >= g.inicio && g.quadro <= g.fim));
+});
+
+test("abre o trecho no Dolphin de replays e reaproveita a janela", { skip: process.platform !== "linux" }, async () => {
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), "dolphin-"));
+  fs.mkdirSync(path.join(base, "playback"));
+  const log = path.join(base, "args.txt");
+  const fake = path.join(base, "playback", "dolphin-emu");
+  fs.writeFileSync(fake, `#!/bin/sh\necho "$@" >> "${log}"\nexec sleep 20\n`, { mode: 0o755 });
+  const dolphin = new PlaybackDolphin({ folder: base, settings: { isoPath: "/jogo.iso" }, dataFolder: base });
+  try {
+    await dolphin.play({ file: "/a.slp", from: 10, to: 90 });
+    await dolphin.play({ file: "/b.slp", from: 20, to: 80 });
+    await sleep(300);
+    assert.deepEqual(fs.readFileSync(log, "utf8").trim().split("\n"), [`-b -e /jogo.iso -i ${path.join(base, "dolphin.json")}`]);
+    const comm = JSON.parse(fs.readFileSync(path.join(base, "dolphin.json"), "utf8"));
+    assert.deepEqual([comm.replay, comm.startFrame, comm.endFrame], ["/b.slp", 20, 80]);
+  } finally {
+    dolphin.process?.kill();
+    fs.rmSync(base, { recursive: true, force: true });
+  }
+  await assert.rejects(new PlaybackDolphin({ folder: "/nao/existe", settings: {}, dataFolder: base }).play({}), /Não achei o Dolphin/);
+});
+
+test("tem frame data dos 26 personagens, só com links https", () => {
+  assert.equal(charactersWithMoves().length, 26);
+  const fsmash = characterMoves("Marth").find((m) => m.chave === "fsmash");
+  assert.deepEqual([fsmash.inicio, fsmash.fim], [10, 13]);
+  assert.ok(charactersWithMoves().flatMap(characterMoves).every((m) => !m.link || m.link.startsWith("https://")));
+  assert.equal(moveCard("Marth", "inexistente"), undefined);
+});
+
 async function withServer(run, options = {}) {
   const base = fs.mkdtempSync(path.join(os.tmpdir(), "coach-"));
   const pastaReplays = path.join(base, "Slippi");
@@ -163,5 +221,7 @@ test("sugere códigos, aceita a escolha e importa o histórico", async () => {
     assert.equal((await post('{"codigo":"aitc#138"}')).status, 200);
     await readEvents(app, (type, data) => type === "estado" && data.partidas.length === 1);
     assert.equal(app.history.list()[0].eu.codigo, "AITC#138");
+    assert.equal((await fetch(`${app.url}/clipe?arquivo=..%2Foutro.slp&de=0&ate=9`)).status, 404);
+    assert.equal((await fetch(`${app.url}/clipe?arquivo=Game_1.slp&de=9&ate=1`)).status, 400);
   }, { before: async (folder) => fs.copyFileSync(await peachLoss(), path.join(folder, "Game_1.slp")) });
 });

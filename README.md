@@ -15,7 +15,15 @@ A pasta de replays vem das configurações do Slippi Launcher. Para usar outra: 
 
 Para um replay só: `npm run relatorio -- partida.slp --codigo ABCD#123`.
 
-As análises ficam em `dados/partidas`, em `.md` e em `.json`. Se uma regra de medição mudar, apague essa pasta para o coach refazer tudo a partir dos replays.
+As análises ficam em `dados/partidas`, em `.md` e em `.json`.
+
+## Ver em vez de ler
+
+Cada morte e cada conselho tem um botão **Ver**, que mostra o trecho do replay animado na página, com velocidade lenta e quadro a quadro. Os personagens aparecem como silhuetas e ficam amarelos quando o golpe está na parte que acerta.
+
+**Abrir no jogo** mostra o mesmo trecho com os gráficos do Melee, no Dolphin de replays do Slippi Launcher. Para ver as hitboxes ali, ligue “Optional: Enable Develop Mode” nos Gecko Codes desse Dolphin e use R + direcional digital para a direita.
+
+A aba **Golpes** tem o frame data dos 26 personagens.
 
 ## O que os números significam
 
@@ -26,7 +34,8 @@ As análises ficam em `dados/partidas`, em `.md` e em `.json`. Se uma regra de m
 
 ## Limites
 
-- Os limites que separam certo de errado (`src/advice.js`) e os perfis de personagem (`src/style.js`) são critérios de coach, não estatísticas oficiais.
+- Parte dos limites que separam certo de errado (`src/advice.js`) segue os números de Marth e Peach do [slippi-ranked-stats](https://github.com/Joey-Farah/slippi-ranked-stats). O resto, e os perfis de personagem (`src/style.js`), são critérios de coach.
+- A cor amarela usa a janela do golpe inteiro. Em golpes de vários acertos, há pausas dentro dela que não aparecem.
 - Só analisa partidas 1 contra 1 com mais de 30 segundos. Partidas contra a CPU ganham relatório, mas não entram na evolução nem no estilo.
 - O coach não mede DI, Smash DI nem a parte da espada que acertou.
 - O estilo muda com o personagem. A comparação entre Marth e Peach só é justa depois de umas 5 partidas com cada um.
@@ -35,4 +44,4 @@ As análises ficam em `dados/partidas`, em `.md` e em `.json`. Se uma regra de m
 
 `npm install` e `npm test`. Os testes baixam replays do repositório do slippi-js.
 
-O leitor de replays é o [slippi-js](https://github.com/project-slippi/slippi-js) (LGPL-3.0), usado como dependência. Nenhum código do Training Mode ou do 20XX foi copiado para cá.
+O leitor de replays é o [slippi-js](https://github.com/project-slippi/slippi-js) (LGPL-3.0), usado como dependência. As silhuetas e os contornos das fases vêm do [Slippi Lab](https://github.com/frankborden/slippilab) (MIT); as silhuetas são baixadas no primeiro uso e ficam só no seu computador. Nenhum código do Training Mode ou do 20XX foi copiado para cá.

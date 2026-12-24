@@ -46,6 +46,10 @@ function blastZone(deathState) {
   return undefined;
 }
 
+const MAX_MOMENTS = 5;
+/** Trecho do replay que ilustra um conselho, com folga antes e depois. */
+const moment = (from, to, before = 75, after = 60) => ({ de: Math.max(-39, from - before), ate: to + after });
+
 const inc = (map, key, by = 1) => {
   map[key] = (map[key] ?? 0) + by;
 };
@@ -81,6 +85,7 @@ export function sumTotals(list) {
 }
 
 function scanFrames(frames, me, opp, stageId, isPeach) {
+  const moments = { lcancel: [], tech: [], recuperacaoOk: [], recuperacaoFalha: [] };
   const edge = EDGE_X[stageId];
   const t = {
     quadrosNoAr: 0, quadrosEscudo: 0, quadrosNoCentro: 0, quadrosComparados: 0, distancia: 0,
@@ -91,6 +96,7 @@ function scanFrames(frames, me, opp, stageId, isPeach) {
   let prev;
   let lastDamaged = -Infinity;
   let recovering = false;
+  let recoveryStart = 0;
   let airStreak = 0;
 
   const numbers = Object.keys(frames).map(Number).sort((a, b) => a - b);
@@ -117,12 +123,18 @@ function scanFrames(frames, me, opp, stageId, isPeach) {
     if (isDamaged(s)) lastDamaged = n;
 
     if (changed) {
-      if (p.lCancelStatus === 2 && AERIAL_LANDINGS[s]) inc(t.lcancelErroPorGolpe, AERIAL_LANDINGS[s]);
+      if (p.lCancelStatus === 2 && AERIAL_LANDINGS[s]) {
+        inc(t.lcancelErroPorGolpe, AERIAL_LANDINGS[s]);
+        moments.lcancel.push(moment(n, n, 45, 45));
+      }
       if (LEDGE_HANG.has(prev.actionStateId)) {
         const option = ledgeOption(s);
         if (option) inc(t.beirada, option);
       }
-      if (MISSED_TECH.has(s) && airStreak >= REACTABLE_AIR_FRAMES) t.techPerdido++;
+      if (MISSED_TECH.has(s) && airStreak >= REACTABLE_AIR_FRAMES) {
+        t.techPerdido++;
+        moments.tech.push(moment(n, n, 60, 60));
+      }
       const getup = getupOption(s);
       if (getup) inc(t.levantar, getup);
       if (isPeach && PEACH_FLOAT_AERIALS[s]) inc(t.aereosFlutuando, PEACH_FLOAT_AERIALS[s]);
@@ -133,21 +145,26 @@ function scanFrames(frames, me, opp, stageId, isPeach) {
     if (edge) {
       const lostStock = prev && p.stocksRemaining < prev.stocksRemaining;
       if (recovering) {
-        if (lostStock || isDying(s)) recovering = false;
+        if (lostStock || isDying(s)) {
+          recovering = false;
+          moments.recuperacaoFalha.push(moment(recoveryStart, n, 45, 30));
+        }
         else if (LEDGE_HANG.has(s) || Math.abs(p.positionX) < edge) {
           t.recuperacoesOk++;
           recovering = false;
+          moments.recuperacaoOk.push(moment(recoveryStart, n, 45, 45));
         }
       } else if (p.isAirborne && !isDying(s) && Math.abs(p.positionX) > edge + 10 && n - lastDamaged <= 90) {
         t.recuperacoes++;
         recovering = true;
+        recoveryStart = n;
       }
     }
     airStreak = p.isAirborne ? airStreak + 1 : 0;
     prev = p;
   }
   t.nabos = turnips.size;
-  return t;
+  return { scan: t, moments };
 }
 
 /** Mortes de `victim`, com o golpe que matou ou a marca de suicídio. */
@@ -160,6 +177,7 @@ function listDeaths(stats, victim) {
       );
       const lastHit = punish?.moves.at(-1);
       return {
+        trecho: punish ? moment(punish.startFrame, stock.endFrame, 60, 45) : moment(stock.endFrame, stock.endFrame, 300, 30),
         segundo: Math.max(0, Math.round(stock.endFrame / FPS)),
         percentual: Math.round(stock.endPercent ?? stock.currentPercent ?? 0),
         zona: blastZone(stock.deathAnimation),
@@ -173,7 +191,7 @@ function listDeaths(stats, victim) {
 }
 
 function playerTotals({ stats, frames, me, opp, stageId, characterId }) {
-  const scan = scanFrames(frames, me, opp, stageId, characterId === PEACH);
+  const { scan, moments } = scanFrames(frames, me, opp, stageId, characterId === PEACH);
   const actions = stats.actionCounts.find((a) => a.playerIndex === me);
   const overall = stats.overall.find((o) => o.playerIndex === me);
   const mine = stats.conversions.filter((c) => c.playerIndex === opp);
@@ -220,7 +238,22 @@ function playerTotals({ stats, frames, me, opp, stageId, characterId }) {
   for (const [move, count] of Object.entries(aereosFlutuando)) inc(totals.ataques, move, count);
   for (const c of mine) if (c.openingType === "neutral-win") inc(totals.golpesQueAbrem, moveKey(c.moves[0]));
   for (const d of kills) inc(totals.golpesQueMatam, d.golpe);
-  return { totals, deaths };
+
+  const clip = (c) => moment(c.startFrame, c.endFrame ?? c.moves.at(-1)?.frame ?? c.startFrame, 60, 30);
+  const byDamage = (a, b) => b.endPercent - b.startPercent - (a.endPercent - a.startPercent);
+  const finished = mine.filter((c) => c.endFrame != null);
+  Object.assign(moments, {
+    suicidio: deaths.filter((d) => d.suicidio).map((d) => d.trecho),
+    mortes: deaths.map((d) => d.trecho),
+    mortesCedo: deaths.filter((d) => !d.suicidio && d.percentual < 60).map((d) => d.trecho),
+    kills: kills.map((d) => d.trecho),
+    neutroPerdido: theirs.filter((c) => c.openingType === "neutral-win").sort(byDamage).map(clip),
+    neutroGanho: mine.filter((c) => c.openingType === "neutral-win").map(clip),
+    umGolpe: finished.filter((c) => c.moves.length === 1 && !c.didKill).map(clip),
+    melhorDano: finished.filter((c) => c.moves.length > 1).sort(byDamage).map(clip),
+  });
+  for (const key of Object.keys(moments)) moments[key] = moments[key].slice(0, MAX_MOMENTS);
+  return { totals, deaths, moments };
 }
 
 function describePlayer(player) {
@@ -267,6 +300,9 @@ function readResult(game, me, opp) {
   return mine > theirs ? "vitória" : "derrota";
 }
 
+/** Aumente quando a análise mudar, para o histórico ser refeito. */
+export const VERSION = 1;
+
 export const MIN_SECONDS = 30;
 
 /** Devolve `{ ignorada: motivo }` quando a partida não serve para análise. */
@@ -287,7 +323,7 @@ export function analyzeReplay(file, code) {
   const theirs = playerTotals({ ...common, me: oponente.indice, opp: eu.indice, characterId: oponente.personagemId });
 
   return {
-    versao: 1,
+    versao: VERSION,
     data: game.getMetadata()?.startAt ?? undefined,
     fase: setup.fase,
     eu,
@@ -297,6 +333,7 @@ export function analyzeReplay(file, code) {
     resultado: readResult(game, eu.indice, oponente.indice),
     meus: mine.totals,
     dele: theirs.totals,
+    momentos: { ...mine.moments, dele: theirs.moments },
     minhasMortes: mine.deaths,
     minhasKills: theirs.deaths.filter((d) => !d.suicidio),
   };

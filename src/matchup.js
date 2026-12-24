@@ -38,7 +38,7 @@ export function explainResult(game, advice) {
   const killers = ranked(dele.golpesQueMatam);
   if (killers.length) ladoDele.push(`Matou com: ${killers.map(([m, n]) => `${moveName(m)}, ${n}x`).join("; ")}.`);
 
-  const seuLado = (game.resultado === "derrota" ? advice.erros : advice.acertos)
+  const seuLado = (game.resultado === "derrota" ? advice.prioridades : advice.acertos)
     .slice(0, 3)
     .map((item) => `${item.titulo}: ${item.evidencia}`);
   const alone = minhasMortes.filter((d) => d.suicidio).length;

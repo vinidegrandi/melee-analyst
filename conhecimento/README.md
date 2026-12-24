@@ -16,3 +16,7 @@
 ```
 
 A primeira chave é o seu personagem e a segunda é a do oponente. Os nomes e golpes seguem o `slippi-js`.
+
+# Frame data
+
+`golpes.json` traz os golpes dos 26 personagens, montado a partir dos dados publicados pelo [FightCore](https://www.fightcore.gg) (GPL-3.0). `noEscudo` e `agachar` foram calculados, não vêm de lá. As animações de hitbox são links para o FightCore; nenhuma foi copiada para cá.

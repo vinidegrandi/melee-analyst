@@ -65,9 +65,9 @@ function snapshot(game, code) {
 
 /** Emite "vivo" enquanto a partida acontece e "fim" quando o arquivo está completo. */
 export class LiveWatcher extends EventEmitter {
-  constructor({ folder, getCode, intervalMs = 1000 }) {
+  constructor({ folder, getCode, isKnown = () => false, intervalMs = 1000 }) {
     super();
-    Object.assign(this, { folder, getCode, intervalMs, current: undefined, finished: new Set() });
+    Object.assign(this, { folder, getCode, isKnown, intervalMs, current: undefined, finished: new Set() });
   }
 
   start() {
@@ -81,7 +81,7 @@ export class LiveWatcher extends EventEmitter {
   }
 
   tick() {
-    const newest = listReplays(this.folder).find((r) => r.mtimeMs >= this.startedAt && !this.finished.has(r.file));
+    const newest = listReplays(this.folder).find((r) => r.mtimeMs >= this.startedAt && !this.finished.has(r.file) && !this.isKnown(r.file));
     if (this.current && newest?.file !== this.current.file) this.finish(this.current.file);
     if (!newest) return;
     if (!this.current) {

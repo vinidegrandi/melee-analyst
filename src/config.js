@@ -13,8 +13,7 @@ function readJson(file) {
   }
 }
 
-/** Lê só a pasta de replays das configurações do Slippi Launcher; nenhum dado de conta é lido. */
-function replayFolderFromLauncher() {
+export function launcherFolder() {
   const home = os.homedir();
   const base =
     process.platform === "win32"
@@ -22,8 +21,11 @@ function replayFolderFromLauncher() {
       : process.platform === "darwin"
         ? path.join(home, "Library", "Application Support")
         : path.join(home, ".config");
-  return readJson(path.join(base, "Slippi Launcher", "Settings"))?.settings?.rootSlpPath;
+  return path.join(base, "Slippi Launcher");
 }
+
+/** Configurações do Slippi Launcher, como a pasta de replays e o caminho do jogo. Nenhum dado de conta é lido. */
+export const launcherSettings = () => readJson(path.join(launcherFolder(), "Settings"))?.settings ?? {};
 
 function defaultReplayFolder() {
   const home = os.homedir();
@@ -36,7 +38,7 @@ export function loadConfig(overrides = {}) {
   const saved = readJson(CONFIG_FILE) ?? {};
   return {
     codigo: overrides.codigo ?? saved.codigo,
-    pastaReplays: overrides.pastaReplays ?? saved.pastaReplays ?? replayFolderFromLauncher() ?? defaultReplayFolder(),
+    pastaReplays: overrides.pastaReplays ?? saved.pastaReplays ?? launcherSettings().rootSlpPath ?? defaultReplayFolder(),
     porta: Number(overrides.porta ?? saved.porta ?? 4455),
     pastaDados: overrides.pastaDados ?? path.join(ROOT, "dados"),
   };

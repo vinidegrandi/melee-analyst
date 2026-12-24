@@ -4,14 +4,20 @@ import path from "node:path";
 import { setImmediate as nextTurn } from "node:timers/promises";
 import { sameCode } from "./analyze.js";
 import { buildReport, History } from "./coach.js";
+import { Animations } from "./clip/animations.js";
+import { buildClip } from "./clip/clip.js";
+import { PlaybackDolphin } from "./clip/dolphin.js";
 import { ROOT, saveConfig } from "./config.js";
+import { characterMoves, charactersWithMoves } from "./moves.js";
 import { listReplays, LiveWatcher } from "./live.js";
 
 const PAGE = path.join(ROOT, "public", "index.html");
 const BACKLOG = 200;
 
-export async function startServer(config, { persist = saveConfig } = {}) {
+export async function startServer(config, { persist = saveConfig, dolphin } = {}) {
   const history = new History(config.pastaDados);
+  const animations = new Animations(config.pastaDados);
+  dolphin ??= new PlaybackDolphin({ dataFolder: config.pastaDados });
   const clients = new Set();
   const state = { vivo: undefined, importando: 0, codigos: {} };
 
@@ -68,7 +74,7 @@ export async function startServer(config, { persist = saveConfig } = {}) {
     send("estado", view());
   };
 
-  const watcher = new LiveWatcher({ folder: config.pastaReplays, getCode: () => config.codigo });
+  const watcher = new LiveWatcher({ folder: config.pastaReplays, getCode: () => config.codigo, isKnown: (file) => history.has(file) });
   watcher.on("vivo", (live) => {
     state.vivo = live;
     send("vivo", live);
@@ -80,7 +86,42 @@ export async function startServer(config, { persist = saveConfig } = {}) {
     send("estado", view());
   });
 
+  /** Só abre replays já analisados, procurados pelo nome dentro da pasta configurada. */
+  const findClip = ({ arquivo, de, ate }) => {
+    const game = history.games.get(arquivo);
+    const found = game && listReplays(config.pastaReplays).find((r) => path.basename(r.file) === arquivo);
+    const [from, to] = [Number(de), Number(ate)];
+    if (!found) throw Object.assign(new Error("Não achei mais o arquivo deste replay."), { status: 404 });
+    if (!Number.isInteger(from) || !Number.isInteger(to) || to <= from) throw Object.assign(new Error("trecho inválido"), { status: 400 });
+    return { file: found.file, from, to, me: game.eu.indice };
+  };
+
+  async function readBody(req) {
+    // Um site de fora não consegue mandar JSON para cá sem passar pela checagem do navegador.
+    if (req.headers["content-type"] !== "application/json") throw Object.assign(new Error("envie JSON"), { status: 415 });
+    let body = "";
+    for await (const chunk of req) {
+      body += chunk;
+      if (body.length > 1000) throw Object.assign(new Error("grande demais"), { status: 413 });
+    }
+    try {
+      return JSON.parse(body);
+    } catch {
+      throw Object.assign(new Error("JSON inválido"), { status: 400 });
+    }
+  }
+
   const server = http.createServer(async (req, res) => {
+    try {
+      await handle(req, res);
+    } catch (error) {
+      if (res.headersSent) return res.end();
+      res.writeHead(error.status ?? 500, { "content-type": "application/json; charset=utf-8" });
+      res.end(JSON.stringify({ erro: error.message }));
+    }
+  });
+
+  async function handle(req, res) {
     const json = (status, body) => {
       res.writeHead(status, { "content-type": "application/json; charset=utf-8" });
       res.end(JSON.stringify(body));
@@ -106,19 +147,7 @@ export async function startServer(config, { persist = saveConfig } = {}) {
       return game ? json(200, buildReport(game)) : json(404, { erro: "partida não encontrada" });
     }
     if (req.method === "POST" && url.pathname === "/codigo") {
-      // Um site de fora não consegue mandar JSON para cá sem passar pela checagem do navegador.
-      if (req.headers["content-type"] !== "application/json") return json(415, { erro: "envie JSON" });
-      let body = "";
-      for await (const chunk of req) {
-        body += chunk;
-        if (body.length > 1000) return json(413, { erro: "grande demais" });
-      }
-      let code;
-      try {
-        code = String(JSON.parse(body).codigo ?? "").trim().toUpperCase();
-      } catch {
-        return json(400, { erro: "JSON inválido" });
-      }
+      const code = String((await readBody(req)).codigo ?? "").trim().toUpperCase();
       if (!/^[^\s#]{1,8}#\d{1,4}$/.test(code)) return json(400, { erro: "Use o formato ABCD#123." });
       if (!sameCode(code, config.codigo)) {
         config.codigo = code;
@@ -127,8 +156,18 @@ export async function startServer(config, { persist = saveConfig } = {}) {
       }
       return json(200, { codigo: code });
     }
+    if (req.method === "GET" && url.pathname === "/golpes") {
+      return json(200, { personagens: charactersWithMoves(), golpes: characterMoves(url.searchParams.get("personagem") ?? "") });
+    }
+    if (req.method === "GET" && url.pathname === "/clipe") {
+      return json(200, await buildClip({ ...findClip(Object.fromEntries(url.searchParams)), animations }));
+    }
+    if (req.method === "POST" && url.pathname === "/abrir-no-jogo") {
+      await dolphin.play(findClip(await readBody(req)));
+      return json(200, { ok: true });
+    }
     json(404, { erro: "não encontrado" });
-  });
+  }
 
   await new Promise((resolve, reject) => {
     server.once("error", reject);

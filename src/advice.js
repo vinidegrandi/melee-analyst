@@ -1,6 +1,7 @@
 /**
- * Transforma números em conselhos. Os limites são critérios de treino escolhidos para quem está
- * começando, não estatísticas oficiais. Cada regra exige uma quantidade mínima de situações para
+ * Transforma números em conselhos. Dano por abertura, trocas, porcentagem ao matar, volta ao palco e
+ * edgeguard ficam perto dos quartis de Marth e Peach no slippi-ranked-stats, de Joey Farah (6,1 milhões
+ * de replays ranqueados, dez/2026). Os outros limites são critérios de treino. Cada regra exige uma quantidade mínima de situações para
  * não tirar conclusão de um acaso.
  */
 
@@ -58,24 +59,24 @@ function habit(map, minimum = 5, share = 0.65) {
 const RULES = [
   ({ t }) => t.suicidios > 0 && {
     tipo: "erro", peso: 60 + 25 * (t.suicidios / t.partidas),
-    titulo: "Vidas perdidas sozinho",
+    titulo: "Vidas perdidas sozinho", momentos: "suicidio",
     evidencia: `${t.suicidios} de ${t.mortes} mortes vieram sem o oponente estar em um combo em você.`,
     treino: "Antes de sair do palco, decida como vai voltar. Guarde o pulo duplo para a volta e, na dúvida, fique no palco.",
   },
-  ({ t, m }) => t.recuperacoes >= 3 && m.recuperacao < 0.5 && {
+  ({ t, m }) => t.recuperacoes >= 4 && m.recuperacao < 0.7 && {
     tipo: "erro", peso: 75 * (1.2 - m.recuperacao),
-    titulo: "Volta ao palco",
+    titulo: "Volta ao palco", momentos: "recuperacaoFalha",
     evidencia: `Você voltou em ${t.recuperacoesOk} de ${t.recuperacoes} vezes em que foi jogado para fora.`,
     treino: "Varie a volta: às vezes direto na beirada, às vezes alto no palco. Use o pulo duplo o mais tarde que der.",
   },
-  ({ t, m }) => t.recuperacoes >= 4 && m.recuperacao >= 0.75 && {
+  ({ t, m }) => t.recuperacoes >= 5 && m.recuperacao >= 0.9 && {
     tipo: "acerto", peso: 60,
-    titulo: "Volta ao palco",
+    titulo: "Volta ao palco", momentos: "recuperacaoOk",
     evidencia: `Você voltou em ${t.recuperacoesOk} de ${t.recuperacoes} vezes em que foi jogado para fora.`,
   },
   ({ t, m }) => m.lcancelN >= 8 && m.lcancel < 0.75 && {
     tipo: "erro", peso: 90 * (1 - m.lcancel) + 25,
-    titulo: "L-cancel",
+    titulo: "L-cancel", momentos: "lcancel",
     evidencia: `Você acertou ${pct(m.lcancel)} (${t.lcancelOk} de ${m.lcancelN}).${
       total(t.lcancelErroPorGolpe) ? ` O golpe em que mais errou foi o ${moveName(top(t.lcancelErroPorGolpe)[0])}.` : ""}`,
     treino: `${TM}, abra o L-Cancel Training por 10 minutos. Aperte L, R ou Z até 7 quadros antes de tocar o chão.`,
@@ -85,50 +86,50 @@ const RULES = [
     titulo: "L-cancel",
     evidencia: `Você acertou ${pct(m.lcancel)} (${t.lcancelOk} de ${m.lcancelN}).`,
   },
-  ({ t, m, o }) => m.neutroN >= 8 && m.neutro < 0.42 && {
+  ({ t, m, o }) => m.neutroN >= 8 && m.neutro < 0.4 && {
     tipo: "erro", peso: 80 * (1.1 - m.neutro),
-    titulo: "Começo das trocas",
+    titulo: "Começo das trocas", momentos: "neutroPerdido",
     evidencia: `Você acertou primeiro em ${t.neutroGanho} de ${m.neutroN} trocas.${
       total(o.golpesQueAbrem) ? ` O que mais te pegou foi: ${moveName(top(o.golpesQueAbrem)[0])}.` : ""}`,
     treino: "Fique um pouco fora do alcance, espere o golpe do oponente falhar e só então entre.",
   },
-  ({ t, m }) => m.neutroN >= 8 && m.neutro >= 0.55 && {
+  ({ t, m }) => m.neutroN >= 8 && m.neutro >= 0.57 && {
     tipo: "acerto", peso: 100 * m.neutro,
-    titulo: "Começo das trocas",
+    titulo: "Começo das trocas", momentos: "neutroGanho",
     evidencia: `Você acertou primeiro em ${t.neutroGanho} de ${m.neutroN} trocas${
       total(t.golpesQueAbrem) ? `, principalmente com ${moveName(top(t.golpesQueAbrem)[0])}` : ""}.`,
   },
   ({ t, m }) => t.aberturas >= 8 && m.umGolpe > 0.6 && {
     tipo: "erro", peso: 70 * m.umGolpe + 10,
-    titulo: "Continuar depois do primeiro acerto",
+    titulo: "Continuar depois do primeiro acerto", momentos: "umGolpe",
     evidencia: `${pct(m.umGolpe)} dos seus acertos pararam em um golpe só. Média de ${num(m.danoPorAbertura)}% de dano por abertura.`,
     treino: `${TM}, use o Training Lab ou o Combo Training e repita uma única sequência do seu personagem até ela sair sem pensar.`,
   },
-  ({ t, m }) => t.aberturas >= 8 && m.danoPorAbertura >= 20 && {
-    tipo: "acerto", peso: 3 * Math.min(m.danoPorAbertura, 30),
-    titulo: "Dano por abertura",
+  ({ t, m }) => t.aberturas >= 8 && m.danoPorAbertura >= 25 && {
+    tipo: "acerto", peso: 2.5 * Math.min(m.danoPorAbertura, 35),
+    titulo: "Dano por abertura", momentos: "melhorDano",
     evidencia: `Cada vez que você acertou, tirou em média ${num(m.danoPorAbertura)}%.`,
   },
-  ({ t, m }) => t.kills >= 2 && m.percentualKill > 125 && {
-    tipo: "erro", peso: 50 + (m.percentualKill - 125) / 2,
-    titulo: "Demora para matar",
+  ({ t, m }) => t.kills >= 2 && m.percentualKill > 135 && {
+    tipo: "erro", peso: 50 + (m.percentualKill - 135) / 2,
+    titulo: "Demora para matar", momentos: "kills",
     evidencia: `O oponente morreu com ${Math.round(m.percentualKill)}% em média.`,
     treino: "A partir de uns 80%, pare de buscar dano e procure o golpe que manda para fora. Depois, vá até a beirada impedir a volta.",
   },
-  ({ o, m }) => o.recuperacoes >= 4 && m.edgeguard < 0.25 && {
+  ({ o, m }) => o.recuperacoes >= 8 && m.edgeguard < 0.08 && {
     tipo: "erro", peso: 55,
-    titulo: "Impedir a volta do oponente",
+    titulo: "Impedir a volta do oponente", momentos: "dele.recuperacaoOk",
     evidencia: `O oponente saiu do palco ${o.recuperacoes} vezes e voltou em ${o.recuperacoesOk}.`,
     treino: "Quando ele sair, corra para a beirada. Só segurar a beirada na hora certa já mata muitos personagens.",
   },
-  ({ o, m }) => o.recuperacoes >= 3 && m.edgeguard >= 0.5 && {
+  ({ o, m }) => o.recuperacoes >= 4 && m.edgeguard >= 0.3 && {
     tipo: "acerto", peso: 80 * m.edgeguard,
-    titulo: "Impedir a volta do oponente",
+    titulo: "Impedir a volta do oponente", momentos: "dele.recuperacaoFalha",
     evidencia: `De ${o.recuperacoes} vezes que ele saiu do palco, ${o.recuperacoes - o.recuperacoesOk} terminaram em morte.`,
   },
   ({ t, m }) => m.techN >= 5 && m.techPerdido > 0.5 && {
     tipo: "erro", peso: 65 * m.techPerdido + 20,
-    titulo: "Tech no chão",
+    titulo: "Tech no chão", momentos: "tech",
     evidencia: `Você caiu sem fazer o tech em ${t.techPerdido} de ${m.techN} quedas em que dava tempo.`,
     treino: "Quando for lançado, já espere o chão: aperte L ou R até 20 quadros antes de bater nele.",
   },
@@ -177,7 +178,7 @@ const RULES = [
     evidencia: `Você esteve mais perto do centro que o oponente em ${pct(m.centro)} do tempo.`,
   },
   ({ t }) => t.mortes >= 3 && t.mortesCedo / t.mortes >= 0.5 && {
-    tipo: "erro", peso: 62, titulo: "Morrendo cedo",
+    tipo: "erro", peso: 62, titulo: "Morrendo cedo", momentos: "mortesCedo",
     evidencia: `${t.mortesCedo} de ${t.mortes} mortes vieram antes de 60%.`,
     treino: "Segure o direcional para sobreviver: contra golpes que jogam para o lado, para cima e na direção do palco.",
   },

@@ -4,13 +4,16 @@
   "private": true,
   "description": "Coach de Super Smash Bros. Melee que acompanha partidas do Slippi ao vivo e gera relatórios em português",
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "start": "node src/cli.js",
     "relatorio": "node src/cli.js relatorio",
     "test": "node --test test/*.test.js"
   },
   "dependencies": {
-    "@slippi/slippi-js": "^9.1.3"
+    "@slippi/slippi-js": "^9.1.3",
+    "fflate": "^0.8.4"
   }
 }
