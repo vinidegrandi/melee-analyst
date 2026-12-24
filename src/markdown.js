@@ -15,6 +15,18 @@ export function describeDeath(d) {
   return `${start}: ${moveName(d.golpe)}${combo}${zone}.${failedReturn}`;
 }
 
+/** Dicas gerais do confronto, separadas do que foi medido nesta partida. */
+function matchupSection(notes, mine, theirs) {
+  const parts = [
+    [`O que ${mine} busca`, notes.seuLado],
+    [`O que ${theirs} busca`, notes.ladoDele],
+    ["Golpes que te pegaram", notes.golpes],
+    ["Treino", notes.treino],
+  ].filter(([, items]) => items.length);
+  if (!parts.length) return "";
+  return `\n\n## Dicas para ${mine} contra ${theirs}\n\n${parts.map(([title, items]) => `### ${title}\n\n${bullets(items)}`).join("\n\n")}`;
+}
+
 export function toMarkdown(report) {
   const { eu, oponente, conselhos, explicacao } = report;
   const advice = (items, withDrill) =>
@@ -36,14 +48,14 @@ ${advice(conselhos.acertos, false)}
 
 ### Do seu lado
 
-${bullets([...explicacao.seuLado, ...notes.seuLado])}
+${bullets(explicacao.seuLado)}
 
 ### Do lado do oponente
 
-${bullets([...explicacao.ladoDele, ...notes.ladoDele, ...notes.golpes])}
+${bullets(explicacao.ladoDele)}
 
 ## Como você morreu
 
-${bullets(report.minhasMortes.map(describeDeath))}${notes.treino.length ? `\n\n## Para este confronto\n\n${bullets(notes.treino)}` : ""}
+${bullets(report.minhasMortes.map(describeDeath))}${matchupSection(notes, eu.personagem, oponente.personagem)}
 `;
 }

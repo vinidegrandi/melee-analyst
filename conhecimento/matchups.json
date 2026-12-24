@@ -1,0 +1,1113 @@
+{
+ "Marth": {
+  "Fox": {
+   "seuLado": [
+    "Seu agarrão vale muito aqui: no Final Destination, uthrow seguido de novo agarrão ou uair rende dano alto. Em palco com plataforma, troque por uair e utilt antes que ele caia nela.",
+    "Fique perto o bastante para ele não ganhar espaço de corrida. Dash dance do outro lado do palco dá liberdade para ele fazer laser e escolher a hora de entrar.",
+    "Quando ele sair do palco, espere o lado que ele escolher: dtilt cobre a borda, fair cobre side-B alto.",
+    "O Marth costuma matar o Fox perto de 115%, com cerca de 6 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ele quer entrar com nair ou dair, encaixar shine e terminar em usmash, ou agarrar e usar uthrow com uair.",
+    "Ele ganha quando você fica no escudo ou na borda: o shine perto da beirada joga você para fora sem altura para voltar.",
+    "O Fox costuma matar o Marth perto de 104%, com cerca de 5 aberturas por stock."
+   ],
+   "golpes": {
+    "usmash": "É a morte mais comum. Não pouse na frente dele em % alta e use DI para o lado, não para cima. Sai no quadro 7. No escudo fica em -24: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 23%.",
+    "nair": "Recue com dash e puna a aterrissagem com agarrão. Trocar de perto favorece ele. Sai no quadro 4. No escudo, bem feito, fica em 0: não conte com punição garantida. Agachando, você não cai até uns 75%.",
+    "dair": "Não segure o escudo até o fim: ele emenda shine ou agarrão. Saia com roll para o centro ou wavedash para trás. Sai no quadro 5. No escudo, bem feito, fica em -6: não conte com punição garantida.",
+    "uthrow": "Vem uair em seguida. Faça DI para o lado e SDI para fora no primeiro toque do uair."
+   },
+   "treino": [
+    "Combo em Fox no Final Destination: uthrow, novo agarrão, terminar em fsmash na ponta.",
+    "Edgeguard contra Fox: reagir a side-B e up-B a partir da borda."
+   ]
+  },
+  "Falco": {
+   "seuLado": [
+    "O laser é o que segura você. Ande com escudo rápido (powershield), pule por cima com fair ou aceite um laser para ganhar chão, mas não espere de longe.",
+    "Um agarrão no Final Destination pode levar o stock inteiro. Ele cai rápido e volta mal ao palco, então cada abertura precisa virar saída do palco.",
+    "O Marth costuma matar o Falco perto de 109%, com cerca de 6 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ele quer prender você com laser e cair em cima com dair, seguindo com shine e outro dair.",
+    "Quando você pula em pânico no canto, ele acerta bair e mata.",
+    "O Falco costuma matar o Marth perto de 118%, com cerca de 6 aberturas por stock."
+   ],
+   "golpes": {
+    "dair": "Não ataque por baixo dele. Afaste-se com dash e agarre a aterrissagem. Sai no quadro 5. No escudo, bem feito, fica em -2: não conte com punição garantida.",
+    "bair": "É a parede dele perto da borda. Espere passar e entre com dash e agarrão. Sai no quadro 4. No escudo, bem feito, fica em -2: não conte com punição garantida. Agachando, você não cai até uns 65%.",
+    "neutral-b": "O laser trava você por alguns quadros. Aproxime-se entre um tiro e outro, não durante. Sai no quadro 23.",
+    "side-b": "Volta em linha reta. Fique um passo dentro do palco e use fair, ou dtilt se vier na altura da borda. Sai no quadro 18."
+   },
+   "treino": [
+    "Powershield contra laser, 5 minutos.",
+    "Combo em Falco: uthrow, novo agarrão, uair, fsmash."
+   ]
+  },
+  "Sheik": {
+   "seuLado": [
+    "Jogue no chão com dash dance e dtilt. Sua espada alcança mais que os golpes dela, então faça ela atacar primeiro.",
+    "Sem plataforma ela não escapa: Final Destination é seu melhor palco. Uthrow em utilt funciona por volta de 20% a 35%.",
+    "O Marth costuma matar a Sheik perto de 125%, com cerca de 7 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ela quer agarrar, usar dthrow e reagir ao seu tech. Também encaixa ftilt em fair para matar.",
+    "Ela passa por baixo de nair e fair altos com dash attack ou agarrão, e isso vira muito dano.",
+    "A Sheik costuma matar o Marth perto de 117%, com cerca de 6 aberturas por stock."
+   ],
+   "golpes": {
+    "fair": "É o golpe que mata na lateral. Em % alta, faça DI para cima e para dentro. Sai no quadro 5. No escudo, bem feito, fica em -1: não conte com punição garantida. Agachando, você não cai até uns 77%.",
+    "ftilt": "Pega você no ar. Não pule na frente dela sem motivo. Sai no quadro 5. No escudo fica em -16: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 85%.",
+    "dash": "Se você defender, puna na hora. Sai no quadro 6. No escudo fica em -23: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 65%.",
+    "dthrow": "Ela espera seu tech. Varie entre ficar no lugar, rolar e levantar atacando.",
+    "up-b": "Segure a borda e obrigue ela a aparecer no palco: a aterrissagem é longa e dá um fsmash."
+   },
+   "treino": [
+    "Tech chase ao contrário: treinar tech no lugar e tech roll sem padrão.",
+    "Edgeguard contra Sheik: segurar a borda e punir a aterrissagem do up-B."
+   ]
+  },
+  "Captain Falcon": {
+   "seuLado": [
+    "Deixe ele vir. Dtilt corta a corrida e nair no lugar corta o pulo. Quem se joga primeiro costuma perder.",
+    "Ele volta mal ao palco: jogue para fora cedo e cubra a volta com fair, dair ou segurando a borda.",
+    "O Marth costuma matar o Captain Falcon perto de 120%, com cerca de 6 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ele é mais rápido e entra com nair. Uma abertura vira uair, uair e joelhada fora do palco.",
+    "Ele pune cada golpe seu no vazio com agarrão e corre atrás do seu tech.",
+    "O Captain Falcon costuma matar o Marth perto de 101%, com cerca de 5 aberturas por stock."
+   ],
+   "golpes": {
+    "fair": "A joelhada mata cedo. No fim de uma sequência de uair, faça DI para longe dele. Sai no quadro 14. No escudo, bem feito, fica em +1: não conte com punição garantida. Agachando, você não cai até uns 34%.",
+    "nair": "Em % baixa, agache e responda com agarrão ou dtilt. Sai no quadro 7. No escudo, bem feito, fica em -2: não conte com punição garantida. Agachando, você não cai até uns 85%.",
+    "dair": "A pisada é lenta. Saia de baixo e agarre quando ele pousar. Sai no quadro 16. No escudo, bem feito, fica em -3: não conte com punição garantida.",
+    "uair": "Emenda várias vezes. Faça DI para o lado e guarde o segundo pulo. Sai no quadro 6. No escudo, bem feito, fica em 0: não conte com punição garantida. Agachando, você não cai até uns 68%.",
+    "side-b": "Pule no lugar e puna a parada. Sai no quadro 15."
+   },
+   "treino": [
+    "Esperar com dash dance e punir nair com agarrão.",
+    "Edgeguard contra Falcon: fair e volta com up-B."
+   ]
+  },
+  "Marth": {
+   "seuLado": [
+    "No espelho, a paciência ganha. Segure o centro, use dtilt e só ataque quando ele errar um golpe.",
+    "Fair em fair, fair em dair e agarrão em % baixa são as sequências mais simples."
+   ],
+   "ladoDele": [
+    "Ele quer que você ataque primeiro para punir com agarrão ou fsmash na ponta.",
+    "Perto da borda, ele usa dtilt para cobrir sua volta: seu up-B é previsível."
+   ],
+   "golpes": {
+    "fsmash": "Pega na ponta. Fique muito perto ou fora do alcance, nunca na distância média. No escudo é punição garantida, se você alcançar. Sai no quadro 10. No escudo fica em -27: dá tempo de agarrar, se você alcançar.",
+    "dtilt": "Pule por cima ou espere acabar. Não corra em direção a ele. Sai no quadro 7. No escudo fica em -6: difícil de punir.",
+    "fair": "Defenda ou recue e agarre a aterrissagem. Sai no quadro 4. No escudo, bem feito, fica em 0: não conte com punição garantida. Agachando, você não cai até uns 70%.",
+    "uthrow": "Faça DI para o lado e caia longe dele."
+   },
+   "treino": [
+    "Dash dance com punição: recuar e agarrar golpe no vazio."
+   ]
+  },
+  "Peach": {
+   "seuLado": [
+    "Fique no chão, onde você é mais rápido. Dtilt e dash dance seguram o dash attack e os golpes flutuando.",
+    "Na borda não precisa se arriscar: fique dentro do palco, cubra todas as opções dela e gaste o segundo pulo e a flutuação.",
+    "Em % baixa ela agacha e responde. Prefira agarrão a fair de perto.",
+    "O Marth costuma matar a Peach perto de 131%, com cerca de 7 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ela quer que você acerte um golpe fraco enquanto ela está agachada, para devolver dsmash.",
+    "Os nabos obrigam você a pular ou defender, e aí ela entra flutuando com fair ou nair.",
+    "A Peach costuma matar o Marth perto de 123%, com cerca de 7 aberturas por stock."
+   ],
+   "golpes": {
+    "dsmash": "Nunca ataque de perto alguém agachado em % baixa. Se defender o dsmash inteiro, puna. Sai no quadro 5. No escudo fica em -10: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 54%.",
+    "dash": "Defenda e puna, ou corte com dtilt antes. Sai no quadro 6. No escudo fica em -22: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 38%.",
+    "fair": "Demora para sair. Acerte antes com fair ou saia da frente. Sai no quadro 16. No escudo, bem feito, fica em -4: não conte com punição garantida. Agachando, você não cai até uns 38%.",
+    "down-b": "Quando ela puxar o nabo, avance. Se já puxou, corte o nabo com nair ou fair, ou pegue no ar. Sai no quadro 29."
+   },
+   "treino": [
+    "Cobrir as opções da borda: getup, roll e ataque, sempre a partir da mesma distância."
+   ]
+  },
+  "Jigglypuff": {
+   "seuLado": [
+    "Sua espada alcança mais que o bair dela. Segure o centro e afaste com nair até uns 20% e fair depois disso.",
+    "Ela morre cedo. Fthrow ou dthrow seguido de fsmash na ponta mata a partir de % média.",
+    "O Marth costuma matar a Jigglypuff perto de 118%, com cerca de 7 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ela quer empurrar você para fora com vários bair e matar no ar, longe do palco.",
+    "Se você errar um golpe grande de perto, ela dorme (Rest) em você e o stock acaba.",
+    "A Jigglypuff costuma matar o Marth perto de 101%, com cerca de 6 aberturas por stock."
+   ],
+   "golpes": {
+    "bair": "Em % baixa dá para agachar e responder. Depois, recue e acerte a volta dela. Sai no quadro 9. No escudo, bem feito, fica em -3: não conte com punição garantida. Agachando, você não cai até uns 75%.",
+    "down-b": "Se ela errar o Rest, você tem tempo de carregar um fsmash na ponta. Não tenha pressa. Sai no quadro 1.",
+    "side-b": "Defenda ou recue e puna com fair ou agarrão. Sai no quadro 12."
+   },
+   "treino": [
+    "Fsmash na ponta sem se mover e depois de um passo para trás.",
+    "Punição de Rest: andar até a distância certa e soltar carregado."
+   ]
+  },
+  "Ice Climbers": {
+   "seuLado": [
+    "Evite o agarrão a qualquer custo: é aí que você perde o stock. Use fair e dtilt no alcance máximo e pule para plataforma quando apertarem.",
+    "Separe os dois e mate o Nana primeiro. Sozinho, o Popo fica fraco e volta mal.",
+    "O Marth costuma matar os Ice Climbers perto de 126%, com cerca de 10 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Eles querem o agarrão. Com os dois juntos, um agarrão pode render o stock inteiro.",
+    "Eles avançam com wavedash longo e dsmash quando você aterrissa perto.",
+    "Os Ice Climbers costumam matar o Marth perto de 112%, com cerca de 6 aberturas por stock."
+   ],
+   "golpes": {
+    "agarrão": "Fique em movimento e não segure o escudo perto deles. Sai no quadro 7.",
+    "neutral-b": "O gelo corre pelo chão. Pule por cima e ataque. Sai no quadro 15.",
+    "dsmash": "Sai rápido dos dois lados. Aterrisse longe ou defenda e afaste. Sai no quadro 6. No escudo fica em -22: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 31%."
+   },
+   "treino": [
+    "Fair recuando, sempre no alcance máximo."
+   ]
+  },
+  "Samus": {
+   "seuLado": [
+    "Segure o centro e espere. Ela é lenta no ar e difícil de matar de lado, então mantenha ela em cima de você com uair e fair.",
+    "Jab ou fair derruba míssil. Não gaste o escudo inteiro com isso.",
+    "O Marth costuma matar a Samus perto de 136%, com cerca de 8 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ela quer manter distância com míssil e tiro carregado, e agachar para devolver dsmash ou dtilt em % baixa.",
+    "Quando você pressiona o escudo dela, ela sai com up-B.",
+    "A Samus costuma matar o Marth perto de 118%, com cerca de 7 aberturas por stock."
+   ],
+   "golpes": {
+    "up-b": "É a saída do escudo dela. Pressione com dtilt de longe, espere o up-B e puna a queda. Sai no quadro 4.",
+    "neutral-b": "Carregado mata. Guarde o escudo ou pule quando ela estiver com carga cheia. Sai no quadro 14.",
+    "agarrão": "É longo e lento. Se errar, você tem tempo de punir. Sai no quadro 18.",
+    "dsmash": "Vem depois do agachamento. Não ataque de perto em % baixa. Sai no quadro 6. No escudo fica em -22: dá tempo de agarrar, se você alcançar."
+   },
+   "treino": [
+    "Aproximação contra projétil: andar, defender, andar."
+   ]
+  },
+  "Pikachu": {
+   "seuLado": [
+    "Fique no centro. Ele alcança pouco, então recue um passo e acerte quando ele chegar.",
+    "Fthrow ou dthrow por volta de 40% prepara fsmash na ponta se ele fizer DI para fora.",
+    "O Marth costuma matar o Pikachu perto de 126%, com cerca de 8 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ele quer ficar embaixo de você e acertar uair várias vezes, levando para fora do palco.",
+    "Ele é ótimo no edgeguard contra você. Varie a altura da volta e não use sempre up-B na borda.",
+    "O Pikachu costuma matar o Marth perto de 101%, com cerca de 6 aberturas por stock."
+   ],
+   "golpes": {
+    "uair": "Não fique em cima dele. Volte para o chão pelo lado. Sai no quadro 3. No escudo fica em -10: dá tempo de agarrar, se você alcançar.",
+    "usmash": "É a morte principal dele. Não pouse na frente em % alta. Sai no quadro 8. No escudo fica em -22: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 15%.",
+    "nair": "Ele atravessa seu escudo com ele. Vire o agarrão para o outro lado. Sai no quadro 3. No escudo, bem feito, fica em 0: não conte com punição garantida. Agachando, você não cai até uns 68%.",
+    "up-b": "Segure a borda e espere: ele tem poucos destinos, e no palco a aterrissagem é punível. Sai no quadro 13."
+   },
+   "treino": [
+    "Edgeguard segurando a borda e reagindo a três destinos: borda, palco e plataforma."
+   ]
+  },
+  "Luigi": {
+   "seuLado": [
+    "Afaste com fair e dtilt. Ele chega de wavedash e precisa estar muito perto para valer.",
+    "Fora do palco ele volta devagar e em linha reta. Dtilt ou dair na borda acaba com o stock.",
+    "O Marth costuma matar o Luigi perto de 125%, com cerca de 7 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ele quer chegar com wavedash, encaixar nair ou jab e terminar com up-B colado em você.",
+    "No escudo ele escorrega para trás, então seu agarrão muitas vezes não alcança.",
+    "O Luigi costuma matar o Marth perto de 114%, com cerca de 6 aberturas por stock."
+   ],
+   "golpes": {
+    "up-b": "Colado mata muito cedo. Se errar, ele cai sem defesa: puna com fsmash. Sai no quadro 5.",
+    "nair": "Sai muito rápido. Não emende golpes lentos de perto. Sai no quadro 3. No escudo, bem feito, fica em +1: não conte com punição garantida. Agachando, você não cai até uns 49%.",
+    "dsmash": "Mata em % alta. Recue em vez de trocar. Sai no quadro 5. No escudo fica em -14: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 40%.",
+    "fsmash": "Só alcança perto. Fique na ponta da espada. Sai no quadro 12. No escudo fica em -22: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 36%."
+   },
+   "treino": [
+    "Punir escudo de longe: dtilt e wavedash para a frente com agarrão."
+   ]
+  },
+  "Ganondorf": {
+   "seuLado": [
+    "Você é bem mais rápido. Entre e saia do alcance dele, use nair e dtilt e agarre quando ele errar.",
+    "Ele cai rápido: uthrow rende uair e fair. Fora do palco, quase tudo mata.",
+    "O Marth costuma matar o Ganondorf perto de 128%, com cerca de 6 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ele precisa de poucos acertos: em geral, 4 ou 5 aberturas bastam para levar um stock seu.",
+    "Ele espera você pular ou aterrissar na frente dele para soltar fair ou uair.",
+    "O Ganondorf costuma matar o Marth perto de 98%, com cerca de 4 aberturas por stock."
+   ],
+   "golpes": {
+    "fair": "Bate forte até em escudo. Fique fora do alcance e entre depois que ele cair. Sai no quadro 14. No escudo, bem feito, fica em -3: não conte com punição garantida. Agachando, você não cai até uns 23%.",
+    "uair": "Pega dos dois lados. Não flutue nem caia reto em cima dele. Sai no quadro 6. No escudo, bem feito, fica em -5: não conte com punição garantida. Agachando, você não cai até uns 46%.",
+    "dair": "Se você estiver embaixo ou fora do palco, é morte. Saia pelo lado. Sai no quadro 16. No escudo, bem feito, fica em -6: não conte com punição garantida.",
+    "utilt": "É lento demais. Se ele carregar, agarre ou use fsmash na ponta. Sai no quadro 81. No escudo fica em -17: dá tempo de agarrar, se você alcançar.",
+    "jab": "É a resposta rápida dele de perto. Não fique tão perto. Sai no quadro 3. No escudo fica em -10: dá tempo de agarrar, se você alcançar."
+   },
+   "treino": [
+    "Entrar e sair do alcance com dash dance, sem atacar primeiro."
+   ]
+  },
+  "Yoshi": {
+   "seuLado": [
+    "Ele não consegue pular do escudo, então pressione e agarre quando ele defender.",
+    "Fora do palco, bata no segundo pulo: ele depende só dele para voltar.",
+    "O Marth costuma matar o Yoshi perto de 141%, com cerca de 8 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ele usa a armadura do segundo pulo para atravessar seu golpe e responder.",
+    "Ele mata com dsmash e fair e junta dano com dair quando você fica embaixo.",
+    "O Yoshi costuma matar o Marth perto de 117%, com cerca de 6 aberturas por stock."
+   ],
+   "golpes": {
+    "dair": "Junta muito dano no escudo. Saia de baixo dele. Sai no quadro 18. No escudo fica em -10: dá tempo de agarrar, se você alcançar.",
+    "dsmash": "Sai rápido e mata. Não aterrisse tão perto. Sai no quadro 6. No escudo fica em -21: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 48%.",
+    "nair": "É a resposta rápida dele de perto. Ataque na ponta da espada. Sai no quadro 3. No escudo, bem feito, fica em +1: não conte com punição garantida. Agachando, você não cai até uns 58%.",
+    "agarrão": "É lento. Pule ou recue e puna. Sai no quadro 19."
+   },
+   "treino": [
+    "Contar o segundo pulo dele antes de sair do palco."
+   ]
+  },
+  "Dr. Mario": {
+   "seuLado": [
+    "Passe pelas pílulas com fair ou bair, ou defenda andando. Não espere no alcance delas.",
+    "Ele volta mal. Jogue para fora e cubra a altura da borda com dtilt.",
+    "O Marth costuma matar o Dr. Mario perto de 119%, com cerca de 7 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ele quer prender você com pílula e chegar com nair ou agarrão.",
+    "Fora do palco, ele cobre sua volta com bair e pílulas.",
+    "O Dr. Mario costuma matar o Marth perto de 111%, com cerca de 7 aberturas por stock."
+   ],
+   "golpes": {
+    "fair": "Demora para sair, mas mata. Acerte antes ou recue. Sai no quadro 18. No escudo, bem feito, fica em -3: não conte com punição garantida. Agachando, você não cai até uns 19%.",
+    "fsmash": "Mata cedo e só alcança perto. Fique na ponta da espada. Sai no quadro 12. No escudo fica em -19: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 28%.",
+    "dsmash": "Vem depois de um escudo mal pressionado. Recue. Sai no quadro 5. No escudo fica em -15: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 36%.",
+    "neutral-b": "Corte a pílula com fair ou deixe passar por baixo. Sai no quadro 14."
+   },
+   "treino": [
+    "Atravessar pílulas com fair e aterrissar fora do alcance dele."
+   ]
+  },
+  "Mario": {
+   "seuLado": [
+    "Alcance e velocidade estão do seu lado. Segure o centro e corte a entrada com dtilt.",
+    "Ele tem poucos golpes que matam e volta mal, então edgeguard simples resolve.",
+    "O Marth costuma matar o Mario perto de 125%, com cerca de 8 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ele usa bola de fogo para entrar e emenda utilt, uair e bair em você.",
+    "A capa vira você ao contrário na volta e pode custar o stock.",
+    "O Mario costuma matar o Marth perto de 117%, com cerca de 6 aberturas por stock."
+   ],
+   "golpes": {
+    "neutral-b": "Corte a bola com fair ou pule por cima. Sai no quadro 14.",
+    "side-b": "A capa inverte sua direção. Volte por baixo, direto na borda. Sai no quadro 12.",
+    "fsmash": "É o golpe que mais mata. Não aterrisse na frente. Sai no quadro 12. No escudo fica em -19: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 36%.",
+    "dsmash": "Sai rápido dos dois lados. Recue em vez de rolar para trás dele. Sai no quadro 5. No escudo fica em -16: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 49%."
+   },
+   "treino": [
+    "Dtilt no alcance máximo contra quem corre em você."
+   ]
+  },
+  "Donkey Kong": {
+   "seuLado": [
+    "Ele é grande e cai rápido: fair, uair e uthrow emendam por muito tempo.",
+    "A volta dele quase não sobe. Mande baixo com dtilt e segure a borda.",
+    "O Marth costuma matar o Donkey Kong perto de 138%, com cerca de 7 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ele quer agarrar e carregar você para fora, ou acertar bair de longe.",
+    "Com o soco carregado, qualquer erro seu custa o stock.",
+    "O Donkey Kong costuma matar o Marth perto de 115%, com cerca de 5 aberturas por stock."
+   ],
+   "golpes": {
+    "bair": "É a parede dele. Espere acabar e entre pelo chão. Sai no quadro 7. No escudo, bem feito, fica em 0: não conte com punição garantida. Agachando, você não cai até uns 68%.",
+    "neutral-b": "Se estiver carregado, mantenha distância e faça ele gastar no vazio. Sai no quadro 17.",
+    "up-b": "É a saída do escudo dele. Pressione de longe e puna o fim do giro. Sai no quadro 3.",
+    "dsmash": "Mata em % média. Não role para perto. Sai no quadro 10. No escudo fica em -36: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 33%."
+   },
+   "treino": [
+    "Juggle: uthrow, uair, uair e esperar a aterrissagem."
+   ]
+  },
+  "Link": {
+   "seuLado": [
+    "Chegue perto com calma: de perto ele não tem saída rápida além do up-B.",
+    "Ele cai rápido e é pesado. Uthrow e uair rendem bastante dano.",
+    "O Marth costuma matar o Link perto de 122%, com cerca de 7 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ele quer que você corra para cima de bumerangue, bomba e flecha.",
+    "De perto, ele espera seu erro no escudo para soltar up-B.",
+    "O Link costuma matar o Marth perto de 130%, com cerca de 8 aberturas por stock."
+   ],
+   "golpes": {
+    "up-b": "É a resposta do escudo dele. Pare fora do alcance, espere e puna a queda. Sai no quadro 8.",
+    "side-b": "Cuidado com a volta do bumerangue pelas costas. Sai no quadro 27.",
+    "agarrão": "É longo e lento. Se errar, puna com fsmash. Sai no quadro 11.",
+    "dair": "Cai com a espada para baixo e pode quicar em você. Saia do lado e puna. Sai no quadro 13. No escudo fica em -14: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 16%.",
+    "nair": "Sai rápido e dura bastante. Não entre de frente. Sai no quadro 4. No escudo, bem feito, fica em -1: não conte com punição garantida. Agachando, você não cai até uns 78%."
+   },
+   "treino": [
+    "Aproximação contra projétil: andar, defender, andar."
+   ]
+  },
+  "Young Link": {
+   "seuLado": [
+    "Ele é leve e alcança menos que você. Acertos na ponta matam cedo.",
+    "Tire dele o tempo de puxar bomba: pressione sempre que ele parar.",
+    "O Marth costuma matar o Young Link perto de 113%, com cerca de 7 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ele quer manter distância com flecha, bumerangue e bomba.",
+    "De perto, nair com pouca aterrissagem vira pressão no seu escudo.",
+    "O Young Link costuma matar o Marth perto de 127%, com cerca de 8 aberturas por stock."
+   ],
+   "golpes": {
+    "nair": "É o melhor golpe dele de perto. Recue e pegue a aterrissagem. Sai no quadro 4. No escudo, bem feito, fica em 0: não conte com punição garantida. Agachando, você não cai até uns 71%.",
+    "dair": "Se pegar no fim, manda para baixo. Não fique embaixo dele perto da borda. Sai no quadro 13. No escudo fica em -14: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 26%.",
+    "down-b": "Quando ele puxar a bomba, avance. Se já puxou, espere ele soltar. Sai no quadro 16.",
+    "agarrão": "É lento. Puna se errar. Sai no quadro 11."
+   },
+   "treino": [
+    "Aproximação contra projétil: andar, defender, andar."
+   ]
+  },
+  "Mr. Game & Watch": {
+   "seuLado": [
+    "Ele morre muito cedo. Uma abertura com fsmash na ponta pode bastar.",
+    "O escudo dele é pequeno. Dtilt e fair acertam por baixo e por cima.",
+    "O Marth costuma matar o Mr. Game & Watch perto de 107%, com cerca de 6 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ele quer acertar primeiro: dtilt e dsmash têm força para matar.",
+    "Ele usa golpes que duram bastante para você esbarrar neles.",
+    "O Mr. Game & Watch costuma matar o Marth perto de 113%, com cerca de 6 aberturas por stock."
+   ],
+   "golpes": {
+    "dtilt": "Levanta e pode matar. Recue e puna. Sai no quadro 6. No escudo fica em -12: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 23%.",
+    "dsmash": "Mata em % alta. Não role para perto. Sai no quadro 15. No escudo fica em -10: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 20%.",
+    "bair": "Dura bastante e não aceita L-cancel. Espere ele pousar e puna. Sai no quadro 10.",
+    "side-b": "O martelo é sorte: pode não fazer nada ou matar na hora. Não fique na frente. Sai no quadro 16."
+   },
+   "treino": [
+    "Fsmash na ponta depois de um passo para trás."
+   ]
+  },
+  "Mewtwo": {
+   "seuLado": [
+    "Ele é alto, leve e fácil de acertar no ar. Fair e uair rendem muito.",
+    "Pressione quando ele carregar a bola: a volta para o escudo é o melhor momento de agarrar.",
+    "O Marth costuma matar o Mewtwo perto de 132%, com cerca de 8 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ele quer encaixar dtilt no ar e agarrar para jogar você para cima.",
+    "Ele se move de wavedash longo e volta de longe com teleporte.",
+    "O Mewtwo costuma matar o Marth perto de 128%, com cerca de 8 aberturas por stock."
+   ],
+   "golpes": {
+    "neutral-b": "Carregada, mata. Guarde o escudo ou pule. Sai no quadro 17.",
+    "up-b": "O teleporte não machuca. Segure a borda ou espere no palco e puna.",
+    "dtilt": "Começa as sequências dele. Fique fora do alcance do rabo. Sai no quadro 5. No escudo fica em -8: o agarrão entra se você for rápido. Agachando, você não cai até uns 90%.",
+    "uthrow": "É a morte principal em % alta. Evite escudo parado."
+   },
+   "treino": [
+    "Reagir ao teleporte: borda ou palco."
+   ]
+  },
+  "Roy": {
+   "seuLado": [
+    "Você alcança mais e o golpe forte dele é perto do cabo. Lute na ponta da sua espada.",
+    "Ele cai rápido: uthrow em uair ou novo agarrão rende muito, e o edgeguard é simples.",
+    "O Marth costuma matar o Roy perto de 113%, com cerca de 6 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ele quer dtilt ou agarrão para emendar fsmash de perto.",
+    "Ele também tem agarrão longo. Não ache que está fora de alcance.",
+    "O Roy costuma matar o Marth perto de 115%, com cerca de 7 aberturas por stock."
+   ],
+   "golpes": {
+    "fsmash": "Mata cedo de perto. Fique longe ou puna depois do erro. Sai no quadro 12. No escudo fica em -31: dá tempo de agarrar, se você alcançar.",
+    "dtilt": "É o que inicia as sequências dele. Pule por cima ou espere. Sai no quadro 8. No escudo fica em -4: difícil de punir. Agachando, você não cai até uns 42%.",
+    "neutral-b": "Carregar deixa ele parado. Agarre ou acerte na ponta. Sai no quadro 16.",
+    "down-b": "Contra-ataque. Se ele usa muito, espere um instante e puna. Sai no quadro 8."
+   },
+   "treino": [
+    "Combo em quem cai rápido: uthrow, uair, fair e fsmash."
+   ]
+  },
+  "Ness": {
+   "seuLado": [
+    "Alcance é tudo: ele precisa colar em você. Corte a entrada com fair e dtilt.",
+    "A volta depende do raio acertar o próprio Ness. Entre na frente do raio ou bata nele antes.",
+    "O Marth costuma matar o Ness perto de 124%, com cerca de 7 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ele quer entrar com golpes aéreos rentes ao chão e emendar dair e fair.",
+    "Em % alta, o bthrow mata. O agarrão dele é a maior ameaça.",
+    "O Ness costuma matar o Marth perto de 122%, com cerca de 7 aberturas por stock."
+   ],
+   "golpes": {
+    "bthrow": "Mata em % alta perto da borda. Faça DI para cima e para dentro.",
+    "dair": "Rente ao chão, prende você. Defenda e afaste. Sai no quadro 20. No escudo fica em -7: o agarrão entra se você for rápido.",
+    "up-b": "Toque no raio ou acerte ele no meio da volta. Sai no quadro 19.",
+    "side-b": "Se o fogo pegar, faça SDI para fora e não role. Sai no quadro 20."
+   },
+   "treino": [
+    "Edgeguard contra Ness: sair com fair antes do raio completar a volta."
+   ]
+  },
+  "Bowser": {
+   "seuLado": [
+    "Ele é grande e lento. Entre e saia do alcance e acumule dano com fair e uair.",
+    "Mantenha ele no ar: a aterrissagem é o pior momento dele.",
+    "O Marth costuma matar o Bowser perto de 138%, com cerca de 7 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ele quer que você ataque o escudo para sair com up-B.",
+    "Ele aguenta muito dano e devolve com poucos golpes fortes.",
+    "O Bowser costuma matar o Marth perto de 108%, com cerca de 7 aberturas por stock."
+   ],
+   "golpes": {
+    "up-b": "É a melhor defesa dele e sai do escudo. Pare fora do alcance, espere e puna. Sai no quadro 5.",
+    "side-b": "A garra é um agarrão. Recue e puna o erro. Sai no quadro 16.",
+    "neutral-b": "O fogo empurra você para a borda. Pule por cima ou faça SDI para fora. Sai no quadro 23.",
+    "fsmash": "Muito lento e muito forte. Se ele carregar, saia e puna. Sai no quadro 29. No escudo fica em -24: dá tempo de agarrar, se você alcançar."
+   },
+   "treino": [
+    "Atrair o up-B do escudo: chegar, parar, punir."
+   ]
+  },
+  "Kirby": {
+   "seuLado": [
+    "Ele quase não consegue entrar em você. Dtilt e fair no alcance máximo resolvem boa parte.",
+    "Ele é leve: fsmash na ponta mata cedo.",
+    "O Marth costuma matar o Kirby perto de 116%, com cerca de 8 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ele agacha por baixo de golpes altos e responde com dtilt ou agarrão.",
+    "Ele espera você perto da borda para levar os dois para fora.",
+    "O Kirby costuma matar o Marth perto de 111%, com cerca de 7 aberturas por stock."
+   ],
+   "golpes": {
+    "fsmash": "É um dos que mais matam. Fique fora do alcance do chute. Sai no quadro 13. No escudo fica em -28: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 49%.",
+    "utilt": "Emenda em % baixa. Não caia em cima dele. Sai no quadro 4. No escudo fica em -14: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 58%.",
+    "dair": "Prende você até o chão. Saia da frente e puna. Sai no quadro 18. No escudo fica em -7: o agarrão entra se você for rápido.",
+    "up-b": "A lâmina cobre a subida e a descida. Defenda e puna a aterrissagem. Sai no quadro 2."
+   },
+   "treino": [
+    "Dtilt no alcance máximo contra quem agacha."
+   ]
+  },
+  "Pichu": {
+   "seuLado": [
+    "Ele é o mais leve do jogo e se machuca com os próprios golpes elétricos. Jogue com segurança.",
+    "Ele alcança muito pouco. Recue um passo e acerte na ponta.",
+    "O Marth costuma matar o Pichu perto de 127%, com cerca de 7 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ele quer entrar por baixo com nair e uair e juntar vários acertos.",
+    "Ele é pequeno e rápido: golpes altos passam por cima dele.",
+    "O Pichu costuma matar o Marth perto de 112%, com cerca de 7 aberturas por stock."
+   ],
+   "golpes": {
+    "uair": "Emenda várias vezes. Não fique em cima dele. Sai no quadro 4. No escudo, bem feito, fica em -6: não conte com punição garantida.",
+    "fsmash": "Acerta várias vezes. Defenda até o fim e puna. Sai no quadro 16. No escudo fica em -31: dá tempo de agarrar, se você alcançar.",
+    "up-b": "Ele tem poucos destinos. Segure a borda e puna a aterrissagem. Sai no quadro 13."
+   },
+   "treino": [
+    "Dtilt e fair baixos contra personagem pequeno."
+   ]
+  },
+  "Zelda": {
+   "seuLado": [
+    "Ela é lenta: entre e saia do alcance com dash dance e puna cada golpe no vazio.",
+    "Ela flutua e volta com teleporte previsível. Mantenha ela no ar com uair e fair.",
+    "O Marth costuma matar a Zelda perto de 128%, com cerca de 7 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ela espera você pular na direção dela para acertar o chute (fair ou bair) no ponto exato, que mata cedo.",
+    "De perto, dsmash e dtilt dela saem rápido e tiram você do lugar.",
+    "A Zelda costuma matar o Marth perto de 105%, com cerca de 6 aberturas por stock."
+   ],
+   "golpes": {
+    "fair": "No ponto exato mata cedo, fora dele quase não faz nada. Não pule reto para cima dela. Sai no quadro 8. No escudo, bem feito, fica em +1: não conte com punição garantida. Agachando, você não cai até uns 25%.",
+    "bair": "É o mesmo chute, para trás. Não persiga pelas costas. Sai no quadro 5. No escudo, bem feito, fica em +1: não conte com punição garantida. Agachando, você não cai até uns 25%.",
+    "dsmash": "Sai muito rápido. Aterrisse fora do alcance. Sai no quadro 4. No escudo fica em -12: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 84%.",
+    "up-b": "Espere ela reaparecer e puna a parada."
+   },
+   "treino": [
+    "Entrar e sair do alcance com dash dance e agarrar no erro."
+   ]
+  }
+ },
+ "Peach": {
+  "Fox": {
+   "seuLado": [
+    "Em % baixa, agache e devolva dsmash quando ele acertar nair. É a sua melhor resposta.",
+    "Um agarrão rende uthrow e novo agarrão por muito tempo, já que ele cai rápido. Sem DI, funciona de uns 18% até perto de 100%.",
+    "No edgeguard, jogue um nabo na linha do up-B e prepare a segunda opção: nair ou dsmash na borda.",
+    "A Peach costuma matar o Fox perto de 117%, com cerca de 6 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ele quer juntar dano com dair e shine e matar com usmash. Contra você, quase toda morte vem daí ou de uthrow com uair.",
+    "Ele não deixa você puxar nabo de graça e pega seu pouso quando a flutuação acaba.",
+    "O Fox costuma matar a Peach perto de 112%, com cerca de 6 aberturas por stock."
+   ],
+   "golpes": {
+    "usmash": "É a morte principal. Não aterrisse na frente dele em % alta. Pouse em plataforma ou na borda. Sai no quadro 7. No escudo fica em -24: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 24%.",
+    "dair": "Agachar não segura este. Faça SDI para fora e saia do lugar. Sai no quadro 5. No escudo, bem feito, fica em -6: não conte com punição garantida.",
+    "uair": "Vem depois do uthrow. Faça DI para o lado e SDI no primeiro toque. Sai no quadro 8. No escudo, bem feito, fica em -2: não conte com punição garantida. Agachando, você não cai até uns 33%.",
+    "neutral-b": "O laser só junta dano. Avance com calma, sem correr reto. Sai no quadro 10."
+   },
+   "treino": [
+    "Agachar e soltar dsmash contra nair.",
+    "Uthrow e novo agarrão em Fox, começando em 20%."
+   ]
+  },
+  "Falco": {
+   "seuLado": [
+    "Flutue na altura do pulo dele para passar por cima do laser e aterrissar com nair ou dair.",
+    "Um agarrão rende muito: uthrow e novo agarrão funciona sem DI de uns 16% até passar de 100%.",
+    "Ele volta mal. Nabo ou fair na altura da borda costuma fechar o stock.",
+    "A Peach costuma matar o Falco perto de 112%, com cerca de 6 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ele quer travar você no chão com laser e cair com dair e shine.",
+    "Ele ganha mais trocas no neutro que você neste matchup. Você compensa matando mais cedo e no edgeguard.",
+    "O Falco costuma matar a Peach perto de 130%, com cerca de 7 aberturas por stock."
+   ],
+   "golpes": {
+    "neutral-b": "Defenda andando ou flutue por cima. Puxar nabo no meio dos tiros custa caro. Sai no quadro 23.",
+    "side-b": "Linha reta: nabo ou dsmash na borda. Sai no quadro 18.",
+    "dair": "Não ataque por baixo. Recue e agarre a aterrissagem. Sai no quadro 5. No escudo, bem feito, fica em -2: não conte com punição garantida.",
+    "bair": "É a parede dele. Espere passar e entre com dash attack. Sai no quadro 4. No escudo, bem feito, fica em -2: não conte com punição garantida. Agachando, você não cai até uns 66%."
+   },
+   "treino": [
+    "Powershield contra laser, 5 minutos.",
+    "Uthrow e novo agarrão em Falco."
+   ]
+  },
+  "Sheik": {
+   "seuLado": [
+    "Fair recuando é sua principal ferramenta. Flutue na altura do pulo inteiro, acima do fair dela.",
+    "Segure a borda sempre que ela sair do palco e puna o up-B que aparece no palco.",
+    "A Peach costuma matar a Sheik perto de 125%, com cerca de 7 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ela quer agarrar você no escudo e usar dthrow, ou acertar ftilt e fair.",
+    "As agulhas punem quem puxa nabo longe dela. Puxe só quando ela estiver em plataforma.",
+    "A Sheik costuma matar a Peach perto de 133%, com cerca de 7 aberturas por stock."
+   ],
+   "golpes": {
+    "fair": "Mata na lateral. Em % alta, faça DI para cima e para dentro. Sai no quadro 5. No escudo, bem feito, fica em -1: não conte com punição garantida. Agachando, você não cai até uns 79%.",
+    "ftilt": "Acerta sua flutuação baixa. Suba um pouco ou recue. Sai no quadro 5. No escudo fica em -16: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 86%.",
+    "dthrow": "Em % baixa, faça DI para dentro. Depois disso, para fora.",
+    "neutral-b": "As agulhas cortam nabo e flutuação. Não fique na mesma altura dela à distância. Sai no quadro 4.",
+    "up-b": "Ela fica vulnerável quando reaparece. Segure a borda e espere."
+   },
+   "treino": [
+    "Fair recuando em flutuação alta.",
+    "Tech sem padrão contra dthrow."
+   ]
+  },
+  "Captain Falcon": {
+   "seuLado": [
+    "Agache em % baixa e devolva dsmash. Se ele entrar sempre com nair, é punição atrás de punição.",
+    "Uthrow e novo agarrão funciona sem DI de uns 4% até 70% e pouco. É a sua maior fonte de dano aqui.",
+    "Ele volta mal. Nabo e dsmash na borda matam cedo.",
+    "A Peach costuma matar o Captain Falcon perto de 124%, com cerca de 6 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ele quer pegar sua flutuação com nair e uair e terminar com joelhada.",
+    "Ele é rápido o bastante para punir você toda vez que a flutuação acaba.",
+    "O Captain Falcon costuma matar a Peach perto de 112%, com cerca de 6 aberturas por stock."
+   ],
+   "golpes": {
+    "fair": "A joelhada mata. Depois de um uair, faça DI para fora e guarde o segundo pulo. Sai no quadro 14. No escudo, bem feito, fica em +1: não conte com punição garantida. Agachando, você não cai até uns 34%.",
+    "nair": "Em % baixa, agache e use dsmash. Em % alta, recue. Sai no quadro 7. No escudo, bem feito, fica em -2: não conte com punição garantida. Agachando, você não cai até uns 86%.",
+    "dair": "A pisada é lenta. Saia de baixo. Sai no quadro 16. No escudo, bem feito, fica em -3: não conte com punição garantida.",
+    "side-b": "Agache no chão ou pule no lugar. Puna a parada. Sai no quadro 15.",
+    "agarrão": "O dthrow vira tech chase. Varie o tech. Sai no quadro 7."
+   },
+   "treino": [
+    "Agachar e soltar dsmash contra nair de Falcon.",
+    "Uthrow e novo agarrão em Falcon."
+   ]
+  },
+  "Marth": {
+   "seuLado": [
+    "Entre depois do golpe dele, não durante. Os aéreos dele têm bastante pausa no fim.",
+    "Em % baixa, agache contra fair e dtilt fora da ponta e devolva dsmash ou agarrão.",
+    "Nabo obriga ele a pular ou defender. Entre junto com o nabo.",
+    "A Peach costuma matar o Marth perto de 123%, com cerca de 7 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ele alcança mais que você. Se você flutuar na distância da espada, ele acerta de graça.",
+    "Na borda, ele prefere esperar no palco e cobrir todas as suas opções.",
+    "O Marth costuma matar a Peach perto de 131%, com cerca de 7 aberturas por stock."
+   ],
+   "golpes": {
+    "fsmash": "Pega na ponta. Fique muito perto ou fora do alcance. Sai no quadro 10. No escudo fica em -27: dá tempo de agarrar, se você alcançar.",
+    "fair": "É a parede dele. Aterrisse atrás dele ou espere cair. Sai no quadro 4. No escudo, bem feito, fica em 0: não conte com punição garantida. Agachando, você não cai até uns 71%.",
+    "dtilt": "Corta dash attack e agarrão. Pule por cima ou flutue baixo só depois que ele errar. Sai no quadro 7. No escudo fica em -6: difícil de punir.",
+    "uthrow": "Faça DI para o lado e caia longe, de preferência em plataforma."
+   },
+   "treino": [
+    "Voltar ao palco variando: flutuação alta, borda e up-B baixo."
+   ]
+  },
+  "Peach": {
+   "seuLado": [
+    "No espelho, o chão manda. Agache em % baixa e puna quem ataca primeiro.",
+    "Pegue os nabos dela no ar e devolva."
+   ],
+   "ladoDele": [
+    "Ela quer que você acerte um golpe fraco para devolver dsmash.",
+    "Partidas são longas: em geral, os dois lados morrem só perto de 137%."
+   ],
+   "golpes": {
+    "dsmash": "Não ataque de perto alguém agachado. No escudo, puna depois do último giro. Sai no quadro 5. No escudo fica em -10: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 55%.",
+    "dash": "Defenda e puna. Sai no quadro 6. No escudo fica em -22: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 39%.",
+    "fair": "Demora para sair. Nair na frente ganha. Sai no quadro 16. No escudo, bem feito, fica em -4: não conte com punição garantida. Agachando, você não cai até uns 39%.",
+    "down-b": "Avance quando ela puxar o nabo. Sai no quadro 29."
+   },
+   "treino": [
+    "Pegar nabo no ar e devolver."
+   ]
+  },
+  "Jigglypuff": {
+   "seuLado": [
+    "É considerado o matchup mais difícil da Peach. Jogue no chão, com nabo e dash attack, e não dispute altura.",
+    "Ela morre cedo: um acerto limpo de usmash ou fair em % média já ameaça o stock.",
+    "A Peach costuma matar a Jigglypuff perto de 123%, com cerca de 8 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ela passa por cima do seu alcance com bair e recua antes da sua resposta.",
+    "Ela não se arrisca: espera sua flutuação acabar e pega a queda.",
+    "A Jigglypuff costuma matar a Peach perto de 126%, com cerca de 8 aberturas por stock."
+   ],
+   "golpes": {
+    "bair": "É o que decide a luta. Não flutue na altura dela. Fique no chão e entre depois do golpe. Sai no quadro 9. No escudo, bem feito, fica em -3: não conte com punição garantida. Agachando, você não cai até uns 77%.",
+    "down-b": "Rest de perto mata. Se errar, use usmash carregado. Sai no quadro 1.",
+    "side-b": "Defenda e puna, ou recue. Sai no quadro 12.",
+    "fair": "Tem pouca pausa. Não persiga de frente no ar. Sai no quadro 7. No escudo, bem feito, fica em -3: não conte com punição garantida. Agachando, você não cai até uns 77%."
+   },
+   "treino": [
+    "Nabo e dash attack em sequência.",
+    "Usmash carregado em punição de Rest."
+   ]
+  },
+  "Ice Climbers": {
+   "seuLado": [
+    "Flutue fora do alcance do agarrão e ataque em diagonal, de cima, com dair e fair.",
+    "Seu fair separa os dois. Mate o Nana primeiro e o resto fica fácil.",
+    "A Peach costuma matar os Ice Climbers perto de 126%, com cerca de 8 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Eles querem agarrar você. Dsmash no escudo deles costuma virar agarrão.",
+    "Eles deslizam com wavedash para dentro quando você aterrissa.",
+    "Os Ice Climbers costumam matar a Peach perto de 119%, com cerca de 7 aberturas por stock."
+   ],
+   "golpes": {
+    "agarrão": "Não aterrisse na frente. Flutue até eles gastarem o wavedash. Sai no quadro 7.",
+    "neutral-b": "O gelo corre no chão. Flutue por cima. Sai no quadro 15.",
+    "dsmash": "Sai rápido. Não troque de perto. Sai no quadro 6. No escudo fica em -22: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 32%.",
+    "usmash": "Pega você em cima. Não caia reto. Sai no quadro 14. No escudo fica em -23: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 27%."
+   },
+   "treino": [
+    "Fair em flutuação alta com aterrissagem recuada."
+   ]
+  },
+  "Samus": {
+   "seuLado": [
+    "As duas personagens demoram a morrer. Ganhe o centro, pegue os mísseis com nabo e acumule dano.",
+    "Quando ela tocar jab no seu corpo, segure para baixo e responda com dsmash.",
+    "A Peach costuma matar a Samus perto de 142%, com cerca de 8 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ela quer distância, tiro carregado e agachar para devolver dsmash.",
+    "No escudo, ela sai com up-B e quebra sua pressão.",
+    "A Samus costuma matar a Peach perto de 134%, com cerca de 8 aberturas por stock."
+   ],
+   "golpes": {
+    "up-b": "Pressione com um golpe só, espere e puna a queda. Sai no quadro 4.",
+    "neutral-b": "Carregado mata. Guarde o escudo. Sai no quadro 14.",
+    "agarrão": "É lento. Se errar, dash attack. Sai no quadro 18.",
+    "dsmash": "Vem do agachamento em % baixa. Prefira agarrão. Sai no quadro 6. No escudo fica em -22: dá tempo de agarrar, se você alcançar."
+   },
+   "treino": [
+    "Um golpe no escudo, parar e punir o up-B."
+   ]
+  },
+  "Pikachu": {
+   "seuLado": [
+    "Fique no chão e use dsmash e nair quando ele chegar. Ele alcança pouco.",
+    "Ele é leve. Um fair ou usmash em % média já ameaça.",
+    "A Peach costuma matar o Pikachu perto de 131%, com cerca de 8 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ele quer ficar embaixo da sua flutuação com uair.",
+    "Ele volta de muito longe, então edgeguard rende menos do que contra Fox.",
+    "O Pikachu costuma matar a Peach perto de 108%, com cerca de 8 aberturas por stock."
+   ],
+   "golpes": {
+    "uair": "Não flutue em cima dele. Desça pelo lado. Sai no quadro 3. No escudo fica em -10: dá tempo de agarrar, se você alcançar.",
+    "usmash": "Mata cedo. Não aterrisse na frente em % alta. Sai no quadro 8. No escudo fica em -22: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 16%.",
+    "nair": "Atravessa o escudo. Responda para o lado certo. Sai no quadro 3. No escudo, bem feito, fica em 0: não conte com punição garantida. Agachando, você não cai até uns 69%.",
+    "neutral-b": "O raio corre no chão. Flutue por cima ou use nabo. Sai no quadro 18."
+   },
+   "treino": [
+    "Aterrissagem segura: gastar a flutuação para o lado, não para baixo."
+   ]
+  },
+  "Luigi": {
+   "seuLado": [
+    "Use fair e nabo para manter ele longe. Ele precisa estar colado para render.",
+    "Ele volta devagar. Nabo e dsmash na borda resolvem.",
+    "A Peach costuma matar o Luigi perto de 134%, com cerca de 8 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ele chega de wavedash e responde rápido com nair.",
+    "Ele também agacha e devolve dsmash.",
+    "O Luigi costuma matar a Peach perto de 124%, com cerca de 7 aberturas por stock."
+   ],
+   "golpes": {
+    "up-b": "Colado mata cedo. Não fique no escudo tão perto dele. Sai no quadro 5.",
+    "nair": "Sai tão rápido quanto o seu. Não dispute de perto. Sai no quadro 3. No escudo, bem feito, fica em +1: não conte com punição garantida. Agachando, você não cai até uns 50%.",
+    "dsmash": "Recue e puna com dash attack. Sai no quadro 5. No escudo fica em -14: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 41%.",
+    "fsmash": "Só alcança perto. Lute com fair. Sai no quadro 12. No escudo fica em -22: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 37%."
+   },
+   "treino": [
+    "Fair e recuo no escudo."
+   ]
+  },
+  "Ganondorf": {
+   "seuLado": [
+    "Agache em % baixa e devolva dsmash. Ele é grande e lento para sair.",
+    "Uthrow e golpes aéreos rendem muito, e ele volta mal: use nabo e dsmash na borda.",
+    "A Peach costuma matar o Ganondorf perto de 137%, com cerca de 7 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ele precisa de poucos acertos e espera sua flutuação chegar na altura do fair.",
+    "Se você ficar no escudo, ele bate forte e recua.",
+    "O Ganondorf costuma matar a Peach perto de 115%, com cerca de 5 aberturas por stock."
+   ],
+   "golpes": {
+    "fair": "Não flutue na altura do peito dele. Fique mais baixo ou fora do alcance. Sai no quadro 14. No escudo, bem feito, fica em -3: não conte com punição garantida. Agachando, você não cai até uns 23%.",
+    "uair": "Pega dos dois lados. Desça longe dele. Sai no quadro 6. No escudo, bem feito, fica em -5: não conte com punição garantida. Agachando, você não cai até uns 47%.",
+    "dair": "Não fique embaixo. No escudo, puna se ele cair perto. Sai no quadro 16. No escudo, bem feito, fica em -6: não conte com punição garantida.",
+    "jab": "É a resposta rápida dele. Um golpe e recue. Sai no quadro 3. No escudo fica em -10: dá tempo de agarrar, se você alcançar."
+   },
+   "treino": [
+    "Agachar e soltar dsmash contra aéreo de Ganondorf em % baixa."
+   ]
+  },
+  "Yoshi": {
+   "seuLado": [
+    "Ele não pula do escudo. Pressione com nair e agarre.",
+    "Bata no segundo pulo com nabo ou nair. Sem ele, a volta acaba.",
+    "A Peach costuma matar o Yoshi perto de 136%, com cerca de 7 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ele atravessa seu golpe com a armadura do segundo pulo.",
+    "Os ovos param sua flutuação e o puxão de nabo.",
+    "O Yoshi costuma matar a Peach perto de 132%, com cerca de 7 aberturas por stock."
+   ],
+   "golpes": {
+    "dair": "Junta muito dano no escudo. Saia de baixo. Sai no quadro 18. No escudo fica em -10: dá tempo de agarrar, se você alcançar.",
+    "dsmash": "Sai rápido e mata. Não aterrisse tão perto. Sai no quadro 6. No escudo fica em -21: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 49%.",
+    "nair": "Tão rápido quanto o seu. Ataque com fair de mais longe. Sai no quadro 3. No escudo, bem feito, fica em +1: não conte com punição garantida. Agachando, você não cai até uns 59%.",
+    "up-b": "O ovo vem em arco. Avance por baixo ou pegue com nabo. Sai no quadro 18."
+   },
+   "treino": [
+    "Contar o segundo pulo dele antes de ir para a borda."
+   ]
+  },
+  "Dr. Mario": {
+   "seuLado": [
+    "Nabo cancela pílula. Avance atrás do nabo e use dash attack.",
+    "Ele volta mal: nabo e dsmash na borda.",
+    "A Peach costuma matar o Dr. Mario perto de 128%, com cerca de 8 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ele quer prender você com pílula e chegar com nair ou agarrão.",
+    "Este matchup é mais parelho do que parece. Quem abre mais vezes ganha.",
+    "O Dr. Mario costuma matar a Peach perto de 126%, com cerca de 8 aberturas por stock."
+   ],
+   "golpes": {
+    "fair": "Demora, mas mata. Nair na frente ganha. Sai no quadro 18. No escudo, bem feito, fica em -3: não conte com punição garantida. Agachando, você não cai até uns 20%.",
+    "fsmash": "Mata cedo de perto. Não aterrisse na frente. Sai no quadro 12. No escudo fica em -19: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 29%.",
+    "dsmash": "Recue e puna com dash attack. Sai no quadro 5. No escudo fica em -15: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 37%.",
+    "neutral-b": "Flutue por cima da pílula ou corte com nabo. Sai no quadro 14."
+   },
+   "treino": [
+    "Nabo e dash attack em sequência."
+   ]
+  },
+  "Mario": {
+   "seuLado": [
+    "Nabo cancela bola de fogo. Entre logo atrás.",
+    "Ele tem poucos golpes que matam. Jogue com paciência e varie a aterrissagem.",
+    "A Peach costuma matar o Mario perto de 132%, com cerca de 8 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ele entra com bola de fogo e emenda utilt e uair em você no ar.",
+    "Na borda, a capa vira você ao contrário.",
+    "O Mario costuma matar a Peach perto de 141%, com cerca de 9 aberturas por stock."
+   ],
+   "golpes": {
+    "neutral-b": "Flutue por cima ou use nabo. Sai no quadro 14.",
+    "side-b": "Volte baixo, direto na borda. Sai no quadro 12.",
+    "fsmash": "É o que mais mata. Não aterrisse na frente. Sai no quadro 12. No escudo fica em -19: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 37%.",
+    "dsmash": "Sai rápido dos dois lados. Não role para trás dele. Sai no quadro 5. No escudo fica em -16: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 50%."
+   },
+   "treino": [
+    "Nabo e dash attack em sequência."
+   ]
+  },
+  "Donkey Kong": {
+   "seuLado": [
+    "Ele é um alvo enorme: dsmash, dair e uthrow rendem muito dano.",
+    "A volta quase não sobe. Nabo e dsmash na borda resolvem.",
+    "A Peach costuma matar o Donkey Kong perto de 147%, com cerca de 7 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ele usa bair para cortar sua flutuação.",
+    "Com o soco carregado ou um agarrão perto da borda, seu stock acaba.",
+    "O Donkey Kong costuma matar a Peach perto de 127%, com cerca de 7 aberturas por stock."
+   ],
+   "golpes": {
+    "bair": "Não flutue na altura dele. Entre pelo chão com dash attack. Sai no quadro 7. No escudo, bem feito, fica em 0: não conte com punição garantida. Agachando, você não cai até uns 70%.",
+    "neutral-b": "Se estiver carregado, faça ele gastar no vazio. Sai no quadro 17.",
+    "up-b": "É a saída do escudo dele. Recue e puna o fim do giro. Sai no quadro 3.",
+    "dsmash": "Mata em % média. Não role para perto. Sai no quadro 10. No escudo fica em -36: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 34%."
+   },
+   "treino": [
+    "Uthrow seguido de uair em personagem que cai rápido."
+   ]
+  },
+  "Link": {
+   "seuLado": [
+    "Nabos ganham da maioria dos projéteis dele. Avance por trás deles.",
+    "De perto ele só tem up-B para sair do escudo. Bata uma vez e espere.",
+    "A Peach costuma matar o Link perto de 131%, com cerca de 8 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ele quer distância com bumerangue, bomba e flecha.",
+    "Ele corta sua flutuação com nair e espada.",
+    "O Link costuma matar a Peach perto de 139%, com cerca de 9 aberturas por stock."
+   ],
+   "golpes": {
+    "up-b": "É a resposta do escudo dele. Espere e puna a queda. Sai no quadro 8.",
+    "side-b": "Cuidado com a volta do bumerangue. Sai no quadro 27.",
+    "agarrão": "É longo e lento. Se errar, dash attack. Sai no quadro 11.",
+    "dair": "Pode quicar em você. Saia do lado e puna. Sai no quadro 13. No escudo fica em -14: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 17%.",
+    "nair": "Sai rápido e dura. Não entre de frente. Sai no quadro 4. No escudo, bem feito, fica em -1: não conte com punição garantida. Agachando, você não cai até uns 79%."
+   },
+   "treino": [
+    "Nabo e dash attack em sequência."
+   ]
+  },
+  "Young Link": {
+   "seuLado": [
+    "Ele é leve. Fair, usmash e dsmash matam cedo.",
+    "Troque projétil por projétil com nabo e avance quando ele puxar a bomba.",
+    "A Peach costuma matar o Young Link perto de 123%, com cerca de 7 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ele quer distância e sabe segurar você com flecha e bomba.",
+    "De perto, nair com pouca aterrissagem pressiona seu escudo.",
+    "O Young Link costuma matar a Peach perto de 144%, com cerca de 9 aberturas por stock."
+   ],
+   "golpes": {
+    "nair": "É o melhor golpe dele de perto. Recue e puna a aterrissagem. Sai no quadro 4. No escudo, bem feito, fica em 0: não conte com punição garantida. Agachando, você não cai até uns 72%.",
+    "dair": "No fim do golpe, manda para baixo. Não fique embaixo perto da borda. Sai no quadro 13. No escudo fica em -14: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 27%.",
+    "down-b": "Quando ele puxar a bomba, avance. Sai no quadro 16.",
+    "agarrão": "É lento. Puna se errar. Sai no quadro 11."
+   },
+   "treino": [
+    "Nabo contra projétil: cancelar e avançar."
+   ]
+  },
+  "Mr. Game & Watch": {
+   "seuLado": [
+    "Ele morre muito cedo. Um dsmash ou fair limpo em % média já pode bastar.",
+    "O escudo dele é pequeno e seu nair fura fácil.",
+    "A Peach costuma matar o Mr. Game & Watch perto de 115%, com cerca de 6 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ele quer acertar primeiro com dtilt e dsmash.",
+    "Ele deixa golpes longos na frente para você esbarrar.",
+    "O Mr. Game & Watch costuma matar a Peach perto de 123%, com cerca de 7 aberturas por stock."
+   ],
+   "golpes": {
+    "dtilt": "Levanta e pode matar. Recue e puna. Sai no quadro 6. No escudo fica em -12: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 23%.",
+    "dsmash": "Mata em % alta. Não aterrisse na frente. Sai no quadro 15. No escudo fica em -10: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 20%.",
+    "bair": "Dura bastante e não aceita L-cancel. Espere ele pousar e puna. Sai no quadro 10.",
+    "side-b": "O martelo é sorte: pode matar na hora. Não fique na frente. Sai no quadro 16."
+   },
+   "treino": [
+    "Fair e nair em flutuação baixa no escudo."
+   ]
+  },
+  "Mewtwo": {
+   "seuLado": [
+    "Ele é alto e leve: dair e nair em flutuação baixa pegam fácil.",
+    "Fique perto. Longe, ele carrega a bola de graça.",
+    "A Peach costuma matar o Mewtwo perto de 136%, com cerca de 7 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ele quer dtilt no ar e agarrar para uthrow em % alta.",
+    "Ele volta de longe com teleporte.",
+    "O Mewtwo costuma matar a Peach perto de 128%, com cerca de 9 aberturas por stock."
+   ],
+   "golpes": {
+    "neutral-b": "Carregada, mata. Guarde o escudo. Sai no quadro 17.",
+    "up-b": "O teleporte não machuca. Espere e puna a parada.",
+    "dtilt": "Começa as sequências dele. Lute de cima, com dair. Sai no quadro 5. No escudo fica em -8: o agarrão entra se você for rápido. Agachando, você não cai até uns 92%.",
+    "uthrow": "Mata em % alta. Não fique no escudo."
+   },
+   "treino": [
+    "Reagir ao teleporte: borda ou palco."
+   ]
+  },
+  "Roy": {
+   "seuLado": [
+    "Agache e devolva dsmash: longe do cabo, os golpes dele são fracos.",
+    "Ele cai rápido e volta mal. Uthrow, nabo e dsmash na borda resolvem.",
+    "A Peach costuma matar o Roy perto de 121%, com cerca de 6 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ele quer dtilt ou agarrão para encaixar fsmash de perto.",
+    "Ele corta sua flutuação com a espada, mesmo sem machucar tanto.",
+    "O Roy costuma matar a Peach perto de 128%, com cerca de 9 aberturas por stock."
+   ],
+   "golpes": {
+    "fsmash": "Mata cedo de perto. No erro, puna com dash attack. Sai no quadro 12. No escudo fica em -31: dá tempo de agarrar, se você alcançar.",
+    "dtilt": "Inicia as sequências dele. Flutue baixo por cima. Sai no quadro 8. No escudo fica em -4: difícil de punir. Agachando, você não cai até uns 43%.",
+    "neutral-b": "Carregar deixa ele parado. Agarre. Sai no quadro 16.",
+    "down-b": "Contra-ataque. Agarre em vez de bater. Sai no quadro 8."
+   },
+   "treino": [
+    "Agachar e soltar dsmash contra espada."
+   ]
+  },
+  "Ness": {
+   "seuLado": [
+    "Fair e nabo mantêm ele longe. Ele precisa colar em você.",
+    "Jogue um nabo no caminho do raio: ele perde a volta.",
+    "A Peach costuma matar o Ness perto de 130%, com cerca de 8 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ele quer entrar rente ao chão com aéreos e agarrar.",
+    "Em % alta, o bthrow mata.",
+    "O Ness costuma matar a Peach perto de 132%, com cerca de 8 aberturas por stock."
+   ],
+   "golpes": {
+    "bthrow": "Mata perto da borda. Faça DI para cima e para dentro.",
+    "dair": "Prende você no escudo. Afaste. Sai no quadro 20. No escudo fica em -7: o agarrão entra se você for rápido.",
+    "up-b": "Nabo ou corpo no caminho do raio. Sai no quadro 19.",
+    "side-b": "Se o fogo pegar, faça SDI para fora. Sai no quadro 20."
+   },
+   "treino": [
+    "Nabo no up-B, com ele em alturas diferentes."
+   ]
+  },
+  "Bowser": {
+   "seuLado": [
+    "Ele é enorme: dsmash inteiro e dair rendem muito dano.",
+    "Mantenha ele no ar com uair e nair. A aterrissagem é o pior momento dele.",
+    "A Peach costuma matar o Bowser perto de 149%, com cerca de 7 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ele quer que você ataque o escudo para sair com up-B.",
+    "Ele aguenta muito dano: em geral, só morre perto de 150%.",
+    "O Bowser costuma matar a Peach perto de 113%, com cerca de 7 aberturas por stock."
+   ],
+   "golpes": {
+    "up-b": "Bata uma vez, recue e puna o fim do giro. Sai no quadro 5.",
+    "side-b": "A garra é um agarrão. Flutue por cima. Sai no quadro 16.",
+    "neutral-b": "O fogo derruba nabo e flutuação. Vá por cima ou espere acabar. Sai no quadro 23.",
+    "fsmash": "Muito lento. Saia e puna. Sai no quadro 29. No escudo fica em -24: dá tempo de agarrar, se você alcançar."
+   },
+   "treino": [
+    "Um golpe no escudo, parar e punir o up-B."
+   ]
+  },
+  "Kirby": {
+   "seuLado": [
+    "Fair e nabo no alcance máximo. Ele quase não consegue entrar.",
+    "Ele é leve: usmash e fair matam cedo.",
+    "A Peach costuma matar o Kirby perto de 126%, com cerca de 7 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ele agacha por baixo da sua flutuação e responde com dtilt.",
+    "Ele quer levar você para fora do palco e cair junto.",
+    "O Kirby costuma matar a Peach perto de 127%, com cerca de 9 aberturas por stock."
+   ],
+   "golpes": {
+    "fsmash": "É um dos que mais matam. Fique fora do alcance do chute. Sai no quadro 13. No escudo fica em -28: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 50%.",
+    "utilt": "Não caia em cima dele em % baixa. Sai no quadro 4. No escudo fica em -14: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 59%.",
+    "dair": "Prende você. Saia da frente e puna. Sai no quadro 18. No escudo fica em -7: o agarrão entra se você for rápido.",
+    "up-b": "A lâmina cobre subida e descida. Defenda e puna. Sai no quadro 2."
+   },
+   "treino": [
+    "Dsmash contra quem agacha."
+   ]
+  },
+  "Pichu": {
+   "seuLado": [
+    "Ele é o mais leve do jogo. Quase qualquer golpe forte em % média mata.",
+    "Dsmash e nair cobrem a entrada dele.",
+    "A Peach costuma matar o Pichu perto de 127%, com cerca de 6 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ele quer ficar embaixo da sua flutuação com uair.",
+    "Ele é pequeno: golpes altos passam por cima.",
+    "O Pichu costuma matar a Peach perto de 120%, com cerca de 9 aberturas por stock."
+   ],
+   "golpes": {
+    "uair": "Desça pelo lado, não reto. Sai no quadro 4. No escudo, bem feito, fica em -6: não conte com punição garantida.",
+    "fsmash": "Acerta várias vezes. Defenda até o fim e puna. Sai no quadro 16. No escudo fica em -31: dá tempo de agarrar, se você alcançar.",
+    "up-b": "Poucos destinos. Segure a borda e puna. Sai no quadro 13."
+   },
+   "treino": [
+    "Dsmash e nair em flutuação baixa contra alvo pequeno."
+   ]
+  },
+  "Zelda": {
+   "seuLado": [
+    "Ela é lenta e flutua como você. Ganhe o centro com nabo e dash attack.",
+    "Ela volta com teleporte: segure a borda e puna a parada.",
+    "A Peach costuma matar a Zelda perto de 134%, com cerca de 7 aberturas por stock."
+   ],
+   "ladoDele": [
+    "Ela espera sua flutuação na altura do chute, que mata cedo no ponto exato.",
+    "De perto, dsmash dela sai mais rápido que o seu.",
+    "A Zelda costuma matar a Peach perto de 115%, com cerca de 6 aberturas por stock."
+   ],
+   "golpes": {
+    "fair": "No ponto exato mata cedo. Não flutue reto na altura dela. Sai no quadro 8. No escudo, bem feito, fica em +1: não conte com punição garantida. Agachando, você não cai até uns 26%.",
+    "bair": "É o mesmo chute, para trás. Não persiga pelas costas. Sai no quadro 5. No escudo, bem feito, fica em +1: não conte com punição garantida. Agachando, você não cai até uns 26%.",
+    "dsmash": "Sai muito rápido. Bata de mais longe. Sai no quadro 4. No escudo fica em -12: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 86%.",
+    "fsmash": "Acerta várias vezes. Defenda até o fim. Sai no quadro 16. No escudo fica em -7: o agarrão entra se você for rápido. Agachando, você não cai até uns 31%."
+   },
+   "treino": [
+    "Nabo e dash attack em sequência."
+   ]
+  }
+ }
+}

@@ -37,6 +37,7 @@ A aba **Golpes** tem o frame data dos 26 personagens.
 - Parte dos limites que separam certo de errado (`src/advice.js`) segue os números de Marth e Peach do [slippi-ranked-stats](https://github.com/Joey-Farah/slippi-ranked-stats). O resto, e os perfis de personagem (`src/style.js`), são critérios de coach.
 - A cor amarela usa a janela do golpe inteiro. Em golpes de vários acertos, há pausas dentro dela que não aparecem.
 - Só analisa partidas 1 contra 1 com mais de 30 segundos. Partidas contra a CPU ganham relatório, mas não entram na evolução nem no estilo.
+- As dicas de confronto (`conhecimento/matchups.json`) são gerais. Contra personagens menos usados, são só um ponto de partida.
 - O coach não mede DI, Smash DI nem a parte da espada que acertou.
 - O estilo muda com o personagem. A comparação entre Marth e Peach só é justa depois de umas 5 partidas com cada um.
 

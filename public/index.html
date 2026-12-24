@@ -102,6 +102,11 @@ function liveView() {
       el("p", { class: "soft num" }, `Dano ${p.dano ?? 0}, aberturas ${p.aberturas ?? 0}, L-cancel ${pct(p.lcancel)}`)))));
 }
 
+// Dicas gerais do confronto, separadas do que foi medido nesta partida.
+function matchupView(n, mine, theirs) {
+  const parts = [[`O que ${mine} busca`, n.seuLado], [`O que ${theirs} busca`, n.ladoDele], ["Golpes que te pegaram", n.golpes], ["Treino", n.treino]].filter(([, items]) => items.length);
+  return parts.length ? [el("h3", {}, `Dicas para ${mine} contra ${theirs}`), el("div", { class: "two" }, parts.map(([title, items]) => el("div", { style: "margin-bottom:12px" }, el("b", {}, title), list(items))))] : undefined;
+}
 function reportView(r) {
   if (!r) return el("section", {}, el("h2", {}, "Nenhum relatório ainda"), el("p", { class: "soft" }, "Ele aparece aqui quando a primeira partida 1 contra 1 com mais de 30 segundos acabar."));
   const e = r.explicacao, n = r.conselhos.numeros, d = r.conselhos.numerosDele;
@@ -114,10 +119,10 @@ function reportView(r) {
     r.conselhos.acertos.length ? el("ul", {}, adviceItems(r.conselhos.acertos)) : el("p", { class: "soft" }, "Nada se destacou desta vez."),
     el("h3", {}, "O que explica o resultado"),
     el("div", { class: "two" },
-      el("div", {}, el("b", {}, "Do seu lado"), list([...e.seuLado, ...e.notas.seuLado], "Nada se destacou.")),
-      el("div", {}, el("b", {}, `Do lado do oponente (${r.oponente.personagem})`), list([...e.ladoDele, ...e.notas.ladoDele, ...e.notas.golpes], "Nada se destacou."))),
-    e.notas.treino.length ? [el("h3", {}, "Para este confronto"), list(e.notas.treino)] : undefined,
+      el("div", {}, el("b", {}, "Do seu lado"), list(e.seuLado, "Nada se destacou.")),
+      el("div", {}, el("b", {}, `Do lado do oponente (${r.oponente.personagem})`), list(e.ladoDele, "Nada se destacou."))),
     el("h3", {}, "Como você morreu"), list(r.mortes.map((d) => el("span", {}, d.texto, clipButtons("Como você morreu", [d.trecho]))), "Você não perdeu nenhuma vida."),
+    matchupView(e.notas, r.eu.personagem, r.oponente.personagem),
     r.golpes.length ? [el("h3", {}, `Golpes do ${r.oponente.personagem} que mais pesaram`), el("div", { class: "moves" }, r.golpes.map(moveView))] : undefined,
     el("h3", {}, "Números"),
     table(["", "Você", "Oponente"], [

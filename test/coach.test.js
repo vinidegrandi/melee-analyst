@@ -93,6 +93,7 @@ test("o relatório mostra os dois lados e neutraliza o nome do oponente", async 
   assert.match(text, /Do seu lado/);
   assert.match(text, /Do lado do oponente/);
   assert.ok(!text.includes("[x](http"));
+  assert.match(text, /## Dicas para Peach contra Fox/);
 });
 
 test("cada morte e cada conselho apontam para um trecho do replay", async () => {
