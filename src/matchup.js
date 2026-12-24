@@ -1,19 +1,5 @@
-import fs from "node:fs";
-import path from "node:path";
-import { ROOT } from "./config.js";
+import NOTES from "../conhecimento/matchups.json" with { type: "json" };
 import { moveName } from "./names.js";
-
-const FILE = path.join(ROOT, "conhecimento", "matchups.json");
-
-function loadNotes() {
-  if (!fs.existsSync(FILE)) return {};
-  try {
-    return JSON.parse(fs.readFileSync(FILE, "utf8"));
-  } catch (error) {
-    console.error(`Não consegui ler ${FILE}: ${error.message}`);
-    return {};
-  }
-}
 
 const count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
@@ -24,7 +10,7 @@ function ranked(map, limit = 3) {
 /** Explica o resultado pelos dois lados: o que você fez e o que o oponente fez com o personagem dele. */
 export function explainResult(game, advice) {
   const { dele, eu, oponente, minhasMortes } = game;
-  const notes = loadNotes()[eu.personagem]?.[oponente.personagem] ?? {};
+  const notes = NOTES[eu.personagem]?.[oponente.personagem] ?? {};
   const theirs = advice.numerosDele;
 
   const ladoDele = [];

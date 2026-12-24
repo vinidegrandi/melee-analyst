@@ -2,3 +2,4 @@ node_modules/
 dados/
 test/replays/
 config.json
+/site/

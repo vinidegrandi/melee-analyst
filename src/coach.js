@@ -1,12 +1,10 @@
-import fs from "node:fs";
-import path from "node:path";
 import { coach } from "./advice.js";
-import { analyzeReplay, sameCode, sumTotals, VERSION } from "./analyze.js";
+import { sameCode, sumTotals } from "./analyze.js";
 import { explainResult } from "./matchup.js";
 import { moveName } from "./names.js";
 import { moveCard } from "./moves.js";
 import { styleReport } from "./style.js";
-import { describeDeath, toMarkdown } from "./markdown.js";
+import { describeDeath } from "./markdown.js";
 
 const RECENT = 20;
 
@@ -39,43 +37,10 @@ export function buildReport(game) {
   return { ...game, golpes, conselhos, explicacao: explainResult(game, conselhos), mortes: game.minhasMortes.map((d) => ({ texto: describeDeath(d), trecho: d.trecho })) };
 }
 
-/** Guarda a análise de cada partida em disco, para comparar uma com a outra. */
-export class History {
-  constructor(folder) {
-    this.folder = path.join(folder, "partidas");
-    fs.mkdirSync(this.folder, { recursive: true });
+/** As partidas analisadas e o que elas dizem juntas. Quem guarda em disco ou no celular estende esta classe. */
+export class Games {
+  constructor() {
     this.games = new Map();
-    this.skipped = new Set();
-    for (const file of fs.readdirSync(this.folder).filter((f) => f.endsWith(".json"))) {
-      try {
-        const game = JSON.parse(fs.readFileSync(path.join(this.folder, file), "utf8"));
-        // Análise de uma versão antiga: fica de fora e é refeita a partir do replay.
-        if (game.versao === VERSION) this.games.set(game.arquivo, game);
-      } catch {
-        console.error(`Análise ilegível, vou refazer: ${file}`);
-      }
-    }
-  }
-
-  has(file) {
-    const name = path.basename(file);
-    return this.games.has(name) || this.skipped.has(name);
-  }
-
-  /** Analisa e guarda. Devolve a partida, ou o motivo de ter sido ignorada. */
-  add(file, code) {
-    const name = path.basename(file);
-    const result = analyzeReplay(file, code);
-    if (result.ignorada) {
-      if (!result.semCodigo) this.skipped.add(name);
-      return result;
-    }
-    const game = { arquivo: name, ...result, data: result.data ?? fs.statSync(file).mtime.toISOString() };
-    this.games.set(name, game);
-    const base = path.join(this.folder, name.replace(/\.slp$/i, ""));
-    fs.writeFileSync(`${base}.json`, JSON.stringify(game));
-    fs.writeFileSync(`${base}.md`, toMarkdown(buildReport(game)));
-    return game;
   }
 
   list() {
@@ -85,6 +50,19 @@ export class History {
   /** Só partidas contra pessoas, e só da conta atual. */
   humanGames(code) {
     return this.list().filter((g) => !g.contraCpu && (!code || !g.eu.codigo || sameCode(g.eu.codigo, code)));
+  }
+
+  /** Tudo o que a página mostra fora da partida ao vivo. */
+  summary(code) {
+    const games = this.list();
+    return {
+      ultima: games[0] && buildReport(games[0]),
+      partidas: games.slice(0, 50).map((g) => ({
+        arquivo: g.arquivo, data: g.data, fase: g.fase, resultado: g.resultado, contraCpu: g.contraCpu,
+        eu: g.eu.personagem, oponente: g.oponente.personagem, nome: g.oponente.nome ?? g.oponente.codigo,
+      })),
+      geral: this.overview(code),
+    };
   }
 
   overview(code) {

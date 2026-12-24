@@ -8,10 +8,11 @@ import { coach } from "../src/advice.js";
 import { analyzeReplay, emptyTotals, sumTotals } from "../src/analyze.js";
 import { buildReport } from "../src/coach.js";
 import { toMarkdown } from "../src/markdown.js";
-import { Animations } from "../src/clip/animations.js";
 import { buildClip } from "../src/clip/clip.js";
 import { PlaybackDolphin } from "../src/clip/dolphin.js";
 import { characterMoves, charactersWithMoves, moveCard } from "../src/moves.js";
+import { localAddresses } from "../src/phone.js";
+import { buildSite } from "../src/site/build.js";
 import { startServer } from "../src/server.js";
 import { MIN_GAMES, styleReport } from "../src/style.js";
 import { replay } from "./fixtures.js";
@@ -105,16 +106,15 @@ test("cada morte e cada conselho apontam para um trecho do replay", async () => 
   assert.ok(report.golpes.length > 0 && report.golpes.every((m) => m.personagem === "Fox"));
 });
 
-test("o trecho traz desenho, posição e plataformas de cada quadro", { timeout: 60_000 }, async () => {
+test("o trecho traz pose, posição e plataformas de cada quadro", { timeout: 60_000 }, async () => {
   const file = await peachLoss();
   const { minhasMortes, eu } = analyzeReplay(file, "AITC#138");
   const { de, ate } = minhasMortes[0].trecho;
-  const animations = new Animations(path.join(import.meta.dirname, "replays"));
-  const clip = await buildClip({ file, from: de, to: ate, me: eu.indice, animations });
+  const clip = buildClip({ file, from: de, to: ate, me: eu.indice });
   assert.equal(clip.quadros.length, ate - de + 1);
   const drawn = clip.quadros.flatMap((q) => q.l);
-  assert.ok(drawn.filter((p) => p.d >= 0).length / drawn.length > 0.9);
-  assert.ok(clip.desenhos.every((d) => /^m/i.test(d)));
+  const poses = new Set(drawn.map((p) => p.pose));
+  for (const pose of ["golpe", "atingido", "ar", "correndo"]) assert.ok(poses.has(pose), pose);
   assert.equal(clip.quadros[0].p.length, 2);
   const active = drawn.filter((p) => p.golpe?.ativo);
   assert.ok(active.length > 0);
@@ -157,7 +157,7 @@ async function withServer(run, options = {}) {
   await options.before?.(pastaReplays);
   const app = await startServer(
     { codigo: options.codigo, pastaReplays, porta: 0, pastaDados: path.join(base, "dados") },
-    { persist: () => {} },
+    { persist: () => {}, addresses: () => ["127.0.0.1"] },
   );
   try {
     await app.imported;
@@ -225,4 +225,48 @@ test("sugere códigos, aceita a escolha e importa o histórico", async () => {
     assert.equal((await fetch(`${app.url}/clipe?arquivo=..%2Foutro.slp&de=0&ate=9`)).status, 404);
     assert.equal((await fetch(`${app.url}/clipe?arquivo=Game_1.slp&de=9&ate=1`)).status, 400);
   }, { before: async (folder) => fs.copyFileSync(await peachLoss(), path.join(folder, "Game_1.slp")) });
+});
+
+test("o celular só entra com a chave, e só para ver", async () => {
+  await withServer(async (app) => {
+    const json = { "content-type": "application/json" };
+    assert.deepEqual(await (await fetch(`${app.url}/celular`)).json(), { ligado: false });
+    const info = await (await fetch(`${app.url}/celular`, { method: "POST", headers: json, body: '{"ligado":true}' })).json();
+    assert.ok(info.qr.d.length > 100);
+    const { origin } = new URL(info.links[0]);
+
+    assert.equal((await fetch(origin)).status, 403);
+    assert.equal((await fetch(`${origin}/?chave=errada`)).status, 403);
+    const entry = await fetch(info.links[0], { redirect: "manual" });
+    assert.equal(entry.status, 303);
+    const cookie = entry.headers.get("set-cookie").split(";")[0];
+
+    assert.equal((await fetch(origin, { headers: { cookie } })).status, 200);
+    assert.equal((await fetch(`${origin}/golpes?personagem=Marth`, { headers: { cookie } })).status, 200);
+    assert.equal((await fetch(`${origin}/celular`, { headers: { cookie } })).status, 404);
+    for (const route of ["codigo", "abrir-no-jogo", "celular"]) {
+      assert.equal((await fetch(`${origin}/${route}`, { method: "POST", headers: { ...json, cookie }, body: "{}" })).status, 403);
+    }
+
+    await fetch(`${app.url}/celular`, { method: "POST", headers: json, body: '{"ligado":false}' });
+    await assert.rejects(fetch(origin, { headers: { cookie } }));
+  }, { codigo: "AITC#138" });
+});
+
+test("prefere a placa de rede de verdade às virtuais", () => {
+  const ip = (address, internal = false) => [{ family: "IPv4", address, internal }];
+  assert.deepEqual(
+    localAddresses({ "vEthernet (WSL)": ip("172.20.0.1"), "Loopback": ip("127.0.0.1", true), "Wi-Fi": ip("192.168.0.10") }),
+    ["192.168.0.10", "172.20.0.1"],
+  );
+});
+
+test("a página publicada não leva dados de jogadores", async () => {
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), "site-"));
+  await buildSite(out, await peachLoss());
+  const files = fs.readdirSync(out).sort();
+  assert.deepEqual(files, ["LICENSE-saira-condensed", "app.js", "exemplo.json", "fonte.woff2", "index.html"]);
+  const example = fs.readFileSync(path.join(out, "exemplo.json"), "utf8");
+  assert.doesNotMatch(example, /AITC|AMANDA|Mandy|desync|\w#\d/i);
+  assert.ok(Object.keys(JSON.parse(example).clipes).length > 5);
 });

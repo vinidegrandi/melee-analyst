@@ -2,7 +2,7 @@
 
 Coach de Super Smash Bros. Melee para o Slippi. Ele acompanha a partida enquanto você joga e, quando ela acaba, mostra um relatório em português: o que treinar, o que você fez certo, o que explica o resultado dos dois lados e como você perdeu cada vida. Com o tempo, mostra sua evolução e qual personagem combina com o seu estilo.
 
-Ele só lê os replays que o Slippi grava. Não mexe no jogo, e tudo fica no seu computador.
+Ele só lê os replays que o Slippi grava. Não mexe no jogo, e seus dados ficam no seu computador.
 
 ## Usar no Windows
 
@@ -19,11 +19,25 @@ As análises ficam em `dados/partidas`, em `.md` e em `.json`.
 
 ## Ver em vez de ler
 
-Cada morte e cada conselho tem um botão **Ver**, que mostra o trecho do replay animado na página, com velocidade lenta e quadro a quadro. Os personagens aparecem como silhuetas e ficam amarelos quando o golpe está na parte que acerta.
+Cada morte e cada conselho tem um botão **Ver**, que mostra o trecho do replay animado na página, com velocidade lenta e quadro a quadro. Os personagens aparecem como bonecos simples, com a posição, o tempo e a direção do replay, e ficam amarelos quando o golpe está na parte que acerta.
 
 **Abrir no jogo** mostra o mesmo trecho com os gráficos do Melee, no Dolphin de replays do Slippi Launcher. Para ver as hitboxes ali, ligue “Optional: Enable Develop Mode” nos Gecko Codes desse Dolphin e use R + direcional digital para a direita.
 
+O visual tem dois temas originais, **Lâmina** (azul, abre com Marth) e **Pétala** (rosa, abre com Peach). O botão **Visual** troca de um para o outro.
+
 A aba **Golpes** tem o frame data dos 26 personagens.
+
+## No celular, sem o computador
+
+A página publicada em https://vinidegrandi.github.io/melee-analyst/ abre arquivos `.slp` no próprio celular e faz ali o relatório, os trechos e a evolução. Os replays, os relatórios e o código do Slippi ficam só naquele aparelho. A página traz só o app e uma partida de teste do slippi-js, sem nomes, como exemplo.
+
+O GitHub Actions testa e publica a página a cada mudança (`.github/workflows/pagina.yml`). Para montar aqui, use `npm run site`.
+
+## No celular, com o computador ligado
+
+Com o coach aberto no computador, clique em **Celular**, depois em **Ligar**, e aponte a câmera do celular para o QR code. Os dois precisam estar no mesmo Wi-Fi. Se o Windows perguntar, permita o Node.js só em redes privadas.
+
+O celular mostra a partida ao vivo, os relatórios, os trechos e o frame data. Configurar e abrir trechos no jogo continua só no computador. O acesso começa desligado e exige a chave que está no QR code. A conexão não é criptografada, então use em casa, não em Wi-Fi público. Desligar e ligar de novo cria outra chave.
 
 ## O que os números significam
 
@@ -45,4 +59,4 @@ A aba **Golpes** tem o frame data dos 26 personagens.
 
 `npm install` e `npm test`. Os testes baixam replays do repositório do slippi-js.
 
-O leitor de replays é o [slippi-js](https://github.com/project-slippi/slippi-js) (LGPL-3.0), usado como dependência. As silhuetas e os contornos das fases vêm do [Slippi Lab](https://github.com/frankborden/slippilab) (MIT); as silhuetas são baixadas no primeiro uso e ficam só no seu computador. Nenhum código do Training Mode ou do 20XX foi copiado para cá.
+O leitor de replays é o [slippi-js](https://github.com/project-slippi/slippi-js) (LGPL-3.0), usado como dependência. Os contornos das fases são adaptados do [Slippi Lab](https://github.com/frankborden/slippilab) (MIT). A letra dos títulos é a Saira Condensed (OFL). Nenhum código do Training Mode ou do 20XX foi copiado para cá.

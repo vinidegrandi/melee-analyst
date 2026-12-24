@@ -5,46 +5,85 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coach de Melee</title>
 <style>
-:root { color-scheme: light dark; --bg:#f4f5f2; --card:#fff; --ink:#17201c; --soft:#5c6963; --line:#dbe0dc; --accent:#0b6b4f; --bad:#a83a24; --hit:#c77700; }
-@media (prefers-color-scheme: dark) { :root { --bg:#111614; --card:#1a211e; --ink:#e9eeeb; --soft:#9daaa4; --line:#2c3632; --accent:#5fd0a5; --bad:#f08c74; --hit:#ffc04d; } }
-* { box-sizing: border-box; }
-body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, "Segoe UI", sans-serif; }
-main { max-width:960px; margin:0 auto; padding:24px 16px 64px; }
-header { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:baseline; justify-content:space-between; margin-bottom:16px; }
-h1 { font-size:1.35rem; margin:0; } h2 { font-size:1.15rem; margin:0 0 4px; } h3 { font-size:1rem; margin:20px 0 6px; }
+@font-face { font-family:"Saira Condensed"; font-weight:800; font-display:swap; src:url("fonte.woff2") format("woff2"); }
+/* Dois visuais originais: Lâmina (azul noturno e aço, para Marth) e Pétala (rosa e dourado, para Peach). */
+:root { color-scheme:dark; --bg:#0b1437; --card:#14204f; --ink:#f1f5ff; --soft:#a9b8e6; --line:#2f4084; --accent:#7cc4ff; --on:#071030; --good:#7fe3b0; --bad:#ff8f86; --sky1:#1c3a9c; --sky2:#0b1437; --trim:#d7e3ff; --spark:#e8455a;
+  --stage:#070d26; --ground:#2a3970; --edge:#8fa3e0; --you:#5db4ff; --foe:#c3a2ff; --hit:#ffc93c; --stage-ink:#f1f5ff; }
+:root[data-tema=petala] { color-scheme:light; --bg:#ffe6ef; --card:#fffafc; --ink:#451330; --soft:#874e6b; --line:#f0b9d0; --accent:#c01f69; --on:#fff; --good:#17714a; --bad:#b3261e; --sky1:#ff9fc3; --sky2:#ffe6ef; --trim:#e2a51f; --spark:#fff;
+  --stage:#2f0d25; --ground:#6d2f56; --edge:#f0a9ca; --you:#ff86b8; --foe:#7cc9ff; --stage-ink:#fff1f7; }
+* { box-sizing:border-box; min-width:0; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, "Segoe UI", sans-serif; overflow-x:clip; }
+.hero { position:relative; overflow:hidden; background:linear-gradient(var(--sky1), var(--sky2)); }
+.hero svg { position:absolute; inset:0; width:100%; height:100%; } :root:not([data-tema=petala]) .petala, [data-tema=petala] .lamina { display:none; }
+@media (max-width:600px) { .hero svg { left:25%; width:75%; -webkit-mask:linear-gradient(90deg, transparent, #000 45%); mask:linear-gradient(90deg, transparent, #000 45%); } }
+.hero > div { position:relative; max-width:960px; margin:0 auto; padding:20px 16px 0; }
+.top { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:flex-end; min-height:44px; } #status { margin-right:auto; font-weight:600; }
+main { max-width:960px; margin:0 auto; padding:16px 16px 64px; }
+h1, .big, .versus, .result, h2, .tabs button { font-family:"Saira Condensed", "Arial Narrow", system-ui, sans-serif; font-weight:800; font-style:italic; line-height:1; }
+h1 { font-size:clamp(3rem, 11vw, 5.5rem); margin:20px 0 36px; max-width:7ch; line-height:.86; }
+h2 { font-size:1.6rem; margin:0 0 8px; } h3 { font-size:1.05rem; margin:24px 0 6px; }
 p { margin:4px 0; } .soft { color:var(--soft); } .num { font-variant-numeric:tabular-nums; }
-section { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:20px; margin-bottom:16px; }
-nav { display:flex; flex-wrap:wrap; gap:4px; margin-bottom:16px; }
-button { font:inherit; color:inherit; background:none; border:1px solid transparent; border-radius:8px; padding:8px 14px; cursor:pointer; min-height:44px; }
-nav button[aria-selected=true] { background:var(--card); border-color:var(--line); font-weight:600; }
-button.primary { background:var(--accent); color:var(--card); font-weight:600; }
-button:focus-visible, input:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
-input { font:inherit; padding:8px 12px; min-height:44px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:inherit; }
+section { background:var(--card); border:1px solid var(--line); border-radius:4px 20px 4px 20px; padding:20px; margin-bottom:16px; }
+button { font:inherit; color:inherit; background:none; border:1px solid transparent; border-radius:6px; padding:8px 14px; cursor:pointer; min-height:44px; }
+.tabs { display:flex; overflow-x:auto; gap:4px; padding:0 6px; }
+.tabs button { flex:none; font-size:1.2rem; padding:10px 20px; border-radius:0; transform:skewX(-12deg); background:color-mix(in srgb, var(--card) 72%, transparent); } .tabs span { display:block; transform:skewX(12deg); }
+.tabs button[aria-selected=true] { background:var(--accent); color:var(--on); }
+button.primary, button[aria-pressed=true] { background:var(--accent); color:var(--on); font-weight:600; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline:3px solid var(--ink); outline-offset:-3px; }
+input, select { font:inherit; padding:8px 12px; min-height:44px; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:inherit; }
 form { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
-.two { display:grid; grid-template-columns:repeat(auto-fit, minmax(270px, 1fr)); gap:0 32px; }
-.player b.big { font-size:3rem; line-height:1.1; display:block; }
+.two { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(270px, 100%), 1fr)); gap:0 32px; }
+.versus { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:12px; font-size:clamp(1.5rem, 7vw, 3.6rem); overflow-wrap:anywhere; } .versus :last-child { text-align:right; } .versus i { font-size:.55em; color:var(--soft); }
+.me { color:var(--accent); } .result { font-size:clamp(2.6rem, 12vw, 5rem); margin:4px 0; }
+.fight { display:grid; grid-template-columns:1fr 1fr; gap:16px; } .fight > :last-child { text-align:right; } .fight > :last-child .stocks { justify-content:flex-end; }
+.big { font-size:clamp(4rem, 20vw, 8rem); display:block; } .stocks { display:flex; gap:6px; margin:8px 0; } .stocks i { width:20px; height:20px; transform:rotate(45deg) scale(.75); border:2px solid currentColor; } .stocks .on { background:currentColor; }
+.duel { display:grid; grid-template-columns:1fr minmax(96px, auto) 1fr; gap:4px 12px; align-items:center; margin:10px 0; text-align:center; } .duel b { font-size:1.15rem; } .duel > :first-child { text-align:right; } .duel > :last-child { text-align:left; }
+.duel div div { height:10px; background:var(--line); margin-top:2px; display:flex; } .duel > :first-child div { justify-content:flex-end; } .duel u { background:var(--soft); } .duel > :first-child u { background:var(--accent); }
 ol, ul { margin:0; padding-left:20px; } li { margin:6px 0; }
-.good { color:var(--accent); } .bad { color:var(--bad); }
+.good { color:var(--good); } .bad { color:var(--bad); }
 table { width:100%; border-collapse:collapse; } th, td { text-align:left; padding:8px 8px 8px 0; border-top:1px solid var(--line); } th { font-weight:500; color:var(--soft); border:0; }
-.scroll { overflow-x:auto; } dialog { width:min(960px, calc(100vw - 24px)); max-width:none; border:1px solid var(--line); border-radius:12px; padding:16px; background:var(--card); color:var(--ink); }
+.scroll { overflow-x:auto; } @media (max-width:600px) { .games th:nth-child(3), .games td:nth-child(3) { display:none; } } dialog { width:min(960px, calc(100vw - 24px)); max-width:none; border:1px solid var(--line); border-radius:4px 20px 4px 20px; padding:16px; background:var(--card); color:var(--ink); }
+.qr { display:block; width:min(260px, 100%); margin:16px auto; padding:16px; background:#fff; }
 dialog::backdrop { background:rgb(0 0 0 / .6); }
-canvas { display:block; width:100%; aspect-ratio:16/9; border-radius:8px; background:var(--bg); }
+canvas { display:block; width:100%; aspect-ratio:16/9; border-radius:4px; background:var(--stage); }
 .bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:8px; } .bar input[type=range] { flex:1 1 200px; padding:0; min-height:32px; accent-color:var(--accent); }
-.bar button, .clip { border-color:var(--line); } .clip { padding:4px 12px; margin:4px 6px 0 0; }
-button[aria-pressed=true] { background:var(--accent); color:var(--card); }
-.moves { display:grid; grid-template-columns:repeat(auto-fill, minmax(270px, 1fr)); gap:16px 24px; }
-.frames { position:relative; height:14px; border-radius:4px; background:var(--line); margin:6px 0; overflow:hidden; } .frames i { position:absolute; top:0; bottom:0; background:var(--hit); min-width:3px; }
-select { font:inherit; padding:8px 12px; min-height:44px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:inherit; } a { color:var(--accent); }
-.link { text-decoration:underline; padding:0; min-height:0; border:0; }
+.bar button, .clip { border-color:var(--line); } .clip { padding:4px 16px; margin:4px 6px 0 0; } .top .clip { background:var(--card); margin:0; }
+.moves { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(270px, 100%), 1fr)); gap:16px 24px; }
+.frames { position:relative; height:14px; background:var(--line); margin:6px 0; overflow:hidden; } .frames i { position:absolute; top:0; bottom:0; background:var(--accent); min-width:3px; }
+.key { display:inline-block; width:14px; height:14px; border-radius:50%; background:var(--stage); border:3px solid var(--stage); vertical-align:-2px; margin:0 4px 0 8px; box-shadow:0 0 0 1px var(--soft); }
+a { color:var(--accent); } .link { text-decoration:underline; padding:0; min-height:0; border:0; text-align:left; }
+@media (max-width:600px) { section { padding:16px; } dialog { padding:12px; } h1 { margin:12px 0 24px; } .duel { gap:4px 8px; } .tabs button { padding:10px 14px; } }
 </style>
 </head>
 <body>
+<header class="hero">
+  <svg viewBox="0 0 1000 300" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    <g class="lamina">
+      <path d="M480 300 1000 20v110L690 300z" fill="#2c56cf" opacity=".55"/><path d="M700 300 1000 140v160z" fill="#e8455a" opacity=".8"/>
+      <path d="M560 262 930 34l46-12-26 40-374 226z" fill="#d7e3ff"/><path d="M560 262 930 34l46-12L568 275z" fill="#fff"/><path d="M576 288 950 62l26-40L568 275z" fill="#8fa8e6"/>
+      <path d="m530 226 72 92" stroke="#f2c14e" stroke-width="14"/><path d="m566 272-60 38" stroke="#24336e" stroke-width="20"/>
+      <path d="m872 92 8 26 26 8-26 8-8 26-8-26-26-8 26-8z" fill="#fff"/>
+    </g>
+    <g class="petala">
+      <circle cx="800" cy="150" r="190" fill="#ffd0e0"/><circle cx="800" cy="150" r="135" fill="#ffe9a8"/>
+      <g id="flower"></g>
+    </g>
+  </svg>
+  <div>
+    <div class="top"><span id="status" role="status">Conectando…</span><button id="theme" class="clip"></button><button id="phone" class="clip" hidden>Celular</button></div>
+    <h1>Coach de Melee</h1>
+    <nav role="tablist" id="tabs" class="tabs"></nav>
+  </div>
+</header>
 <main>
-  <header><h1>Coach de Melee</h1><div id="status" class="soft" role="status">Conectando…</div></header>
   <div id="setup"></div>
-  <nav role="tablist" id="tabs"></nav>
   <div id="view"></div>
 </main>
+<dialog id="phone-dialog" aria-labelledby="phone-title" style="max-width:520px">
+  <h2 id="phone-title">Abrir no celular</h2>
+  <div id="phone-body" role="status"></div>
+  <div class="bar"><button id="phone-toggle" class="primary"></button><button id="phone-close">Fechar</button></div>
+</dialog>
 <dialog id="player" aria-labelledby="clip-title">
   <h2 id="clip-title"></h2>
   <canvas id="canvas" role="img" aria-label="Animação do trecho do replay"></canvas>
@@ -52,14 +91,17 @@ select { font:inherit; padding:8px 12px; min-height:44px; border:1px solid var(-
   <div class="bar"><span id="speeds" class="bar" style="margin:0"></span><button id="ingame">Abrir no jogo</button><button id="close">Fechar</button></div>
   <div id="clip-moves" class="num" style="min-height:3em"></div>
   <p id="clip-status" class="soft" role="status"></p>
-  <p class="soft">Você está em verde. Quem fica amarelo está na parte do golpe que acerta. Contorno vermelho é L-cancel perdido; azul, invencível.</p>
+  <p class="soft"><i class="key" style="background:var(--you)"></i>Você<i class="key" style="background:var(--foe)"></i>Oponente<i class="key" style="background:var(--hit)"></i>Golpe acertando<i class="key" style="border-color:#ff4b3e"></i>L-cancel perdido<i class="key" style="border-color:#fff"></i>Invencível</p>
   <details><summary>Como ver as hitboxes no jogo</summary>
     <p>Uma vez só: no Slippi Launcher, abra Settings, Playback Dolphin, Configure Dolphin. Clique com o botão direito no Melee, Properties, Gecko Codes, e marque “Optional: Enable Develop Mode”.</p>
     <p>Depois, com o trecho aberto no jogo, segure R e aperte o direcional digital para a direita no controle para ligar ou desligar as hitboxes.</p>
   </details>
 </dialog>
 <script>
-const TABS = { vivo: "Ao vivo", partida: "Relatório", geral: "Evolução e personagem", golpes: "Golpes", lista: "Partidas" };
+const TABS = { vivo: window.coachLocal ? "Replays" : "Ao vivo", partida: "Relatório", geral: "Evolução e personagem", golpes: "Golpes", lista: "Partidas" };
+// Na página publicada não há servidor: window.coachLocal responde aos mesmos pedidos no próprio aparelho.
+const local = window.coachLocal;
+const ask = (url, options) => (local ? local.ask(url, options) : fetch(url, options));
 let state, tab = "vivo", chosen, setupKey, moveList, moveCharacter;
 const $ = (id) => document.getElementById(id);
 
@@ -89,17 +131,39 @@ function table(head, rows) {
     el("tbody", {}, rows.map((r) => el("tr", {}, r.map((c) => el("td", { class: "num" }, c)))))));
 }
 
+// Na página publicada, esta aba abre replays em vez de acompanhar a partida.
+function openerView() {
+  const input = el("input", { type: "file", multiple: "", id: "replays", style: "max-width:100%" });
+  input.addEventListener("change", () => local.open([...input.files]));
+  return el("div", {}, el("section", {}, el("h2", {}, "Abrir replays"),
+    el("p", {}, "Escolha arquivos .slp guardados neste aparelho ou na sua nuvem. O relatório e os trechos são feitos aqui mesmo, e nada é enviado para a internet."),
+    el("p", { style: "margin-top:12px" }, input),
+    state.aviso ? el("p", { role: "status" }, state.aviso) : undefined,
+    state.partidas.length && !state.exemplo ? el("button", { onclick: () => { if (confirm("Apagar deste aparelho todos os replays e relatórios?")) local.clear(); } }, "Apagar tudo deste aparelho") : undefined),
+    state.partidas.length ? undefined : el("section", {}, el("h2", {}, "Ainda sem replay aqui?"), el("p", {}, "Veja como fica o relatório com uma partida de exemplo, de Peach contra Fox."),
+      el("button", { class: "primary", style: "margin-top:8px", onclick: async () => { await local.example(); tab = "partida"; render(); } }, "Ver exemplo")),
+    el("section", {}, el("h2", {}, "Onde ficam os replays"), el("p", {}, `No computador, o Slippi guarda os replays em Documentos, na pasta Slippi. Coloque os que você quer ver em uma nuvem, como o OneDrive, e abra por aqui.`), el("p", { class: "soft" }, "O acompanhamento ao vivo funciona só no computador."),
+      el("p", { class: "soft" }, "Projeto de fã, sem ligação com a Nintendo. ", el("a", { href: "https://github.com/vinidegrandi/melee-analyst" }, "Código e licenças"))));
+}
+
 function liveView() {
+  if (local) return openerView();
   const v = state.vivo;
   if (!v) return el("section", {}, el("h2", {}, "Esperando a próxima partida"),
     el("p", { class: "soft" }, state.pastaExiste ? "Jogue no Slippi com esta página aberta. Quando a partida acabar, o relatório aparece sozinho."
       : `A pasta de replays ainda não existe: ${state.pasta}. O Slippi cria essa pasta na primeira partida.`));
   return el("section", {}, el("p", { class: "soft num" }, `${v.fase}, ${time(v.segundo)}`),
-    el("div", { class: "two" }, v.jogadores.map((p) => el("div", { class: "player" },
-      el("h2", {}, p.personagem + (p.voce ? " (você)" : "")),
+    el("div", { class: "fight" }, [...v.jogadores].sort((a, b) => Boolean(b.voce) - Boolean(a.voce)).map((p) => el("div", {},
+      el("h2", { class: p.voce ? "me" : undefined }, p.personagem + (p.voce ? " (você)" : "")),
       el("b", { class: "big num" }, p.percentual == null ? "–" : p.percentual + "%"),
-      el("p", {}, `${p.vidas ?? "–"} vidas`),
+      el("div", { class: "stocks", role: "img", "aria-label": `${p.vidas ?? "–"} vidas` }, Array.from({ length: Math.max(4, p.vidas ?? 0) }, (_, i) => el("i", { class: i < p.vidas ? "on" : undefined }))),
       el("p", { class: "soft num" }, `Dano ${p.dano ?? 0}, aberturas ${p.aberturas ?? 0}, L-cancel ${pct(p.lcancel)}`)))));
+}
+
+// Uma medida dos dois jogadores, com barras que partem do meio.
+function duel(label, mine, theirs, format, max = Math.max(mine ?? 0, theirs ?? 0) || 1) {
+  const side = (x) => el("div", {}, el("b", { class: "num" }, format(x)), el("div", {}, el("u", { style: `width:${((x ?? 0) / max) * 100}%` })));
+  return el("div", { class: "duel" }, side(mine), el("span", { class: "soft" }, label), side(theirs));
 }
 
 // Dicas gerais do confronto, separadas do que foi medido nesta partida.
@@ -111,7 +175,8 @@ function reportView(r) {
   if (!r) return el("section", {}, el("h2", {}, "Nenhum relatório ainda"), el("p", { class: "soft" }, "Ele aparece aqui quando a primeira partida 1 contra 1 com mais de 30 segundos acabar."));
   const e = r.explicacao, n = r.conselhos.numeros, d = r.conselhos.numerosDele;
   return el("section", {},
-    el("h2", {}, `${r.eu.personagem} contra ${r.oponente.personagem}: `, el("span", { class: resultClass(r.resultado) }, r.resultado)),
+    el("div", { class: "versus" }, el("span", { class: "me" }, r.eu.personagem), el("i", {}, "contra"), el("span", {}, r.oponente.personagem)),
+    el("p", { class: "result " + resultClass(r.resultado) }, r.resultado[0].toUpperCase() + r.resultado.slice(1)),
     el("p", { class: "soft num" }, `${r.oponente.nome ?? r.oponente.codigo ?? "Oponente"}, ${r.fase}, ${time(r.duracao)}${r.contraCpu ? ", contra a CPU" : ""}`),
     el("h3", {}, "O que treinar agora"),
     r.conselhos.prioridades.length ? el("ol", {}, adviceItems(r.conselhos.prioridades)) : el("p", { class: "soft" }, "Nenhum problema se destacou nesta partida."),
@@ -125,14 +190,10 @@ function reportView(r) {
     matchupView(e.notas, r.eu.personagem, r.oponente.personagem),
     r.golpes.length ? [el("h3", {}, `Golpes do ${r.oponente.personagem} que mais pesaram`), el("div", { class: "moves" }, r.golpes.map(moveView))] : undefined,
     el("h3", {}, "Números"),
-    table(["", "Você", "Oponente"], [
-      ["L-cancel", pct(n.lcancel), pct(d.lcancel)],
-      ["Acertou primeiro", pct(n.neutro), pct(d.neutro)],
-      ["Dano por abertura", dec(n.danoPorAbertura), dec(d.danoPorAbertura)],
-      ["Aberturas para matar", dec(n.aberturasPorKill), dec(d.aberturasPorKill)],
-      ["Voltou ao palco", pct(n.recuperacao), pct(d.recuperacao)],
-      ["Tempo no centro", pct(n.centro), pct(d.centro)],
-    ]));
+    el("p", { class: "soft" }, "Você à esquerda, oponente à direita."),
+    duel("L-cancel", n.lcancel, d.lcancel, pct, 1), duel("Acertou primeiro", n.neutro, d.neutro, pct, 1),
+    duel("Dano por abertura", n.danoPorAbertura, d.danoPorAbertura, dec), duel("Aberturas para matar", n.aberturasPorKill, d.aberturasPorKill, dec),
+    duel("Voltou ao palco", n.recuperacao, d.recuperacao, pct, 1), duel("Tempo no centro", n.centro, d.centro, pct, 1));
 }
 
 const signed = (n) => (n > 0 ? "+" + n : String(n));
@@ -146,7 +207,7 @@ function moveView(m) {
 }
 async function loadMoves(character) {
   moveCharacter = character;
-  const body = await (await fetch("/golpes?" + new URLSearchParams({ personagem: character }))).json();
+  const body = await (await ask("/golpes?" + new URLSearchParams({ personagem: character }))).json();
   if (moveCharacter === character) { moveList = body; if (tab === "golpes") render(); }
 }
 function movesView() {
@@ -184,10 +245,10 @@ function overviewView(g) {
 }
 
 async function open(arquivo) {
-  const res = await fetch("/partida?arquivo=" + encodeURIComponent(arquivo));
+  const res = await ask("/partida?arquivo=" + encodeURIComponent(arquivo));
   if (res.ok) { chosen = await res.json(); tab = "partida"; render(); }
 }
-const listView = () => el("section", {}, el("h2", {}, "Partidas"), state.partidas.length
+const listView = () => el("section", { class: "games" }, el("h2", {}, "Partidas"), state.partidas.length
   ? table(["Quando", "Confronto", "Fase", "Resultado"], state.partidas.map((g) => [
       new Date(g.data).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }),
       el("button", { class: "link", onclick: () => open(g.arquivo) }, `${g.eu} contra ${g.oponente}`), g.fase,
@@ -195,25 +256,48 @@ const listView = () => el("section", {}, el("h2", {}, "Partidas"), state.partida
   : el("p", { class: "soft" }, "Nenhuma partida analisada."));
 
 async function saveCode(code) {
-  const res = await fetch("/codigo", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ codigo: code }) });
+  const res = await ask("/codigo", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ codigo: code }) });
   const body = await res.json();
   if (!res.ok) $("code-error").textContent = body.erro;
 }
 function renderSetup() {
+  if (onPhone && !local) return $("setup").replaceChildren(state.codigo ? "" : el("section", {}, "Informe seu código do Slippi no computador."));
+  if (local && !state.codigo && !state.sugestoes.length) { setupKey = undefined; return $("setup").replaceChildren(); }
   const key = JSON.stringify([state.codigo, state.sugestoes]);
   if (key === setupKey) return; // não apaga o que a pessoa está digitando
   setupKey = key;
   $("setup").replaceChildren(state.codigo ? "" : el("section", {}, el("h2", {}, "Qual é o seu código do Slippi?"),
-    el("p", { class: "soft" }, "Ele diz ao coach qual dos jogadores é você. Fica no Slippi Launcher, ao lado do seu nome, e só é guardado neste computador."),
+    el("p", { class: "soft" }, "Ele diz ao coach qual dos jogadores é você. Fica no Slippi Launcher, ao lado do seu nome, e só é guardado neste aparelho."),
     el("form", { onsubmit: (ev) => { ev.preventDefault(); saveCode(ev.target.codigo.value); } },
       el("input", { name: "codigo", placeholder: "ABCD#123", "aria-label": "Código do Slippi", autocomplete: "off" }), el("button", { class: "primary" }, "Salvar")),
     el("p", { id: "code-error", class: "bad", role: "alert" }),
     state.sugestoes.length ? el("p", {}, "Achei nos seus replays: ", state.sugestoes.map((c) => el("button", { onclick: () => saveCode(c) }, c))) : undefined));
 }
+// O visual acompanha o personagem que a pessoa joga, até ela escolher um.
+const THEMES = { lamina: "Lâmina", petala: "Pétala" };
+const savedTheme = () => { try { return localStorage.getItem("tema"); } catch { return null; } };
+function applyTheme(name) {
+  document.documentElement.dataset.tema = name;
+  $("theme").textContent = `Visual: ${THEMES[name]}`;
+  if (clip && $("player").open) draw();
+}
+function autoTheme() { applyTheme(savedTheme() ?? (state?.ultima?.eu.personagem === "Peach" ? "petala" : "lamina")); }
+$("theme").addEventListener("click", () => {
+  const next = document.documentElement.dataset.tema === "petala" ? "lamina" : "petala";
+  try { localStorage.setItem("tema", next); } catch { /* navegação privada: vale só até fechar */ }
+  chosenTheme = true; applyTheme(next);
+});
+let chosenTheme = false;
+$("flower").innerHTML = [[800, 150, 1], [935, 60, .42], [650, 245, .36], [955, 255, .5]].map(([x, y, k]) => `<g transform="translate(${x} ${y}) scale(${k})">` +
+  [0, 72, 144, 216, 288].map((a) => `<g transform="rotate(${a})"><path d="M0 0C-62-38-58-118 0-128 58-118 62-38 0 0z" fill="#e8548f"/><path d="M0 0C-62-38-58-118 0-128-22-90-20-40 0 0z" fill="#ff86b4"/></g>`).join("") +
+  `<circle r="26" fill="#e2a51f"/><circle cx="-5" cy="-5" r="17" fill="#ffd873"/></g>`).join("");
+
 function render() {
+  if (!chosenTheme) autoTheme();
   $("status").textContent = state.importando ? `Lendo ${state.importando} partidas antigas…` : state.vivo ? "Partida em andamento" : state.codigo ?? "";
   renderSetup();
-  $("tabs").replaceChildren(...Object.entries(TABS).map(([k, label]) => el("button", { role: "tab", "aria-selected": String(k === tab), onclick: () => { tab = k; if (k === "partida") chosen = undefined; render(); } }, label)));
+  $("tabs").replaceChildren(...Object.entries(TABS).map(([k, label]) => el("button", { role: "tab", "aria-selected": String(k === tab), onclick: () => { tab = k; if (k === "partida") chosen = undefined; render(); } }, el("span", {}, label))));
+  if (state.exemplo && tab !== "vivo") $("setup").replaceChildren(el("section", {}, el("b", {}, "Partida de exemplo. "), "Não é uma partida sua."));
   $("view").replaceChildren({ vivo: liveView, partida: () => reportView(chosen ?? state.ultima), geral: () => overviewView(state.geral), golpes: movesView, lista: listView }[tab]());
 }
 // Trechos do replay
@@ -224,16 +308,16 @@ const css = (name) => getComputedStyle(document.documentElement).getPropertyValu
 async function openClip(arquivo, trecho, title) {
   request = { arquivo, ...trecho }; clip = undefined; playing = false;
   $("clip-title").textContent = title;
-  $("clip-status").textContent = "Preparando o trecho. Na primeira vez com um personagem, demora um pouco mais.";
+  $("clip-status").textContent = "Preparando o trecho…";
   ctx.clearRect(0, 0, $("canvas").width, $("canvas").height);
   if (!$("player").open) $("player").showModal();
   const mine = request;
   try {
-    const res = await fetch("/clipe?" + new URLSearchParams(request));
+    const res = await ask("/clipe?" + new URLSearchParams(request));
     const body = await res.json();
     if (request !== mine) return;
     if (!res.ok) throw new Error(body.erro);
-    clip = body; clip.paths = body.desenhos.map((d) => new Path2D(d));
+    clip = body;
     $("clip-status").textContent = ""; $("seek").max = clip.quadros.length - 1;
     pos = 0; camera = undefined; setPlaying(true);
   } catch (error) { if (request === mine) $("clip-status").textContent = "Não deu para mostrar: " + error.message; }
@@ -250,6 +334,46 @@ function tick(now) {
   draw(); requestAnimationFrame(tick);
 }
 function step(by) { if (!clip) return; setPlaying(false); pos = Math.min(clip.quadros.length - 1, Math.max(0, Math.floor(pos) + by)); draw(); }
+
+// Boneco original, igual para todos: cabeça, quadril, mãos e pés, olhando para a direita.
+const POSES = {
+  parado: { head: [0.5, 14], hip: [0, 6.5], hands: [[4, 9], [2.5, 7.5]], feet: [[2.5, 0], [-2.5, 0]] },
+  agachado: { head: [1.5, 8.5], hip: [-0.5, 3.5], hands: [[4.5, 5], [3, 3.5]], feet: [[3, 0], [-3, 0]] },
+  escudo: { head: [0.5, 12], hip: [-0.5, 5.5], hands: [[3.5, 10], [3.5, 8]], feet: [[3, 0], [-3, 0]] },
+  ar: { head: [0.5, 14], hip: [0, 7], hands: [[4, 12], [-4, 11]], feet: [[2.5, 2.5], [-2, 1]] },
+  atingido: { head: [-2.5, 13], hip: [0.5, 7], hands: [[4.5, 13], [3.5, 10]], feet: [[4.5, 3], [3, 0.5]] },
+  caido: { head: [-7, 1.8], hip: [0, 1.5], hands: [[-4, 0.8], [-2, 0.8]], feet: [[7, 1], [6, 1]] },
+  rolando: { head: [2, 6.5], hip: [-1, 4], hands: [[3, 3], [2, 2]], feet: [[2, 1], [0, 0.5]] },
+  agarrando: { head: [1.5, 13.5], hip: [0, 6.5], hands: [[7.5, 10], [7, 8]], feet: [[3, 0], [-3, 0]] },
+  beirada: { head: [0, 0], hip: [-1, -7], hands: [[2, 3], [1, 3]], feet: [[0, -13], [-2, -12.5]] },
+};
+// Para onde a mão ou o pé estica quando o golpe acerta.
+const REACH = { frente: [9.5, 9], tras: [-9.5, 9], cima: [1.5, 20], baixo: [1.5, -3], rasteiro: [9, 1.5] };
+const direction = (key) => /^(u|up)/.test(key) ? "cima" : key === "bair" ? "tras" : key === "dair" ? "baixo" : /^d(tilt|smash|own)/.test(key) ? "rasteiro" : "frente";
+
+function poseFor(p, n) {
+  if (p.pose === "correndo") {
+    const swing = Math.sin(n * 0.5) * 4;
+    return { head: [2.5, 13.5], hip: [0, 6.5], hands: [[1 - swing, 8.5], [1 + swing, 8.5]], feet: [[swing, Math.max(0, swing / 2)], [-swing, Math.max(0, -swing / 2)]] };
+  }
+  if (p.pose !== "golpe") return POSES[p.pose];
+  const way = direction(p.golpe.chave), base = POSES[way === "rasteiro" ? "agachado" : p.golpe.chave.endsWith("air") ? "ar" : "parado"], g = p.golpe;
+  // Prepara, estica enquanto acerta e recolhe.
+  const k = g.ativo ? 1 : g.quadro < g.inicio ? -0.3 * (g.quadro / g.inicio) : Math.max(0, 1 - (g.quadro - g.fim) / 10);
+  const limb = way === "baixo" || way === "rasteiro" || way === "tras" ? "feet" : "hands", [x, y] = base[limb][0];
+  return { ...base, [limb]: [[x + (REACH[way][0] - x) * k, y + (REACH[way][1] - y) * k], base[limb][1]] };
+}
+function drawFighter(p, n, color, extra) {
+  const b = poseFor(p, n);
+  if (!b) return;
+  const neck = [b.head[0] + (b.hip[0] - b.head[0]) * 0.32, b.head[1] + (b.hip[1] - b.head[1]) * 0.32];
+  ctx.strokeStyle = ctx.fillStyle = color; ctx.lineCap = ctx.lineJoin = "round";
+  const line = (width, ...points) => { ctx.lineWidth = width + extra; ctx.beginPath(); for (const pt of points) ctx.lineTo(...pt); ctx.stroke(); };
+  line(4, neck, b.hip);
+  for (const hand of b.hands) line(1.8, neck, hand);
+  for (const foot of b.feet) line(2.3, b.hip, foot);
+  ctx.beginPath(); ctx.arc(...b.head, 2.4 + extra / 2, 0, Math.PI * 2); ctx.fill();
+}
 
 function draw() {
   if (!clip) return;
@@ -269,33 +393,32 @@ function draw() {
 
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0); ctx.clearRect(0, 0, w, h);
   ctx.translate(w / 2, h / 2); ctx.scale(camera.s, -camera.s); ctx.translate(-camera.x, -camera.y);
-  const soft = css("--soft"), f = clip.fase;
+  const f = clip.fase;
   if (f) {
-    ctx.fillStyle = css("--line"); ctx.strokeStyle = soft; ctx.lineWidth = 0.6;
+    ctx.fillStyle = css("--ground"); ctx.strokeStyle = css("--edge"); ctx.lineWidth = 0.6;
     ctx.beginPath(); for (let i = 0; i < f.chao.length; i += 2) ctx.lineTo(f.chao[i], f.chao[i + 1]); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.lineWidth = 1.2; f.plataformas.forEach(([a, b, y], i) => { const py = q.p?.[i] ?? y; ctx.beginPath(); ctx.moveTo(a, py); ctx.lineTo(b, py); ctx.stroke(); });
     const [x0, y0, x1, y1] = f.limites; ctx.lineWidth = 0.6; ctx.setLineDash([3, 3]); ctx.strokeRect(x0, y0, x1 - x0, y1 - y0); ctx.setLineDash([]);
   }
   for (const p of q.l) {
     ctx.save(); ctx.translate(p.x, p.y);
-    ctx.fillStyle = css(p.golpe?.ativo ? "--hit" : p.eu ? "--accent" : "--bad");
+    ctx.fillStyle = css(p.golpe?.ativo ? "--hit" : p.eu ? "--you" : "--foe");
     ctx.save();
     ctx.translate(0, 8); ctx.rotate((p.giro * Math.PI) / 180); ctx.translate(0, -8);
-    if (clip.paths[p.d]) {
-      ctx.scale(p.escala * p.lado * 0.1, p.escala * -0.1); ctx.translate(-500, -500);
-      ctx.fill(clip.paths[p.d]);
-      if (p.lcancelErrado || p.intangivel) { ctx.strokeStyle = p.lcancelErrado ? "#e5352b" : "#3d8bfd"; ctx.lineWidth = 8; ctx.stroke(clip.paths[p.d]); }
-    } else { ctx.beginPath(); ctx.ellipse(0, 8, 4, 8, 0, 0, Math.PI * 2); ctx.fill(); }
+    ctx.scale(p.lado || 1, 1);
+    const outline = p.lcancelErrado ? "#ff4b3e" : p.intangivel ? "#fff" : undefined;
+    if (outline) drawFighter(p, q.n, outline, 1.4);
+    drawFighter(p, q.n, ctx.fillStyle, 0);
     ctx.restore();
-    if (p.escudo) { ctx.globalAlpha = 0.45; ctx.beginPath(); ctx.arc(p.escudo[0] * p.lado, p.escudo[1], p.escudo[2], 0, Math.PI * 2); ctx.fill(); }
+    if (p.escudo) { ctx.globalAlpha = 0.45; ctx.beginPath(); ctx.arc(0, 7.5, 11 * p.escudo, 0, Math.PI * 2); ctx.fill(); }
     ctx.restore();
   }
-  ctx.fillStyle = css("--ink"); for (const [x, y] of q.i ?? []) { ctx.beginPath(); ctx.arc(x, y, 1.6, 0, Math.PI * 2); ctx.fill(); }
+  ctx.fillStyle = css("--stage-ink"); for (const [x, y] of q.i ?? []) { ctx.beginPath(); ctx.arc(x, y, 1.6, 0, Math.PI * 2); ctx.fill(); }
 
-  ctx.setTransform(ratio, 0, 0, ratio, 0, 0); ctx.font = "600 18px system-ui, sans-serif"; ctx.textBaseline = "bottom";
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0); ctx.font = `italic 800 ${w < 500 ? 16 : 24}px "Saira Condensed", system-ui, sans-serif`; ctx.textBaseline = "bottom";
   const seen = new Set();
   for (const p of q.l) { if (seen.has(p.eu)) continue; seen.add(p.eu);
-    ctx.fillStyle = css(p.eu ? "--accent" : "--bad"); ctx.textAlign = p.eu ? "left" : "right";
+    ctx.fillStyle = css(p.eu ? "--you" : "--foe"); ctx.textAlign = p.eu ? "left" : "right";
     ctx.fillText(`${p.eu ? "Você" : "Oponente"} ${p.pct}%, ${p.vidas} ${p.vidas === 1 ? "vida" : "vidas"}`, p.eu ? 12 : w - 12, h - 10); }
 }
 $("play").addEventListener("click", () => setPlaying(!playing));
@@ -309,11 +432,38 @@ const speedButtons = [[1, "Normal"], [0.5, "Lento"], [0.2, "Muito lento"]].map((
 $("speeds").append(...speedButtons);
 $("ingame").addEventListener("click", async () => {
   $("clip-status").textContent = "Abrindo no jogo…";
-  const res = await fetch("/abrir-no-jogo", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(request) });
+  const res = await ask("/abrir-no-jogo", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(request) });
   $("clip-status").textContent = res.ok ? "O trecho está abrindo no Dolphin de replays." : (await res.json()).erro;
 });
 
-const events = new EventSource("/eventos");
+// Acesso pelo celular
+function showPhone(info) {
+  $("phone-toggle").textContent = info.ligado ? "Desligar" : "Ligar";
+  $("phone-toggle").onclick = () => togglePhone(!info.ligado);
+  if (!info.ligado) return $("phone-body").replaceChildren(
+    el("p", {}, "Veja a partida ao vivo, os relatórios e os trechos no celular, na mesma rede Wi-Fi deste computador."),
+    el("p", { class: "soft" }, "Ao ligar, o Windows pode perguntar se o Node.js pode usar a rede. Permita só em redes privadas. Use em casa, não em Wi-Fi público."));
+  if (!info.qr) return $("phone-body").replaceChildren(el("p", {}, "Este computador não está em nenhuma rede. Conecte ao Wi-Fi e tente de novo."));
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"), path = document.createElementNS(svg.namespaceURI, "path");
+  svg.setAttribute("viewBox", `0 0 ${info.qr.tamanho} ${info.qr.tamanho}`); svg.setAttribute("class", "qr"); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "QR code para abrir no celular");
+  path.setAttribute("d", info.qr.d); path.setAttribute("fill", "#000"); path.setAttribute("shape-rendering", "crispEdges"); svg.append(path);
+  $("phone-body").replaceChildren(el("p", {}, "Aponte a câmera do celular para o código. O celular precisa estar no mesmo Wi-Fi."), svg,
+    el("details", {}, el("summary", {}, "Não abriu?"), el("p", {}, "Confira se o Windows permitiu o Node.js em redes privadas e se a sua rede está marcada como privada."), info.links.length > 1 ? [el("p", {}, "Ou tente digitar outro endereço:"), list(info.links.slice(1))] : undefined));
+}
+async function togglePhone(on) {
+  const res = await ask("/celular", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ligado: on }) });
+  const body = await res.json();
+  if (res.ok) showPhone(body); else $("phone-body").replaceChildren(el("p", { class: "bad" }, "Não deu para ligar: " + body.erro));
+}
+$("phone").addEventListener("click", async () => { showPhone(await (await ask("/celular")).json()); $("phone-dialog").showModal(); });
+$("phone-close").addEventListener("click", () => $("phone-dialog").close());
+
+const events = local?.events ?? new EventSource("/eventos");
+let onPhone = false;
+events.addEventListener("aparelho", (e) => {
+  onPhone = JSON.parse(e.data).celular;
+  $("phone").hidden = onPhone; $("ingame").hidden = onPhone; document.querySelector("#player details").hidden = onPhone;
+});
 events.addEventListener("estado", (e) => {
   const next = JSON.parse(e.data);
   const newGame = state && tab === "vivo" && next.ultima && next.ultima.arquivo !== state.ultima?.arquivo && !next.importando && !state.importando;
@@ -328,7 +478,7 @@ events.addEventListener("vivo", (e) => {
   if (state.vivo && starting) tab = "vivo";
   if (tab === "vivo" || starting) render();
 });
-events.onerror = () => { $("status").textContent = "O coach foi fechado. Abra de novo o Iniciar coach."; };
+events.onerror = () => { $("status").textContent = onPhone ? "Sem conexão com o computador. O coach está aberto?" : "O coach foi fechado. Abra de novo o Iniciar coach."; };
 </script>
 </body>
 </html>

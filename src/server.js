@@ -2,27 +2,27 @@ import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { setImmediate as nextTurn } from "node:timers/promises";
-import { sameCode } from "./analyze.js";
-import { buildReport, History } from "./coach.js";
-import { Animations } from "./clip/animations.js";
+import { readCode, sameCode } from "./analyze.js";
+import { buildReport } from "./coach.js";
+import { History } from "./history.js";
 import { buildClip } from "./clip/clip.js";
 import { PlaybackDolphin } from "./clip/dolphin.js";
 import { ROOT, saveConfig } from "./config.js";
 import { characterMoves, charactersWithMoves } from "./moves.js";
 import { listReplays, LiveWatcher } from "./live.js";
+import { PhoneAccess } from "./phone.js";
 
 const PAGE = path.join(ROOT, "public", "index.html");
+const FONT = path.join(ROOT, "public", "saira-condensed-800.woff2");
 const BACKLOG = 200;
 
-export async function startServer(config, { persist = saveConfig, dolphin } = {}) {
+export async function startServer(config, { persist = saveConfig, dolphin, addresses } = {}) {
   const history = new History(config.pastaDados);
-  const animations = new Animations(config.pastaDados);
   dolphin ??= new PlaybackDolphin({ dataFolder: config.pastaDados });
   const clients = new Set();
   const state = { vivo: undefined, importando: 0, codigos: {} };
 
   const view = () => {
-    const games = history.list();
     return {
       codigo: config.codigo,
       pasta: config.pastaReplays,
@@ -30,12 +30,7 @@ export async function startServer(config, { persist = saveConfig, dolphin } = {}
       importando: state.importando,
       sugestoes: config.codigo ? [] : Object.entries(state.codigos).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([c]) => c),
       vivo: state.vivo,
-      ultima: games[0] && buildReport(games[0]),
-      partidas: games.slice(0, 50).map((g) => ({
-        arquivo: g.arquivo, data: g.data, fase: g.fase, resultado: g.resultado, contraCpu: g.contraCpu,
-        eu: g.eu.personagem, oponente: g.oponente.personagem, nome: g.oponente.nome ?? g.oponente.codigo,
-      })),
-      geral: history.overview(config.codigo),
+      ...history.summary(config.codigo),
     };
   };
   const send = (type, data) => {
@@ -111,32 +106,40 @@ export async function startServer(config, { persist = saveConfig, dolphin } = {}
     }
   }
 
-  const server = http.createServer(async (req, res) => {
+  const respond = async (req, res, origin) => {
     try {
-      await handle(req, res);
+      await handle(req, res, origin);
     } catch (error) {
       if (res.headersSent) return res.end();
       res.writeHead(error.status ?? 500, { "content-type": "application/json; charset=utf-8" });
       res.end(JSON.stringify({ erro: error.message }));
     }
+  };
+  const server = http.createServer((req, res) => {
+    // Só atende o próprio computador, mesmo que um site tente apontar um domínio para cá.
+    const host = (req.headers.host ?? "").replace(/:\d+$/, "");
+    if (host === "localhost" || host === "127.0.0.1") return respond(req, res, { phone: false });
+    res.writeHead(403).end();
   });
 
-  async function handle(req, res) {
+  async function handle(req, res, { phone }) {
     const json = (status, body) => {
       res.writeHead(status, { "content-type": "application/json; charset=utf-8" });
       res.end(JSON.stringify(body));
     };
-    // Só atende o próprio computador, mesmo que um site tente apontar um domínio para cá.
-    const host = (req.headers.host ?? "").replace(/:\d+$/, "");
-    if (host !== "localhost" && host !== "127.0.0.1") return json(403, { erro: "acesso negado" });
     const url = new URL(req.url, "http://localhost");
 
     if (req.method === "GET" && url.pathname === "/") {
       res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
       return res.end(fs.readFileSync(PAGE));
     }
+    if (req.method === "GET" && url.pathname === "/fonte.woff2") {
+      res.writeHead(200, { "content-type": "font/woff2", "cache-control": "max-age=86400" });
+      return res.end(fs.readFileSync(FONT));
+    }
     if (req.method === "GET" && url.pathname === "/eventos") {
       res.writeHead(200, { "content-type": "text/event-stream", "cache-control": "no-cache" });
+      res.write(`event: aparelho\ndata: ${JSON.stringify({ celular: phone })}\n\n`);
       res.write(`event: estado\ndata: ${JSON.stringify(view())}\n\n`);
       clients.add(res);
       req.on("close", () => clients.delete(res));
@@ -147,8 +150,8 @@ export async function startServer(config, { persist = saveConfig, dolphin } = {}
       return game ? json(200, buildReport(game)) : json(404, { erro: "partida não encontrada" });
     }
     if (req.method === "POST" && url.pathname === "/codigo") {
-      const code = String((await readBody(req)).codigo ?? "").trim().toUpperCase();
-      if (!/^[^\s#]{1,8}#\d{1,4}$/.test(code)) return json(400, { erro: "Use o formato ABCD#123." });
+      const code = readCode((await readBody(req)).codigo);
+      if (!code) return json(400, { erro: "Use o formato ABCD#123." });
       if (!sameCode(code, config.codigo)) {
         config.codigo = code;
         persist({ codigo: code });
@@ -160,7 +163,15 @@ export async function startServer(config, { persist = saveConfig, dolphin } = {}
       return json(200, { personagens: charactersWithMoves(), golpes: characterMoves(url.searchParams.get("personagem") ?? "") });
     }
     if (req.method === "GET" && url.pathname === "/clipe") {
-      return json(200, await buildClip({ ...findClip(Object.fromEntries(url.searchParams)), animations }));
+      return json(200, buildClip(findClip(Object.fromEntries(url.searchParams))));
+    }
+    if (!phone && req.method === "GET" && url.pathname === "/celular") return json(200, phoneAccess.info());
+    if (!phone && req.method === "POST" && url.pathname === "/celular") {
+      const { ligado } = await readBody(req);
+      if (ligado) await phoneAccess.start();
+      else phoneAccess.stop();
+      persist({ celular: ligado ? phoneAccess.key : undefined });
+      return json(200, phoneAccess.info());
     }
     if (req.method === "POST" && url.pathname === "/abrir-no-jogo") {
       await dolphin.play(findClip(await readBody(req)));
@@ -173,15 +184,21 @@ export async function startServer(config, { persist = saveConfig, dolphin } = {}
     server.once("error", reject);
     server.listen(config.porta, "127.0.0.1", resolve);
   });
+  const { port } = server.address();
+  const phoneAccess = new PhoneAccess({ port: config.porta && port + 1, handle: respond, addresses });
+  if (config.celular) {
+    await phoneAccess.start(config.celular).catch((error) => console.error(`O acesso pelo celular não abriu: ${error.message}`));
+  }
   watcher.start();
   const imported = importBacklog();
   return {
-    url: `http://localhost:${server.address().port}`,
+    url: `http://localhost:${port}`,
     history,
     imported,
     close() {
       watcher.stop();
       for (const res of clients) res.end();
+      phoneAccess.stop();
       server.close();
     },
   };

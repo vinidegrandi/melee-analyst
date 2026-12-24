@@ -1,10 +1,5 @@
-import fs from "node:fs";
-import path from "node:path";
-import { ROOT } from "./config.js";
+import DATA from "../conhecimento/golpes.json" with { type: "json" };
 import { moveName } from "./names.js";
-
-const FILE = path.join(ROOT, "conhecimento", "golpes.json");
-const DATA = fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, "utf8")) : {};
 
 const INTERNAL_NAMES = [
   "Mario", "Fox", "Captain Falcon", "Donkey Kong", "Kirby", "Bowser", "Link", "Sheik", "Ness", "Peach", "Ice Climbers",
@@ -50,5 +45,5 @@ export function currentMove(post) {
   const card = moveCard(character, stateMove(character, post.actionStateId));
   if (!card) return undefined;
   const quadro = Math.floor(post.actionStateCounter);
-  return { nome: card.nome, quadro, inicio: card.inicio, fim: card.fim, total: card.total, ativo: quadro >= card.inicio && quadro <= card.fim };
+  return { chave: card.chave, nome: card.nome, quadro, inicio: card.inicio, fim: card.fim, total: card.total, ativo: quadro >= card.inicio && quadro <= card.fim };
 }

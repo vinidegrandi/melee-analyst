@@ -1,0 +1,156 @@
+import { analyzeReplay, readCode, sameCode, VERSION } from "../analyze.js";
+import { buildClip } from "../clip/clip.js";
+import { buildReport, Games } from "../coach.js";
+import { characterMoves, charactersWithMoves } from "../moves.js";
+
+// A versão publicada do coach: responde no próprio aparelho o que, no computador, o servidor responde.
+const events = new EventTarget();
+const games = new Games();
+let code, message, example;
+let codes = new Set();
+
+const store = new Promise((resolve, reject) => {
+  const opening = indexedDB.open("coach", 1);
+  opening.onupgradeneeded = () => {
+    opening.result.createObjectStore("replays");
+    opening.result.createObjectStore("ajustes");
+  };
+  opening.onsuccess = () => resolve(opening.result);
+  opening.onerror = () => reject(opening.error);
+});
+const run = async (name, mode, action) => {
+  const db = await store;
+  return new Promise((resolve, reject) => {
+    const request = action(db.transaction(name, mode).objectStore(name));
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+};
+const read = (name, key) => run(name, "readonly", (s) => s.get(key));
+const write = (name, key, value) => run(name, "readwrite", (s) => s.put(value, key));
+
+const emit = (type, data) => events.dispatchEvent(new MessageEvent(type, { data: JSON.stringify(data) }));
+function emitState() {
+  const own = example
+    ? { ultima: buildReport(example.partida), partidas: [], exemplo: true }
+    : games.summary(code);
+  emit("estado", { codigo: code, sugestoes: code ? [] : [...codes].slice(0, 6), importando: 0, aviso: message, ...own });
+}
+
+/** Analisa um replay já guardado. Devolve o motivo quando não dá para usar. */
+function analyze(name, { bytes, date }) {
+  let result;
+  try {
+    result = analyzeReplay(bytes, code);
+  } catch {
+    return "não é um replay do Slippi que eu consiga ler";
+  }
+  if (result.semCodigo) {
+    for (const p of result.jogadores) if (p.codigo) codes.add(p.codigo);
+    return undefined;
+  }
+  if (result.ignorada) return result.ignorada;
+  games.games.set(name, { arquivo: name, ...result, data: result.data ?? date });
+  return undefined;
+}
+
+async function open(files) {
+  example = undefined;
+  const problems = [];
+  let saved = true;
+  for (const [i, file] of files.entries()) {
+    message = `Lendo ${i + 1} de ${files.length}…`;
+    emitState();
+    await new Promise((resolve) => setTimeout(resolve));
+    const replay = { bytes: await file.arrayBuffer(), date: new Date(file.lastModified).toISOString() };
+    const problem = analyze(file.name, replay);
+    if (problem) {
+      problems.push(`${file.name}: ${problem}.`);
+      continue;
+    }
+    memory.set(file.name, replay);
+    await write("replays", file.name, replay).catch(() => (saved = false));
+  }
+  const ok = files.length - problems.length;
+  message = [
+    ok && `${ok === 1 ? "1 replay aberto" : `${ok} replays abertos`}.`,
+    ok && !code && "Falta informar o seu código do Slippi, aqui em cima.",
+    !saved && "O navegador não deixou guardar, então eles somem quando você fechar a página.",
+    ...problems,
+  ].filter(Boolean).join(" ");
+  emitState();
+}
+
+// Replays desta visita, caso o navegador não deixe guardar.
+const memory = new Map();
+
+async function reanalyzeAll() {
+  games.games.clear();
+  codes = new Set();
+  const names = await run("replays", "readonly", (s) => s.getAllKeys()).catch(() => []);
+  for (const name of new Set([...names, ...memory.keys()])) analyze(name, memory.get(name) ?? (await read("replays", name)));
+}
+
+async function clear() {
+  await run("replays", "readwrite", (s) => s.clear()).catch(() => {});
+  await run("ajustes", "readwrite", (s) => s.clear()).catch(() => {});
+  memory.clear();
+  games.games.clear();
+  codes = new Set();
+  code = undefined;
+  message = "Tudo foi apagado deste aparelho.";
+  emitState();
+}
+
+async function answer(url, { method = "GET", body } = {}) {
+  const { pathname, searchParams } = new URL(url, "http://local");
+  const query = Object.fromEntries(searchParams);
+  if (pathname === "/golpes") return { personagens: charactersWithMoves(), golpes: characterMoves(query.personagem) };
+  if (pathname === "/partida" && games.games.has(query.arquivo)) return buildReport(games.games.get(query.arquivo));
+  if (pathname === "/clipe") {
+    if (example) return example.clipes[`${query.de}-${query.ate}`];
+    const replay = memory.get(query.arquivo) ?? (await read("replays", query.arquivo));
+    if (!replay) throw new Error("Não achei mais este replay.");
+    return buildClip({ file: replay.bytes, from: Number(query.de), to: Number(query.ate), me: games.games.get(query.arquivo).eu.indice });
+  }
+  if (pathname === "/codigo" && method === "POST") {
+    const next = readCode(JSON.parse(body).codigo);
+    if (!next) throw new Error("Use o formato ABCD#123.");
+    if (!sameCode(next, code)) {
+      code = next;
+      message = undefined;
+      await write("ajustes", "codigo", code).catch(() => {});
+      await reanalyzeAll();
+      emitState();
+    }
+    return { codigo: code };
+  }
+  throw new Error("não encontrado");
+}
+
+window.coachLocal = {
+  events,
+  open,
+  clear,
+  async ask(url, options) {
+    try {
+      const body = await answer(url, options);
+      return { ok: true, json: async () => body };
+    } catch (error) {
+      return { ok: false, json: async () => ({ erro: error.message }) };
+    }
+  },
+  async example() {
+    const loaded = await (await fetch("exemplo.json")).json();
+    if (loaded.partida.versao !== VERSION) throw new Error("exemplo antigo");
+    example = loaded;
+    emitState();
+  },
+};
+
+addEventListener("DOMContentLoaded", async () => {
+  emit("aparelho", { celular: true });
+  code = await read("ajustes", "codigo").catch(() => undefined);
+  await reanalyzeAll();
+  emitState();
+});

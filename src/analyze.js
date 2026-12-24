@@ -306,6 +306,12 @@ export const VERSION = 1;
 export const MIN_SECONDS = 30;
 
 /** Devolve `{ ignorada: motivo }` quando a partida não serve para análise. */
+/** Código do Slippi digitado pela pessoa, ou undefined se o formato estiver errado. */
+export function readCode(text) {
+  const code = String(text ?? "").trim().toUpperCase();
+  return /^[^\s#]{1,8}#\d{1,4}$/.test(code) ? code : undefined;
+}
+
 export function analyzeReplay(file, code) {
   const game = new SlippiGame(file);
   const setup = readSetup(game);
