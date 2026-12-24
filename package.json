@@ -1,0 +1,16 @@
+{
+  "name": "melee-analyst",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Coach de Super Smash Bros. Melee que acompanha partidas do Slippi ao vivo e gera relatórios em português",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node src/cli.js",
+    "relatorio": "node src/cli.js relatorio",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@slippi/slippi-js": "^9.1.3"
+  }
+}

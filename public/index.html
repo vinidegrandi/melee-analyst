@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coach de Melee</title>
+<style>
+:root { color-scheme: light dark; --bg:#f4f5f2; --card:#fff; --ink:#17201c; --soft:#5c6963; --line:#dbe0dc; --accent:#0b6b4f; --bad:#a83a24; }
+@media (prefers-color-scheme: dark) { :root { --bg:#111614; --card:#1a211e; --ink:#e9eeeb; --soft:#9daaa4; --line:#2c3632; --accent:#5fd0a5; --bad:#f08c74; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, "Segoe UI", sans-serif; }
+main { max-width:960px; margin:0 auto; padding:24px 16px 64px; }
+header { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:baseline; justify-content:space-between; margin-bottom:16px; }
+h1 { font-size:1.35rem; margin:0; } h2 { font-size:1.15rem; margin:0 0 4px; } h3 { font-size:1rem; margin:20px 0 6px; }
+p { margin:4px 0; } .soft { color:var(--soft); } .num { font-variant-numeric:tabular-nums; }
+section { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:20px; margin-bottom:16px; }
+nav { display:flex; flex-wrap:wrap; gap:4px; margin-bottom:16px; }
+button { font:inherit; color:inherit; background:none; border:1px solid transparent; border-radius:8px; padding:8px 14px; cursor:pointer; min-height:44px; }
+nav button[aria-selected=true] { background:var(--card); border-color:var(--line); font-weight:600; }
+button.primary { background:var(--accent); color:var(--card); font-weight:600; }
+button:focus-visible, input:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+input { font:inherit; padding:8px 12px; min-height:44px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:inherit; }
+form { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.two { display:grid; grid-template-columns:repeat(auto-fit, minmax(270px, 1fr)); gap:0 32px; }
+.player b.big { font-size:3rem; line-height:1.1; display:block; }
+ol, ul { margin:0; padding-left:20px; } li { margin:6px 0; }
+.good { color:var(--accent); } .bad { color:var(--bad); }
+table { width:100%; border-collapse:collapse; } th, td { text-align:left; padding:8px 8px 8px 0; border-top:1px solid var(--line); } th { font-weight:500; color:var(--soft); border:0; }
+.scroll { overflow-x:auto; } .link { text-decoration:underline; padding:0; min-height:0; border:0; }
+</style>
+</head>
+<body>
+<main>
+  <header><h1>Coach de Melee</h1><div id="status" class="soft" role="status">Conectando…</div></header>
+  <div id="setup"></div>
+  <nav role="tablist" id="tabs"></nav>
+  <div id="view"></div>
+</main>
+<script>
+const TABS = { vivo: "Ao vivo", partida: "Relatório", geral: "Evolução e personagem", lista: "Partidas" };
+let state, tab = "vivo", chosen, setupKey;
+const $ = (id) => document.getElementById(id);
+
+// Todo texto entra como nó de texto, porque nomes de jogadores vêm de outras pessoas.
+function el(tag, props, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(props ?? {})) {
+    if (k === "onclick" || k === "onsubmit") node.addEventListener(k.slice(2), v);
+    else if (v !== undefined) node.setAttribute(k, v);
+  }
+  node.append(...children.flat().filter((c) => c !== undefined && c !== null && c !== false));
+  return node;
+}
+const time = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+const pct = (x) => (x == null ? "–" : `${Math.round(x * 100)}%`);
+const dec = (x) => (x == null ? "–" : x.toFixed(1).replace(".", ","));
+const list = (items, empty) => items.length ? el("ul", {}, items.map((i) => el("li", {}, i))) : el("p", { class: "soft" }, empty);
+const resultClass = (r) => (r === "vitória" ? "good" : r === "derrota" ? "bad" : "soft");
+const adviceItems = (items) => items.map((i) => el("li", {}, el("b", {}, i.titulo + ". "), i.evidencia, i.treino && el("p", { class: "soft" }, "Treino: " + i.treino)));
+
+function table(head, rows) {
+  return el("div", { class: "scroll" }, el("table", {},
+    el("thead", {}, el("tr", {}, head.map((h) => el("th", {}, h)))),
+    el("tbody", {}, rows.map((r) => el("tr", {}, r.map((c) => el("td", { class: "num" }, c)))))));
+}
+
+function liveView() {
+  const v = state.vivo;
+  if (!v) return el("section", {}, el("h2", {}, "Esperando a próxima partida"),
+    el("p", { class: "soft" }, state.pastaExiste ? "Jogue no Slippi com esta página aberta. Quando a partida acabar, o relatório aparece sozinho."
+      : `A pasta de replays ainda não existe: ${state.pasta}. O Slippi cria essa pasta na primeira partida.`));
+  return el("section", {}, el("p", { class: "soft num" }, `${v.fase}, ${time(v.segundo)}`),
+    el("div", { class: "two" }, v.jogadores.map((p) => el("div", { class: "player" },
+      el("h2", {}, p.personagem + (p.voce ? " (você)" : "")),
+      el("b", { class: "big num" }, p.percentual == null ? "–" : p.percentual + "%"),
+      el("p", {}, `${p.vidas ?? "–"} vidas`),
+      el("p", { class: "soft num" }, `Dano ${p.dano ?? 0}, aberturas ${p.aberturas ?? 0}, L-cancel ${pct(p.lcancel)}`)))));
+}
+
+function reportView(r) {
+  if (!r) return el("section", {}, el("h2", {}, "Nenhum relatório ainda"), el("p", { class: "soft" }, "Ele aparece aqui quando a primeira partida 1 contra 1 com mais de 30 segundos acabar."));
+  const e = r.explicacao, n = r.conselhos.numeros, d = r.conselhos.numerosDele;
+  return el("section", {},
+    el("h2", {}, `${r.eu.personagem} contra ${r.oponente.personagem}: `, el("span", { class: resultClass(r.resultado) }, r.resultado)),
+    el("p", { class: "soft num" }, `${r.oponente.nome ?? r.oponente.codigo ?? "Oponente"}, ${r.fase}, ${time(r.duracao)}${r.contraCpu ? ", contra a CPU" : ""}`),
+    el("h3", {}, "O que treinar agora"),
+    r.conselhos.prioridades.length ? el("ol", {}, adviceItems(r.conselhos.prioridades)) : el("p", { class: "soft" }, "Nenhum problema se destacou nesta partida."),
+    el("h3", {}, "O que você fez certo"),
+    r.conselhos.acertos.length ? el("ul", {}, adviceItems(r.conselhos.acertos)) : el("p", { class: "soft" }, "Nada se destacou desta vez."),
+    el("h3", {}, "O que explica o resultado"),
+    el("div", { class: "two" },
+      el("div", {}, el("b", {}, "Do seu lado"), list([...e.seuLado, ...e.notas.seuLado], "Nada se destacou.")),
+      el("div", {}, el("b", {}, `Do lado do oponente (${r.oponente.personagem})`), list([...e.ladoDele, ...e.notas.ladoDele, ...e.notas.golpes], "Nada se destacou."))),
+    e.notas.treino.length ? [el("h3", {}, "Para este confronto"), list(e.notas.treino)] : undefined,
+    el("h3", {}, "Como você morreu"), list(r.mortesTexto, "Você não perdeu nenhuma vida."),
+    el("h3", {}, "Números"),
+    table(["", "Você", "Oponente"], [
+      ["L-cancel", pct(n.lcancel), pct(d.lcancel)],
+      ["Acertou primeiro", pct(n.neutro), pct(d.neutro)],
+      ["Dano por abertura", dec(n.danoPorAbertura), dec(d.danoPorAbertura)],
+      ["Aberturas para matar", dec(n.aberturasPorKill), dec(d.aberturasPorKill)],
+      ["Voltou ao palco", pct(n.recuperacao), pct(d.recuperacao)],
+      ["Tempo no centro", pct(n.centro), pct(d.centro)],
+    ]));
+}
+
+function overviewView(g) {
+  if (!g) return el("section", {}, el("h2", {}, "Ainda sem histórico"), el("p", { class: "soft" }, "Esta parte usa só partidas contra pessoas."));
+  const s = g.estilo, m = s.marthOuPeach, now = g.evolucao?.agora, before = g.evolucao?.antes;
+  return el("div", {},
+    el("section", {}, el("h2", {}, `Últimas ${g.partidas} partidas de ${g.personagem}`),
+      el("p", { class: "soft" }, `${g.vitorias} vitórias`),
+      el("h3", {}, "O que mais se repete"),
+      g.conselhos.prioridades.length ? el("ol", {}, adviceItems(g.conselhos.prioridades)) : el("p", { class: "soft" }, "Nenhum problema se repete."),
+      el("h3", {}, "O que já é seu ponto forte"),
+      g.conselhos.acertos.length ? el("ul", {}, adviceItems(g.conselhos.acertos)) : el("p", { class: "soft" }, "Ainda nada consistente."),
+      now ? [el("h3", {}, "Você está melhorando?"), table(["", "Antes", "Agora"], [
+        ["L-cancel", pct(before.lcancel), pct(now.lcancel)], ["Acertou primeiro", pct(before.neutro), pct(now.neutro)],
+        ["Dano por abertura", dec(before.danoPorAbertura), dec(now.danoPorAbertura)], ["Voltou ao palco", pct(before.recuperacao), pct(now.recuperacao)]])] : undefined),
+    el("section", {}, el("h2", {}, "Personagem para o seu estilo"),
+      s.pronto ? [
+        el("p", {}, `Entre Marth e Peach, seu jeito de jogar hoje está mais perto de ${m.sugestao} (Marth ${m.Marth}%, Peach ${m.Peach}%).`),
+        el("p", { class: "soft" }, m.comparacaoJusta ? "Você já jogou bastante com os dois, então a comparação é boa." : "É só um indício: o personagem que você usa muda o seu jeito de jogar. Jogue pelo menos 5 partidas com cada um."),
+        s.tracos.length ? [el("h3", {}, "Seu estilo"), list(s.tracos)] : undefined,
+        el("h3", {}, "Mais parecidos com você"), el("ol", {}, s.ranking.slice(0, 5).map((r) => el("li", {}, `${r.personagem}, ${r.afinidade}%`)))]
+        : el("p", { class: "soft" }, `Preciso de mais ${s.faltam} partidas contra pessoas para falar do seu estilo.`),
+      el("h3", {}, "Resultados por personagem"),
+      table(["Personagem", "Partidas", "Vitórias", "Acertou primeiro"], s.resultados.map((r) => [r.personagem, r.partidas, r.vitorias, pct(r.neutro)]))));
+}
+
+async function open(arquivo) {
+  const res = await fetch("/partida?arquivo=" + encodeURIComponent(arquivo));
+  if (res.ok) { chosen = await res.json(); tab = "partida"; render(); }
+}
+const listView = () => el("section", {}, el("h2", {}, "Partidas"), state.partidas.length
+  ? table(["Quando", "Confronto", "Fase", "Resultado"], state.partidas.map((g) => [
+      new Date(g.data).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }),
+      el("button", { class: "link", onclick: () => open(g.arquivo) }, `${g.eu} contra ${g.oponente}`), g.fase,
+      el("span", { class: resultClass(g.resultado) }, g.resultado + (g.contraCpu ? " (CPU)" : ""))]))
+  : el("p", { class: "soft" }, "Nenhuma partida analisada."));
+
+async function saveCode(code) {
+  const res = await fetch("/codigo", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ codigo: code }) });
+  const body = await res.json();
+  if (!res.ok) $("code-error").textContent = body.erro;
+}
+function renderSetup() {
+  const key = JSON.stringify([state.codigo, state.sugestoes]);
+  if (key === setupKey) return; // não apaga o que a pessoa está digitando
+  setupKey = key;
+  $("setup").replaceChildren(state.codigo ? "" : el("section", {}, el("h2", {}, "Qual é o seu código do Slippi?"),
+    el("p", { class: "soft" }, "Ele diz ao coach qual dos jogadores é você. Fica no Slippi Launcher, ao lado do seu nome, e só é guardado neste computador."),
+    el("form", { onsubmit: (ev) => { ev.preventDefault(); saveCode(ev.target.codigo.value); } },
+      el("input", { name: "codigo", placeholder: "ABCD#123", "aria-label": "Código do Slippi", autocomplete: "off" }), el("button", { class: "primary" }, "Salvar")),
+    el("p", { id: "code-error", class: "bad", role: "alert" }),
+    state.sugestoes.length ? el("p", {}, "Achei nos seus replays: ", state.sugestoes.map((c) => el("button", { onclick: () => saveCode(c) }, c))) : undefined));
+}
+function render() {
+  $("status").textContent = state.importando ? `Lendo ${state.importando} partidas antigas…` : state.vivo ? "Partida em andamento" : state.codigo ?? "";
+  renderSetup();
+  $("tabs").replaceChildren(...Object.entries(TABS).map(([k, label]) => el("button", { role: "tab", "aria-selected": String(k === tab), onclick: () => { tab = k; if (k === "partida") chosen = undefined; render(); } }, label)));
+  $("view").replaceChildren({ vivo: liveView, partida: () => reportView(chosen ?? state.ultima), geral: () => overviewView(state.geral), lista: listView }[tab]());
+}
+const events = new EventSource("/eventos");
+events.addEventListener("estado", (e) => {
+  const next = JSON.parse(e.data);
+  const newGame = state && tab === "vivo" && next.ultima && next.ultima.arquivo !== state.ultima?.arquivo && !next.importando && !state.importando;
+  state = next;
+  if (newGame) { tab = "partida"; chosen = undefined; }
+  render();
+});
+events.addEventListener("vivo", (e) => {
+  if (!state) return;
+  const starting = !state.vivo;
+  state.vivo = JSON.parse(e.data) ?? undefined;
+  if (state.vivo && starting) tab = "vivo";
+  if (tab === "vivo" || starting) render();
+});
+events.onerror = () => { $("status").textContent = "O coach foi fechado. Abra de novo o Iniciar coach."; };
+</script>
+</body>
+</html>
