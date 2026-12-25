@@ -4,58 +4,90 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coach de Melee</title>
+<meta name="description" content="Relatórios das suas partidas no Slippi, com o que mais te mata, os trechos e o frame data de cada golpe.">
 <style>
+/* Hallmark · v2.0.0 · genre: playful · shape: app screen · theme: custom (Lâmina, Pétala) · redesign: restyle
+ * critique: o relatório lidera, o cabeçalho é baixo, o destaque marca só ação, seleção e o lado da pessoa
+ * waive 28b: o vídeo fica em um diálogo e começa a tocar ao abrir */
 @font-face { font-family:"Saira Condensed"; font-weight:800; font-display:swap; src:url("fonte.woff2") format("woff2"); }
 /* Dois visuais originais: Lâmina (azul noturno e aço, para Marth) e Pétala (rosa e dourado, para Peach). */
-:root { color-scheme:dark; --bg:#0b1437; --card:#14204f; --ink:#f1f5ff; --soft:#a9b8e6; --line:#2f4084; --accent:#7cc4ff; --on:#071030; --good:#7fe3b0; --bad:#ff8f86; --sky1:#1c3a9c; --sky2:#0b1437; --trim:#d7e3ff; --spark:#e8455a;
-  --stage:#070d26; --ground:#2a3970; --edge:#8fa3e0; --you:#5db4ff; --foe:#c3a2ff; --hit:#ffc93c; --stage-ink:#f1f5ff; }
-:root[data-tema=petala] { color-scheme:light; --bg:#ffe6ef; --card:#fffafc; --ink:#451330; --soft:#874e6b; --line:#f0b9d0; --accent:#c01f69; --on:#fff; --good:#17714a; --bad:#b3261e; --sky1:#ff9fc3; --sky2:#ffe6ef; --trim:#e2a51f; --spark:#fff;
-  --stage:#2f0d25; --ground:#6d2f56; --edge:#f0a9ca; --you:#ff86b8; --foe:#7cc9ff; --stage-ink:#fff1f7; }
+:root {
+  --l-bg:#0b1437; --l-card:#14204f; --l-raise:#1d2c66; --l-ink:#f1f5ff; --l-soft:#a9b8e6; --l-line:#2f4084; --l-accent:#7cc4ff; --l-on:#071030; --l-good:#7fe3b0; --l-bad:#ff8f86; --l-sky:#1c3a9c;
+  --l-stage:#070d26; --l-ground:#2a3970; --l-edge:#8fa3e0; --l-you:#5db4ff; --l-foe:#c3a2ff;
+  --p-bg:#ffe6ef; --p-card:#fffafc; --p-raise:#ffeef4; --p-ink:#451330; --p-soft:#874e6b; --p-line:#f0b9d0; --p-accent:#c01f69; --p-on:#fff8fb; --p-good:#17714a; --p-bad:#b3261e; --p-sky:#ff9fc3;
+  --p-stage:#2f0d25; --p-ground:#6d2f56; --p-edge:#f0a9ca; --p-you:#ff86b8; --p-foe:#7cc9ff;
+  --hit:#ffc93c; --stage-ink:#fdf3f8; --missed:#ff4b3e; --safe:#fffafc; --rec:#e5352b; --paper:#fffefe; --code:#0a0a12; --veil:rgb(5 5 14 / .6);
+  --display:"Saira Condensed", "Arial Narrow", system-ui, sans-serif; --body:system-ui, "Segoe UI", sans-serif;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s12:48px;
+  --t-small:.875rem; --t-lead:1.125rem; --t-head:1.5rem; --t-title:2rem; --t-big:2.75rem; --t-score:4rem;
+  --cut:4px 20px 4px 20px; --r:6px; --quick:120ms ease-out;
+}
+:root, :root[data-tema=lamina] { color-scheme:dark; --bg:var(--l-bg); --card:var(--l-card); --raise:var(--l-raise); --ink:var(--l-ink); --soft:var(--l-soft); --line:var(--l-line); --accent:var(--l-accent); --on:var(--l-on); --good:var(--l-good); --bad:var(--l-bad); --sky:var(--l-sky); --stage:var(--l-stage); --ground:var(--l-ground); --edge:var(--l-edge); --you:var(--l-you); --foe:var(--l-foe); }
+:root[data-tema=petala] { color-scheme:light; --bg:var(--p-bg); --card:var(--p-card); --raise:var(--p-raise); --ink:var(--p-ink); --soft:var(--p-soft); --line:var(--p-line); --accent:var(--p-accent); --on:var(--p-on); --good:var(--p-good); --bad:var(--p-bad); --sky:var(--p-sky); --stage:var(--p-stage); --ground:var(--p-ground); --edge:var(--p-edge); --you:var(--p-you); --foe:var(--p-foe); }
 * { box-sizing:border-box; min-width:0; }
-body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, "Segoe UI", sans-serif; overflow-x:clip; }
-.hero { position:relative; overflow:hidden; background:linear-gradient(var(--sky1), var(--sky2)); }
-.hero svg { position:absolute; inset:0; width:100%; height:100%; } :root:not([data-tema=petala]) .petala, [data-tema=petala] .lamina { display:none; }
-@media (max-width:600px) { .hero svg { left:25%; width:75%; -webkit-mask:linear-gradient(90deg, transparent, #000 45%); mask:linear-gradient(90deg, transparent, #000 45%); } }
-.hero > div { position:relative; max-width:960px; margin:0 auto; padding:20px 16px 0; }
-.top { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:flex-end; min-height:44px; } #status { margin-right:auto; font-weight:600; }
-main { max-width:960px; margin:0 auto; padding:16px 16px 64px; }
-h1, .big, .versus, .result, h2, .tabs button { font-family:"Saira Condensed", "Arial Narrow", system-ui, sans-serif; font-weight:800; font-style:italic; line-height:1; }
-h1 { font-size:clamp(3rem, 11vw, 5.5rem); margin:20px 0 36px; max-width:7ch; line-height:.86; }
-h2 { font-size:1.6rem; margin:0 0 8px; } h3 { font-size:1.05rem; margin:24px 0 6px; }
-p { margin:4px 0; } .soft { color:var(--soft); } .num { font-variant-numeric:tabular-nums; }
-section { background:var(--card); border:1px solid var(--line); border-radius:4px 20px 4px 20px; padding:20px; margin-bottom:16px; }
-button { font:inherit; color:inherit; background:none; border:1px solid transparent; border-radius:6px; padding:8px 14px; cursor:pointer; min-height:44px; }
-.tabs { display:flex; overflow-x:auto; gap:4px; padding:0 6px; }
-.tabs button { flex:none; font-size:1.2rem; padding:10px 20px; border-radius:0; transform:skewX(-12deg); background:color-mix(in srgb, var(--card) 72%, transparent); } .tabs span { display:block; transform:skewX(12deg); }
+html, body { overflow-x:clip; } html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--bg); color:var(--ink); font:1rem/1.55 var(--body); accent-color:var(--accent); }
+[hidden] { display:none !important; }
+h1, h2, h3, p, ol, ul { margin:0; }
+h1, h2, .versus, .result, .big, .count b, .tabs button { font-family:var(--display); font-weight:800; font-style:normal; font-variant-numeric:tabular-nums; line-height:1.05; text-wrap:balance; overflow-wrap:break-word; }
+h1 { font-size:var(--t-title); } h2 { font-size:var(--t-head); margin-bottom:var(--s2); } h3 { font-size:var(--t-lead); line-height:1.3; margin:var(--s8) 0 var(--s2); }
+p { max-width:68ch; margin:var(--s1) 0; } .soft { color:var(--soft); } .good { color:var(--good); } .bad { color:var(--bad); } .num { font-variant-numeric:tabular-nums; }
+ol, ul { padding-left:var(--s5); } li { margin:var(--s2) 0; max-width:72ch; }
+a { color:var(--accent); text-underline-offset:3px; }
+
+.hero { position:relative; overflow:clip; background:linear-gradient(var(--sky), var(--bg)); color:var(--ink); }
+.hero svg { position:absolute; inset:0 0 0 auto; width:min(720px, 80%); height:100%; -webkit-mask:linear-gradient(90deg, transparent, var(--code) 45%); mask:linear-gradient(90deg, transparent, var(--code) 45%); }
+:root:not([data-tema=petala]) .petala, [data-tema=petala] .lamina { display:none; }
+.hero > div, main { max-width:1040px; margin:0 auto; padding-inline:max(var(--s4), env(safe-area-inset-left, 0px)); }
+.hero > div { position:relative; padding-top:var(--s4); }
+.top { display:flex; flex-wrap:wrap; gap:var(--s2); align-items:center; } .top h1 { margin-right:auto; }
+#status { min-height:1.55em; margin:var(--s1) 0 var(--s4); font-weight:600; }
+main { padding-block:var(--s4) var(--s12); }
+section { background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:var(--cut); padding:var(--s6); margin-bottom:var(--s4); }
+
+button { font:inherit; color:inherit; background:none; border:1px solid var(--line); border-radius:var(--r); padding:var(--s2) var(--s4); min-height:44px; cursor:pointer; transition:background-color var(--quick), transform var(--quick); }
+button:hover { background:var(--raise); } button:active { transform:translateY(1px); }
+button.primary, button[aria-pressed=true] { background:var(--accent); color:var(--on); border-color:var(--accent); font-weight:600; }
+button.primary:hover { background:color-mix(in srgb, var(--accent) 88%, var(--ink)); }
+button:disabled { opacity:.55; color:var(--soft); background:none; cursor:not-allowed; transform:none; }
+.top button { background:var(--card); } .top button:hover { background:var(--raise); }
+.clip { margin:var(--s1) var(--s2) var(--s1) 0; }
+.link { text-decoration:underline; text-underline-offset:3px; padding:0; min-height:0; border:0; text-align:left; } .link:hover { background:none; color:var(--accent); }
+:focus-visible { outline:3px solid var(--ink); outline-offset:2px; } input:focus-visible, select:focus-visible, .tabs button:focus-visible { outline-offset:-3px; }
+input, select { font:inherit; color:inherit; background:var(--bg); padding:var(--s2) var(--s3); min-height:44px; border:1px solid var(--line); border-radius:var(--r); }
+input::file-selector-button { font:inherit; color:var(--ink); background:var(--raise); border:1px solid var(--line); border-radius:var(--r); padding:var(--s1) var(--s3); margin-right:var(--s3); }
+form { display:flex; flex-wrap:wrap; gap:var(--s2); margin-top:var(--s3); }
+.tabs { display:flex; overflow-x:auto; gap:var(--s1); padding:0 var(--s2); scrollbar-width:none; }
+.tabs button { flex:none; font-size:1.2rem; padding:var(--s2) var(--s5); border:0; border-radius:0; transform:skewX(-12deg); background:color-mix(in srgb, var(--card) 80%, transparent); } .tabs button:hover { background:var(--raise); } .tabs span { display:block; transform:skewX(12deg); }
 .tabs button[aria-selected=true] { background:var(--accent); color:var(--on); }
-button.primary, button[aria-pressed=true] { background:var(--accent); color:var(--on); font-weight:600; }
-button:focus-visible, input:focus-visible, select:focus-visible { outline:3px solid var(--ink); outline-offset:-3px; }
-input, select { font:inherit; padding:8px 12px; min-height:44px; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:inherit; }
-form { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
-.two { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(270px, 100%), 1fr)); gap:0 32px; }
-.versus { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:12px; font-size:clamp(1.5rem, 7vw, 3.6rem); overflow-wrap:anywhere; } .versus :last-child { text-align:right; } .versus i { font-size:.55em; color:var(--soft); }
-.me { color:var(--accent); } .result { font-size:clamp(2.6rem, 12vw, 5rem); margin:4px 0; }
-.fight { display:grid; grid-template-columns:1fr 1fr; gap:16px; } .fight > :last-child { text-align:right; } .fight > :last-child .stocks { justify-content:flex-end; }
-.big { font-size:clamp(4rem, 20vw, 8rem); display:block; } .stocks { display:flex; gap:6px; margin:8px 0; } .stocks i { width:20px; height:20px; transform:rotate(45deg) scale(.75); border:2px solid currentColor; } .stocks .on { background:currentColor; }
-.duel { display:grid; grid-template-columns:1fr minmax(96px, auto) 1fr; gap:4px 12px; align-items:center; margin:10px 0; text-align:center; } .duel b { font-size:1.15rem; } .duel > :first-child { text-align:right; } .duel > :last-child { text-align:left; }
-.duel div div { height:10px; background:var(--line); margin-top:2px; display:flex; } .duel > :first-child div { justify-content:flex-end; } .duel u { background:var(--soft); } .duel > :first-child u { background:var(--accent); }
-ol, ul { margin:0; padding-left:20px; } li { margin:6px 0; }
-.good { color:var(--good); } .bad { color:var(--bad); }
-table { width:100%; border-collapse:collapse; } th, td { text-align:left; padding:8px 8px 8px 0; border-top:1px solid var(--line); } th { font-weight:500; color:var(--soft); border:0; }
-.scroll { overflow-x:auto; } @media (max-width:600px) { .games th:nth-child(3), .games td:nth-child(3) { display:none; } } dialog { width:min(960px, calc(100vw - 24px)); max-width:none; border:1px solid var(--line); border-radius:4px 20px 4px 20px; padding:16px; background:var(--card); color:var(--ink); }
-button:disabled { opacity:.4; cursor:default; } [hidden] { display:none !important; }
-.qr { display:block; width:min(260px, 100%); margin:16px auto; padding:16px; background:#fff; }
-dialog::backdrop { background:rgb(0 0 0 / .6); }
-canvas { display:block; width:100%; aspect-ratio:16/9; border-radius:4px; background:var(--stage); }
-.patterns article { display:grid; grid-template-columns:auto 1fr; gap:4px 20px; padding:16px 0; border-top:1px solid var(--line); } .patterns article:first-child { border:0; padding-top:4px; }
-.count { width:84px; } .count b { display:block; font:italic 800 3.6rem/1 "Saira Condensed", "Arial Narrow", system-ui, sans-serif; color:var(--bad); } @media (max-width:600px) { .patterns article { grid-template-columns:1fr; } .count { width:auto; display:flex; gap:8px; align-items:baseline; } }
-.bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:8px; } .bar input[type=range] { flex:1 1 200px; padding:0; min-height:32px; accent-color:var(--accent); }
-.bar button, .clip { border-color:var(--line); } .clip { padding:4px 16px; margin:4px 6px 0 0; } .top .clip { background:var(--card); margin:0; }
-.moves { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(270px, 100%), 1fr)); gap:16px 24px; }
-.frames { position:relative; height:14px; background:var(--line); margin:6px 0; overflow:hidden; } .frames i { position:absolute; top:0; bottom:0; background:var(--accent); min-width:3px; }
-.key { display:inline-block; width:14px; height:14px; border-radius:50%; background:var(--stage); border:3px solid var(--stage); vertical-align:-2px; margin:0 4px 0 8px; box-shadow:0 0 0 1px var(--soft); }
-a { color:var(--accent); } .link { text-decoration:underline; padding:0; min-height:0; border:0; text-align:left; }
-@media (max-width:600px) { section { padding:16px; } dialog { padding:12px; } h1 { margin:12px 0 24px; } .duel { gap:4px 8px; } .tabs button { padding:10px 14px; } }
+
+.versus { display:flex; flex-wrap:wrap; align-items:baseline; gap:0 var(--s3); font-size:var(--t-big); } .versus i { font:1rem var(--body); color:var(--soft); } .me { color:var(--accent); } .result { font-size:var(--t-title); }
+.fight { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:var(--s4); margin-top:var(--s3); } .fight > :last-child { text-align:right; } .fight > :last-child .stocks { justify-content:flex-end; }
+.big { font-size:clamp(4rem, 20vw, 8rem); display:block; } .stocks { display:flex; gap:var(--s2); margin:var(--s2) 0; } .stocks i { width:20px; height:20px; transform:rotate(45deg) scale(.75); border:2px solid currentColor; } .stocks .on { background:currentColor; }
+.two { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap:var(--s4) var(--s8); }
+.patterns article { display:grid; grid-template-columns:112px minmax(0, 1fr); gap:var(--s1) var(--s5); padding:var(--s5) 0; border-top:1px solid var(--line); } .patterns article:first-child { border:0; padding-top:var(--s1); }
+.count b { display:block; font-size:var(--t-score); color:var(--bad); }
+.duel { display:grid; grid-template-columns:minmax(0, 1fr) minmax(96px, 168px) minmax(0, 1fr); gap:var(--s1) var(--s3); align-items:center; margin:var(--s3) 0; text-align:center; } .duel b { font-size:var(--t-lead); } .duel > :first-child { text-align:right; } .duel > :last-child { text-align:left; }
+.duel div div { height:8px; background:var(--line); margin-top:var(--s1); display:flex; } .duel > :first-child div { justify-content:flex-end; } .duel u { background:var(--soft); } .duel > :first-child u { background:var(--accent); }
+.moves { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap:var(--s6); margin-top:var(--s4); }
+.frames { position:relative; height:12px; background:var(--line); margin:var(--s2) 0; overflow:hidden; } .frames i { position:absolute; top:0; bottom:0; background:var(--accent); min-width:3px; }
+table { width:100%; border-collapse:collapse; } th, td { text-align:left; vertical-align:top; padding:var(--s3) var(--s3) var(--s3) 0; border-top:1px solid var(--line); } th { font-weight:500; color:var(--soft); border:0; white-space:nowrap; }
+.scroll { overflow-x:auto; }
+
+dialog { width:min(960px, 100% - 24px); max-width:none; border:1px solid var(--line); border-radius:var(--cut); padding:var(--s5); background:var(--card); color:var(--ink); } dialog::backdrop { background:var(--veil); } #phone-dialog { max-width:520px; }
+video { display:block; width:100%; max-height:60vh; background:var(--code); border-radius:var(--r); }
+canvas { display:block; width:100%; aspect-ratio:16/9; border-radius:var(--r); background:var(--stage); }
+.bar { display:flex; flex-wrap:wrap; gap:var(--s2); align-items:center; margin-top:var(--s2); } .bar .bar { margin:0; } .bar input[type=range] { flex:1 1 200px; padding:0; min-height:32px; border:0; }
+.key { display:inline-block; width:14px; height:14px; border-radius:50%; background:var(--stage); border:3px solid var(--stage); vertical-align:-2px; margin:0 var(--s1) 0 var(--s2); box-shadow:0 0 0 1px var(--soft); }
+.qr { display:block; width:min(260px, 100%); margin:var(--s4) auto; padding:var(--s4); background:var(--paper); }
+.rec { font-weight:600; display:inline-flex; align-items:center; gap:var(--s2); background:var(--card); border-radius:var(--r); padding:var(--s1) var(--s3); } .rec::before { content:""; width:10px; height:10px; border-radius:50%; background:var(--rec); }
+.wait i { display:block; height:20px; margin:var(--s3) 0; border-radius:var(--r); background:var(--raise); } .wait i:first-child { width:40%; height:32px; } .wait i:last-child { width:70%; }
+@media (max-width:600px) {
+  section { padding:var(--s4); } dialog { padding:var(--s3); } .tabs button { padding-inline:var(--s4); } .duel { gap:var(--s1) var(--s2); }
+  .versus { font-size:2.25rem; } .patterns article { grid-template-columns:minmax(0, 1fr); } .count { display:flex; gap:var(--s2); align-items:baseline; }
+  .games th:nth-child(3), .games td:nth-child(3) { display:none; }
+}
+@media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
 </style>
 </head>
 <body>
@@ -73,29 +105,33 @@ a { color:var(--accent); } .link { text-decoration:underline; padding:0; min-hei
     </g>
   </svg>
   <div>
-    <div class="top"><span id="status" role="status">Conectando…</span><button id="theme" class="clip"></button><button id="phone" class="clip" hidden>Celular</button></div>
-    <h1>Coach de Melee</h1>
+    <div class="top"><h1>Coach de Melee</h1><span id="recording" class="rec" hidden>Gravando o jogo</span><button type="button" id="theme"></button><button type="button" id="phone" hidden>Celular</button></div>
+    <p id="status" role="status">Conectando…</p>
     <nav role="tablist" id="tabs" class="tabs"></nav>
   </div>
 </header>
 <main>
   <div id="setup"></div>
-  <div id="view"></div>
+  <div id="view"><section class="wait" aria-hidden="true"><i></i><i></i><i></i></section></div>
 </main>
-<dialog id="phone-dialog" aria-labelledby="phone-title" style="max-width:520px">
+<dialog id="phone-dialog" aria-labelledby="phone-title">
   <h2 id="phone-title">Abrir no celular</h2>
   <div id="phone-body" role="status"></div>
-  <div class="bar"><button id="phone-toggle" class="primary"></button><button id="phone-close">Fechar</button></div>
+  <button type="button" id="phone-toggle" class="primary" style="margin-top:var(--s3)"></button>
+  <div id="cloud" style="margin-top:var(--s8)"></div>
+  <div class="bar"><button type="button" id="phone-close">Fechar</button></div>
 </dialog>
 <dialog id="player" aria-labelledby="clip-title">
   <h2 id="clip-title"></h2>
-  <div id="sequence" class="bar" style="margin:0 0 8px"><button id="previous">Anterior</button><span id="which" class="num" role="status" style="flex:1; text-align:center"></span><button id="following">Próxima</button></div>
+  <div id="sequence" class="bar" style="margin:0 0 var(--s2)"><button id="previous">Anterior</button><span id="which" class="num" role="status" style="flex:1; text-align:center"></span><button id="following">Próxima</button></div>
+  <video id="video" playsinline muted hidden aria-label="Gravação do trecho"></video>
   <canvas id="canvas" role="img" aria-label="Animação do trecho do replay"></canvas>
   <div class="bar"><button id="play" class="primary">Pausar</button><button id="back" aria-label="Voltar um quadro">−1</button><button id="next" aria-label="Avançar um quadro">+1</button><input id="seek" type="range" min="0" value="0" aria-label="Posição no trecho"><span id="frame" class="soft num"></span></div>
-  <div class="bar"><span id="speeds" class="bar" style="margin:0"></span><button id="ingame">Abrir no jogo</button><button id="close">Fechar</button></div>
+  <div class="bar" id="video-tools"><button id="source"></button><button id="sound"></button><span id="sync" class="bar"><button data-by="-0.5">Começar 0,5 s antes</button><button data-by="0.5">Começar 0,5 s depois</button></span></div>
+  <div class="bar"><span id="speeds" class="bar"></span><button id="ingame">Abrir no jogo</button><button id="close">Fechar</button></div>
   <div id="clip-moves" class="num" style="min-height:3em"></div>
   <p id="clip-status" class="soft" role="status"></p>
-  <p class="soft"><i class="key" style="background:var(--you)"></i>Você<i class="key" style="background:var(--foe)"></i>Oponente<i class="key" style="background:var(--hit)"></i>Golpe acertando<i class="key" style="border-color:#ff4b3e"></i>L-cancel perdido<i class="key" style="border-color:#fff"></i>Invencível</p>
+  <p class="soft" id="legend"><i class="key" style="background:var(--you)"></i>Você<i class="key" style="background:var(--foe)"></i>Oponente<i class="key" style="background:var(--hit)"></i>Golpe acertando<i class="key" style="border-color:var(--missed)"></i>L-cancel perdido<i class="key" style="border-color:var(--safe)"></i>Invencível</p>
   <details><summary>Como ver as hitboxes no jogo</summary>
     <p>Uma vez só: no Slippi Launcher, abra Settings, Playback Dolphin, Configure Dolphin. Clique com o botão direito no Melee, Properties, Gecko Codes, e marque “Optional: Enable Develop Mode”.</p>
     <p>Depois, com o trecho aberto no jogo, segure R e aperte o direcional digital para a direita no controle para ligar ou desligar as hitboxes.</p>
@@ -106,7 +142,7 @@ const TABS = { vivo: window.coachLocal ? "Replays" : "Ao vivo", partida: "Relat�
 // Na página publicada não há servidor: window.coachLocal responde aos mesmos pedidos no próprio aparelho.
 const local = window.coachLocal;
 const ask = (url, options) => (local ? local.ask(url, options) : fetch(url, options));
-let state, tab = "vivo", chosen, setupKey, moveList, moveCharacter;
+let state, tab = Object.hasOwn(TABS, location.hash.slice(1)) ? location.hash.slice(1) : "vivo", chosen, setupKey, moveList, moveCharacter;
 const $ = (id) => document.getElementById(id);
 
 // Todo texto entra como nó de texto, porque nomes de jogadores vêm de outras pessoas.
@@ -129,14 +165,14 @@ const adviceItems = (items) => items.map((i) => el("li", {}, el("b", {}, i.titul
 const clipButtons = (title, clips) => clips?.length ? el("div", {}, clips.map((c, k) => el("button", { class: "clip", onclick: () => openClips([{ arquivo: shown().arquivo, ...c }], 0, title) }, clips.length > 1 ? `Ver ${k + 1}` : "Ver"))) : undefined;
 // Mortes que se repetem: o que têm em comum e todos os trechos, um atrás do outro.
 function patternsView(patterns) {
-  return el("div", { class: "patterns" }, patterns.map((p) => el("article", {},
+  return el("div", { class: "patterns" }, patterns.map((p, i) => el("article", {},
     el("div", { class: "count", role: "img", "aria-label": `${p.mortes} de ${p.total} mortes` }, el("b", { class: "num" }, `${p.mortes}×`), el("span", { class: "soft" }, `de ${p.total} mortes`)),
     el("div", {}, el("h2", {}, p.titulo),
       p.partidas > 1 ? el("p", { class: "soft" }, `Em ${p.partidas} partidas, contra ${p.oponentes.join(", ")}.`) : undefined,
       el("p", {}, p.emComum.join(" ")),
       p.dica && el("p", {}, el("b", {}, "O que fazer. "), p.dica),
       p.golpe && el("p", { class: "soft num" }, p.golpe.inicio === p.golpe.fim ? `Esse golpe acerta no quadro ${p.golpe.inicio}.` : `Esse golpe acerta do quadro ${p.golpe.inicio} ao ${p.golpe.fim}.`),
-      el("button", { class: "primary", style: "margin:10px 0 4px", onclick: () => openClips(p.trechos, 0, p.titulo) }, `Ver ${p.trechos.length === p.mortes ? "as" : "as últimas"} ${p.trechos.length} em sequência`),
+      el("button", { class: i ? "" : "primary", style: "margin:var(--s3) 0 var(--s1)", onclick: () => openClips(p.trechos, 0, p.titulo) }, `Ver ${p.trechos.length === p.mortes ? "as" : "as últimas"} ${p.trechos.length} em sequência`),
       el("div", {}, p.trechos.map((c, k) => el("button", { class: "clip num", onclick: () => openClips(p.trechos, k, p.titulo) }, c.legenda)))))));
 }
 const shown = () => chosen ?? state.ultima;
@@ -152,22 +188,24 @@ function openerView() {
   const input = el("input", { type: "file", multiple: "", id: "replays", style: "max-width:100%" });
   input.addEventListener("change", () => local.open([...input.files]));
   return el("div", {}, el("section", {}, el("h2", {}, "Abrir replays"),
-    el("p", {}, "Escolha arquivos .slp guardados neste aparelho ou na sua nuvem. O relatório e os trechos são feitos aqui mesmo, e nada é enviado para a internet."),
-    el("p", { style: "margin-top:12px" }, input),
+    el("p", {}, "Escolha os arquivos da pasta Coach de Melee do seu OneDrive, com os vídeos, ou replays .slp. O relatório e os trechos são feitos aqui mesmo, e nada é enviado para a internet."),
+    el("p", { style: "margin-top:var(--s3)" }, input),
     state.aviso ? el("p", { role: "status" }, state.aviso) : undefined,
     state.partidas.length && !state.exemplo ? el("button", { onclick: () => { if (confirm("Apagar deste aparelho todos os replays e relatórios?")) local.clear(); } }, "Apagar tudo deste aparelho") : undefined),
     state.partidas.length ? undefined : el("section", {}, el("h2", {}, "Ainda sem replay aqui?"), el("p", {}, "Veja como fica o relatório com uma partida de exemplo, de Peach contra Fox."),
-      el("button", { class: "primary", style: "margin-top:8px", onclick: async () => { await local.example(); tab = "partida"; render(); } }, "Ver exemplo")),
-    el("section", {}, el("h2", {}, "Onde ficam os replays"), el("p", {}, `No computador, o Slippi guarda os replays em Documentos, na pasta Slippi. Coloque os que você quer ver em uma nuvem, como o OneDrive, e abra por aqui.`), el("p", { class: "soft" }, "O acompanhamento ao vivo funciona só no computador."),
+      el("button", { class: "primary", style: "margin-top:var(--s2)", onclick: async () => { await local.example(); tab = "partida"; render(); } }, "Ver exemplo")),
+    el("section", {}, el("h2", {}, "Onde ficam os replays"), el("p", {}, `No coach do computador, abra Celular e ligue a cópia para o OneDrive. Cada partida vira um arquivo com o relatório e os cortes. Os replays sem vídeo ficam em Documentos, na pasta Slippi.`), el("p", { class: "soft" }, "O acompanhamento ao vivo funciona só no computador."),
       el("p", { class: "soft" }, "Projeto de fã, sem ligação com a Nintendo. ", el("a", { href: "https://github.com/vinidegrandi/melee-analyst" }, "Código e licenças"))));
 }
 
 function liveView() {
   if (local) return openerView();
-  const v = state.vivo;
+  const v = state.vivo, rec = state.gravacao;
+  const note = rec?.erro ?? (rec?.semObs ? "O OBS do coach não está instalado, então os trechos aparecem com bonecos." : undefined);
   if (!v) return el("section", {}, el("h2", {}, "Esperando a próxima partida"),
     el("p", { class: "soft" }, state.pastaExiste ? "Jogue no Slippi com esta página aberta. Quando a partida acabar, o relatório aparece sozinho."
-      : `A pasta de replays ainda não existe: ${state.pasta}. O Slippi cria essa pasta na primeira partida.`));
+      : `A pasta de replays ainda não existe: ${state.pasta}. O Slippi cria essa pasta na primeira partida.`),
+    note && el("p", { class: "soft" }, note));
   return el("section", {}, el("p", { class: "soft num" }, `${v.fase}, ${time(v.segundo)}`),
     el("div", { class: "fight" }, [...v.jogadores].sort((a, b) => Boolean(b.voce) - Boolean(a.voce)).map((p) => el("div", {},
       el("h2", { class: p.voce ? "me" : undefined }, p.personagem + (p.voce ? " (você)" : "")),
@@ -185,7 +223,7 @@ function duel(label, mine, theirs, format, max = Math.max(mine ?? 0, theirs ?? 0
 // Dicas gerais do confronto, separadas do que foi medido nesta partida.
 function matchupView(n, mine, theirs) {
   const parts = [[`O que ${mine} busca`, n.seuLado], [`O que ${theirs} busca`, n.ladoDele], ["Golpes que te pegaram", n.golpes], ["Treino", n.treino]].filter(([, items]) => items.length);
-  return parts.length ? [el("h3", {}, `Dicas para ${mine} contra ${theirs}`), el("div", { class: "two" }, parts.map(([title, items]) => el("div", { style: "margin-bottom:12px" }, el("b", {}, title), list(items))))] : undefined;
+  return parts.length ? [el("h3", {}, `Dicas para ${mine} contra ${theirs}`), el("div", { class: "two" }, parts.map(([title, items]) => el("div", { style: "" }, el("b", {}, title), list(items))))] : undefined;
 }
 function reportView(r) {
   if (!r) return el("section", {}, el("h2", {}, "Nenhum relatório ainda"), el("p", { class: "soft" }, "Ele aparece aqui quando a primeira partida 1 contra 1 com mais de 30 segundos acabar."));
@@ -229,12 +267,12 @@ async function loadMoves(character) {
 }
 function movesView() {
   if (!moveCharacter) loadMoves(state.ultima?.eu.personagem ?? "Marth");
-  if (!moveList) return el("section", {}, el("p", { class: "soft" }, "Carregando…"));
+  if (!moveList) return el("section", { class: "wait", role: "status", "aria-label": "Carregando os golpes" }, el("i"), el("i"), el("i"));
   const select = el("select", { "aria-label": "Personagem" }, moveList.personagens.map((p) => el("option", p === moveCharacter ? { selected: "" } : {}, p)));
   select.addEventListener("change", () => loadMoves(select.value));
   return el("section", {}, el("h2", {}, "Golpes"),
     el("p", { class: "soft" }, "A barra é a duração do golpe. A parte colorida é quando ele acerta; o resto é quando dá para ser punido. No escudo, negativo quer dizer que o oponente age antes de você."),
-    select, el("div", { class: "moves", style: "margin-top:16px" }, moveList.golpes.map(moveView)), el("p", { class: "soft" }, "Dados do FightCore. A vantagem no escudo foi calculada para o melhor caso."));
+    select, el("div", { class: "moves" }, moveList.golpes.map(moveView)), el("p", { class: "soft" }, "Dados do FightCore. A vantagem no escudo foi calculada para o melhor caso."));
 }
 
 function overviewView(g) {
@@ -313,13 +351,18 @@ $("flower").innerHTML = [[800, 150, 1], [935, 60, .42], [650, 245, .36], [955, 2
 function render() {
   if (!chosenTheme) autoTheme();
   $("status").textContent = state.importando ? `Lendo ${state.importando} partidas antigas…` : state.vivo ? "Partida em andamento" : state.codigo ?? "";
+  $("recording").hidden = !state.gravacao?.gravando;
   renderSetup();
-  $("tabs").replaceChildren(...Object.entries(TABS).map(([k, label]) => el("button", { role: "tab", "aria-selected": String(k === tab), onclick: () => { tab = k; if (k === "partida") chosen = undefined; render(); } }, el("span", {}, label))));
+  $("tabs").replaceChildren(...Object.entries(TABS).map(([k, label]) => el("button", { role: "tab", "aria-selected": String(k === tab), onclick: () => { tab = k; history.replaceState(null, "", "#" + k); if (k === "partida") chosen = undefined; render(); } }, el("span", {}, label))));
   if (state.exemplo && tab !== "vivo") $("setup").replaceChildren(el("section", {}, el("b", {}, "Partida de exemplo. "), "Não é uma partida sua."));
   $("view").replaceChildren({ vivo: liveView, partida: () => reportView(chosen ?? state.ultima), geral: () => overviewView(state.geral), golpes: movesView, lista: listView }[tab]());
 }
 // Trechos do replay
 const ctx = $("canvas").getContext("2d");
+let onPhone = false;
+const video = $("video");
+let hasVideo = false, preferVideo = true;
+const videoOn = () => hasVideo && preferVideo;
 let clip, request, queue = [], turn = 0, pos = 0, speed = 1, playing = false, lastTick, camera;
 const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
@@ -330,6 +373,7 @@ async function loadClip(index, title) {
   $("sequence").hidden = queue.length < 2; $("which").textContent = `${index + 1} de ${queue.length}: ${legenda ?? ""}`;
   $("previous").disabled = index === 0; $("following").disabled = index === queue.length - 1;
   $("clip-moves").replaceChildren(); $("frame").textContent = "";
+  video.pause(); hasVideo = false; showSource();
   request = { arquivo, de, ate }; clip = undefined; playing = false;
   $("clip-title").textContent = title;
   $("clip-status").textContent = "Preparando o trecho…";
@@ -337,31 +381,52 @@ async function loadClip(index, title) {
   if (!$("player").open) $("player").showModal();
   const mine = request;
   try {
-    const res = await ask("/clipe?" + new URLSearchParams(request));
+    // Quando a partida foi gravada, o vídeo dela entra no lugar dos bonecos.
+    const query = new URLSearchParams(request);
+    const [res, recorded] = await Promise.all([ask("/clipe?" + query), ask("/video?" + query).then((r) => (r.ok ? r.json() : undefined))]);
     const body = await res.json();
     if (request !== mine) return;
     if (!res.ok) throw new Error(body.erro);
     clip = body;
+    if (recorded) await loadVideo(recorded.url);
+    if (request !== mine) return;
     $("clip-status").textContent = ""; $("seek").max = clip.quadros.length - 1;
     pos = 0; camera = undefined; setPlaying(true);
   } catch (error) { if (request === mine) $("clip-status").textContent = "Não deu para mostrar: " + error.message; }
 }
+function loadVideo(url) {
+  return new Promise((done) => {
+    video.onloadeddata = () => { hasVideo = true; showSource(); done(); };
+    video.onerror = done; // sem vídeo, ficam os bonecos
+    video.src = url; video.load();
+  });
+}
+function showSource() {
+  const on = videoOn();
+  video.hidden = !on; $("canvas").hidden = on; $("legend").hidden = on;
+  $("video-tools").hidden = !hasVideo; $("sync").hidden = onPhone;
+  $("source").textContent = on ? "Ver com bonecos" : "Ver o vídeo"; $("sound").textContent = video.muted ? "Ligar som" : "Desligar som";
+}
+function goTo(frame) { pos = frame; if (hasVideo) video.currentTime = (Math.floor(pos) + 0.5) / 60; draw(); }
 function setPlaying(on) {
+  if (videoOn()) { video.playbackRate = speed; if (on) video.play().catch(() => setPlaying(false)); else video.pause(); }
   playing = on && Boolean(clip); lastTick = undefined; $("play").textContent = playing ? "Pausar" : "Tocar";
   if (playing) requestAnimationFrame(tick); else draw();
 }
 function tick(now) {
   if (!playing || !$("player").open) return;
-  if (lastTick !== undefined) pos += ((now - lastTick) / 1000) * 60 * speed;
+  if (videoOn()) pos = video.ended ? clip.quadros.length : Math.min(clip.quadros.length - 1, video.currentTime * 60);
+  else if (lastTick !== undefined) pos += ((now - lastTick) / 1000) * 60 * speed;
   lastTick = now;
   if (pos >= clip.quadros.length) {
     // No fim, passa para o próximo trecho. O último recomeça.
     if (turn < queue.length - 1) return loadClip(turn + 1, $("clip-title").textContent);
-    pos = 0; camera = undefined;
+    camera = undefined; goTo(0);
+    if (videoOn()) video.play();
   }
   draw(); requestAnimationFrame(tick);
 }
-function step(by) { if (!clip) return; setPlaying(false); pos = Math.min(clip.quadros.length - 1, Math.max(0, Math.floor(pos) + by)); draw(); }
+function step(by) { if (!clip) return; setPlaying(false); goTo(Math.min(clip.quadros.length - 1, Math.max(0, Math.floor(pos) + by))); }
 
 // Boneco original, igual para todos: cabeça, quadril, mãos e pés, olhando para a direita.
 const POSES = {
@@ -411,6 +476,7 @@ function draw() {
   $("seek").value = Math.floor(pos);
   $("clip-moves").replaceChildren(...q.l.filter((p) => p.golpe).map(({ eu, golpe: g }) => el("div", {}, `${eu ? "Você" : "Oponente"}: ${g.nome}, quadro ${g.quadro}. Acerta do ${g.inicio} ao ${g.fim}.`)));
   $("frame").textContent = `quadro ${Math.floor(pos) + 1} de ${clip.quadros.length}`;
+  if (videoOn()) return;
 
   const xs = q.l.map((p) => p.x), ys = q.l.map((p) => p.y);
   const left = Math.min(...xs) - 35, right = Math.max(...xs) + 35, low = Math.min(...ys) - 25, high = Math.max(...ys) + 40;
@@ -434,7 +500,7 @@ function draw() {
     ctx.save();
     ctx.translate(0, 8); ctx.rotate((p.giro * Math.PI) / 180); ctx.translate(0, -8);
     ctx.scale(p.lado || 1, 1);
-    const outline = p.lcancelErrado ? "#ff4b3e" : p.intangivel ? "#fff" : undefined;
+    const outline = p.lcancelErrado ? css("--missed") : p.intangivel ? css("--safe") : undefined;
     if (outline) drawFighter(p, q.n, outline, 1.4);
     drawFighter(p, q.n, ctx.fillStyle, 0);
     ctx.restore();
@@ -452,13 +518,19 @@ function draw() {
 $("play").addEventListener("click", () => setPlaying(!playing));
 $("back").addEventListener("click", () => step(-1));
 $("next").addEventListener("click", () => step(1));
-$("seek").addEventListener("input", (e) => { const value = Number(e.target.value); setPlaying(false); pos = value; draw(); });
+$("seek").addEventListener("input", (e) => { const value = Number(e.target.value); setPlaying(false); goTo(value); });
+$("source").addEventListener("click", () => { const was = playing; setPlaying(false); preferVideo = !preferVideo; showSource(); goTo(pos); setPlaying(was); });
+$("sound").addEventListener("click", () => { video.muted = !video.muted; showSource(); });
+for (const button of $("sync").querySelectorAll("button")) button.addEventListener("click", async () => {
+  const res = await ask("/ajuste", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ arquivo: request.arquivo, segundos: Number(button.dataset.by) }) });
+  if (res.ok) loadClip(turn, $("clip-title").textContent);
+});
 $("previous").addEventListener("click", () => loadClip(turn - 1, $("clip-title").textContent));
 $("following").addEventListener("click", () => loadClip(turn + 1, $("clip-title").textContent));
 $("close").addEventListener("click", () => $("player").close());
-$("player").addEventListener("close", () => { playing = false; request = undefined; });
+$("player").addEventListener("close", () => { playing = false; video.pause(); request = undefined; });
 addEventListener("resize", () => { if ($("player").open) draw(); });
-const speedButtons = [[1, "Normal"], [0.5, "Lento"], [0.2, "Muito lento"]].map(([v, label]) => el("button", { "aria-pressed": String(v === speed), onclick: (e) => { speed = v; for (const b of speedButtons) b.setAttribute("aria-pressed", String(b === e.currentTarget)); } }, label));
+const speedButtons = [[1, "Normal"], [0.5, "Lento"], [0.2, "Muito lento"]].map(([v, label]) => el("button", { "aria-pressed": String(v === speed), onclick: (e) => { speed = v; video.playbackRate = v; for (const b of speedButtons) b.setAttribute("aria-pressed", String(b === e.currentTarget)); } }, label));
 $("speeds").append(...speedButtons);
 $("ingame").addEventListener("click", async () => {
   $("clip-status").textContent = "Abrindo no jogo…";
@@ -467,8 +539,17 @@ $("ingame").addEventListener("click", async () => {
 });
 
 // Acesso pelo celular
+// Copiar cada partida para o OneDrive da pessoa, para ver longe de casa.
+async function showCloud(change) {
+  const res = await ask("/nuvem", change && { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(change) });
+  const c = await res.json();
+  $("cloud").replaceChildren(el("h2", {}, "Ver longe de casa"), ...[
+    !res.ok ? el("p", { class: "bad" }, c.erro) : !c.disponivel ? el("p", { class: "soft" }, "Não achei o OneDrive neste computador.") : [
+      el("p", {}, c.ligado ? `Depois de cada partida, o relatório e os cortes vão para ${c.pasta}. No celular, abra esses arquivos na página do coach.` : "Copie o relatório e os cortes de cada partida para o seu OneDrive. A gravação inteira fica só aqui."),
+      el("button", { class: "clip", onclick: () => showCloud({ ligado: !c.ligado }) }, c.ligado ? "Parar de copiar" : "Copiar para o meu OneDrive")]].flat());
+}
 function showPhone(info) {
-  $("phone-toggle").textContent = info.ligado ? "Desligar" : "Ligar";
+  $("phone-toggle").textContent = info.ligado ? "Desligar o acesso" : "Ligar o acesso";
   $("phone-toggle").onclick = () => togglePhone(!info.ligado);
   if (!info.ligado) return $("phone-body").replaceChildren(
     el("p", {}, "Veja a partida ao vivo, os relatórios e os trechos no celular, na mesma rede Wi-Fi deste computador."),
@@ -485,11 +566,10 @@ async function togglePhone(on) {
   const body = await res.json();
   if (res.ok) showPhone(body); else $("phone-body").replaceChildren(el("p", { class: "bad" }, "Não deu para ligar: " + body.erro));
 }
-$("phone").addEventListener("click", async () => { showPhone(await (await ask("/celular")).json()); $("phone-dialog").showModal(); });
+$("phone").addEventListener("click", async () => { showPhone(await (await ask("/celular")).json()); showCloud(); $("phone-dialog").showModal(); });
 $("phone-close").addEventListener("click", () => $("phone-dialog").close());
 
 const events = local?.events ?? new EventSource("/eventos");
-let onPhone = false;
 events.addEventListener("aparelho", (e) => {
   onPhone = JSON.parse(e.data).celular;
   $("phone").hidden = onPhone; $("ingame").hidden = onPhone; document.querySelector("#player details").hidden = onPhone;

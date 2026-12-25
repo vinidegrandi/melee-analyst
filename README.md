@@ -29,9 +29,20 @@ O visual tem dois temas originais, **Lâmina** (azul, abre com Marth) e **Pétal
 
 A aba **Golpes** tem o frame data dos 26 personagens.
 
+## Vídeo das partidas
+
+Quando você abre o coach no Windows, ele abre um OBS só dele e grava enquanto fica aberto: só a janela do jogo, com o som do jogo e sem microfone. Ao fechar o coach, a gravação para. O relatório corta dali os momentos que mostra. Uma partida sem gravação aparece com bonecos simples.
+
+- `npm run obs` instala essa cópia do OBS em `obs/`. Um OBS que você já tenha, com as suas configurações, não é alterado.
+- As gravações ficam em `dados/gravacoes` e ocupam cerca de 2 GB por hora. O coach não apaga nenhuma.
+- Se um corte começar cedo ou tarde demais, use **Começar 0,5 s antes** ou **depois**. O ajuste vale para a partida toda.
+- Para abrir sem gravar, use `npm start -- --sem-gravar`.
+
+Em **Celular**, a opção **Copiar para o meu OneDrive** põe um arquivo por partida na pasta `Coach de Melee`, com o replay e os cortes. Ela começa desligada. A gravação inteira não sai do computador.
+
 ## No celular, sem o computador
 
-A página publicada em https://vinidegrandi.github.io/melee-analyst/ abre arquivos `.slp` no próprio celular e faz ali o relatório, os trechos e a evolução. Os replays, os relatórios e o código do Slippi ficam só naquele aparelho. A página traz só o app e uma partida de teste do slippi-js, sem nomes, como exemplo.
+A página publicada em https://vinidegrandi.github.io/melee-analyst/ abre os arquivos da pasta `Coach de Melee` do OneDrive, com vídeo, ou arquivos `.slp` no próprio celular e faz ali o relatório, os trechos e a evolução. A página não envia nada para a internet: replays, vídeos, relatórios e código do Slippi ficam só naquele aparelho. A página traz só o app e uma partida de teste do slippi-js, sem nomes, como exemplo.
 
 O GitHub Actions testa e publica a página a cada mudança (`.github/workflows/pagina.yml`). Para montar aqui, use `npm run site`.
 

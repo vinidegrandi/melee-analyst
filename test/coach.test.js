@@ -14,6 +14,11 @@ import { characterMoves, charactersWithMoves, moveCard } from "../src/moves.js";
 import { localAddresses } from "../src/phone.js";
 import { deathPatterns } from "../src/deaths.js";
 import { buildSite } from "../src/site/build.js";
+import { packageName } from "../src/cloud.js";
+import { unpack } from "../src/package.js";
+import { Recorder } from "../src/recorder.js";
+import { Recordings } from "../src/video.js";
+import { execFileSync } from "node:child_process";
 import { startServer } from "../src/server.js";
 import { MIN_GAMES, styleReport } from "../src/style.js";
 import { replay } from "./fixtures.js";
@@ -158,13 +163,13 @@ async function withServer(run, options = {}) {
   await options.before?.(pastaReplays);
   const app = await startServer(
     { codigo: options.codigo, pastaReplays, porta: 0, pastaDados: path.join(base, "dados") },
-    { persist: () => {}, addresses: () => ["127.0.0.1"] },
+    { persist: () => {}, addresses: () => ["127.0.0.1"], cloud: options.cloud },
   );
   try {
     await app.imported;
     await run(app, pastaReplays);
   } finally {
-    app.close();
+    await app.close();
     fs.rmSync(base, { recursive: true, force: true });
   }
 }
@@ -287,4 +292,71 @@ test("junta as mortes pelo mesmo golpe, em uma partida e em várias", async () =
   assert.deepEqual(new Set(across[0].trechos.map((t) => t.arquivo)), new Set(["a.slp", "b.slp"]));
   assert.equal(across[0].dica, undefined, "a dica de um confronto não vale para outro");
   assert.equal(across.length, 3, "agora down-b e usmash também se repetem");
+});
+
+const START = Date.parse("2024-03-22T05:41:46Z"); // início da partida de teste
+const two = (n) => String(n).padStart(2, "0");
+/** Gravação de mentira: começa 5 s antes da partida, preta, e fica branca no quadro pedido. */
+function fakeRecording(recordings, whiteAt, seconds) {
+  const begin = START - 5000;
+  const d = new Date(begin);
+  const name = `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())} ${two(d.getHours())}-${two(d.getMinutes())}-${two(d.getSeconds())}.mkv`;
+  const file = path.join(recordings.folder, name);
+  const flip = 5 + (whiteAt + 123) / 60;
+  execFileSync(recordings.ffmpeg, ["-v", "error", "-f", "lavfi", "-i", "color=black:s=320x180:r=60", "-vf", `drawbox=c=white:t=fill:enable='gte(t,${flip - 0.001})'`,
+    "-t", String(seconds), "-c:v", "libx264", "-preset", "ultrafast", "-g", "600", file]);
+  fs.utimesSync(file, new Date(), new Date(begin + seconds * 1000));
+}
+/** Número do primeiro quadro claro do corte. */
+function firstWhite(recordings, file) {
+  const raw = execFileSync(recordings.ffmpeg, ["-v", "error", "-i", file, "-vf", "scale=1:1,format=gray", "-f", "rawvideo", "-"], { maxBuffer: 1e7 });
+  return { white: raw.findIndex((v) => v > 128), total: raw.length };
+}
+const hasFfmpeg = Boolean(new Recordings({ dataFolder: fs.mkdtempSync(path.join(os.tmpdir(), "video-")) }).ffmpeg);
+
+test("corta da gravação o mesmo momento do replay", { skip: !hasFfmpeg }, async () => {
+  const recordings = new Recordings({ dataFolder: fs.mkdtempSync(path.join(os.tmpdir(), "video-")) });
+  fakeRecording(recordings, 300, 20);
+  const ask = (from, to) => recordings.cut({ arquivo: "a.slp", gameStart: START, from, to });
+  const { white, total } = firstWhite(recordings, await ask(240, 419));
+  assert.ok(Math.abs(white - 60) <= 2, `ficou claro no quadro ${white}`);
+  assert.ok(Math.abs(total - 180) <= 2);
+
+  recordings.adjust("a.slp", 0.5);
+  assert.ok(Math.abs(firstWhite(recordings, await ask(240, 419)).white - 30) <= 2, "o ajuste adianta o corte");
+  await assert.rejects(ask(900, 1200), /não tem gravação/);
+  assert.equal(recordings.cutFile("../../config.json"), undefined);
+});
+
+test("mostra o vídeo da partida e copia para a nuvem só depois de ligar", { skip: !hasFfmpeg }, async () => {
+  const cloud = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "onedrive-")), "Coach de Melee");
+  await withServer(async (app, pastaReplays) => {
+    const recordings = new Recordings({ dataFolder: path.join(pastaReplays, "..", "dados") });
+    fakeRecording(recordings, 300, 190);
+    const [game] = app.history.list();
+    const { de, ate } = game.minhasMortes[0].trecho;
+    const { url } = await (await fetch(`${app.url}/video?arquivo=Game_1.slp&de=${de}&ate=${ate}`)).json();
+    const part = await fetch(app.url + url, { headers: { range: "bytes=4-7" } });
+    assert.equal(part.status, 206);
+    assert.equal(await part.text(), "ftyp");
+    assert.equal(fs.existsSync(cloud), false);
+
+    const post = (body) => fetch(`${app.url}/nuvem`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+    await post({ ligado: true });
+    await app.copies.working;
+    assert.deepEqual(fs.readdirSync(cloud), [packageName(game)]);
+    const bytes = fs.readFileSync(path.join(cloud, packageName(game)));
+    const packed = unpack(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.length));
+    assert.equal(packed.codigo, "AITC#138");
+    assert.equal(packed.replay.byteLength, fs.statSync(path.join(pastaReplays, "Game_1.slp")).size);
+    assert.ok(packed.videos.some((v) => v.de === de && v.ate === ate));
+    assert.throws(() => unpack(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.length - 9)), /incompleto/);
+  }, { codigo: "AITC#138", cloud, before: async (folder) => fs.copyFileSync(await peachLoss(), path.join(folder, "Game_1.slp")) });
+});
+
+test("sem o OBS do coach, avisa e segue sem gravar", async () => {
+  const recorder = new Recorder({ videos: os.tmpdir(), obs: { exe: "/nao/existe", config: os.tmpdir(), args: [] } });
+  await recorder.start();
+  assert.deepEqual(recorder.state, { gravando: false, semObs: true });
+  await recorder.stop();
 });

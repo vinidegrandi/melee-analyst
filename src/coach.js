@@ -38,6 +38,13 @@ export function buildReport(game) {
   return { ...game, padroes: deathPatterns([game]), golpes, conselhos, explicacao: explainResult(game, conselhos), mortes: game.minhasMortes.map((d) => ({ texto: describeDeath(d), trecho: d.trecho })) };
 }
 
+/** Todos os trechos que o relatório mostra, sem repetir, começando pelas mortes. */
+export function reportClips(report) {
+  const { prioridades, acertos } = report.conselhos;
+  const all = [...report.mortes.map((m) => m.trecho), ...[...prioridades, ...acertos].flatMap((i) => i.trechos ?? [])];
+  return [...new Map(all.map(({ de, ate }) => [`${de}-${ate}`, { de, ate }])).values()];
+}
+
 /** As partidas analisadas e o que elas dizem juntas. Quem guarda em disco ou no celular estende esta classe. */
 export class Games {
   constructor() {

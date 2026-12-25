@@ -41,6 +41,8 @@ export function loadConfig(overrides = {}) {
     pastaReplays: overrides.pastaReplays ?? saved.pastaReplays ?? launcherSettings().rootSlpPath ?? defaultReplayFolder(),
     porta: Number(overrides.porta ?? saved.porta ?? 4455),
     celular: saved.celular,
+    nuvem: saved.nuvem === true,
+    gravar: overrides.gravar ?? saved.gravar ?? true,
     pastaDados: overrides.pastaDados ?? path.join(ROOT, "dados"),
   };
 }

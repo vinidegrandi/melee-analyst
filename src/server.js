@@ -10,15 +10,34 @@ import { PlaybackDolphin } from "./clip/dolphin.js";
 import { ROOT, saveConfig } from "./config.js";
 import { characterMoves, charactersWithMoves } from "./moves.js";
 import { listReplays, LiveWatcher } from "./live.js";
+import { CloudCopy, cloudFolder } from "./cloud.js";
+import { Recorder } from "./recorder.js";
+import { Recordings } from "./video.js";
 import { PhoneAccess } from "./phone.js";
 
 const PAGE = path.join(ROOT, "public", "index.html");
 const FONT = path.join(ROOT, "public", "saira-condensed-800.woff2");
 const BACKLOG = 200;
 
-export async function startServer(config, { persist = saveConfig, dolphin, addresses } = {}) {
+/** Vídeo com suporte a pedir só um pedaço, que os navegadores usam para avançar e voltar. */
+function sendVideo(req, res, file) {
+  const { size } = fs.statSync(file);
+  const m = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range ?? "");
+  const start = m ? Number(m[1]) : 0;
+  const end = m && m[2] ? Math.min(Number(m[2]), size - 1) : size - 1;
+  if (start > end) return res.writeHead(416, { "content-range": `bytes */${size}` }).end();
+  res.writeHead(m ? 206 : 200, {
+    "content-type": "video/mp4", "accept-ranges": "bytes", "content-length": end - start + 1,
+    ...(m && { "content-range": `bytes ${start}-${end}/${size}` }),
+  });
+  fs.createReadStream(file, { start, end }).on("error", () => res.destroy()).pipe(res);
+}
+
+export async function startServer(config, { persist = saveConfig, dolphin, addresses, recorder, cloud = cloudFolder() } = {}) {
   const history = new History(config.pastaDados);
   dolphin ??= new PlaybackDolphin({ dataFolder: config.pastaDados });
+  const recordings = new Recordings({ dataFolder: config.pastaDados });
+  if (config.gravar) recorder ??= new Recorder({ videos: recordings.folder, onStart: (ms) => recordings.noteStart(ms) });
   const clients = new Set();
   const state = { vivo: undefined, importando: 0, codigos: {} };
 
@@ -30,6 +49,7 @@ export async function startServer(config, { persist = saveConfig, dolphin, addre
       importando: state.importando,
       sugestoes: config.codigo ? [] : Object.entries(state.codigos).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([c]) => c),
       vivo: state.vivo,
+      gravacao: recorder?.state,
       ...history.summary(config.codigo),
     };
   };
@@ -70,6 +90,9 @@ export async function startServer(config, { persist = saveConfig, dolphin, addre
   };
 
   const watcher = new LiveWatcher({ folder: config.pastaReplays, getCode: () => config.codigo, isKnown: (file) => history.has(file) });
+  const replayFile = (arquivo) => listReplays(config.pastaReplays).find((r) => path.basename(r.file) === arquivo)?.file;
+  const copies = new CloudCopy({ folder: cloud, recordings, findReplay: replayFile, getCode: () => config.codigo, isBusy: () => Boolean(state.vivo) });
+  recorder?.on("estado", () => send("estado", view()));
   watcher.on("vivo", (live) => {
     state.vivo = live;
     send("vivo", live);
@@ -78,17 +101,18 @@ export async function startServer(config, { persist = saveConfig, dolphin, addre
     if (history.has(file)) return;
     const result = analyze(file);
     console.log(result.ignorada ? `Partida ignorada: ${result.ignorada}.` : `Relatório pronto: ${result.eu.personagem} contra ${result.oponente.personagem}, ${result.resultado}.`);
+    if (!result.ignorada) copies.add(result);
     send("estado", view());
   });
 
   /** Só abre replays já analisados, procurados pelo nome dentro da pasta configurada. */
   const findClip = ({ arquivo, de, ate }) => {
     const game = history.games.get(arquivo);
-    const found = game && listReplays(config.pastaReplays).find((r) => path.basename(r.file) === arquivo);
+    const file = game && replayFile(arquivo);
     const [from, to] = [Number(de), Number(ate)];
-    if (!found) throw Object.assign(new Error("Não achei mais o arquivo deste replay."), { status: 404 });
+    if (!file) throw Object.assign(new Error("Não achei mais o arquivo deste replay."), { status: 404 });
     if (!Number.isInteger(from) || !Number.isInteger(to) || to <= from) throw Object.assign(new Error("trecho inválido"), { status: 400 });
-    return { file: found.file, from, to, me: game.eu.indice };
+    return { file, from, to, me: game.eu.indice };
   };
 
   async function readBody(req) {
@@ -165,6 +189,33 @@ export async function startServer(config, { persist = saveConfig, dolphin, addre
     if (req.method === "GET" && url.pathname === "/clipe") {
       return json(200, buildClip(findClip(Object.fromEntries(url.searchParams))));
     }
+    if (req.method === "GET" && url.pathname === "/video") {
+      const query = Object.fromEntries(url.searchParams);
+      const { from, to } = findClip(query);
+      const file = await recordings.cut({ arquivo: query.arquivo, gameStart: Date.parse(history.games.get(query.arquivo).data), from, to });
+      return json(200, { url: `/corte/${path.basename(file)}`, ajuste: recordings.offset(query.arquivo) });
+    }
+    if (req.method === "GET" && url.pathname.startsWith("/corte/")) {
+      const file = recordings.cutFile(url.pathname.slice("/corte/".length));
+      return file ? sendVideo(req, res, file) : json(404, { erro: "não encontrado" });
+    }
+    if (req.method === "POST" && url.pathname === "/ajuste") {
+      const { arquivo, segundos } = await readBody(req);
+      if (!history.games.has(arquivo) || !Number.isFinite(segundos)) return json(400, { erro: "ajuste inválido" });
+      const ajuste = recordings.adjust(arquivo, segundos);
+      copies.add(history.games.get(arquivo));
+      return json(200, { ajuste });
+    }
+    const cloudInfo = () => ({ disponivel: Boolean(cloud), ligado: copies.enabled, pasta: cloud });
+    if (!phone && req.method === "GET" && url.pathname === "/nuvem") return json(200, cloudInfo());
+    if (!phone && req.method === "POST" && url.pathname === "/nuvem") {
+      const { ligado } = await readBody(req);
+      if (ligado && !cloud) return json(400, { erro: "Não achei o OneDrive neste computador." });
+      if (ligado) copies.enable(history.list());
+      else copies.disable();
+      persist({ nuvem: Boolean(ligado) });
+      return json(200, cloudInfo());
+    }
     if (!phone && req.method === "GET" && url.pathname === "/celular") return json(200, phoneAccess.info());
     if (!phone && req.method === "POST" && url.pathname === "/celular") {
       const { ligado } = await readBody(req);
@@ -190,16 +241,21 @@ export async function startServer(config, { persist = saveConfig, dolphin, addre
     await phoneAccess.start(config.celular).catch((error) => console.error(`O acesso pelo celular não abriu: ${error.message}`));
   }
   watcher.start();
-  const imported = importBacklog();
+  const imported = importBacklog().then(() => {
+    if (config.nuvem && cloud) copies.enable(history.list());
+  });
+  recorder?.start();
   return {
     url: `http://localhost:${port}`,
     history,
     imported,
-    close() {
+    copies,
+    async close() {
       watcher.stop();
       for (const res of clients) res.end();
       phoneAccess.stop();
       server.close();
+      await recorder?.stop();
     },
   };
 }

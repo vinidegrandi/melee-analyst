@@ -1,19 +1,21 @@
 import { analyzeReplay, readCode, sameCode, VERSION } from "../analyze.js";
 import { buildClip } from "../clip/clip.js";
 import { buildReport, Games } from "../coach.js";
+import { unpack } from "../package.js";
 import { characterMoves, charactersWithMoves } from "../moves.js";
 
 // A versão publicada do coach: responde no próprio aparelho o que, no computador, o servidor responde.
 const events = new EventTarget();
 const games = new Games();
-let code, message, example;
+let code, message, example, videoUrl;
 let codes = new Set();
 
 const store = new Promise((resolve, reject) => {
-  const opening = indexedDB.open("coach", 1);
+  const opening = indexedDB.open("coach", 2);
   opening.onupgradeneeded = () => {
-    opening.result.createObjectStore("replays");
-    opening.result.createObjectStore("ajustes");
+    for (const name of ["replays", "ajustes", "videos"]) {
+      if (!opening.result.objectStoreNames.contains(name)) opening.result.createObjectStore(name);
+    }
   };
   opening.onsuccess = () => resolve(opening.result);
   opening.onerror = () => reject(opening.error);
@@ -62,14 +64,36 @@ async function open(files) {
     message = `Lendo ${i + 1} de ${files.length}…`;
     emitState();
     await new Promise((resolve) => setTimeout(resolve));
-    const replay = { bytes: await file.arrayBuffer(), date: new Date(file.lastModified).toISOString() };
-    const problem = analyze(file.name, replay);
+    let name = file.name;
+    let replay = { bytes: await file.arrayBuffer(), date: new Date(file.lastModified).toISOString() };
+    let problem;
+    try {
+      // Arquivo que o coach do computador deixou na nuvem: traz o replay, os cortes e o código da pessoa.
+      const packed = unpack(replay.bytes);
+      if (packed) {
+        name = packed.arquivo;
+        replay = { bytes: packed.replay, date: packed.data };
+        if (!code && packed.codigo) {
+          code = readCode(packed.codigo);
+          await write("ajustes", "codigo", code).catch(() => {});
+          await reanalyzeAll();
+        }
+        for (const { de, ate, bytes } of packed.videos) {
+          const key = `${name}/${de}-${ate}`;
+          videos.set(key, bytes);
+          await write("videos", key, bytes).then(() => videos.delete(key), () => (saved = false));
+        }
+      }
+      problem = analyze(name, replay);
+    } catch (error) {
+      problem = error.message;
+    }
     if (problem) {
       problems.push(`${file.name}: ${problem}.`);
       continue;
     }
-    memory.set(file.name, replay);
-    await write("replays", file.name, replay).catch(() => (saved = false));
+    memory.set(name, replay);
+    await write("replays", name, replay).catch(() => (saved = false));
   }
   const ok = files.length - problems.length;
   message = [
@@ -83,6 +107,7 @@ async function open(files) {
 
 // Replays desta visita, caso o navegador não deixe guardar.
 const memory = new Map();
+const videos = new Map();
 
 async function reanalyzeAll() {
   games.games.clear();
@@ -94,7 +119,9 @@ async function reanalyzeAll() {
 async function clear() {
   await run("replays", "readwrite", (s) => s.clear()).catch(() => {});
   await run("ajustes", "readwrite", (s) => s.clear()).catch(() => {});
+  await run("videos", "readwrite", (s) => s.clear()).catch(() => {});
   memory.clear();
+  videos.clear();
   games.games.clear();
   codes = new Set();
   code = undefined;
@@ -112,6 +139,14 @@ async function answer(url, { method = "GET", body } = {}) {
     const replay = memory.get(query.arquivo) ?? (await read("replays", query.arquivo));
     if (!replay) throw new Error("Não achei mais este replay.");
     return buildClip({ file: replay.bytes, from: Number(query.de), to: Number(query.ate), me: games.games.get(query.arquivo).eu.indice });
+  }
+  if (pathname === "/video") {
+    const key = `${query.arquivo}/${query.de}-${query.ate}`;
+    const bytes = example ? undefined : videos.get(key) ?? (await read("videos", key).catch(() => undefined));
+    if (!bytes) throw new Error("Esta partida não tem gravação.");
+    URL.revokeObjectURL(videoUrl);
+    videoUrl = URL.createObjectURL(new Blob([bytes], { type: "video/mp4" }));
+    return { url: videoUrl };
   }
   if (pathname === "/codigo" && method === "POST") {
     const next = readCode(JSON.parse(body).codigo);

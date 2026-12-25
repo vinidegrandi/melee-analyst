@@ -14,16 +14,17 @@ Opções:
   --codigo ABCD#123   seu código do Slippi
   --pasta CAMINHO     pasta de replays, se não for a do Slippi Launcher
   --porta 4455        porta da página
-  --abrir             abre o navegador sozinho`;
+  --abrir             abre o navegador sozinho
+  --sem-gravar        não abre o OBS`;
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
   options: {
     codigo: { type: "string" }, pasta: { type: "string" }, porta: { type: "string" },
-    abrir: { type: "boolean" }, ajuda: { type: "boolean" },
+    abrir: { type: "boolean" }, "sem-gravar": { type: "boolean" }, ajuda: { type: "boolean" },
   },
 });
-const config = loadConfig({ codigo: values.codigo, pastaReplays: values.pasta, porta: values.porta });
+const config = loadConfig({ codigo: values.codigo, pastaReplays: values.pasta, porta: values.porta, gravar: values["sem-gravar"] ? false : undefined });
 
 function openBrowser(url) {
   const [cmd, args] =
@@ -46,7 +47,18 @@ if (values.ajuda) {
   console.log(toMarkdown(buildReport(result)));
 } else {
   try {
-    const { url } = await startServer(config);
+    const app = await startServer(config);
+    const { url } = app;
+    // No Windows, fechar a janela preta chega aqui como SIGHUP, com alguns segundos para parar a gravação.
+    let closing = false;
+    for (const signal of ["SIGINT", "SIGTERM", "SIGHUP", "SIGBREAK"]) {
+      process.on(signal, async () => {
+        if (closing) return;
+        closing = true;
+        await app.close();
+        process.exit(0);
+      });
+    }
     console.log(`Coach aberto em ${url}\nLendo replays de ${config.pastaReplays}\nDeixe esta janela aberta enquanto joga.`);
     if (values.abrir) openBrowser(url);
   } catch (error) {

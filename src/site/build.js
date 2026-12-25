@@ -4,21 +4,19 @@ import { pathToFileURL } from "node:url";
 import { build } from "esbuild";
 import { analyzeReplay } from "../analyze.js";
 import { buildClip } from "../clip/clip.js";
-import { buildReport } from "../coach.js";
+import { buildReport, reportClips } from "../coach.js";
 import { ROOT } from "../config.js";
 
 const PUBLIC = path.join(ROOT, "public");
 // Nada do que a pessoa abre pode sair do aparelho: a página só fala com ela mesma.
-const POLICY = "default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'";
+const POLICY = "default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; connect-src 'self'; media-src blob:; base-uri 'none'; form-action 'none'";
 
 /** Uma partida de teste do slippi-js, sem nome nem código de ninguém, com os trechos já prontos. */
 function buildExample(file) {
   const game = { arquivo: "exemplo", ...analyzeReplay(file, "AITC#138") };
   for (const player of [game.eu, game.oponente]) Object.assign(player, { nome: undefined, codigo: undefined });
-  const report = buildReport(game);
-  const clips = [report.conselhos.prioridades, report.conselhos.acertos].flat().flatMap((i) => i.trechos ?? []).concat(report.mortes.map((m) => m.trecho));
   const clipes = {};
-  for (const { de, ate } of clips) clipes[`${de}-${ate}`] ??= buildClip({ file, from: de, to: ate, me: game.eu.indice });
+  for (const { de, ate } of reportClips(buildReport(game))) clipes[`${de}-${ate}`] = buildClip({ file, from: de, to: ate, me: game.eu.indice });
   return { partida: game, clipes };
 }
 
