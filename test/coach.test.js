@@ -17,6 +17,7 @@ import { MIN_PROGRESS, progressOf } from "../src/progress.js";
 import { confrontIndex, confrontReport } from "../src/confronts.js";
 import { DRILL_TITLES, trainingPlan } from "../src/drills.js";
 import { habitsOf } from "../src/habits.js";
+import { readingGuide } from "../src/guide.js";
 import { stageGuide, stageResults } from "../src/stages.js";
 import { neutralOf } from "../src/neutral.js";
 import { SlippiGame } from "@slippi/slippi-js/node";
@@ -599,4 +600,18 @@ test("soma os resultados por confronto e fase", async () => {
   assert.equal(rest.length, 0, "fase fora de torneio não entra");
   assert.deepEqual([first.fase, first.partidas, first.vitorias, first.mortes, first.kills], [2, 2, 1, 8, 6]);
   assert.deepEqual([second.fase, second.partidas], [31, 1]);
+});
+
+test("o guia dentro do app tem todas as partes e só links https", () => {
+  const { secoes, confrontos } = readingGuide();
+  assert.deepEqual(secoes.map((s) => s.id), ["comecar", "semanas", "golpes", "tecnicas", "confrontos", "master"]);
+  const known = ["p", "nota", "h", "lista", "ordem", "tabela", "golpes", "semanas", "confrontos", "faixas"];
+  for (const block of secoes.flatMap((s) => s.blocos)) {
+    assert.ok(known.includes(Object.keys(block)[0]), JSON.stringify(block).slice(0, 80));
+    for (const move of block.golpes ?? []) assert.ok(move.nome && move.link && move.uso, move.uso);
+    if (block.tabela) assert.ok(block.tabela.linhas.every((r) => r.length === block.tabela.colunas.length));
+  }
+  const links = [...JSON.stringify(secoes).matchAll(/\]\(([^)]*)\)/g)].map((m) => m[1]);
+  assert.ok(links.length > 20 && links.every((u) => u.startsWith("https://")));
+  for (const me of ["Marth", "Peach"]) assert.deepEqual(Object.keys(confrontos[me]).sort(), charactersWithMoves());
 });

@@ -1,0 +1,450 @@
+{
+ "revisado": "2026-12-25",
+ "secoes": [
+  {
+   "id": "comecar",
+   "titulo": "Marth ou Peach",
+   "blocos": [
+    {
+     "p": "Comece de Marth, mas jogue cerca de dez partidas com cada um antes de fechar a escolha. O Marth pune mais fácil e a Peach sobrevive mais."
+    },
+    {
+     "tabela": {
+      "colunas": [
+       "O que comparar",
+       "Marth",
+       "Peach"
+      ],
+      "linhas": [
+       [
+        "Ideia do jogo",
+        "Manter distância com a espada e punir o erro",
+        "Flutuar perto do chão, usar nabos e ganhar as trocas"
+       ],
+       [
+        "Movimento",
+        "Rápido, com o 4º [wavedash](https://www.ssbwiki.com/Wavedash) mais longo do jogo",
+        "Lento, com um dos wavedashes mais curtos do jogo"
+       ],
+       [
+        "Técnica que define o personagem",
+        "Acertar com a ponta da espada",
+        "Float cancel: atacar flutuando e pousar com só 4 quadros de pausa"
+       ],
+       [
+        "Volta ao palco",
+        "Consegue em 83% das vezes",
+        "Consegue em 90% das vezes"
+       ],
+       [
+        "Costuma morrer com",
+        "110%",
+        "122%"
+       ],
+       [
+        "Costuma matar com",
+        "117%",
+        "121%"
+       ],
+       [
+        "Posição na [tier list](https://www.ssbwiki.com/tier_list) de 2021",
+        "2º",
+        "7º"
+       ],
+       [
+        "O que mais incomoda",
+        "Volta previsível e quem consegue entrar perto",
+        "Jigglypuff e personagens que não a deixam pousar"
+       ]
+      ]
+     }
+    },
+    {
+     "nota": "As porcentagens são medianas de [6,1 milhões de replays](https://github.com/Joey-Farah/slippi-ranked-stats) de ranqueado."
+    },
+    {
+     "h": "Por que começar de Marth"
+    },
+    {
+     "lista": [
+      "**Os fundamentos dele servem para qualquer personagem.** Distância, dash dance e punição continuam úteis se você trocar depois.",
+      "**Ele pune bem Fox e Falco.** Os dois são cerca de metade dos oponentes do Marth nessa base de replays.",
+      "**A técnica central da Peach só serve para ela.** O float cancel exige bastante treino antes de o jogo começar a render."
+     ]
+    },
+    {
+     "p": "Fique com a Peach se você gostar mais de esperar, defender e trocar golpes do que de correr e punir. A aba **Evolução** mostra qual combina mais com o seu jogo."
+    },
+    {
+     "h": "O que copiar do Zain, de Marth"
+    },
+    {
+     "p": "Copie os hábitos, não os combos. O Zain é o [número 1 do ranking do verão de 2026](https://www.ssbwiki.com/SSBMRank_Summer_2026). O [perfil dele](https://www.ssbwiki.com/Zain) e uma [análise da Team Liquid](https://teamliquid.com/news/2021/11/18/melees-ouroboros-the-spirit-of-red-marth) destacam:"
+    },
+    {
+     "lista": [
+      "**Dash dance para provocar.** Ele fica fora do alcance, espera o golpe errar e pune. Comece tentando só isso: recuar com dash e agarrar a aterrissagem.",
+      "**Agachar antes de apanhar (crouch cancel).** Em porcentagem baixa, você quase não sai do lugar e responde na hora.",
+      "**Punição que termina em vida.** Contra Fox e Falco, um agarrão dele vira muito dano ou uma saída do palco."
+     ]
+    },
+    {
+     "h": "O que copiar do Armada, de Peach"
+    },
+    {
+     "p": "O Armada parou de competir sozinho em [setembro de 2018](https://liquipedia.net/smash/Armada) e ainda é a grande referência da Peach."
+    },
+    {
+     "lista": [
+      "**Nabo com precisão.** Jogue o nabo para abrir caminho e entre logo atrás.",
+      "**Abertura pequena vira vida.** Um [perfil de 2016](https://thevaultpublication.com/2016/03/10/the-five-gods-of-melee-chapter-3-armada) destaca as perseguições com uair, os nabos e o edgeguard longe do palco.",
+      "**Ajuste entre partidas.** Ele perdia a primeira partida e virava o set. Depois de cada derrota, escolha uma única coisa para mudar na próxima."
+     ]
+    },
+    {
+     "p": "Contra a Jigglypuff, o próprio Armada [trocava a Peach pelo Young Link](https://smashboards.com/threads/inside-the-mind-of-a-hyper-adapter-article-backup.426714/). De Peach, não se cobre tanto nesse confronto."
+    }
+   ]
+  },
+  {
+   "id": "semanas",
+   "titulo": "Primeiras 4 semanas",
+   "blocos": [
+    {
+     "p": "Treine 15 minutos por dia no UnclePunch e jogue em seguida, com no máximo três coisas novas por vez. Sessões curtas todo dia rendem mais que uma longa no fim de semana, segundo esta [rotina de treino](https://dignitas.gg/articles/practice-routine-a-guide-on-how-to-grind)."
+    },
+    {
+     "semanas": [
+      {
+       "foco": "Andar bem",
+       "treino": "Pulo curto, fast fall, dash dance e wavedash, devagar.",
+       "passe": "Acertar o pulo curto 8 vezes em 10."
+      },
+      {
+       "foco": "Atacar e pousar sem travar",
+       "treino": "Pulo curto, aéreo, fast fall e L-cancel no mesmo movimento.",
+       "passe": "Acertar o L-cancel 8 vezes em 10, parado e depois andando."
+      },
+      {
+       "foco": "Punir",
+       "treino": "Marth: agarrão, uthrow e novo agarrão no Fox. Peach: float cancel e dsmash agachando.",
+       "passe": "Tirar mais de 20% por abertura nas partidas."
+      },
+      {
+       "foco": "Defender e fechar a vida",
+       "treino": "DI, tech no chão e segurar a borda.",
+       "passe": "Fazer pelo menos uma tentativa de edgeguard por partida."
+      }
+     ]
+    },
+    {
+     "nota": "Os critérios para passar são nossos, para você ter um alvo. Não achei meta oficial para nenhum deles."
+    },
+    {
+     "h": "Um dia de treino"
+    },
+    {
+     "ordem": [
+      "Wavedash para os dois lados, 2 minutos.",
+      "Dash dance mudando o ritmo, 2 minutos.",
+      "Pulo curto, aéreo, fast fall e L-cancel, 5 minutos.",
+      "O foco da semana, 6 minutos.",
+      "Partidas, com um único objetivo escolhido antes de começar."
+     ]
+    },
+    {
+     "p": "Depois de cada derrota, responda uma pergunta: por que perdi a última troca antes de morrer? O [guia do lloD](https://docs.google.com/document/d/1xwPP5AgM_qw6AIwGnP2t7n2hlyb3j2K--JDMlOPx_bA/mobilebasic), jogador de Peach, trata essa pergunta como o centro da evolução."
+    },
+    {
+     "h": "Erros que mais custam vidas no começo"
+    },
+    {
+     "tabela": {
+      "colunas": [
+       "Erro",
+       "O que acontece",
+       "O que fazer"
+      ],
+      "linhas": [
+       [
+        "Atacar colado no escudo",
+        "O golpe termina e você é agarrado",
+        "Bata com a ponta do alcance ou recue e espere"
+       ],
+       [
+        "Pousar sem L-cancel",
+        "A pausa do aéreo dobra",
+        "Aperte L, R ou Z até 7 quadros antes de tocar o chão"
+       ],
+       [
+        "Gastar o segundo pulo cedo fora do palco",
+        "A volta fica previsível e curta",
+        "Guarde o pulo até o oponente se comprometer"
+       ],
+       [
+        "Ficar parado no escudo",
+        "Agarrão, ou shine do Fox e do Falco",
+        "Saia com wavedash, pulo ou agarrão"
+       ],
+       [
+        "Esquecer o DI",
+        "Você morre bem antes do necessário",
+        "Golpe para cima: analógico para o lado. Golpe para o lado: para cima e para dentro"
+       ],
+       [
+        "Rolar sempre para o mesmo lado",
+        "O oponente espera no lugar certo",
+        "Varie com ficar parado, andar e escudo"
+       ],
+       [
+        "Voltar pelo mesmo caminho toda vez",
+        "O edgeguard fica fácil",
+        "Alterne borda, palco e plataforma"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "golpes",
+   "titulo": "Golpes primeiro",
+   "blocos": [
+    {
+     "p": "Cinco opções de cada personagem já bastam para o primeiro mês. O link abre a animação com a hitbox no [FightCore](https://www.fightcore.gg): o amarelo marca o corpo do personagem, e as outras cores marcam onde o golpe acerta. O jogo roda a 60 quadros por segundo. A aba **Golpes** tem todos."
+    },
+    {
+     "h": "Marth"
+    },
+    {
+     "golpes": {
+      "personagem": "Marth",
+      "itens": [
+       [
+        "agarrão",
+        "Punir aterrissagem e escudo."
+       ],
+       [
+        "dtilt",
+        "Segurar o chão e bater em quem volta pela borda."
+       ],
+       [
+        "fair",
+        "Parede de espada para manter distância."
+       ],
+       [
+        "fsmash",
+        "Matar: na ponta da espada tira 20%, perto do corpo tira 14%."
+       ],
+       [
+        "uair",
+        "Continuar o combo em quem está acima."
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Peach"
+    },
+    {
+     "golpes": {
+      "personagem": "Peach",
+      "itens": [
+       [
+        "nair",
+        "Sair de pressão e ganhar trocas de perto."
+       ],
+       [
+        "dsmash",
+        "Responder agachando em porcentagem baixa."
+       ],
+       [
+        "fair",
+        "Matar. É lento, use flutuando."
+       ],
+       [
+        "dash",
+        "Entrar logo atrás do nabo."
+       ]
+      ]
+     }
+    },
+    {
+     "p": "O quinto é o **nabo**, no B para baixo: controla espaço e faz edgeguard. Puxar leva 29 quadros, então puxe de longe. Veja [a puxada](https://i.fightcore.gg/beta/peach/downb.gif)."
+    }
+   ]
+  },
+  {
+   "id": "tecnicas",
+   "titulo": "Técnicas",
+   "blocos": [
+    {
+     "h": "Movimento e ataque"
+    },
+    {
+     "tabela": {
+      "colunas": [
+       "Técnica",
+       "Como funciona"
+      ],
+      "linhas": [
+       [
+        "[L-cancel](https://www.ssbwiki.com/L-cancel)",
+        "L, R ou Z até 7 quadros antes de pousar. Corta a aterrissagem do aéreo pela metade. Não vale para especiais."
+       ],
+       [
+        "Fast fall",
+        "Toque para baixo depois do topo do pulo."
+       ],
+       [
+        "SHFFL",
+        "Pulo curto, aéreo, fast fall e L-cancel."
+       ],
+       [
+        "[Wavedash](https://www.ssbwiki.com/Wavedash)",
+        "Pular e fazer airdodge na diagonal para o chão. São 10 quadros sem agir. O pulo sai em 4 quadros no Marth e 5 na Peach."
+       ],
+       [
+        "Dash dance",
+        "Virar dentro do dash inicial, que dura 15 quadros nos dois. É a base do jogo do Marth."
+       ],
+       [
+        "[Powershield](https://ssbwiki.com/powershield)",
+        "Golpe físico: escudo nos primeiros 4 quadros. Projétil: nos primeiros 2, e reflete."
+       ],
+       [
+        "[Tech](https://www.ssbwiki.com/tech)",
+        "L ou R até 20 quadros antes de tocar o chão. Se errar o tempo, são 40 quadros sem poder tentar de novo."
+       ],
+       [
+        "Shield drop",
+        "Descer da plataforma pelo escudo, com o analógico em um ponto estreito para baixo."
+       ],
+       [
+        "[Ledgedash](https://www.ssbwiki.com/Ledgedash)",
+        "Soltar a borda, pular e fazer airdodge para dentro. Deixe para depois: rende 4 quadros de invencibilidade no Marth e nenhum na Peach."
+       ],
+       [
+        "Float cancel, da Peach",
+        "Flutuar baixo, atacar, soltar a flutuação durante o golpe e pousar com 4 quadros. É a técnica mais importante dela."
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Defesa"
+    },
+    {
+     "lista": [
+      "**[DI](https://ssbwiki.com/DI).** O analógico no fim do impacto muda o ângulo em até 18 graus. Para sobreviver: golpe para cima, DI para o lado; golpe para o lado, DI para cima e para dentro.",
+      "**Fugir de combo.** DI para longe de quem bate.",
+      "**[Smash DI](https://ssbwiki.com/SDI).** Toques no analógico durante o impacto, para sair de golpes de vários acertos e do uair.",
+      "**[Agachar](https://ssbwiki.com/Crouch_cancel).** Reduz em um terço a força do golpe. Em porcentagem baixa você nem cai, e responde na hora."
+     ]
+    },
+    {
+     "h": "Impedir a volta (edgeguard)"
+    },
+    {
+     "p": "Para quem começa: primeiro segure o palco ou a borda e puna a aterrissagem. Sair do palco vem depois."
+    },
+    {
+     "lista": [
+      "**Fox e Falco:** side-B e up-B vão em linha. De Marth, dtilt na borda e fair no alto. De Peach, nabo e dsmash.",
+      "**Sheik:** segurar a borda obriga o up-B a cair no palco, com 30 a 39 quadros de pausa.",
+      "**Captain Falcon e Ganondorf:** voltam mal, e o Falcon não chega direto na borda em segurança.",
+      "**Peach, jogando de Marth:** fique no palco e cubra as opções da borda.",
+      "**A sua volta de Marth** é previsível. Guardar o segundo pulo é a regra número um."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "confrontos",
+   "titulo": "Todos os confrontos",
+   "blocos": [
+    {
+     "confrontos": true
+    }
+   ]
+  },
+  {
+   "id": "master",
+   "titulo": "Caminho até o Master",
+   "blocos": [
+    {
+     "p": "O Master começa perto de **2192** de rating, segundo uma [ferramenta da comunidade](https://www.battlecoder.com/battlecoder/projects/slippi-player-lookup). Não achei a tabela oficial do Slippi."
+    },
+    {
+     "faixas": [
+      [
+       "Bronze",
+       0,
+       1054
+      ],
+      [
+       "Silver",
+       1055,
+       1436
+      ],
+      [
+       "Gold",
+       1437,
+       1751
+      ],
+      [
+       "Platinum",
+       1752,
+       2003
+      ],
+      [
+       "Diamond",
+       2004,
+       2191
+      ],
+      [
+       "Master",
+       2192,
+       null
+      ]
+     ]
+    },
+    {
+     "nota": "O Grandmaster fica acima do Master e depende também da posição no placar."
+    },
+    {
+     "lista": [
+      "**Formato:** cada set é uma [melhor de 3](https://upcomer.com/what-is-slippi-ranked-how-to-use-the-online-super-smash-bros-melee-tool/). A aba **Fases** explica como escolher e banir.",
+      "**Quando jogar:** o ranqueado é grátis [a cada quatro dias](https://is.slippi.ranked.today/), a partir das 5h de São Paulo. Nos outros dias, precisa de assinatura a partir de US$ 5 por mês.",
+      "**Antes de entrar:** jogue sem ranking até terminar a semana 2 do plano. Perder rating enquanto você aprende a se mover só desanima."
+     ]
+    },
+    {
+     "p": "Os números de jogo quase não mudam entre Platinum e Master, porque cada pessoa enfrenta gente do mesmo nível. Por isso o coach compara você com você mesmo ao longo das semanas."
+    },
+    {
+     "h": "O que ainda não sei"
+    },
+    {
+     "lista": [
+      "**YouTube:** não consegui ler os vídeos, então nada aqui vem deles. Usei guias escritos, frame data e replays.",
+      "**Ranqueado:** não achei o rating inicial nem a duração das temporadas.",
+      "**Personagens menos comuns:** os conselhos vêm do perfil de cada um e do frame data, sem guia próprio. As suas partidas valem mais."
+     ]
+    },
+    {
+     "h": "Fontes"
+    },
+    {
+     "lista": [
+      "Frame data e animações: [FightCore](https://www.fightcore.gg), com animações de Emi House, graziel e Lab @ 999.",
+      "Números de replays: [slippi-ranked-stats](https://github.com/Joey-Farah/slippi-ranked-stats).",
+      "Marth: [SmashG0D](https://smashboards.com/threads/smashg0ds-marth-matchup-guide.411200/), [melee-matchups](https://melee-matchups.github.io/) e [DIG Lucky](https://dignitas.gg/articles/news/smash/13707/smash-bros-melee-marth-guide-by-dig-lucky).",
+      "Peach: [Max Yield](https://dignitas.gg/articles/max-yield-princess-peach) e [frame data comentado](https://smashboards.com/threads/royal-academy-finishing-school-peach-frame-data-application-thread.431376/).",
+      "Evolução: [ordem das técnicas](https://smashboards.com/threads/basic-tech-skill-guide.342302/) e [rotina de treino](https://dignitas.gg/articles/practice-routine-a-guide-on-how-to-grind)."
+     ]
+    }
+   ]
+  }
+ ]
+}

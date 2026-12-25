@@ -9,6 +9,7 @@ import { buildClip } from "./clip/clip.js";
 import { PlaybackDolphin } from "./clip/dolphin.js";
 import { ROOT, saveConfig } from "./config.js";
 import { characterMoves, charactersWithMoves } from "./moves.js";
+import { readingGuide } from "./guide.js";
 import { stageGuide } from "./stages.js";
 import { listReplays, LiveWatcher } from "./live.js";
 import { Cleanup } from "./cleanup.js";
@@ -181,6 +182,7 @@ export async function startServer(config, { persist = saveConfig, dolphin, addre
       return;
     }
     if (req.method === "GET" && url.pathname === "/partidas") return json(200, history.index());
+    if (req.method === "GET" && url.pathname === "/guia") return json(200, readingGuide());
     if (req.method === "GET" && url.pathname === "/fases") return json(200, stageGuide());
     if (req.method === "GET" && url.pathname === "/confronto") {
       const report = history.confront(config.codigo, url.searchParams.get("eu"), url.searchParams.get("oponente"));

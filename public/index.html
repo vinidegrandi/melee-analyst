@@ -57,7 +57,7 @@ button:disabled { opacity:.55; color:var(--soft); background:none; cursor:not-al
 input, select { font:inherit; color:inherit; background:var(--bg); padding:var(--s2) var(--s3); min-height:44px; border:1px solid var(--line); border-radius:var(--r); }
 input::file-selector-button { font:inherit; color:var(--ink); background:var(--raise); border:1px solid var(--line); border-radius:var(--r); padding:var(--s1) var(--s3); margin-right:var(--s3); }
 form { display:flex; flex-wrap:wrap; gap:var(--s2); margin-top:var(--s3); }
-.tabs { display:flex; overflow-x:auto; gap:var(--s1); padding:0 var(--s2); scrollbar-width:none; }
+.tabs { position:relative; display:flex; overflow-x:auto; gap:var(--s1); padding:0 var(--s2); scrollbar-width:none; }
 .tabs button { flex:none; font-size:1.2rem; padding:var(--s2) var(--s5); border:0; border-radius:0; transform:skewX(-12deg); background:color-mix(in srgb, var(--card) 80%, transparent); } .tabs button:hover { background:var(--raise); } .tabs span { display:block; transform:skewX(12deg); }
 .tabs button[aria-selected=true] { background:var(--accent); color:var(--on); }
 
@@ -71,6 +71,9 @@ form { display:flex; flex-wrap:wrap; gap:var(--s2); margin-top:var(--s3); }
 .line { display:flex; gap:var(--s1); } .line i { width:16px; height:16px; border:2px solid var(--soft); border-radius:3px; } .line .on { background:var(--bad); border-color:var(--bad); } .line .now { position:relative; margin-left:var(--s3); } .line .now::before { content:""; position:absolute; left:-11px; top:-4px; bottom:-4px; width:2px; background:var(--soft); }
 h4 { margin:0 0 var(--s2); font-size:1rem; } .habits { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap:var(--s6) var(--s8); margin-top:var(--s4); }
 .habit { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 var(--s3); margin:var(--s3) 0; } .habit > div { flex:1 0 100%; display:flex; height:12px; margin-top:var(--s1); background:var(--line); } .habit i { background:var(--accent); } .habit .hit { background:var(--bad); }
+.chapters { display:flex; flex-wrap:wrap; gap:var(--s2); margin-bottom:var(--s4); } .chapters button { background:var(--card); } .chapters button[aria-pressed=true] { background:var(--accent); }
+.current .count b { color:var(--accent); } .patterns article:not(.current):has(.check) .count b { color:var(--soft); } .check { display:inline-flex; align-items:center; gap:var(--s2); min-height:44px; cursor:pointer; } .check input { width:20px; min-height:20px; height:20px; padding:0; }
+.ranks { max-width:560px; } .habit .goal { background:var(--good); } .label { display:none; }
 .duel { display:grid; grid-template-columns:minmax(0, 1fr) minmax(96px, 168px) minmax(0, 1fr); gap:var(--s1) var(--s3); align-items:center; margin:var(--s3) 0; text-align:center; } .duel b { font-size:var(--t-lead); } .duel > :first-child { text-align:right; } .duel > :last-child { text-align:left; }
 .duel div div { height:8px; background:var(--line); margin-top:var(--s1); display:flex; } .duel > :first-child div { justify-content:flex-end; } .duel u { background:var(--soft); } .duel > :first-child u { background:var(--accent); }
 .moves { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap:var(--s6); margin-top:var(--s4); }
@@ -87,6 +90,7 @@ canvas { display:block; width:100%; aspect-ratio:16/9; border-radius:var(--r); b
 .rec { font-weight:600; display:inline-flex; align-items:center; gap:var(--s2); background:var(--card); border-radius:var(--r); padding:var(--s1) var(--s3); } .rec::before { content:""; width:10px; height:10px; border-radius:50%; background:var(--rec); }
 .wait i { display:block; height:20px; margin:var(--s3) 0; border-radius:var(--r); background:var(--raise); } .wait i:first-child { width:40%; height:32px; } .wait i:last-child { width:70%; }
 @media (max-width:600px) {
+  .cards thead { display:none; } .cards tr { display:block; padding:var(--s3) 0; border-top:1px solid var(--line); } .cards td { display:block; border:0; padding:var(--s1) 0; } .cards td:first-child { font-weight:600; } .cards .label { display:block; font-size:var(--t-small); }
   section { padding:var(--s4); } dialog { padding:var(--s3); } .tabs button { padding-inline:var(--s4); } .duel { gap:var(--s1) var(--s2); }
   .versus { font-size:2.25rem; } .patterns article { grid-template-columns:minmax(0, 1fr); } .count { display:flex; gap:var(--s2); align-items:baseline; }
   .games th:nth-child(3), .games td:nth-child(3) { display:none; }
@@ -142,7 +146,7 @@ canvas { display:block; width:100%; aspect-ratio:16/9; border-radius:var(--r); b
   </details>
 </dialog>
 <script>
-const TABS = { vivo: window.coachLocal ? "Replays" : "Ao vivo", partida: "Relatório", geral: "Evolução e personagem", confrontos: "Confrontos", fases: "Fases", treino: "Hábitos e treino", golpes: "Golpes", lista: "Partidas" };
+const TABS = { vivo: window.coachLocal ? "Replays" : "Ao vivo", partida: "Relatório", geral: "Evolução", confrontos: "Confrontos", fases: "Fases", treino: "Hábitos e treino", guia: "Guia", golpes: "Golpes", lista: "Partidas" };
 // Na página publicada não há servidor: window.coachLocal responde aos mesmos pedidos no próprio aparelho.
 const local = window.coachLocal;
 const ask = (url, options) => (local ? local.ask(url, options) : fetch(url, options));
@@ -330,7 +334,7 @@ async function loadConfront({ eu, oponente }) {
 }
 function confrontsView() {
   const all = state.geral?.confrontos;
-  if (!all) return noGames();
+  if (!all) return el("div", {}, noGames(), el("section", {}, el("h2", {}, "Enquanto isso"), el("p", {}, "O guia já tem as dicas de Marth e Peach contra os 26 personagens."), el("button", { class: "primary", onclick: () => { chapter = "confrontos"; tab = "guia"; render(); } }, "Ver todos os confrontos")));
   const current = all.find((c) => `${c.eu}/${c.oponente}` === confrontKey) ?? all[0];
   if (!confront) loadConfront(current);
   const many = new Set(all.map((c) => c.eu)).size > 1;
@@ -380,21 +384,21 @@ function picksView(me, foe) {
   return tips ? [el("div", { class: "two" }, group("Escolher", "good", tips.escolher), group("Banir", "bad", tips.banir)), tips.nota && el("p", {}, tips.nota), tips.banir.some((b) => b.fase === 3) && el("p", { class: "soft" }, "Na primeira partida do ranqueado o Pokémon Stadium não aparece. Nela, risque a próxima da lista."), el("p", { class: "soft" }, CONFIDENCE[tips.confianca] ?? CONFIDENCE.baixa)]
     : el("p", { class: "soft" }, `Ainda não tenho dicas de fase para ${me} contra ${foe}.`);
 }
+function choose(label, options, value, set) {
+  const select = el("select", {}, options.map((o) => el("option", o === value ? { selected: "" } : {}, o)));
+  select.addEventListener("change", () => { set(select.value); render(); });
+  return el("label", {}, label + " ", select);
+}
 function stagesView() {
   if (!guide?.fases) { if (!guide) loadGuide(); return el("section", { class: "wait", role: "status", "aria-label": "Carregando as fases" }, el("i"), el("i"), el("i")); }
   const mains = Object.keys(guide.confrontos), latest = state.geral?.confrontos?.find((c) => mains.includes(c.eu));
   stageMe ??= latest?.eu ?? mains[0]; stageFoe ??= latest?.oponente ?? "Fox";
-  const pick = (label, options, value, set) => {
-    const select = el("select", {}, options.map((o) => el("option", o === value ? { selected: "" } : {}, o)));
-    select.addEventListener("change", () => { set(select.value); render(); });
-    return el("label", {}, label + " ", select);
-  };
   const about = guide.personagens[stageMe], results = guide.fases.map((f) => [f, addUp((r) => r.eu === stageMe && r.fase === f.id)]).filter(([, r]) => r.partidas).sort((a, b) => b[1].partidas - a[1].partidas);
   const bars = (title, key, note) => { const max = Math.max(...guide.fases.map((f) => f[key])); return el("div", {}, el("h4", {}, title), [...guide.fases].sort((a, b) => b[key] - a[key]).map((f) => el("div", { class: "habit" }, el("span", {}, f.nome), el("span", { class: "soft num" }, f[key]), el("div", { "aria-hidden": "true" }, el("i", { style: `width:${(f[key] / max) * 100}%` })))), el("p", { class: "soft" }, note)); };
   const r = guide.regras;
   return el("div", {},
     el("section", {}, el("h2", {}, "Qual escolher e qual banir"),
-      el("div", { class: "bar" }, pick("Você:", mains, stageMe, (v) => { stageMe = v; }), pick("Oponente:", Object.keys(guide.confrontos[stageMe]).sort(), stageFoe, (v) => { stageFoe = v; })),
+      el("div", { class: "bar" }, choose("Você:", mains, stageMe, (v) => { stageMe = v; }), choose("Oponente:", Object.keys(guide.confrontos[stageMe]).sort(), stageFoe, (v) => { stageFoe = v; })),
       el("div", { style: "margin-top:var(--s5)" }, picksView(stageMe, stageFoe)),
       about && [el("h3", {}, `${stageMe} em geral`), el("p", {}, about.porque), el("p", { class: "soft" }, `Melhores: ${about.melhores.map(stageName).join(", ")}. Piores: ${about.piores.map(stageName).join(", ")}.`)]),
     el("section", {}, el("h2", {}, `Seus resultados de ${stageMe} por fase`),
@@ -412,6 +416,56 @@ function stagesView() {
       r.naoEncontrado?.length ? [el("b", {}, "O que não achei"), list(r.naoEncontrado)] : undefined,
       guide.limites && el("p", { class: "soft" }, guide.limites),
       guide.fontes.length ? el("details", {}, el("summary", {}, "Fontes"), el("ul", {}, guide.fontes.map((u) => el("li", {}, el("a", { href: u, target: "_blank", rel: "noopener noreferrer" }, new URL(u).hostname + new URL(u).pathname))))) : undefined));
+}
+
+// Guia de leitura. O texto aceita só **negrito** e [link](https://...).
+let reading, chapter = "comecar";
+async function loadReading() { reading = {}; reading = await (await ask("/guia")).json(); if (tab === "guia") render(); }
+function rich(text) {
+  return text.split(/(\*\*.+?\*\*|\[[^\]]+\]\(https:[^)\s]+\))/).filter(Boolean).map((part) => {
+    const link = part.match(/^\[([^\]]+)\]\((https:[^)\s]+)\)$/);
+    if (link) return el("a", { href: link[2], target: "_blank", rel: "noopener noreferrer" }, link[1]);
+    return part.startsWith("**") ? el("b", {}, rich(part.slice(2, -2))) : part;
+  });
+}
+const richList = (tag, items) => el(tag, {}, items.map((i) => el("li", {}, rich(i))));
+const doneWeeks = () => { try { return JSON.parse(localStorage.getItem("semanas")) ?? []; } catch { return []; } };
+function weeksView(weeks) {
+  const done = doneWeeks(), current = weeks.findIndex((_, i) => !done.includes(i));
+  return el("div", { class: "patterns" }, weeks.map((w, i) => {
+    const box = el("input", { type: "checkbox", id: `week-${i}`, ...(done.includes(i) && { checked: "" }) });
+    box.addEventListener("change", () => { try { localStorage.setItem("semanas", JSON.stringify(box.checked ? [...done, i] : done.filter((x) => x !== i))); } catch { /* navegação privada */ } render(); $(`week-${i}`)?.focus(); });
+    return el("article", { class: i === current ? "current" : undefined }, el("div", { class: "count" }, el("b", { class: "num" }, i + 1), el("span", { class: "soft" }, i === current ? "semana de agora" : done.includes(i) ? "feita" : "semana")),
+      el("div", {}, el("h2", {}, w.foco), el("p", {}, w.treino), el("p", { class: "soft" }, "Passe adiante quando: " + w.passe), el("label", { class: "check" }, box, "Já consigo")));
+  }));
+}
+// Dicas de qualquer confronto, mesmo sem nenhuma partida.
+function anyMatchupView() {
+  const mains = Object.keys(reading.confrontos), latest = state.geral?.confrontos?.find((c) => mains.includes(c.eu));
+  stageMe ??= latest?.eu ?? mains[0]; stageFoe ??= latest?.oponente ?? "Fox";
+  const n = reading.confrontos[stageMe][stageFoe];
+  const part = (title, items) => items.length ? el("div", {}, el("h4", {}, title), richList("ul", items)) : undefined;
+  return [el("div", { class: "bar" }, choose("Você:", mains, stageMe, (v) => { stageMe = v; }), choose("Oponente:", Object.keys(reading.confrontos[stageMe]).sort(), stageFoe, (v) => { stageFoe = v; })),
+    el("div", { class: "two", style: "margin-top:var(--s5)" }, part(`O que ${stageMe} busca`, n.seuLado), part(`O que ${stageFoe} busca`, n.ladoDele), part("Golpes para respeitar", n.golpes), part("Treino", n.treino)),
+    el("h3", {}, "Fases"), picksView(stageMe, stageFoe)];
+}
+function blockView(b) {
+  if (b.p) return el("p", {}, rich(b.p));
+  if (b.nota) return el("p", { class: "soft" }, rich(b.nota));
+  if (b.h) return el("h3", {}, b.h);
+  if (b.lista) return richList("ul", b.lista);
+  if (b.ordem) return richList("ol", b.ordem);
+  if (b.tabela) return el("div", { class: "cards" }, table(b.tabela.colunas, b.tabela.linhas.map((r) => r.map((c, i) => [i && r.length > 2 ? el("span", { class: "soft label" }, b.tabela.colunas[i]) : undefined, rich(c)].filter(Boolean)))));
+  if (b.golpes) return el("div", { class: "moves" }, b.golpes.map((m) => { const card = moveView(m); card.children[0].after(el("p", {}, m.uso)); return card; }));
+  if (b.semanas) return weeksView(b.semanas);
+  if (b.confrontos) return anyMatchupView();
+  if (b.faixas) { const top = 2350; return el("div", { class: "ranks" }, b.faixas.map(([name, from, to]) => el("div", { class: "habit" }, el(to ? "span" : "b", {}, name), el("span", { class: "soft num" }, to ? (from ? `${from} a ${to}` : `até ${to}`) : `${from} ou mais`), el("div", { "aria-hidden": "true" }, el("i", { class: to ? undefined : "goal", style: `width:${((to ?? top) / top) * 100}%` }))))); }
+}
+function readingView() {
+  if (!reading?.secoes) { if (!reading) loadReading(); return el("section", { class: "wait", role: "status", "aria-label": "Carregando o guia" }, el("i"), el("i"), el("i")); }
+  const section = reading.secoes.find((s) => s.id === chapter) ?? reading.secoes[0];
+  return el("div", {}, el("nav", { class: "chapters", "aria-label": "Partes do guia" }, reading.secoes.map((s) => el("button", { "aria-pressed": String(s === section), onclick: () => { chapter = s.id; render(); } }, s.titulo))),
+    el("section", {}, el("h2", {}, section.titulo), section.blocos.map(blockView)));
 }
 
 // O que a pessoa escolhe em cada situação. A barra é a frequência, e a parte vermelha é quando apanhou logo depois.
@@ -521,8 +575,11 @@ function render() {
   $("recording").hidden = !state.gravacao?.gravando;
   renderSetup();
   $("tabs").replaceChildren(...Object.entries(TABS).map(([k, label]) => el("button", { role: "tab", "aria-selected": String(k === tab), onclick: () => { tab = k; history.replaceState(null, "", "#" + k); if (k === "partida") chosen = undefined; render(); } }, el("span", {}, label))));
+  // No celular, a aba aberta fica sempre à vista.
+  const open = $("tabs").querySelector("[aria-selected=true]");
+  $("tabs").scrollLeft = open.offsetLeft - ($("tabs").clientWidth - open.offsetWidth) / 2;
   if (state.exemplo && tab !== "vivo") $("setup").replaceChildren(el("section", {}, el("b", {}, "Partida de exemplo. "), "Não é uma partida sua."));
-  $("view").replaceChildren({ vivo: liveView, partida: () => reportView(chosen ?? state.ultima), geral: () => overviewView(state.geral), confrontos: confrontsView, treino: () => trainingView(state.geral), fases: stagesView, golpes: movesView, lista: listView }[tab]());
+  $("view").replaceChildren({ vivo: liveView, partida: () => reportView(chosen ?? state.ultima), geral: () => overviewView(state.geral), confrontos: confrontsView, treino: () => trainingView(state.geral), fases: stagesView, guia: readingView, golpes: movesView, lista: listView }[tab]());
 }
 // Trechos do replay
 const ctx = $("canvas").getContext("2d");

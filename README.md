@@ -21,15 +21,17 @@ As análises ficam em `dados/partidas`, em `.md` e em `.json`.
 
 Cada morte e cada conselho tem um botão **Ver**, que mostra o trecho do replay animado na página, com velocidade lenta e quadro a quadro. Os personagens aparecem como bonecos simples, com a posição, o tempo e a direção do replay, e ficam amarelos quando o golpe está na parte que acerta.
 
-Quando o mesmo golpe te mata mais de uma vez, o relatório junta essas mortes, diz o que elas têm em comum e toca os trechos em sequência. A aba **Evolução e personagem** faz o mesmo com as suas últimas partidas.
+Quando o mesmo golpe te mata mais de uma vez, o relatório junta essas mortes, diz o que elas têm em comum e toca os trechos em sequência. A aba **Evolução** faz o mesmo com as suas últimas partidas.
 
 **Abrir no jogo** mostra o mesmo trecho com os gráficos do Melee, no Dolphin de replays do Slippi Launcher. Para ver as hitboxes ali, ligue “Optional: Enable Develop Mode” nos Gecko Codes desse Dolphin e use R + direcional digital para a direita.
 
 O visual tem dois temas originais, **Lâmina** (azul, abre com Marth) e **Pétala** (rosa, abre com Peach). O botão **Visual** troca de um para o outro.
 
-A aba **Evolução e personagem** abre com a sua **progressão**. O coach guarda todos os relatórios para sempre, sem vídeo, e compara as partidas antigas com as últimas: quais erros você corrigiu, quais melhoraram, quais continuam e quais apareceram agora. Ela começa com 10 partidas de um mesmo personagem.
+A aba **Evolução** abre com a sua **progressão**. O coach guarda todos os relatórios para sempre, sem vídeo, e compara as partidas antigas com as últimas: quais erros você corrigiu, quais melhoraram, quais continuam e quais apareceram agora. Ela começa com 10 partidas de um mesmo personagem.
 
 A aba **Confrontos** junta todas as suas partidas contra cada personagem. A aba **Fases** diz quais escolher e quais banir em cada confronto de Marth e Peach, compara o tamanho delas e mostra os seus resultados em cada uma. A aba **Hábitos e treino** mostra o que você escolhe no tech, na beirada e ao levantar, quantas vezes apanhou logo depois, como começam as trocas e qual evento do Training Mode do UnclePunch treina cada erro que se repete. O que vem depois está no [ROADMAP](ROADMAP.md).
+
+A aba **Guia** traz tudo para ler sem sair do app: Marth ou Peach, o plano das primeiras quatro semanas, técnicas, dicas dos 52 confrontos e o caminho até o Master. O texto fica em `conhecimento/guia.json`.
 
 A aba **Golpes** tem o frame data dos 26 personagens.
 
