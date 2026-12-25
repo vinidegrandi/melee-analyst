@@ -9,6 +9,7 @@ import { buildClip } from "./clip/clip.js";
 import { PlaybackDolphin } from "./clip/dolphin.js";
 import { ROOT, saveConfig } from "./config.js";
 import { characterMoves, charactersWithMoves } from "./moves.js";
+import { stageGuide } from "./stages.js";
 import { listReplays, LiveWatcher } from "./live.js";
 import { Cleanup } from "./cleanup.js";
 import { CloudCopy, cloudFolder } from "./cloud.js";
@@ -180,6 +181,7 @@ export async function startServer(config, { persist = saveConfig, dolphin, addre
       return;
     }
     if (req.method === "GET" && url.pathname === "/partidas") return json(200, history.index());
+    if (req.method === "GET" && url.pathname === "/fases") return json(200, stageGuide());
     if (req.method === "GET" && url.pathname === "/confronto") {
       const report = history.confront(config.codigo, url.searchParams.get("eu"), url.searchParams.get("oponente"));
       return report ? json(200, report) : json(404, { erro: "Você ainda não tem partidas deste confronto." });

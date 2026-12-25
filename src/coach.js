@@ -8,6 +8,7 @@ import { explainResult } from "./matchup.js";
 import { neutralOf } from "./neutral.js";
 import { moveName } from "./names.js";
 import { moveCard } from "./moves.js";
+import { stageResults } from "./stages.js";
 import { progressOf } from "./progress.js";
 import { styleReport } from "./style.js";
 import { describeDeath } from "./markdown.js";
@@ -109,6 +110,7 @@ export class Games {
       progresso: [...Map.groupBy(games, (g) => g.eu.personagem)].map(([name, list]) => progressOf(list, name))
         .sort((a, b) => (b.personagem === personagem) - (a.personagem === personagem) || b.partidas - a.partidas),
       confrontos: confrontIndex(games),
+      fases: stageResults(games),
       neutro: neutralOf(sameCharacter, personagem),
       habitos: habitsOf(sameCharacter),
       plano: trainingPlan(sameCharacter, personagem),

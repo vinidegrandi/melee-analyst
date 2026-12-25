@@ -1,0 +1,1842 @@
+{
+ "_sobre": {
+  "fontes": [
+   "https://github.com/altf4/libmelee/blob/main/melee/stages.py",
+   "https://github.com/project-slippi/slippi-ssbm-c/blob/main/Scenes/Ranked/GameSetup.c",
+   "https://github.com/project-slippi/slippi-ssbm-asm",
+   "https://github.com/project-slippi/dolphin",
+   "https://www.ssbwiki.com/Stage_legality",
+   "https://dignitas.gg/articles/the-ins-and-outs-of-every-competitive-stage-in-melee",
+   "https://smashboards.com/guides/where-are-you-taking-me.287/",
+   "https://dignitas.gg/articles/blogs/smash/12068/stage-choice-where-will-you-succeed",
+   "https://smashboards.com/threads/counterpicking-stages.383958",
+   "https://smashboards.com/threads/guide-to-stages-and-counter-picking-strategies.95025/",
+   "https://smashboards.com/threads/smashg0ds-marth-matchup-guide.411200/",
+   "https://dignitas.gg/articles/marth-vs-fox-how-stage-choice-affects-the-matchup",
+   "https://melee-matchups.github.io/",
+   "https://sites.google.com/view/marthrd/matchups/sheik/stage-selection",
+   "https://sites.google.com/view/marthrd/matchups/peach/peach-edgeguarding",
+   "https://smashboards.com/threads/i-quit-melee-so-heres-my-guide.164699",
+   "https://smashboards.com/threads/marth-vs-yoshi-matchup-thread.368668/",
+   "https://smashboards.com/threads/official-2015-peach-stage-discussion.393381/",
+   "https://smashboards.com/threads/stage-counter-picks-sheik.104680/",
+   "https://smashboards.com/threads/big-issues-vs-sheik-falco-here.334845",
+   "https://smashboards.com/threads/ylinks-official-stage-ban-and-counter-pick-guide.179907/",
+   "https://saumirah.github.io/projects/Melee-SQL.html"
+  ],
+  "revisado": "2026-12-25",
+  "limites": "Medidas em unidades do jogo; largura é metade do chão. Confiança alta: guias diferentes concordam e explicam o motivo. Média: um guia explica, ou os perfis dos dois personagens apontam para o mesmo stage. Baixa: lista sem motivo escrito ou dedução minha pelo peso e pelo estilo. Muitos guias são de 2007 a 2018. A altura das plataformas laterais do Fountain of Dreams varia e ficou null."
+ },
+ "regras": {
+  "iniciais": [
+   31,
+   32,
+   28,
+   8,
+   2
+  ],
+  "alternativas": [
+   3
+  ],
+  "banimentos": "Em torneio varia por evento. O comum: na primeira partida os dois vão riscando stages até sobrar um. Depois, quem ganhou bane um e quem perdeu escolhe entre os outros. Em melhor de 5 costuma não haver ban.",
+  "ranqueado": "Melhor de 3. Na primeira partida há cinco stages, sem o Pokémon Stadium: um jogador risca um, o outro risca dois, o primeiro risca mais um, e joga-se no que sobrou. Da segunda em diante entra o Pokémon Stadium: quem ganhou bane um dos seis e quem perdeu escolhe. Quem escolhe não pode voltar ao último stage em que venceu nesse set. Depois do stage, quem ganhou escolhe o personagem primeiro e quem perdeu escolhe por último.",
+  "ranqueadoDetalhes": {
+   "segundosParaRiscarOuBanir": 30,
+   "segundosParaOUltimoRisco": 10,
+   "segundosParaEscolherStage": 30,
+   "segundosParaEscolherPersonagem": 45,
+   "seOTempoAcabar": "O Slippi usa o que estiver marcado ou o primeiro stage disponível da lista.",
+   "empate": "Partida extra de uma stock e 3 minutos, no mesmo stage e com os mesmos personagens.",
+   "stadiumTransforma": true,
+   "fonte": [
+    "https://github.com/project-slippi/slippi-ssbm-c/blob/main/Scenes/Ranked/GameSetup.c",
+    "https://github.com/project-slippi/slippi-ssbm-asm",
+    "https://github.com/project-slippi/dolphin"
+   ],
+   "revisaoDoCodigo": "novembro de 2026"
+  },
+  "naoEncontrado": [
+   "Texto oficial do Slippi com estas regras: elas vêm da leitura do código público.",
+   "Como o Slippi decide quem risca primeiro."
+  ]
+ },
+ "fases": {
+  "31": {
+   "nome": "Battlefield",
+   "resumo": "O mais equilibrado: três plataformas e limites médios.",
+   "largura": 68.4,
+   "plataformas": 3,
+   "limites": {
+    "lado": 224.0,
+    "topo": 200,
+    "baixo": -108.8
+   },
+   "favorece": [
+    "Quem controla o centro por baixo das plataformas",
+    "Quem segue bem o adversário de plataforma em plataforma"
+   ],
+   "cuidados": [
+    "A beirada atrapalha a volta: dá para bater por baixo do stage e não agarrar.",
+    "Cair em cima da plataforma sem plano dá combo de graça ao adversário."
+   ],
+   "medidas": {
+    "ladoEsquerdo": -224,
+    "ladoDireito": 224,
+    "daBeiradaAoLimiteLateral": 155.6,
+    "plataformas": [
+     {
+      "x": [
+       -57.6,
+       -20
+      ],
+      "altura": 27.2
+     },
+     {
+      "x": [
+       20,
+       57.6
+      ],
+      "altura": 27.2
+     },
+     {
+      "x": [
+       -18.8,
+       18.8
+      ],
+      "altura": 54.4
+     }
+    ],
+    "fonte": "https://github.com/altf4/libmelee/blob/main/melee/stages.py"
+   }
+  },
+  "32": {
+   "nome": "Final Destination",
+   "resumo": "Chão aberto e nenhuma plataforma: agarrão e projétil valem mais.",
+   "largura": 85.57,
+   "plataformas": 0,
+   "limites": {
+    "lado": 246.0,
+    "topo": 188,
+    "baixo": -140
+   },
+   "favorece": [
+    "Sequências de agarrão em quem cai rápido, como Fox e Falco",
+    "Personagens com projétil",
+    "Quem ganha a disputa no chão"
+   ],
+   "cuidados": [
+    "Sem plataforma, não há onde pousar para fugir de combo.",
+    "A volta tem menos opções, porque só resta a beirada e o chão."
+   ],
+   "medidas": {
+    "ladoEsquerdo": -246,
+    "ladoDireito": 246,
+    "daBeiradaAoLimiteLateral": 160.4,
+    "plataformas": [],
+    "fonte": "https://github.com/altf4/libmelee/blob/main/melee/stages.py"
+   }
+  },
+  "28": {
+   "nome": "Dream Land",
+   "resumo": "O maior de todos: limites distantes, stocks longos e plataformas altas.",
+   "largura": 77.27,
+   "plataformas": 3,
+   "limites": {
+    "lado": 255.0,
+    "topo": 250,
+    "baixo": -123
+   },
+   "favorece": [
+    "Personagens flutuantes, que voltam de longe",
+    "Quem corre muito e gosta de espaço"
+   ],
+   "cuidados": [
+    "A árvore sopra vento para um dos lados e muda sua distância.",
+    "Seu golpe de morte precisa de bem mais porcentagem aqui."
+   ],
+   "medidas": {
+    "ladoEsquerdo": -255,
+    "ladoDireito": 255,
+    "daBeiradaAoLimiteLateral": 177.7,
+    "plataformas": [
+     {
+      "x": [
+       -61.39,
+       -31.73
+      ],
+      "altura": 30.14
+     },
+     {
+      "x": [
+       31.7,
+       63.07
+      ],
+      "altura": 30.24
+     },
+     {
+      "x": [
+       -19.02,
+       19.02
+      ],
+      "altura": 51.43
+     }
+    ],
+    "fonte": "https://github.com/altf4/libmelee/blob/main/melee/stages.py"
+   }
+  },
+  "8": {
+   "nome": "Yoshi's Story",
+   "resumo": "O menor: todo mundo morre cedo e as plataformas são baixas.",
+   "largura": 56,
+   "plataformas": 3,
+   "limites": {
+    "lado": 174.65,
+    "topo": 168,
+    "baixo": -91
+   },
+   "favorece": [
+    "Quem mata com um golpe só",
+    "Espadas longas, que alcançam quem está na plataforma"
+   ],
+   "cuidados": [
+    "A nuvem Randall aparece fora do stage quando os segundos do relógio passam de 4 para 9. Fica à direita com a dezena ímpar e à esquerda com a dezena par.",
+    "O stage é inclinado perto da beirada.",
+    "Você também morre cedo: use DI sempre."
+   ],
+   "medidas": {
+    "ladoEsquerdo": -175.7,
+    "ladoDireito": 173.6,
+    "daBeiradaAoLimiteLateral": 118.6,
+    "plataformas": [
+     {
+      "x": [
+       -59.5,
+       -28
+      ],
+      "altura": 23.45
+     },
+     {
+      "x": [
+       28,
+       59.5
+      ],
+      "altura": 23.45
+     },
+     {
+      "x": [
+       -15.75,
+       15.75
+      ],
+      "altura": 42
+     }
+    ],
+    "fonte": "https://github.com/altf4/libmelee/blob/main/melee/stages.py"
+   }
+  },
+  "2": {
+   "nome": "Fountain of Dreams",
+   "resumo": "Lados curtos e teto alto, com plataformas laterais que sobem e descem.",
+   "largura": 63.35,
+   "plataformas": 3,
+   "limites": {
+    "lado": 198.75,
+    "topo": 202.5,
+    "baixo": -146.25
+   },
+   "favorece": [
+    "Quem mata para os lados",
+    "Quem sofre com o usmash do Fox, porque o teto é alto"
+   ],
+   "cuidados": [
+    "As plataformas laterais mudam de altura sem aviso e estragam L-cancel e combo.",
+    "O chão curto deixa pouco espaço para recuar."
+   ],
+   "medidas": {
+    "ladoEsquerdo": -198.75,
+    "ladoDireito": 198.75,
+    "daBeiradaAoLimiteLateral": 135.4,
+    "plataformas": [
+     {
+      "x": [
+       -49.5,
+       -21
+      ],
+      "altura": null
+     },
+     {
+      "x": [
+       21,
+       49.5
+      ],
+      "altura": null
+     },
+     {
+      "x": [
+       -14.25,
+       14.25
+      ],
+      "altura": 42.75
+     }
+    ],
+    "fonte": "https://github.com/altf4/libmelee/blob/main/melee/stages.py"
+   }
+  },
+  "3": {
+   "nome": "Pokémon Stadium",
+   "resumo": "Chão largo, teto baixo e duas plataformas, com transformações.",
+   "largura": 87.75,
+   "plataformas": 2,
+   "limites": {
+    "lado": 230.0,
+    "topo": 180,
+    "baixo": -111
+   },
+   "favorece": [
+    "Fox e Falco, que matam para cima",
+    "Quem usa espaço para dash dance e projétil"
+   ],
+   "cuidados": [
+    "O stage se transforma no meio da partida, também no ranked. As formas com parede são perigosas contra Fox e Falco.",
+    "Na transformação, o mais seguro é esperar o stage voltar ao normal."
+   ],
+   "medidas": {
+    "ladoEsquerdo": -230,
+    "ladoDireito": 230,
+    "daBeiradaAoLimiteLateral": 142.2,
+    "plataformas": [
+     {
+      "x": [
+       -55,
+       -25
+      ],
+      "altura": 25
+     },
+     {
+      "x": [
+       25,
+       55
+      ],
+      "altura": 25
+     }
+    ],
+    "fonte": "https://github.com/altf4/libmelee/blob/main/melee/stages.py"
+   }
+  }
+ },
+ "personagens": {
+  "Fox": {
+   "melhores": [
+    3,
+    8
+   ],
+   "piores": [
+    2
+   ],
+   "porque": "O teto baixo faz o usmash e o uair matarem cedo. No Fountain o teto é alto e ele demora mais para matar.",
+   "confianca": "alta",
+   "fontes": [
+    "https://smashboards.com/guides/where-are-you-taking-me.287/",
+    "https://dignitas.gg/articles/blogs/smash/12068/stage-choice-where-will-you-succeed"
+   ]
+  },
+  "Falco": {
+   "melhores": [
+    3,
+    32
+   ],
+   "piores": [
+    31,
+    2
+   ],
+   "porque": "O laser domina o chão aberto. A volta dele é curta, e a beirada do Battlefield complica ainda mais.",
+   "confianca": "media",
+   "fontes": [
+    "https://dignitas.gg/articles/blogs/smash/12068/stage-choice-where-will-you-succeed",
+    "https://smashboards.com/threads/guide-to-stages-and-counter-picking-strategies.95025/",
+    "https://saumirah.github.io/projects/Melee-SQL.html"
+   ]
+  },
+  "Marth": {
+   "melhores": [
+    32,
+    8
+   ],
+   "piores": [
+    28
+   ],
+   "porque": "No Final Destination cada agarrão rende muito. No Yoshi's a espada alcança as plataformas. No Dream Land elas são altas demais e o adversário vive mais.",
+   "confianca": "alta",
+   "fontes": [
+    "https://smashboards.com/guides/where-are-you-taking-me.287/",
+    "https://dignitas.gg/articles/blogs/smash/12068/stage-choice-where-will-you-succeed",
+    "https://smashboards.com/threads/smashg0ds-marth-matchup-guide.411200/",
+    "https://melee-matchups.github.io/",
+    "https://smashboards.com/threads/i-quit-melee-so-heres-my-guide.164699"
+   ]
+  },
+  "Sheik": {
+   "melhores": [
+    2,
+    31
+   ],
+   "piores": [
+    32
+   ],
+   "porque": "As plataformas ajudam a Sheik a combar e a voltar. No Final Destination ela perde opções de volta e é punida ao pousar.",
+   "confianca": "media",
+   "fontes": [
+    "https://smashboards.com/guides/where-are-you-taking-me.287/",
+    "https://dignitas.gg/articles/blogs/smash/12068/stage-choice-where-will-you-succeed",
+    "https://sites.google.com/view/marthrd/matchups/sheik/stage-selection",
+    "https://smashboards.com/threads/smashg0ds-marth-matchup-guide.411200/"
+   ]
+  },
+  "Captain Falcon": {
+   "melhores": [
+    28,
+    3
+   ],
+   "piores": [
+    2
+   ],
+   "porque": "Ele precisa de espaço para correr. O chão curto e as plataformas móveis do Fountain atrapalham.",
+   "confianca": "alta",
+   "fontes": [
+    "https://smashboards.com/guides/where-are-you-taking-me.287/",
+    "https://dignitas.gg/articles/blogs/smash/12068/stage-choice-where-will-you-succeed",
+    "https://smashboards.com/threads/counterpicking-stages.383958",
+    "https://smashboards.com/threads/smashg0ds-marth-matchup-guide.411200/"
+   ]
+  },
+  "Peach": {
+   "melhores": [
+    28,
+    2
+   ],
+   "piores": [
+    8
+   ],
+   "porque": "Ela volta de longe e vive muito no Dream Land. No Yoshi's os limites curtos tiram essa vantagem. Contra Fox e Falco, o pior é o Pokémon Stadium.",
+   "confianca": "media",
+   "fontes": [
+    "https://smashboards.com/guides/where-are-you-taking-me.287/",
+    "https://dignitas.gg/articles/blogs/smash/12068/stage-choice-where-will-you-succeed",
+    "https://smashboards.com/threads/guide-to-stages-and-counter-picking-strategies.95025/",
+    "https://smashboards.com/threads/official-2015-peach-stage-discussion.393381/"
+   ]
+  },
+  "Jigglypuff": {
+   "melhores": [
+    28,
+    2
+   ],
+   "piores": [
+    8
+   ],
+   "porque": "O espaço fora do stage é onde ela joga. Leve como é, no Yoshi's ela morre cedo.",
+   "confianca": "alta",
+   "fontes": [
+    "https://smashboards.com/guides/where-are-you-taking-me.287/",
+    "https://dignitas.gg/articles/blogs/smash/12068/stage-choice-where-will-you-succeed",
+    "https://smashboards.com/threads/guide-to-stages-and-counter-picking-strategies.95025/",
+    "https://melee-matchups.github.io/"
+   ]
+  },
+  "Ice Climbers": {
+   "melhores": [
+    32
+   ],
+   "piores": [
+    28
+   ],
+   "porque": "O chão aberto favorece o agarrão e os blocos de gelo. No Dream Land o vento e as plataformas altas separam a dupla.",
+   "confianca": "media",
+   "fontes": [
+    "https://dignitas.gg/articles/blogs/smash/12068/stage-choice-where-will-you-succeed",
+    "https://smashboards.com/threads/smashg0ds-marth-matchup-guide.411200/"
+   ]
+  },
+  "Samus": {
+   "melhores": [
+    28,
+    2
+   ],
+   "piores": [
+    8,
+    31
+   ],
+   "porque": "Ela é pesada e vive muito em stage grande ou de teto alto. No Yoshi's os Shy Guys atrapalham os projéteis.",
+   "confianca": "media",
+   "fontes": [
+    "https://smashboards.com/guides/where-are-you-taking-me.287/",
+    "https://dignitas.gg/articles/blogs/smash/12068/stage-choice-where-will-you-succeed",
+    "https://smashboards.com/threads/official-2015-peach-stage-discussion.393381/",
+    "https://smashboards.com/threads/ylinks-official-stage-ban-and-counter-pick-guide.179907/"
+   ]
+  },
+  "Pikachu": {
+   "melhores": [
+    31,
+    3
+   ],
+   "piores": [
+    8
+   ],
+   "porque": "Os guias discordam sobre ele. Leve, tende a morrer cedo no Yoshi's.",
+   "confianca": "baixa",
+   "fontes": [
+    "https://smashboards.com/threads/official-2015-peach-stage-discussion.393381/",
+    "https://dignitas.gg/articles/blogs/smash/12068/stage-choice-where-will-you-succeed",
+    "https://smashboards.com/threads/ylinks-official-stage-ban-and-counter-pick-guide.179907/"
+   ]
+  },
+  "Luigi": {
+   "melhores": [
+    3
+   ],
+   "piores": [
+    2
+   ],
+   "porque": "O wavedash longo aproveita o chão largo.",
+   "confianca": "baixa",
+   "fontes": [
+    "https://dignitas.gg/articles/blogs/smash/12068/stage-choice-where-will-you-succeed",
+    "https://smashboards.com/threads/ylinks-official-stage-ban-and-counter-pick-guide.179907/"
+   ]
+  },
+  "Ganondorf": {
+   "melhores": [
+    8,
+    31
+   ],
+   "piores": [
+    32
+   ],
+   "porque": "Ele mata com um golpe e alcança as plataformas. Sem elas, fica lento demais para entrar.",
+   "confianca": "media",
+   "fontes": [
+    "https://smashboards.com/threads/official-2015-peach-stage-discussion.393381/",
+    "https://smashboards.com/threads/counterpicking-stages.383958",
+    "https://smashboards.com/threads/ylinks-official-stage-ban-and-counter-pick-guide.179907/"
+   ]
+  },
+  "Yoshi": {
+   "melhores": [
+    28,
+    8
+   ],
+   "piores": [
+    32
+   ],
+   "porque": "Ele usa as plataformas para escapar e pressionar. Sem nenhuma, perde boa parte do jogo.",
+   "confianca": "alta",
+   "fontes": [
+    "https://dignitas.gg/articles/blogs/smash/12068/stage-choice-where-will-you-succeed",
+    "https://smashboards.com/threads/marth-vs-yoshi-matchup-thread.368668/",
+    "https://smashboards.com/threads/official-2015-peach-stage-discussion.393381/"
+   ]
+  },
+  "Dr. Mario": {
+   "melhores": [
+    31,
+    3
+   ],
+   "piores": [
+    28,
+    2
+   ],
+   "porque": "As pílulas rendem com as plataformas do Battlefield. Em stage grande ele demora a matar.",
+   "confianca": "media",
+   "fontes": [
+    "https://smashboards.com/threads/official-2015-peach-stage-discussion.393381/",
+    "https://smashboards.com/threads/ylinks-official-stage-ban-and-counter-pick-guide.179907/"
+   ]
+  },
+  "Mario": {
+   "melhores": [
+    8
+   ],
+   "piores": [
+    28
+   ],
+   "porque": "Volta mal, então prefere stage pequeno. O pior é dedução minha pelo tamanho.",
+   "confianca": "baixa",
+   "fontes": [
+    "https://smashboards.com/threads/guide-to-stages-and-counter-picking-strategies.95025/",
+    "https://smashboards.com/threads/ylinks-official-stage-ban-and-counter-pick-guide.179907/"
+   ]
+  },
+  "Donkey Kong": {
+   "melhores": [
+    8
+   ],
+   "piores": [],
+   "porque": "Aparece como bom para ele numa lista antiga, sem motivo escrito.",
+   "confianca": "baixa",
+   "fontes": [
+    "https://smashboards.com/threads/ylinks-official-stage-ban-and-counter-pick-guide.179907/"
+   ]
+  },
+  "Link": {
+   "melhores": [
+    32
+   ],
+   "piores": [
+    31
+   ],
+   "porque": "Projéteis gostam de chão aberto. As listas não explicam o motivo.",
+   "confianca": "baixa",
+   "fontes": [
+    "https://smashboards.com/threads/counterpicking-stages.383958",
+    "https://smashboards.com/threads/ylinks-official-stage-ban-and-counter-pick-guide.179907/"
+   ]
+  },
+  "Young Link": {
+   "melhores": [
+    2
+   ],
+   "piores": [],
+   "porque": "As paredes e as plataformas baixas ajudam a volta e os aéreos dele.",
+   "confianca": "baixa",
+   "fontes": [
+    "https://smashboards.com/guides/where-are-you-taking-me.287/"
+   ]
+  },
+  "Mr. Game & Watch": {
+   "melhores": [
+    32
+   ],
+   "piores": [
+    8
+   ],
+   "porque": "É dos mais leves do jogo, então stage pequeno pesa contra. O resto vem de uma lista sem motivo escrito.",
+   "confianca": "baixa",
+   "fontes": [
+    "https://smashboards.com/threads/ylinks-official-stage-ban-and-counter-pick-guide.179907/"
+   ]
+  },
+  "Mewtwo": {
+   "melhores": [
+    28
+   ],
+   "piores": [
+    8
+   ],
+   "porque": "Leve e flutuante: vive mais com limites distantes. É dedução pelo peso e por uma lista antiga.",
+   "confianca": "baixa",
+   "fontes": [
+    "https://smashboards.com/threads/ylinks-official-stage-ban-and-counter-pick-guide.179907/"
+   ]
+  },
+  "Roy": {
+   "melhores": [
+    8,
+    2
+   ],
+   "piores": [
+    28
+   ],
+   "porque": "A espada dele rende em stage pequeno. No Dream Land falta alcance e ele demora a matar.",
+   "confianca": "media",
+   "fontes": [
+    "https://smashboards.com/threads/counterpicking-stages.383958",
+    "https://smashboards.com/threads/ylinks-official-stage-ban-and-counter-pick-guide.179907/"
+   ]
+  },
+  "Ness": {
+   "melhores": [],
+   "piores": [
+    2
+   ],
+   "porque": "Só achei uma lista antiga, sem motivo escrito.",
+   "confianca": "baixa",
+   "fontes": [
+    "https://smashboards.com/threads/ylinks-official-stage-ban-and-counter-pick-guide.179907/"
+   ]
+  },
+  "Bowser": {
+   "melhores": [
+    8
+   ],
+   "piores": [
+    32
+   ],
+   "porque": "Grande e lento: sofre em chão aberto contra projétil e agarrão.",
+   "confianca": "baixa",
+   "fontes": [
+    "https://smashboards.com/threads/ylinks-official-stage-ban-and-counter-pick-guide.179907/"
+   ]
+  },
+  "Kirby": {
+   "melhores": [
+    28
+   ],
+   "piores": [
+    8
+   ],
+   "porque": "Leve e flutuante, vive mais em stage grande. Duas listas concordam.",
+   "confianca": "media",
+   "fontes": [
+    "https://smashboards.com/threads/counterpicking-stages.383958",
+    "https://smashboards.com/threads/ylinks-official-stage-ban-and-counter-pick-guide.179907/"
+   ]
+  },
+  "Pichu": {
+   "melhores": [
+    28
+   ],
+   "piores": [
+    8
+   ],
+   "porque": "É o mais leve do jogo. O pior é dedução pelo peso.",
+   "confianca": "baixa",
+   "fontes": [
+    "https://smashboards.com/threads/ylinks-official-stage-ban-and-counter-pick-guide.179907/"
+   ]
+  },
+  "Zelda": {
+   "melhores": [
+    2
+   ],
+   "piores": [
+    32
+   ],
+   "porque": "Lenta, ela depende das plataformas para não ser cercada. Só achei uma lista antiga.",
+   "confianca": "baixa",
+   "fontes": [
+    "https://smashboards.com/threads/ylinks-official-stage-ban-and-counter-pick-guide.179907/"
+   ]
+  }
+ },
+ "confrontos": {
+  "Marth": {
+   "Fox": {
+    "escolher": [
+     {
+      "fase": 32,
+      "porque": "Sem plataforma, uthrow e novo agarrão rendem a stock."
+     },
+     {
+      "fase": 2,
+      "porque": "O teto alto atrasa o usmash dele, e sua espada alcança as plataformas."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 28,
+      "porque": "Ele tem espaço para correr e fugir para plataformas altas."
+     },
+     {
+      "fase": 3,
+      "porque": "O teto baixo e as transformações com parede ajudam o Fox."
+     }
+    ],
+    "confianca": "alta",
+    "fontes": [
+     "https://smashboards.com/threads/smashg0ds-marth-matchup-guide.411200/",
+     "https://dignitas.gg/articles/marth-vs-fox-how-stage-choice-affects-the-matchup",
+     "https://melee-matchups.github.io/"
+    ],
+    "nota": "Um guia de 2018 gosta do Pokémon Stadium para o Marth. Só pule o ban se você já souber lidar com as transformações."
+   },
+   "Falco": {
+    "escolher": [
+     {
+      "fase": 32,
+      "porque": "Uma abertura pode levar a stock, porque ele cai rápido e volta mal."
+     },
+     {
+      "fase": 2,
+      "porque": "Espaço curto atrapalha o laser. Cuidado com bair e fsmash para os lados."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 28,
+      "porque": "Os guias de Marth concordam no ban: ele foge para as plataformas altas."
+     }
+    ],
+    "confianca": "media",
+    "fontes": [
+     "https://smashboards.com/threads/smashg0ds-marth-matchup-guide.411200/",
+     "https://melee-matchups.github.io/",
+     "https://saumirah.github.io/projects/Melee-SQL.html"
+    ],
+    "nota": "Os 2.332 jogos de um jogador de Falco mostram o contrário: contra Marth, ele ganhou 56% no Final Destination e 40% no Dream Land, com umas 60 partidas em cada. Teste e veja os seus números."
+   },
+   "Sheik": {
+    "escolher": [
+     {
+      "fase": 32,
+      "porque": "Tira as plataformas de que ela precisa para combar e voltar."
+     },
+     {
+      "fase": 3,
+      "porque": "Espaço para o seu dash dance. Atenção às agulhas de longe."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 28,
+      "porque": "Ela vive demais aqui."
+     },
+     {
+      "fase": 31,
+      "porque": "As plataformas ajudam o combo e a volta dela."
+     }
+    ],
+    "confianca": "alta",
+    "fontes": [
+     "https://smashboards.com/threads/smashg0ds-marth-matchup-guide.411200/",
+     "https://sites.google.com/view/marthrd/matchups/sheik/stage-selection"
+    ]
+   },
+   "Captain Falcon": {
+    "escolher": [
+     {
+      "fase": 2,
+      "porque": "É o pior stage dele: falta espaço para correr."
+     },
+     {
+      "fase": 32,
+      "porque": "Seu agarrão rende, mas ele também ganha chão para correr."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 28,
+      "porque": "Tem o espaço que ele quer."
+     },
+     {
+      "fase": 3,
+      "porque": "Chão largo para dash dance e combos."
+     }
+    ],
+    "confianca": "alta",
+    "fontes": [
+     "https://smashboards.com/threads/smashg0ds-marth-matchup-guide.411200/",
+     "https://dignitas.gg/articles/blogs/smash/12068/stage-choice-where-will-you-succeed",
+     "https://smashboards.com/threads/i-quit-melee-so-heres-my-guide.164699"
+    ]
+   },
+   "Marth": {
+    "escolher": [
+     {
+      "fase": 32,
+      "porque": "Premia quem acerta o agarrão primeiro."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 28,
+      "porque": "Os dois demoram a matar e o jogo vira paciência."
+     }
+    ],
+    "confianca": "media",
+    "fontes": [
+     "https://melee-matchups.github.io/"
+    ],
+    "nota": "No espelho o stage ajuda os dois igual. Escolha onde você se sente melhor."
+   },
+   "Peach": {
+    "escolher": [
+     {
+      "fase": 32,
+      "porque": "Dá para ver e pegar os nabos, sem plataforma no meio."
+     },
+     {
+      "fase": 8,
+      "porque": "Limites curtos tiram a sobrevivência dela."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 28,
+      "porque": "É o melhor stage da Peach. O mesmo utilt mata perto de 133% aqui e de 104% no Yoshi's."
+     },
+     {
+      "fase": 2,
+      "porque": "É a outra escolha comum dela contra Marth."
+     }
+    ],
+    "confianca": "alta",
+    "fontes": [
+     "https://smashboards.com/threads/smashg0ds-marth-matchup-guide.411200/",
+     "https://sites.google.com/view/marthrd/matchups/peach/peach-edgeguarding",
+     "https://smashboards.com/threads/official-2015-peach-stage-discussion.393381/",
+     "https://smashboards.com/threads/i-quit-melee-so-heres-my-guide.164699"
+    ]
+   },
+   "Jigglypuff": {
+    "escolher": [
+     {
+      "fase": 32,
+      "porque": "Sem plataforma, ela pousa onde você quer."
+     },
+     {
+      "fase": 8,
+      "porque": "Ela é leve e morre cedo."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 28,
+      "porque": "Espaço fora do stage é o jogo dela."
+     },
+     {
+      "fase": 2,
+      "porque": "O teto alto segura seus golpes para cima."
+     }
+    ],
+    "confianca": "alta",
+    "fontes": [
+     "https://smashboards.com/threads/smashg0ds-marth-matchup-guide.411200/",
+     "https://melee-matchups.github.io/",
+     "https://smashboards.com/guides/where-are-you-taking-me.287/"
+    ]
+   },
+   "Ice Climbers": {
+    "escolher": [
+     {
+      "fase": 8,
+      "porque": "Plataformas baixas separam a dupla e você mata cedo."
+     },
+     {
+      "fase": 28,
+      "porque": "É o pior stage deles. Vale mesmo não sendo um bom stage seu."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 32,
+      "porque": "O chão aberto é onde o agarrão deles rende mais."
+     }
+    ],
+    "confianca": "media",
+    "fontes": [
+     "https://smashboards.com/threads/smashg0ds-marth-matchup-guide.411200/",
+     "https://dignitas.gg/articles/blogs/smash/12068/stage-choice-where-will-you-succeed"
+    ]
+   },
+   "Samus": {
+    "escolher": [
+     {
+      "fase": 32,
+      "porque": "Seu melhor stage: chão aberto e agarrão que rende."
+     },
+     {
+      "fase": 8,
+      "porque": "Você mata antes, e os Shy Guys atrapalham os mísseis."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 28,
+      "porque": "Bom para ela e ruim para você."
+     },
+     {
+      "fase": 2,
+      "porque": "O teto alto faz a Samus viver muito."
+     }
+    ],
+    "confianca": "media",
+    "fontes": [
+     "https://smashboards.com/guides/where-are-you-taking-me.287/",
+     "https://dignitas.gg/articles/blogs/smash/12068/stage-choice-where-will-you-succeed",
+     "https://smashboards.com/threads/official-2015-peach-stage-discussion.393381/"
+    ]
+   },
+   "Pikachu": {
+    "escolher": [
+     {
+      "fase": 32,
+      "porque": "Seu melhor stage: chão aberto e agarrão que rende."
+     },
+     {
+      "fase": 8,
+      "porque": "Ele é leve e morre cedo."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 28,
+      "porque": "É o pior stage do Marth: plataformas altas e stocks longos."
+     }
+    ],
+    "confianca": "baixa",
+    "fontes": [
+     "https://dignitas.gg/articles/blogs/smash/12068/stage-choice-where-will-you-succeed",
+     "https://smashboards.com/threads/ylinks-official-stage-ban-and-counter-pick-guide.179907/"
+    ]
+   },
+   "Luigi": {
+    "escolher": [
+     {
+      "fase": 32,
+      "porque": "Seu melhor stage: chão aberto e agarrão que rende."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 28,
+      "porque": "É o pior stage do Marth: plataformas altas e stocks longos."
+     },
+     {
+      "fase": 3,
+      "porque": "O chão largo ajuda o wavedash dele."
+     }
+    ],
+    "confianca": "baixa",
+    "fontes": [
+     "https://dignitas.gg/articles/blogs/smash/12068/stage-choice-where-will-you-succeed"
+    ]
+   },
+   "Ganondorf": {
+    "escolher": [
+     {
+      "fase": 32,
+      "porque": "Sem plataforma, ele demora a entrar na sua distância."
+     },
+     {
+      "fase": 2,
+      "porque": "O teto alto dá tempo contra golpes para cima."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 8,
+      "porque": "Ele mata com um golpe em stage pequeno."
+     }
+    ],
+    "confianca": "media",
+    "fontes": [
+     "https://smashboards.com/threads/official-2015-peach-stage-discussion.393381/",
+     "https://smashboards.com/threads/counterpicking-stages.383958",
+     "https://smashboards.com/threads/ylinks-official-stage-ban-and-counter-pick-guide.179907/"
+    ]
+   },
+   "Yoshi": {
+    "escolher": [
+     {
+      "fase": 2,
+      "porque": "Sua espada passa pelas plataformas e mata para os lados."
+     },
+     {
+      "fase": 32,
+      "porque": "Tira as plataformas que ele usa para fugir."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 28,
+      "porque": "Sua espada não alcança as plataformas, e ele ganha espaço para o edgeguard."
+     }
+    ],
+    "confianca": "alta",
+    "fontes": [
+     "https://smashboards.com/threads/marth-vs-yoshi-matchup-thread.368668/",
+     "https://dignitas.gg/articles/blogs/smash/12068/stage-choice-where-will-you-succeed"
+    ]
+   },
+   "Dr. Mario": {
+    "escolher": [
+     {
+      "fase": 32,
+      "porque": "Seu melhor stage: chão aberto e agarrão que rende."
+     },
+     {
+      "fase": 2,
+      "porque": "Ele não gosta deste stage, e você alcança as plataformas."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 31,
+      "porque": "As pílulas dele rendem mais aqui."
+     }
+    ],
+    "confianca": "baixa",
+    "fontes": [
+     "https://smashboards.com/threads/official-2015-peach-stage-discussion.393381/"
+    ]
+   },
+   "Mario": {
+    "escolher": [
+     {
+      "fase": 32,
+      "porque": "Seu melhor stage: chão aberto e agarrão que rende."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 8,
+      "porque": "Stage pequeno ajuda a volta curta dele."
+     }
+    ],
+    "confianca": "baixa",
+    "fontes": [
+     "https://smashboards.com/threads/guide-to-stages-and-counter-picking-strategies.95025/"
+    ]
+   },
+   "Donkey Kong": {
+    "escolher": [
+     {
+      "fase": 32,
+      "porque": "Ele não tem plataforma para escapar dos seus combos."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 28,
+      "porque": "É o pior stage do Marth: plataformas altas e stocks longos."
+     }
+    ],
+    "confianca": "baixa",
+    "fontes": []
+   },
+   "Link": {
+    "escolher": [
+     {
+      "fase": 8,
+      "porque": "Pouco espaço para bumerangue e bomba."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 28,
+      "porque": "É o pior stage do Marth: plataformas altas e stocks longos."
+     }
+    ],
+    "confianca": "baixa",
+    "fontes": [
+     "https://smashboards.com/threads/counterpicking-stages.383958"
+    ]
+   },
+   "Young Link": {
+    "escolher": [
+     {
+      "fase": 32,
+      "porque": "Seu melhor stage: chão aberto e agarrão que rende."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 2,
+      "porque": "Ajuda a volta e os aéreos dele."
+     },
+     {
+      "fase": 28,
+      "porque": "É o pior stage do Marth: plataformas altas e stocks longos."
+     }
+    ],
+    "confianca": "baixa",
+    "fontes": [
+     "https://smashboards.com/guides/where-are-you-taking-me.287/"
+    ]
+   },
+   "Mr. Game & Watch": {
+    "escolher": [
+     {
+      "fase": 8,
+      "porque": "Ele é dos mais leves do jogo e morre muito cedo."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 28,
+      "porque": "É o pior stage do Marth: plataformas altas e stocks longos."
+     }
+    ],
+    "confianca": "baixa",
+    "fontes": [
+     "https://smashboards.com/threads/ylinks-official-stage-ban-and-counter-pick-guide.179907/"
+    ]
+   },
+   "Mewtwo": {
+    "escolher": [
+     {
+      "fase": 8,
+      "porque": "Leve e grande: morre cedo aqui."
+     },
+     {
+      "fase": 32,
+      "porque": "Seu melhor stage: chão aberto e agarrão que rende."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 28,
+      "porque": "Bom para quem flutua e ruim para você."
+     }
+    ],
+    "confianca": "baixa",
+    "fontes": [
+     "https://smashboards.com/threads/ylinks-official-stage-ban-and-counter-pick-guide.179907/"
+    ]
+   },
+   "Roy": {
+    "escolher": [
+     {
+      "fase": 32,
+      "porque": "Seu melhor stage: chão aberto e agarrão que rende."
+     },
+     {
+      "fase": 28,
+      "porque": "É ruim para o Roy, então aqui não precisa banir."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 8,
+      "porque": "É onde a espada dele mais rende."
+     },
+     {
+      "fase": 2,
+      "porque": "É a outra boa escolha dele."
+     }
+    ],
+    "confianca": "media",
+    "fontes": [
+     "https://smashboards.com/threads/counterpicking-stages.383958"
+    ]
+   },
+   "Ness": {
+    "escolher": [
+     {
+      "fase": 32,
+      "porque": "Seu melhor stage: chão aberto e agarrão que rende."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 28,
+      "porque": "É o pior stage do Marth: plataformas altas e stocks longos."
+     }
+    ],
+    "confianca": "baixa",
+    "fontes": []
+   },
+   "Bowser": {
+    "escolher": [
+     {
+      "fase": 32,
+      "porque": "Chão aberto e um alvo grande: seu alcance ganha."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 28,
+      "porque": "É o pior stage do Marth: plataformas altas e stocks longos."
+     }
+    ],
+    "confianca": "baixa",
+    "fontes": [
+     "https://smashboards.com/threads/ylinks-official-stage-ban-and-counter-pick-guide.179907/"
+    ]
+   },
+   "Kirby": {
+    "escolher": [
+     {
+      "fase": 8,
+      "porque": "Ele é leve e morre cedo."
+     },
+     {
+      "fase": 32,
+      "porque": "Seu melhor stage: chão aberto e agarrão que rende."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 28,
+      "porque": "Bom para ele e ruim para você."
+     }
+    ],
+    "confianca": "media",
+    "fontes": [
+     "https://smashboards.com/threads/counterpicking-stages.383958",
+     "https://smashboards.com/threads/ylinks-official-stage-ban-and-counter-pick-guide.179907/"
+    ]
+   },
+   "Pichu": {
+    "escolher": [
+     {
+      "fase": 8,
+      "porque": "É o mais leve do jogo."
+     },
+     {
+      "fase": 32,
+      "porque": "Seu melhor stage: chão aberto e agarrão que rende."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 28,
+      "porque": "É o pior stage do Marth: plataformas altas e stocks longos."
+     }
+    ],
+    "confianca": "baixa",
+    "fontes": [
+     "https://smashboards.com/threads/ylinks-official-stage-ban-and-counter-pick-guide.179907/"
+    ]
+   },
+   "Zelda": {
+    "escolher": [
+     {
+      "fase": 32,
+      "porque": "Sem plataforma, ela fica fácil de cercar."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 28,
+      "porque": "É o pior stage do Marth: plataformas altas e stocks longos."
+     }
+    ],
+    "confianca": "baixa",
+    "fontes": [
+     "https://smashboards.com/threads/ylinks-official-stage-ban-and-counter-pick-guide.179907/"
+    ]
+   }
+  },
+  "Peach": {
+   "Fox": {
+    "escolher": [
+     {
+      "fase": 2,
+      "porque": "O teto alto atrasa o usmash dele."
+     },
+     {
+      "fase": 28,
+      "porque": "Seu melhor stage: você volta de longe e vive mais."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 3,
+      "porque": "O teto baixo faz o usmash matar cedo."
+     },
+     {
+      "fase": 8,
+      "porque": "Pequeno e de teto baixo: ele mata cedo."
+     }
+    ],
+    "confianca": "alta",
+    "fontes": [
+     "https://smashboards.com/threads/official-2015-peach-stage-discussion.393381/",
+     "https://smashboards.com/threads/stage-counter-picks-sheik.104680/",
+     "https://smashboards.com/guides/where-are-you-taking-me.287/",
+     "https://dignitas.gg/articles/blogs/smash/12068/stage-choice-where-will-you-succeed"
+    ]
+   },
+   "Falco": {
+    "escolher": [
+     {
+      "fase": 28,
+      "porque": "Seu melhor stage: você volta de longe e vive mais."
+     },
+     {
+      "fase": 32,
+      "porque": "Um agarrão rende muito, porque ele cai rápido. Cuidado com o laser."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 3,
+      "porque": "O laser domina o chão largo e ele mata para cima."
+     }
+    ],
+    "confianca": "media",
+    "fontes": [
+     "https://smashboards.com/threads/official-2015-peach-stage-discussion.393381/",
+     "https://dignitas.gg/articles/blogs/smash/12068/stage-choice-where-will-you-succeed"
+    ]
+   },
+   "Sheik": {
+    "escolher": [
+     {
+      "fase": 32,
+      "porque": "Tira as plataformas dela. Dois guias gostam para a Peach."
+     },
+     {
+      "fase": 28,
+      "porque": "Seu melhor stage: você volta de longe e vive mais."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 31,
+      "porque": "É o ban mais claro: as plataformas são da Sheik."
+     },
+     {
+      "fase": 3,
+      "porque": "Também não costuma ser bom para você aqui."
+     }
+    ],
+    "confianca": "alta",
+    "fontes": [
+     "https://smashboards.com/threads/official-2015-peach-stage-discussion.393381/",
+     "https://smashboards.com/threads/big-issues-vs-sheik-falco-here.334845"
+    ]
+   },
+   "Captain Falcon": {
+    "escolher": [
+     {
+      "fase": 2,
+      "porque": "É o pior stage dele, sem espaço para correr."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 3,
+      "porque": "Chão largo para correr e combar."
+     }
+    ],
+    "confianca": "media",
+    "fontes": [
+     "https://dignitas.gg/articles/blogs/smash/12068/stage-choice-where-will-you-succeed",
+     "https://smashboards.com/threads/counterpicking-stages.383958",
+     "https://smashboards.com/threads/smashg0ds-marth-matchup-guide.411200/"
+    ],
+    "nota": "O Dream Land é bom para os dois. Só escolha se você já aguenta a correria dele."
+   },
+   "Marth": {
+    "escolher": [
+     {
+      "fase": 28,
+      "porque": "É a sua grande escolha: ele alcança pouco as plataformas e demora a matar."
+     },
+     {
+      "fase": 2,
+      "porque": "É a segunda opção se ele banir o Dream Land."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 32,
+      "porque": "É o melhor stage do Marth."
+     },
+     {
+      "fase": 8,
+      "porque": "Ele alcança as plataformas e mata cedo."
+     }
+    ],
+    "confianca": "alta",
+    "fontes": [
+     "https://smashboards.com/threads/official-2015-peach-stage-discussion.393381/",
+     "https://smashboards.com/threads/smashg0ds-marth-matchup-guide.411200/",
+     "https://sites.google.com/view/marthrd/matchups/peach/peach-edgeguarding"
+    ]
+   },
+   "Peach": {
+    "escolher": [
+     {
+      "fase": 28,
+      "porque": "Seu melhor stage: você volta de longe e vive mais."
+     }
+    ],
+    "banir": [],
+    "confianca": "baixa",
+    "fontes": [],
+    "nota": "No espelho, o stage ajuda as duas igual. Tire o que você menos gosta."
+   },
+   "Jigglypuff": {
+    "escolher": [
+     {
+      "fase": 32,
+      "porque": "Menos altura para ela passar por cima de você."
+     },
+     {
+      "fase": 8,
+      "porque": "Ela é leve e morre cedo, embora você também morra."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 28,
+      "porque": "Você gosta dele, mas ela gosta mais: sobra espaço fora do stage."
+     }
+    ],
+    "confianca": "baixa",
+    "fontes": [
+     "https://smashboards.com/guides/where-are-you-taking-me.287/",
+     "https://smashboards.com/threads/guide-to-stages-and-counter-picking-strategies.95025/"
+    ]
+   },
+   "Ice Climbers": {
+    "escolher": [
+     {
+      "fase": 28,
+      "porque": "É bom para você e o pior para eles."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 32,
+      "porque": "O agarrão da dupla rende mais no chão aberto."
+     }
+    ],
+    "confianca": "media",
+    "fontes": [
+     "https://dignitas.gg/articles/blogs/smash/12068/stage-choice-where-will-you-succeed"
+    ]
+   },
+   "Samus": {
+    "escolher": [
+     {
+      "fase": 8,
+      "porque": "Os Shy Guys atrapalham bombas e mísseis, e ela morre antes."
+     },
+     {
+      "fase": 28,
+      "porque": "Vale se você souber ganhar na paciência."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 2,
+      "porque": "Ela vive demais aqui."
+     }
+    ],
+    "confianca": "media",
+    "fontes": [
+     "https://smashboards.com/threads/official-2015-peach-stage-discussion.393381/"
+    ]
+   },
+   "Pikachu": {
+    "escolher": [
+     {
+      "fase": 2,
+      "porque": "É a escolha preferida num guia de Peach."
+     },
+     {
+      "fase": 8,
+      "porque": "Ele é leve e morre cedo."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 31,
+      "porque": "Tire este ou o Stadium, o que você gostar menos."
+     },
+     {
+      "fase": 3,
+      "porque": "Espaço demais para ele correr."
+     }
+    ],
+    "confianca": "media",
+    "fontes": [
+     "https://smashboards.com/threads/official-2015-peach-stage-discussion.393381/"
+    ]
+   },
+   "Luigi": {
+    "escolher": [
+     {
+      "fase": 28,
+      "porque": "Seu melhor stage: você volta de longe e vive mais."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 3,
+      "porque": "O chão largo ajuda o wavedash dele."
+     }
+    ],
+    "confianca": "baixa",
+    "fontes": [
+     "https://dignitas.gg/articles/blogs/smash/12068/stage-choice-where-will-you-succeed"
+    ]
+   },
+   "Ganondorf": {
+    "escolher": [
+     {
+      "fase": 32,
+      "porque": "Ele perde as plataformas e não tem projétil."
+     },
+     {
+      "fase": 2,
+      "porque": "O teto alto dá mais vida contra os golpes dele."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 8,
+      "porque": "Um ou dois golpes já matam aqui."
+     },
+     {
+      "fase": 31,
+      "porque": "Ele alcança as plataformas com facilidade."
+     }
+    ],
+    "confianca": "alta",
+    "fontes": [
+     "https://smashboards.com/threads/official-2015-peach-stage-discussion.393381/",
+     "https://smashboards.com/threads/counterpicking-stages.383958",
+     "https://smashboards.com/threads/ylinks-official-stage-ban-and-counter-pick-guide.179907/"
+    ]
+   },
+   "Yoshi": {
+    "escolher": [
+     {
+      "fase": 32,
+      "porque": "Sem plataformas ele perde boa parte do jogo."
+     },
+     {
+      "fase": 2,
+      "porque": "É a segunda opção."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 8,
+      "porque": "Bom para ele e ruim para você."
+     }
+    ],
+    "confianca": "alta",
+    "fontes": [
+     "https://smashboards.com/threads/official-2015-peach-stage-discussion.393381/",
+     "https://dignitas.gg/articles/blogs/smash/12068/stage-choice-where-will-you-succeed"
+    ]
+   },
+   "Dr. Mario": {
+    "escolher": [
+     {
+      "fase": 28,
+      "porque": "Seu melhor stage: você volta de longe e vive mais."
+     },
+     {
+      "fase": 2,
+      "porque": "O teto alto atrasa os golpes dele."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 31,
+      "porque": "As pílulas rendem com as plataformas."
+     },
+     {
+      "fase": 3,
+      "porque": "Também é bom para ele."
+     }
+    ],
+    "confianca": "media",
+    "fontes": [
+     "https://smashboards.com/threads/official-2015-peach-stage-discussion.393381/"
+    ]
+   },
+   "Mario": {
+    "escolher": [
+     {
+      "fase": 28,
+      "porque": "Seu melhor stage: você volta de longe e vive mais."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 8,
+      "porque": "Stage pequeno ajuda a volta curta dele."
+     }
+    ],
+    "confianca": "baixa",
+    "fontes": [
+     "https://smashboards.com/threads/guide-to-stages-and-counter-picking-strategies.95025/"
+    ]
+   },
+   "Donkey Kong": {
+    "escolher": [
+     {
+      "fase": 28,
+      "porque": "Seu melhor stage: você volta de longe e vive mais."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 8,
+      "porque": "Limites curtos tiram a vantagem da sua volta."
+     }
+    ],
+    "confianca": "baixa",
+    "fontes": [
+     "https://smashboards.com/threads/ylinks-official-stage-ban-and-counter-pick-guide.179907/"
+    ]
+   },
+   "Link": {
+    "escolher": [
+     {
+      "fase": 28,
+      "porque": "Seu melhor stage: você volta de longe e vive mais."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 8,
+      "porque": "Limites curtos tiram a vantagem da sua volta."
+     }
+    ],
+    "confianca": "baixa",
+    "fontes": []
+   },
+   "Young Link": {
+    "escolher": [
+     {
+      "fase": 28,
+      "porque": "Seu melhor stage: você volta de longe e vive mais."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 8,
+      "porque": "É a escolha dele contra Peach numa lista antiga."
+     },
+     {
+      "fase": 2,
+      "porque": "Ajuda a volta e os aéreos dele."
+     }
+    ],
+    "confianca": "baixa",
+    "fontes": [
+     "https://smashboards.com/threads/ylinks-official-stage-ban-and-counter-pick-guide.179907/",
+     "https://smashboards.com/guides/where-are-you-taking-me.287/"
+    ]
+   },
+   "Mr. Game & Watch": {
+    "escolher": [
+     {
+      "fase": 28,
+      "porque": "Seu melhor stage: você volta de longe e vive mais."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 32,
+      "porque": "É o melhor stage dele numa lista antiga, sem motivo escrito."
+     }
+    ],
+    "confianca": "baixa",
+    "fontes": [
+     "https://smashboards.com/threads/ylinks-official-stage-ban-and-counter-pick-guide.179907/"
+    ]
+   },
+   "Mewtwo": {
+    "escolher": [
+     {
+      "fase": 28,
+      "porque": "Seu melhor stage: você volta de longe e vive mais."
+     }
+    ],
+    "banir": [],
+    "confianca": "baixa",
+    "fontes": [],
+    "nota": "O Yoshi's Story é arriscado para os dois. Tire esse só se você não gosta de morrer cedo."
+   },
+   "Roy": {
+    "escolher": [
+     {
+      "fase": 28,
+      "porque": "É bom para você e ruim para o Roy."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 8,
+      "porque": "É onde a espada dele mais rende."
+     }
+    ],
+    "confianca": "media",
+    "fontes": [
+     "https://smashboards.com/threads/counterpicking-stages.383958"
+    ]
+   },
+   "Ness": {
+    "escolher": [
+     {
+      "fase": 28,
+      "porque": "Seu melhor stage: você volta de longe e vive mais."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 8,
+      "porque": "Limites curtos tiram a vantagem da sua volta."
+     }
+    ],
+    "confianca": "baixa",
+    "fontes": []
+   },
+   "Bowser": {
+    "escolher": [
+     {
+      "fase": 32,
+      "porque": "Ele é grande e lento, e o nabo tem caminho livre."
+     },
+     {
+      "fase": 28,
+      "porque": "Seu melhor stage: você volta de longe e vive mais."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 8,
+      "porque": "Limites curtos tiram a vantagem da sua volta."
+     }
+    ],
+    "confianca": "baixa",
+    "fontes": [
+     "https://smashboards.com/threads/ylinks-official-stage-ban-and-counter-pick-guide.179907/"
+    ]
+   },
+   "Kirby": {
+    "escolher": [
+     {
+      "fase": 32,
+      "porque": "Chão aberto para nabo e dash attack."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 28,
+      "porque": "Os dois vivem muito, e é o melhor stage dele."
+     }
+    ],
+    "confianca": "baixa",
+    "fontes": [
+     "https://smashboards.com/threads/counterpicking-stages.383958",
+     "https://smashboards.com/threads/ylinks-official-stage-ban-and-counter-pick-guide.179907/"
+    ]
+   },
+   "Pichu": {
+    "escolher": [
+     {
+      "fase": 28,
+      "porque": "Seu melhor stage: você volta de longe e vive mais."
+     }
+    ],
+    "banir": [],
+    "confianca": "baixa",
+    "fontes": [],
+    "nota": "O Yoshi's Story é arriscado para os dois. Tire esse só se você não gosta de morrer cedo."
+   },
+   "Zelda": {
+    "escolher": [
+     {
+      "fase": 28,
+      "porque": "Seu melhor stage: você volta de longe e vive mais."
+     },
+     {
+      "fase": 32,
+      "porque": "Sem plataforma, ela fica fácil de cercar."
+     }
+    ],
+    "banir": [
+     {
+      "fase": 2,
+      "porque": "É o melhor stage dela numa lista antiga."
+     }
+    ],
+    "confianca": "baixa",
+    "fontes": [
+     "https://smashboards.com/threads/ylinks-official-stage-ban-and-counter-pick-guide.179907/"
+    ]
+   }
+  }
+ }
+}

@@ -1,6 +1,7 @@
 import { analyzeReplay, readCode, sameCode, VERSION } from "../analyze.js";
 import { buildClip } from "../clip/clip.js";
 import { buildReport, Games } from "../coach.js";
+import { stageGuide } from "../stages.js";
 import { unpack } from "../package.js";
 import { characterMoves, charactersWithMoves } from "../moves.js";
 
@@ -159,6 +160,7 @@ async function answer(url, { method = "GET", body } = {}) {
   const query = Object.fromEntries(searchParams);
   if (pathname === "/golpes") return { personagens: charactersWithMoves(), golpes: characterMoves(query.personagem) };
   if (pathname === "/partidas") return games.index();
+  if (pathname === "/fases") return stageGuide();
   if (pathname === "/confronto") {
     const report = games.confront(code, query.eu, query.oponente);
     if (report) return report;

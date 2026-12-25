@@ -142,7 +142,7 @@ canvas { display:block; width:100%; aspect-ratio:16/9; border-radius:var(--r); b
   </details>
 </dialog>
 <script>
-const TABS = { vivo: window.coachLocal ? "Replays" : "Ao vivo", partida: "Relatório", geral: "Evolução e personagem", confrontos: "Confrontos", treino: "Hábitos e treino", golpes: "Golpes", lista: "Partidas" };
+const TABS = { vivo: window.coachLocal ? "Replays" : "Ao vivo", partida: "Relatório", geral: "Evolução e personagem", confrontos: "Confrontos", fases: "Fases", treino: "Hábitos e treino", golpes: "Golpes", lista: "Partidas" };
 // Na página publicada não há servidor: window.coachLocal responde aos mesmos pedidos no próprio aparelho.
 const local = window.coachLocal;
 const ask = (url, options) => (local ? local.ask(url, options) : fetch(url, options));
@@ -354,9 +354,64 @@ function confrontView(c) {
     el("h3", {}, "Números"), el("p", { class: "soft" }, "Você à esquerda, oponente à direita."),
     duel("Acertou primeiro", n.neutro, d.neutro, pct, 1), duel("Aberturas para matar", n.aberturasPorKill, d.aberturasPorKill, dec), duel("Dano por abertura", n.danoPorAbertura, d.danoPorAbertura, dec),
     duel("Voltou ao palco", n.recuperacao, d.recuperacao, pct, 1), duel("Tempo no centro", n.centro, d.centro, pct, 1),
+    el("h3", {}, "Fases neste confronto"), picksView(c.eu, c.oponente),
     el("h3", {}, "Seus hábitos neste confronto"), habitsView(c.habitos),
     c.golpes.length ? [el("h3", {}, `Golpes do ${c.oponente} para estudar`), el("div", { class: "moves" }, c.golpes.map(moveView))] : undefined,
     matchupView(c.notas, c.eu, c.oponente));
+}
+
+// Fases: o que escolher e banir, com os resultados da própria pessoa ao lado.
+let guide, stageMe, stageFoe;
+async function loadGuide() { guide = {}; guide = await (await ask("/fases")).json(); render(); }
+const CONFIDENCE = { alta: "Confiança alta: várias fontes concordam.", media: "Confiança média: poucas fontes, ou elas não concordam em tudo.", baixa: "Confiança baixa: é uma leitura geral do confronto. Seus resultados valem mais." };
+const stageName = (id) => guide.fases.find((f) => f.id === id)?.nome ?? "Outra fase";
+function addUp(test) {
+  const sum = { partidas: 0, vitorias: 0, mortes: 0, mortesPercentual: 0, kills: 0, killsPercentual: 0 };
+  for (const r of state.geral?.fases ?? []) if (test(r)) for (const k in sum) sum[k] += r[k];
+  return sum;
+}
+function picksView(me, foe) {
+  if (!guide?.fases) { if (!guide) loadGuide(); return el("p", { class: "soft", role: "status" }, "Carregando as fases…"); }
+  const tips = guide.confrontos[me]?.[foe];
+  const group = (title, tone, items) => el("div", {}, el("h4", { class: tone }, title), items?.length ? el("ol", {}, items.map((i) => {
+    const mine = addUp((r) => r.eu === me && r.oponente === foe && r.fase === i.fase);
+    return el("li", {}, el("b", {}, stageName(i.fase) + ". "), i.porque, el("p", { class: "soft num" }, mine.partidas >= 3 ? el("b", {}, `Seu resultado real aqui: ${mine.vitorias} vitórias em ${games(mine.partidas)}.`) : mine.partidas ? `Você só jogou ${games(mine.partidas)} deste confronto aqui.` : "Você ainda não jogou este confronto aqui."));
+  })) : el("p", { class: "soft" }, "Nenhuma se destaca."));
+  return tips ? [el("div", { class: "two" }, group("Escolher", "good", tips.escolher), group("Banir", "bad", tips.banir)), tips.nota && el("p", {}, tips.nota), tips.banir.some((b) => b.fase === 3) && el("p", { class: "soft" }, "Na primeira partida do ranqueado o Pokémon Stadium não aparece. Nela, risque a próxima da lista."), el("p", { class: "soft" }, CONFIDENCE[tips.confianca] ?? CONFIDENCE.baixa)]
+    : el("p", { class: "soft" }, `Ainda não tenho dicas de fase para ${me} contra ${foe}.`);
+}
+function stagesView() {
+  if (!guide?.fases) { if (!guide) loadGuide(); return el("section", { class: "wait", role: "status", "aria-label": "Carregando as fases" }, el("i"), el("i"), el("i")); }
+  const mains = Object.keys(guide.confrontos), latest = state.geral?.confrontos?.find((c) => mains.includes(c.eu));
+  stageMe ??= latest?.eu ?? mains[0]; stageFoe ??= latest?.oponente ?? "Fox";
+  const pick = (label, options, value, set) => {
+    const select = el("select", {}, options.map((o) => el("option", o === value ? { selected: "" } : {}, o)));
+    select.addEventListener("change", () => { set(select.value); render(); });
+    return el("label", {}, label + " ", select);
+  };
+  const about = guide.personagens[stageMe], results = guide.fases.map((f) => [f, addUp((r) => r.eu === stageMe && r.fase === f.id)]).filter(([, r]) => r.partidas).sort((a, b) => b[1].partidas - a[1].partidas);
+  const bars = (title, key, note) => { const max = Math.max(...guide.fases.map((f) => f[key])); return el("div", {}, el("h4", {}, title), [...guide.fases].sort((a, b) => b[key] - a[key]).map((f) => el("div", { class: "habit" }, el("span", {}, f.nome), el("span", { class: "soft num" }, f[key]), el("div", { "aria-hidden": "true" }, el("i", { style: `width:${(f[key] / max) * 100}%` })))), el("p", { class: "soft" }, note)); };
+  const r = guide.regras;
+  return el("div", {},
+    el("section", {}, el("h2", {}, "Qual escolher e qual banir"),
+      el("div", { class: "bar" }, pick("Você:", mains, stageMe, (v) => { stageMe = v; }), pick("Oponente:", Object.keys(guide.confrontos[stageMe]).sort(), stageFoe, (v) => { stageFoe = v; })),
+      el("div", { style: "margin-top:var(--s5)" }, picksView(stageMe, stageFoe)),
+      about && [el("h3", {}, `${stageMe} em geral`), el("p", {}, about.porque), el("p", { class: "soft" }, `Melhores: ${about.melhores.map(stageName).join(", ")}. Piores: ${about.piores.map(stageName).join(", ")}.`)]),
+    el("section", {}, el("h2", {}, `Seus resultados de ${stageMe} por fase`),
+      results.length ? [table(["Fase", "Vitórias", "Morre com", "Mata com"], results.map(([f, x]) => [f.nome, `${x.vitorias} de ${x.partidas}`, x.mortes ? `${Math.round(x.mortesPercentual / x.mortes)}%` : "–", x.kills ? `${Math.round(x.killsPercentual / x.kills)}%` : "–"])),
+        results.some(([, x]) => x.partidas < 5) && el("p", { class: "soft" }, "Com menos de 5 partidas em uma fase, o resultado ainda pode ser acaso.")]
+        : el("p", { class: "soft" }, "Aparecem aqui quando você jogar contra pessoas com o coach aberto.")),
+    el("section", {}, el("h2", {}, "Tamanho das fases"), el("p", { class: "soft" }, "Os números estão na unidade de distância do jogo. Servem para comparar uma fase com a outra."),
+      el("div", { class: "habits" }, bars("Largura do chão", "chao", "Mais chão dá mais espaço para fugir e para se aproximar."), bars("Da beirada até a morte de lado", "ateLateral", "Quanto menor, mais cedo se morre pelos lados."), bars("Altura até a morte por cima", "ateTopo", "Quanto menor, mais cedo se morre por cima."))),
+    el("section", {}, el("h2", {}, "O que saber de cada fase"), el("div", { class: "habits" }, guide.fases.map((f) => el("div", {}, el("h4", {}, f.nome),
+      el("p", { class: "soft num" }, f.plataformas ? `${f.plataformas} plataformas` : "Sem plataformas"), f.resumo && el("p", {}, f.resumo),
+      f.favorece.length ? [el("b", {}, "Favorece"), list(f.favorece)] : undefined, f.cuidados.length ? [el("b", {}, "Cuidado"), list(f.cuidados)] : undefined)))),
+    r && el("section", {}, el("h2", {}, "Como funciona a escolha"),
+      r.iniciais?.length ? el("p", {}, `Iniciais: ${r.iniciais.map(stageName).join(", ")}.`) : undefined, r.alternativas?.length ? el("p", {}, `Alternativas: ${r.alternativas.map(stageName).join(", ")}.`) : undefined,
+      r.banimentos && el("p", {}, el("b", {}, "Em torneio. "), r.banimentos), r.ranqueado && el("p", {}, el("b", {}, "No Slippi ranqueado. "), r.ranqueado),
+      r.naoEncontrado?.length ? [el("b", {}, "O que não achei"), list(r.naoEncontrado)] : undefined,
+      guide.limites && el("p", { class: "soft" }, guide.limites),
+      guide.fontes.length ? el("details", {}, el("summary", {}, "Fontes"), el("ul", {}, guide.fontes.map((u) => el("li", {}, el("a", { href: u, target: "_blank", rel: "noopener noreferrer" }, new URL(u).hostname + new URL(u).pathname))))) : undefined));
 }
 
 // O que a pessoa escolhe em cada situação. A barra é a frequência, e a parte vermelha é quando apanhou logo depois.
@@ -467,7 +522,7 @@ function render() {
   renderSetup();
   $("tabs").replaceChildren(...Object.entries(TABS).map(([k, label]) => el("button", { role: "tab", "aria-selected": String(k === tab), onclick: () => { tab = k; history.replaceState(null, "", "#" + k); if (k === "partida") chosen = undefined; render(); } }, el("span", {}, label))));
   if (state.exemplo && tab !== "vivo") $("setup").replaceChildren(el("section", {}, el("b", {}, "Partida de exemplo. "), "Não é uma partida sua."));
-  $("view").replaceChildren({ vivo: liveView, partida: () => reportView(chosen ?? state.ultima), geral: () => overviewView(state.geral), confrontos: confrontsView, treino: () => trainingView(state.geral), golpes: movesView, lista: listView }[tab]());
+  $("view").replaceChildren({ vivo: liveView, partida: () => reportView(chosen ?? state.ultima), geral: () => overviewView(state.geral), confrontos: confrontsView, treino: () => trainingView(state.geral), fases: stagesView, golpes: movesView, lista: listView }[tab]());
 }
 // Trechos do replay
 const ctx = $("canvas").getContext("2d");

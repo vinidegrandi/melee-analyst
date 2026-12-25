@@ -17,6 +17,7 @@ import { MIN_PROGRESS, progressOf } from "../src/progress.js";
 import { confrontIndex, confrontReport } from "../src/confronts.js";
 import { DRILL_TITLES, trainingPlan } from "../src/drills.js";
 import { habitsOf } from "../src/habits.js";
+import { stageGuide, stageResults } from "../src/stages.js";
 import { neutralOf } from "../src/neutral.js";
 import { SlippiGame } from "@slippi/slippi-js/node";
 import { deathPatterns } from "../src/deaths.js";
@@ -568,4 +569,34 @@ test("o plano de treino usa os erros que se repetem, e o neutral compara com a m
   assert.equal(neutral.voce.aberturasPorKill, neutral.aberturas / neutral.kills);
   assert.equal(neutral.mediana.aberturasPorKill, 6.5);
   assert.equal(neutralOf([game], "Fox").mediana, undefined);
+});
+
+test("o guia de fases cobre todos os confrontos de Marth e Peach, sem se contradizer", () => {
+  const guide = stageGuide();
+  const ids = guide.fases.map((f) => f.id);
+  assert.equal(ids.length, 6);
+  const size = (key) => guide.fases.toSorted((a, b) => b[key] - a[key]).map((f) => f.id);
+  assert.deepEqual([size("chao").at(-1), size("ateTopo")[0], size("ateLateral")[0]], [8, 28, 28], "Yoshi's é a menor e Dream Land tem os limites mais longe");
+  assert.ok(guide.fases.every((f) => f.resumo));
+  const everyone = charactersWithMoves();
+  assert.deepEqual(Object.keys(guide.confrontos).sort(), ["Marth", "Peach"]);
+  for (const [me, foes] of Object.entries(guide.confrontos)) {
+    assert.deepEqual(Object.keys(foes).filter((f) => !everyone.includes(f)), [], "nome de personagem desconhecido");
+    assert.deepEqual(everyone.filter((f) => !foes[f]), [], `falta confronto de ${me}`);
+    for (const [foe, { escolher, banir, confianca }] of Object.entries(foes)) {
+      const where = `${me} contra ${foe}`;
+      assert.ok(["alta", "media", "baixa"].includes(confianca), where);
+      for (const { fase, porque } of [...escolher, ...banir]) assert.ok(ids.includes(fase) && porque, where);
+      assert.ok(!escolher.some((e) => banir.some((b) => b.fase === e.fase)), `${where}: a mesma fase para escolher e banir`);
+    }
+  }
+  for (const c of Object.values(guide.personagens)) assert.ok([...c.melhores, ...c.piores].every((id) => ids.includes(id)) && c.porque);
+});
+
+test("soma os resultados por confronto e fase", async () => {
+  const game = { arquivo: "a.slp", ...analyzeReplay(await peachLoss(), "AITC#138") };
+  const [first, second, ...rest] = stageResults([game, { ...game, resultado: "vitória" }, { ...game, fase: "Battlefield" }, { ...game, fase: "Hyrule Temple" }]);
+  assert.equal(rest.length, 0, "fase fora de torneio não entra");
+  assert.deepEqual([first.fase, first.partidas, first.vitorias, first.mortes, first.kills], [2, 2, 1, 8, 6]);
+  assert.deepEqual([second.fase, second.partidas], [31, 1]);
 });

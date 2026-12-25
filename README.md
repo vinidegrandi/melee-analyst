@@ -29,7 +29,7 @@ O visual tem dois temas originais, **Lâmina** (azul, abre com Marth) e **Pétal
 
 A aba **Evolução e personagem** abre com a sua **progressão**. O coach guarda todos os relatórios para sempre, sem vídeo, e compara as partidas antigas com as últimas: quais erros você corrigiu, quais melhoraram, quais continuam e quais apareceram agora. Ela começa com 10 partidas de um mesmo personagem.
 
-A aba **Confrontos** junta todas as suas partidas contra cada personagem. A aba **Hábitos e treino** mostra o que você escolhe no tech, na beirada e ao levantar, quantas vezes apanhou logo depois, como começam as trocas e qual evento do Training Mode do UnclePunch treina cada erro que se repete. O que vem depois está no [ROADMAP](ROADMAP.md).
+A aba **Confrontos** junta todas as suas partidas contra cada personagem. A aba **Fases** diz quais escolher e quais banir em cada confronto de Marth e Peach, compara o tamanho delas e mostra os seus resultados em cada uma. A aba **Hábitos e treino** mostra o que você escolhe no tech, na beirada e ao levantar, quantas vezes apanhou logo depois, como começam as trocas e qual evento do Training Mode do UnclePunch treina cada erro que se repete. O que vem depois está no [ROADMAP](ROADMAP.md).
 
 A aba **Golpes** tem o frame data dos 26 personagens.
 
@@ -70,6 +70,7 @@ O celular mostra a partida ao vivo, os relatórios, os trechos e o frame data. C
 - Parte dos limites que separam certo de errado (`src/advice.js`) segue os números de Marth e Peach do [slippi-ranked-stats](https://github.com/Joey-Farah/slippi-ranked-stats). O resto, e os perfis de personagem (`src/style.js`), são critérios de coach.
 - A cor amarela usa a janela do golpe inteiro. Em golpes de vários acertos, há pausas dentro dela que não aparecem.
 - Só analisa partidas 1 contra 1 com mais de 30 segundos. Partidas contra a CPU ganham relatório, mas não entram na evolução nem no estilo.
+- As dicas de fase (`conhecimento/fases.json`) dizem o quanto são confiáveis. Metade dos confrontos tem confiança baixa, e aí os seus resultados valem mais.
 - As dicas de confronto (`conhecimento/matchups.json`) são gerais. Contra personagens menos usados, são só um ponto de partida.
 - O coach não mede DI, Smash DI nem a parte da espada que acertou.
 - O estilo muda com o personagem. A comparação entre Marth e Peach só é justa depois de umas 5 partidas com cada um.
