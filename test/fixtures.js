@@ -8,7 +8,13 @@ const FOLDER = path.join(import.meta.dirname, "replays");
 export async function replay(name) {
   const file = path.join(FOLDER, path.basename(name));
   if (fs.existsSync(file)) return file;
-  const res = await fetch(`https://raw.githubusercontent.com/project-slippi/slippi-js/${COMMIT}/slp/${name}`);
+  const url = `https://raw.githubusercontent.com/project-slippi/slippi-js/${COMMIT}/slp/${name}`;
+  let res = await fetch(url);
+  // O GitHub às vezes responde 5xx por um instante.
+  for (let wait = 1000; res.status >= 500 && wait <= 8000; wait *= 2) {
+    await new Promise((resolve) => setTimeout(resolve, wait));
+    res = await fetch(url);
+  }
   if (!res.ok) throw new Error(`Não consegui baixar ${name}: ${res.status}`);
   fs.mkdirSync(FOLDER, { recursive: true });
   fs.writeFileSync(file, Buffer.from(await res.arrayBuffer()));
