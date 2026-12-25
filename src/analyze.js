@@ -12,6 +12,17 @@ const PEACH_FLOAT = 341;
 const PEACH_FLOAT_AERIALS = { 344: "nair", 345: "fair", 346: "bair", 347: "uair", 348: "dair" };
 const TURNIP_ITEM = 99;
 
+/** Apanhar até este tempo depois de uma escolha conta como o oponente ter acertado a leitura. */
+const READ_FRAMES = 60;
+
+/** Tech no chão. Para dentro ou para fora é em relação ao oponente, como no slippi-js. */
+function techOption(state, p, o) {
+  if (state === 199) return "no lugar";
+  if (state !== 200 && state !== 201) return undefined;
+  const facing = p.facingDirection === (p.positionX > o.positionX ? -1 : 1);
+  return facing === (state === 200) ? "na direção do oponente" : "para longe do oponente";
+}
+
 /** Cair deitado de costas ou de frente, sem tech. */
 const MISSED_TECH = new Set([183, 191]);
 /** Abaixo disso a queda é quase imediata e ninguém consegue reagir com um tech. */
@@ -65,6 +76,7 @@ export function emptyTotals() {
     lcancelOk: 0, lcancelErro: 0, lcancelErroPorGolpe: {},
     recuperacoes: 0, recuperacoesOk: 0,
     techPerdido: 0, techs: {}, beirada: {}, levantar: {},
+    techsPego: {}, beiradaPego: {}, levantarPego: {},
     rolamentos: 0, spotdodges: 0, wavedashes: 0, wavelands: 0, dashdances: 0,
     agarroesOk: 0, agarroesErro: 0,
     quadrosNoAr: 0, quadrosEscudo: 0, quadrosNoCentro: 0, quadrosComparados: 0, distancia: 0,
@@ -85,11 +97,12 @@ export function sumTotals(list) {
 }
 
 function scanFrames(frames, me, opp, stageId, isPeach) {
-  const moments = { lcancel: [], tech: [], recuperacaoOk: [], recuperacaoFalha: [] };
+  const moments = { lcancel: [], tech: [], recuperacaoOk: [], recuperacaoFalha: [], techPego: [], beiradaPego: [], levantarPego: [] };
   const edge = EDGE_X[stageId];
   const t = {
     quadrosNoAr: 0, quadrosEscudo: 0, quadrosNoCentro: 0, quadrosComparados: 0, distancia: 0,
-    lcancelErroPorGolpe: {}, beirada: {}, levantar: {}, aereosFlutuando: {},
+    lcancelErroPorGolpe: {}, techs: {}, beirada: {}, levantar: {}, aereosFlutuando: {},
+    techsPego: {}, beiradaPego: {}, levantarPego: {},
     quadrosFlutuando: 0, recuperacoes: 0, recuperacoesOk: 0, techPerdido: 0,
   };
   const turnips = new Set();
@@ -98,6 +111,10 @@ function scanFrames(frames, me, opp, stageId, isPeach) {
   let recovering = false;
   let recoveryStart = 0;
   let airStreak = 0;
+
+  // Escolhas recentes, à espera de saber se a pessoa apanhou logo depois.
+  let choices = [];
+  const choose = (n, p, option, counts, clips) => choices.push({ n, option, counts, clips, percent: p.percent, stocks: p.stocksRemaining });
 
   const numbers = Object.keys(frames).map(Number).sort((a, b) => a - b);
   for (const n of numbers) {
@@ -122,6 +139,14 @@ function scanFrames(frames, me, opp, stageId, isPeach) {
     }
     if (isDamaged(s)) lastDamaged = n;
 
+    choices = choices.filter((c) => {
+      if (n - c.n > READ_FRAMES) return false;
+      if (p.percent <= c.percent && p.stocksRemaining === c.stocks) return true;
+      inc(t[c.counts], c.option);
+      if (c.clips) moments[c.clips].push(moment(c.n, n, 45, 45));
+      return false;
+    });
+
     if (changed) {
       if (p.lCancelStatus === 2 && AERIAL_LANDINGS[s]) {
         inc(t.lcancelErroPorGolpe, AERIAL_LANDINGS[s]);
@@ -129,14 +154,26 @@ function scanFrames(frames, me, opp, stageId, isPeach) {
       }
       if (LEDGE_HANG.has(prev.actionStateId)) {
         const option = ledgeOption(s);
-        if (option) inc(t.beirada, option);
+        if (option) {
+          inc(t.beirada, option);
+          choose(n, p, option, "beiradaPego", "beiradaPego");
+        }
       }
       if (MISSED_TECH.has(s) && airStreak >= REACTABLE_AIR_FRAMES) {
         t.techPerdido++;
+        choose(n, p, "sem tech", "techsPego");
         moments.tech.push(moment(n, n, 60, 60));
       }
+      const tech = techOption(s, p, o);
+      if (tech) {
+        inc(t.techs, tech);
+        choose(n, p, tech, "techsPego", "techPego");
+      }
       const getup = getupOption(s);
-      if (getup) inc(t.levantar, getup);
+      if (getup) {
+        inc(t.levantar, getup);
+        choose(n, p, getup, "levantarPego", "levantarPego");
+      }
       if (isPeach && PEACH_FLOAT_AERIALS[s]) inc(t.aereosFlutuando, PEACH_FLOAT_AERIALS[s]);
     }
     if (isPeach && (s === PEACH_FLOAT || PEACH_FLOAT_AERIALS[s])) t.quadrosFlutuando++;
@@ -220,11 +257,6 @@ function playerTotals({ stats, frames, me, opp, stageId, characterId }) {
     suicidios: deaths.filter((d) => d.suicidio).length,
     lcancelOk: actions.lCancelCount.success,
     lcancelErro: actions.lCancelCount.fail,
-    techs: {
-      "na direção do oponente": actions.groundTechCount.in,
-      "para longe do oponente": actions.groundTechCount.away,
-      "no lugar": actions.groundTechCount.neutral,
-    },
     rolamentos: actions.rollCount,
     spotdodges: actions.spotDodgeCount,
     wavedashes: actions.wavedashCount,
@@ -301,7 +333,7 @@ function readResult(game, me, opp) {
 }
 
 /** Aumente quando a análise mudar, para o histórico ser refeito. */
-export const VERSION = 1;
+export const VERSION = 2;
 
 export const MIN_SECONDS = 30;
 

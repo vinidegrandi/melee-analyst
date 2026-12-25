@@ -14,6 +14,11 @@ import { PlaybackDolphin } from "../src/clip/dolphin.js";
 import { characterMoves, charactersWithMoves, moveCard } from "../src/moves.js";
 import { localAddresses } from "../src/phone.js";
 import { MIN_PROGRESS, progressOf } from "../src/progress.js";
+import { confrontIndex, confrontReport } from "../src/confronts.js";
+import { DRILL_TITLES, trainingPlan } from "../src/drills.js";
+import { habitsOf } from "../src/habits.js";
+import { neutralOf } from "../src/neutral.js";
+import { SlippiGame } from "@slippi/slippi-js/node";
 import { deathPatterns } from "../src/deaths.js";
 import { buildSite } from "../src/site/build.js";
 import { Cleanup } from "../src/cleanup.js";
@@ -504,8 +509,63 @@ test("análise antiga continua no histórico até ser refeita", async () => {
   new History(base).add(file, "AITC#138");
   const [json] = fs.readdirSync(path.join(base, "partidas")).filter((f) => f.endsWith(".json"));
   const saved = path.join(base, "partidas", json);
-  fs.writeFileSync(saved, JSON.stringify({ ...JSON.parse(fs.readFileSync(saved)), versao: 0 }));
+  fs.writeFileSync(saved, JSON.stringify({ ...JSON.parse(fs.readFileSync(saved)), versao: 1 }));
   const history = new History(base);
   assert.equal(history.list().length, 1);
   assert.equal(history.has(file), false);
+});
+
+test("conta os techs como o slippi-js e só marca que apanhou em escolhas feitas", async () => {
+  let seen = 0;
+  for (const [name, code] of [["FodPlatforms.slp", "AITC#138"], ["FodPlatforms.slp", "AMANDA#0"], ["rollbackFrameTest.slp", "PHUN#947"]]) {
+    const file = await replay(name);
+    const { meus, eu, momentos } = analyzeReplay(file, code);
+    const { groundTechCount: expected } = new SlippiGame(file).getStats().actionCounts.find((a) => a.playerIndex === eu.indice);
+    assert.deepEqual([meus.techs["na direção do oponente"] ?? 0, meus.techs["para longe do oponente"] ?? 0, meus.techs["no lugar"] ?? 0], [expected.in, expected.away, expected.neutral], name);
+    const pairs = [[{ ...meus.techs, "sem tech": meus.techPerdido }, meus.techsPego], [meus.beirada, meus.beiradaPego], [meus.levantar, meus.levantarPego]];
+    for (const [made, hit] of pairs) for (const [option, n] of Object.entries(hit)) assert.ok(n <= made[option], `${name}: ${option}`);
+    seen += [...momentos.techPego, ...momentos.beiradaPego, ...momentos.levantarPego].length;
+  }
+  assert.ok(seen > 0);
+});
+
+test("lê hábitos só com vezes suficientes e diz o que custa caro", () => {
+  const game = (beirada, beiradaPego) => ({ arquivo: "a.slp", oponente: { personagem: "Fox" }, momentos: { beiradaPego: [{ de: 1, ate: 90 }] }, meus: { ...emptyTotals(), beirada, beiradaPego } });
+  const ledge = (games) => habitsOf(games).grupos[1];
+  assert.match(ledge([game({ rolamento: 3 }, {})]).leitura[0], /só 3 vezes/);
+  const read = ledge([game({ rolamento: 7, subir: 3 }, { rolamento: 5 }), game({ rolamento: 3, subir: 3 }, { rolamento: 2 })]);
+  assert.deepEqual([read.total, read.opcoes[0].vezes, read.opcoes[0].pego], [16, 10, 7]);
+  assert.match(read.leitura.join(" "), /“rolamento” em 10 de 16.*7 de 10.*“subir” tem dado mais certo: apanhou em 0 de 6/);
+  assert.equal(read.trechos.length, 2);
+  const old = { ...emptyTotals(), beirada: { subir: 20 } };
+  delete old.techsPego;
+  assert.equal(habitsOf([{ meus: old }]).partidas, 0, "análise antiga não entra");
+});
+
+test("junta as partidas de cada confronto e diz quantas são", async () => {
+  const game = { arquivo: "a.slp", ...analyzeReplay(await peachLoss(), "AITC#138") };
+  const falco = { ...game, arquivo: "b.slp", resultado: "vitória", oponente: { ...game.oponente, personagem: "Falco" } };
+  const all = [game, { ...game, arquivo: "c.slp" }, falco];
+  assert.deepEqual(confrontIndex(all).map((c) => [c.oponente, c.partidas, c.vitorias]), [["Fox", 2, 0], ["Falco", 1, 1]]);
+  const report = confrontReport(all, "Peach", "Fox");
+  assert.deepEqual([report.partidas, report.mortes, report.kills, report.poucas], [2, 8, 6, true]);
+  assert.ok(report.padroes.every((p) => p.oponentes.length === 1 && p.oponentes[0] === "Fox"));
+  assert.ok(report.notas.seuLado.length > 0);
+  assert.equal(confrontReport(all, "Peach", "Samus"), undefined);
+});
+
+test("o plano de treino usa os erros que se repetem, e o neutral compara com a mediana", async () => {
+  const game = analyzeReplay(await peachLoss(), "AITC#138");
+  assert.deepEqual(trainingPlan([game], "Peach"), [], "uma partida não é repetição");
+  const bad = { ...game, meus: { ...emptyTotals(), partidas: 1, lcancelOk: 2, lcancelErro: 18 }, dele: emptyTotals() };
+  const [first] = trainingPlan([bad, bad, game], "Marth");
+  assert.deepEqual([first.titulo, first.vezes >= 2, first.partidas, first.evento], ["L-cancel", true, 3, "L-Cancel Training"]);
+  const progress = fs.readFileSync(new URL("../src/progress.js", import.meta.url), "utf8");
+  for (const title of DRILL_TITLES) assert.ok(progress.includes(`"${title}": {`), `treino de um erro que não existe: ${title}`);
+
+  const neutral = neutralOf([game, game], "Peach");
+  assert.equal(neutral.kills, 6);
+  assert.equal(neutral.voce.aberturasPorKill, neutral.aberturas / neutral.kills);
+  assert.equal(neutral.mediana.aberturasPorKill, 6.5);
+  assert.equal(neutralOf([game], "Fox").mediana, undefined);
 });

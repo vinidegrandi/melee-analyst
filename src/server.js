@@ -180,6 +180,10 @@ export async function startServer(config, { persist = saveConfig, dolphin, addre
       return;
     }
     if (req.method === "GET" && url.pathname === "/partidas") return json(200, history.index());
+    if (req.method === "GET" && url.pathname === "/confronto") {
+      const report = history.confront(config.codigo, url.searchParams.get("eu"), url.searchParams.get("oponente"));
+      return report ? json(200, report) : json(404, { erro: "Você ainda não tem partidas deste confronto." });
+    }
     if (req.method === "GET" && url.pathname === "/partida") {
       const game = history.games.get(url.searchParams.get("arquivo"));
       return game ? json(200, buildReport(game)) : json(404, { erro: "partida não encontrada" });

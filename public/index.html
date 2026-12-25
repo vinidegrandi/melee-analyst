@@ -69,6 +69,8 @@ form { display:flex; flex-wrap:wrap; gap:var(--s2); margin-top:var(--s3); }
 .count b { display:block; font-size:var(--t-score); color:var(--bad); }
 .progress article { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--s2) var(--s6); padding:var(--s3) 0; border-top:1px solid var(--line); } .progress article > :first-child { flex:1 1 300px; }
 .line { display:flex; gap:var(--s1); } .line i { width:16px; height:16px; border:2px solid var(--soft); border-radius:3px; } .line .on { background:var(--bad); border-color:var(--bad); } .line .now { position:relative; margin-left:var(--s3); } .line .now::before { content:""; position:absolute; left:-11px; top:-4px; bottom:-4px; width:2px; background:var(--soft); }
+h4 { margin:0 0 var(--s2); font-size:1rem; } .habits { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap:var(--s6) var(--s8); margin-top:var(--s4); }
+.habit { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 var(--s3); margin:var(--s3) 0; } .habit > div { flex:1 0 100%; display:flex; height:12px; margin-top:var(--s1); background:var(--line); } .habit i { background:var(--accent); } .habit .hit { background:var(--bad); }
 .duel { display:grid; grid-template-columns:minmax(0, 1fr) minmax(96px, 168px) minmax(0, 1fr); gap:var(--s1) var(--s3); align-items:center; margin:var(--s3) 0; text-align:center; } .duel b { font-size:var(--t-lead); } .duel > :first-child { text-align:right; } .duel > :last-child { text-align:left; }
 .duel div div { height:8px; background:var(--line); margin-top:var(--s1); display:flex; } .duel > :first-child div { justify-content:flex-end; } .duel u { background:var(--soft); } .duel > :first-child u { background:var(--accent); }
 .moves { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap:var(--s6); margin-top:var(--s4); }
@@ -140,7 +142,7 @@ canvas { display:block; width:100%; aspect-ratio:16/9; border-radius:var(--r); b
   </details>
 </dialog>
 <script>
-const TABS = { vivo: window.coachLocal ? "Replays" : "Ao vivo", partida: "Relatório", geral: "Evolução e personagem", golpes: "Golpes", lista: "Partidas" };
+const TABS = { vivo: window.coachLocal ? "Replays" : "Ao vivo", partida: "Relatório", geral: "Evolução e personagem", confrontos: "Confrontos", treino: "Hábitos e treino", golpes: "Golpes", lista: "Partidas" };
 // Na página publicada não há servidor: window.coachLocal responde aos mesmos pedidos no próprio aparelho.
 const local = window.coachLocal;
 const ask = (url, options) => (local ? local.ask(url, options) : fetch(url, options));
@@ -313,6 +315,78 @@ function progressView(all) {
     el("p", { class: "soft" }, "Os oponentes também mudam de uma partida para outra, então uma diferença pequena pode ser acaso."));
 }
 
+const noGames = () => el("section", {}, el("h2", {}, "Ainda sem partidas"), el("p", { class: "soft" }, "Esta parte usa só partidas contra pessoas. Jogue com o coach aberto e ela se preenche sozinha."));
+const games = (n) => `${n} ${n === 1 ? "partida" : "partidas"}`;
+const moveCounts = (title, items) => el("div", {}, el("b", {}, title), list(items.map((m) => `${m.nome}, ${m.vezes}×`), "Nada ainda."));
+
+// Um confronto de cada vez, com todas as partidas dele.
+let confrontKey, confront;
+async function loadConfront({ eu, oponente }) {
+  const key = `${eu}/${oponente}`; confrontKey = key;
+  const res = await ask("/confronto?" + new URLSearchParams({ eu, oponente })), body = await res.json();
+  if (confrontKey !== key) return;
+  confront = res.ok ? body : { erro: body.erro };
+  if (tab === "confrontos") render();
+}
+function confrontsView() {
+  const all = state.geral?.confrontos;
+  if (!all) return noGames();
+  const current = all.find((c) => `${c.eu}/${c.oponente}` === confrontKey) ?? all[0];
+  if (!confront) loadConfront(current);
+  const many = new Set(all.map((c) => c.eu)).size > 1;
+  return el("div", {}, el("section", {}, el("h2", {}, "Seus confrontos"),
+    el("div", {}, all.map((c) => el("button", { class: "clip num", "aria-pressed": String(c === current), onclick: () => { confront = undefined; loadConfront(c); render(); } }, `${many ? `${c.eu} contra ` : ""}${c.oponente}, ${c.vitorias} de ${c.partidas}`))),
+    el("p", { class: "soft" }, "O número é de vitórias e partidas.")),
+    !confront ? el("section", { class: "wait", role: "status", "aria-label": "Carregando o confronto" }, el("i"), el("i"), el("i")) : confront.erro ? el("section", {}, confront.erro) : confrontView(confront));
+}
+function confrontView(c) {
+  const n = c.conselhos.numeros, d = c.conselhos.numerosDele;
+  return el("section", {},
+    el("div", { class: "versus" }, el("span", { class: "me" }, c.eu), el("i", {}, "contra"), el("span", {}, c.oponente)),
+    el("p", { class: "num" }, `Você venceu ${c.vitorias} de ${games(c.partidas)}, desde ${day(c.desde)}. Você perdeu ${c.mortes} vidas e tirou ${c.kills}.`),
+    c.poucas && el("p", { class: "soft" }, "Ainda são poucas partidas, então leia isto como um começo, não como um padrão."),
+    c.padroes.length ? [el("h3", {}, `Como o ${c.oponente} mais te mata`), patternsView(c.padroes)] : undefined,
+    el("h3", {}, "O que treinar para este confronto"),
+    c.conselhos.prioridades.length ? el("ol", {}, adviceItems(c.conselhos.prioridades)) : el("p", { class: "soft" }, "Nenhum problema se destacou."),
+    c.conselhos.acertos.length ? [el("h3", {}, "O que já funciona"), el("ul", {}, adviceItems(c.conselhos.acertos))] : undefined,
+    el("h3", {}, "Os golpes de cada lado"),
+    el("div", { class: "two" }, moveCounts("Você começa as trocas com", c.voceAbre), moveCounts("Ele começa as trocas com", c.eleAbre), moveCounts("Você mata com", c.voceMata), moveCounts("Ele mata com", c.eleMata)),
+    el("h3", {}, "Números"), el("p", { class: "soft" }, "Você à esquerda, oponente à direita."),
+    duel("Acertou primeiro", n.neutro, d.neutro, pct, 1), duel("Aberturas para matar", n.aberturasPorKill, d.aberturasPorKill, dec), duel("Dano por abertura", n.danoPorAbertura, d.danoPorAbertura, dec),
+    duel("Voltou ao palco", n.recuperacao, d.recuperacao, pct, 1), duel("Tempo no centro", n.centro, d.centro, pct, 1),
+    el("h3", {}, "Seus hábitos neste confronto"), habitsView(c.habitos),
+    c.golpes.length ? [el("h3", {}, `Golpes do ${c.oponente} para estudar`), el("div", { class: "moves" }, c.golpes.map(moveView))] : undefined,
+    matchupView(c.notas, c.eu, c.oponente));
+}
+
+// O que a pessoa escolhe em cada situação. A barra é a frequência, e a parte vermelha é quando apanhou logo depois.
+function habitsView(h) {
+  return [el("p", { class: "soft num" }, `Em ${games(h.partidas)}. A barra mostra quantas vezes você escolheu cada opção. A parte vermelha é quando você apanhou até 1 segundo depois.`),
+    el("div", { class: "habits" }, h.grupos.map((g) => el("div", {}, el("h4", {}, g.titulo),
+      g.total ? [g.opcoes.map((o) => el("div", { class: "habit" }, el("span", {}, o.nome), el("span", { class: "soft num" }, `${o.vezes} de ${g.total}, apanhou em ${o.pego}`),
+        el("div", { "aria-hidden": "true" }, el("i", { style: `width:${((o.vezes - o.pego) / g.total) * 100}%` }), el("i", { class: "hit", style: `width:${(o.pego / g.total) * 100}%` })))),
+        g.leitura.map((text) => el("p", {}, text)),
+        g.trechos.length ? el("button", { class: "clip", onclick: () => openClips(g.trechos, 0, g.titulo) }, `Ver ${g.trechos.length} em que você apanhou`) : undefined]
+        : el("p", { class: "soft" }, "Não aconteceu ainda."))))];
+}
+
+function trainingView(g) {
+  if (!g) return noGames();
+  const n = g.neutro, m = n.mediana;
+  const row = (label, key, format) => [label, format(n.voce[key]), format(n.oponente[key]), ...(m ? [m[key] === undefined ? "–" : format(m[key])] : [])];
+  return el("div", {},
+    el("section", {}, el("h2", {}, "Seu plano de treino"), el("p", { class: "soft" }, `Os erros que mais se repetem nas suas últimas ${games(g.partidas)} de ${g.personagem}.`),
+      g.plano.length ? el("div", { class: "patterns" }, g.plano.map((i) => el("article", {},
+        el("div", { class: "count", role: "img", "aria-label": `Em ${i.vezes} de ${i.partidas} partidas` }, el("b", { class: "num" }, i.vezes), el("span", { class: "soft" }, `de ${games(i.partidas)}`)),
+        el("div", {}, el("h2", {}, i.titulo), i.evento ? [el("p", {}, "No Training Mode do UnclePunch, abra ", el("b", {}, i.evento), "."), el("p", {}, i.como), !i.treino.includes("UnclePunch") && el("p", { class: "soft" }, "Na partida: " + i.treino)] : el("p", {}, i.treino)))))
+        : el("p", { class: "soft" }, "Nenhum erro apareceu em duas partidas ou mais.")),
+    el("section", {}, el("h2", {}, "Raio-x dos seus hábitos"), habitsView(g.habitos)),
+    el("section", {}, el("h2", {}, "Como você começa as trocas"), el("p", { class: "soft num" }, `Em ${games(g.partidas)}: ${n.trocas} trocas, ${n.aberturas} aberturas suas e ${n.kills} kills.`),
+      table(["", "Você", "Oponente", ...(m ? [`Mediana de ${g.personagem}`] : [])], [row("Acertou primeiro", "neutro", pct), row("Aberturas para matar", "aberturasPorKill", dec), row("Dano por abertura", "danoPorAbertura", dec), row("Parou em um golpe só", "umGolpe", pct)]),
+      m && el("p", { class: "soft" }, "A mediana é de partidas ranqueadas, do slippi-ranked-stats, de Joey Farah. Em aberturas para matar, menos é melhor."),
+      el("div", { class: "two", style: "margin-top:var(--s5)" }, moveCounts("Você começa com", n.voceAbre), moveCounts("Ele começa com", n.eleAbre))));
+}
+
 function overviewView(g) {
   if (!g) return el("section", {}, el("h2", {}, "Ainda sem histórico"), el("p", { class: "soft" }, "Esta parte usa só partidas contra pessoas."));
   const s = g.estilo, m = s.marthOuPeach;
@@ -393,7 +467,7 @@ function render() {
   renderSetup();
   $("tabs").replaceChildren(...Object.entries(TABS).map(([k, label]) => el("button", { role: "tab", "aria-selected": String(k === tab), onclick: () => { tab = k; history.replaceState(null, "", "#" + k); if (k === "partida") chosen = undefined; render(); } }, el("span", {}, label))));
   if (state.exemplo && tab !== "vivo") $("setup").replaceChildren(el("section", {}, el("b", {}, "Partida de exemplo. "), "Não é uma partida sua."));
-  $("view").replaceChildren({ vivo: liveView, partida: () => reportView(chosen ?? state.ultima), geral: () => overviewView(state.geral), golpes: movesView, lista: listView }[tab]());
+  $("view").replaceChildren({ vivo: liveView, partida: () => reportView(chosen ?? state.ultima), geral: () => overviewView(state.geral), confrontos: confrontsView, treino: () => trainingView(state.geral), golpes: movesView, lista: listView }[tab]());
 }
 // Trechos do replay
 const ctx = $("canvas").getContext("2d");
@@ -616,7 +690,7 @@ events.addEventListener("aparelho", (e) => {
 events.addEventListener("estado", (e) => {
   const next = JSON.parse(e.data);
   const newGame = state && tab === "vivo" && next.ultima && next.ultima.arquivo !== state.ultima?.arquivo && !next.importando && !state.importando;
-  state = next; everyGame = undefined;
+  state = next; everyGame = undefined; confront = undefined;
   if (newGame) { tab = "partida"; chosen = undefined; }
   render();
 });

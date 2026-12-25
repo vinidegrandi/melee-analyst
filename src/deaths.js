@@ -54,7 +54,7 @@ export function deathPatterns(games, { min = 2, max = 4 } = {}) {
         trechos: list.slice(0, MAX_CLIPS).map(({ game, trecho, segundo, percentual }) => ({
           ...trecho,
           arquivo: game.arquivo,
-          legenda: `${games.length > 1 ? `${game.oponente.personagem}, ` : ""}${time(segundo)}, ${percentual}%`,
+          legenda: `${opponents.length > 1 ? `${game.oponente.personagem}, ` : ""}${time(segundo)}, ${percentual}%`,
         })),
       };
     });

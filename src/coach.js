@@ -1,7 +1,11 @@
 import { coach } from "./advice.js";
 import { sameCode, sumTotals } from "./analyze.js";
+import { confrontIndex, confrontReport } from "./confronts.js";
 import { deathPatterns } from "./deaths.js";
+import { trainingPlan } from "./drills.js";
+import { habitsOf } from "./habits.js";
 import { explainResult } from "./matchup.js";
+import { neutralOf } from "./neutral.js";
 import { moveName } from "./names.js";
 import { moveCard } from "./moves.js";
 import { progressOf } from "./progress.js";
@@ -43,7 +47,8 @@ export function buildReport(game) {
 /** Todos os trechos que o relatório mostra, sem repetir, começando pelas mortes. */
 export function reportClips(report) {
   const { prioridades, acertos } = report.conselhos;
-  const all = [...report.mortes.map((m) => m.trecho), ...[...prioridades, ...acertos].flatMap((i) => i.trechos ?? [])];
+  const { techPego = [], beiradaPego = [], levantarPego = [] } = report.momentos;
+  const all = [...report.mortes.map((m) => m.trecho), ...[...prioridades, ...acertos].flatMap((i) => i.trechos ?? []), ...techPego, ...beiradaPego, ...levantarPego];
   return [...new Map(all.map(({ de, ate }) => [`${de}-${ate}`, { de, ate }])).values()];
 }
 
@@ -81,6 +86,11 @@ export class Games {
     };
   }
 
+  /** O relatório de um confronto, como Marth contra Fox, com todas as partidas guardadas. */
+  confront(code, eu, oponente) {
+    return confrontReport(this.humanGames(code), eu, oponente);
+  }
+
   overview(code) {
     const games = this.humanGames(code);
     const recent = games.slice(0, RECENT);
@@ -98,6 +108,10 @@ export class Games {
       // Aqui entram todas as partidas guardadas, uma lista para cada personagem que a pessoa jogou.
       progresso: [...Map.groupBy(games, (g) => g.eu.personagem)].map(([name, list]) => progressOf(list, name))
         .sort((a, b) => (b.personagem === personagem) - (a.personagem === personagem) || b.partidas - a.partidas),
+      confrontos: confrontIndex(games),
+      neutro: neutralOf(sameCharacter, personagem),
+      habitos: habitsOf(sameCharacter),
+      plano: trainingPlan(sameCharacter, personagem),
       estilo: styleReport(recent),
     };
   }

@@ -136,7 +136,7 @@ const RULES = [
   ({ t }) => {
     const h = habit(t.techs);
     return h && {
-      tipo: "erro", peso: 45, titulo: "Tech previsível",
+      tipo: "erro", peso: 45, titulo: "Tech previsível", momentos: "techPego",
       evidencia: `Em ${h.count} de ${h.n} techs você foi ${h.name}. Um oponente atento espera ali.`,
       treino: "Escolha a direção olhando onde o oponente está, e misture as três opções.",
     };
@@ -144,7 +144,7 @@ const RULES = [
   ({ t }) => {
     const h = habit(t.beirada);
     return h && {
-      tipo: "erro", peso: 48, titulo: "Saída da beirada previsível",
+      tipo: "erro", peso: 48, titulo: "Saída da beirada previsível", momentos: "beiradaPego",
       evidencia: `Em ${h.count} de ${h.n} saídas da beirada você escolheu: ${h.name}.`,
       treino: `Misture subir, rolar, pular e soltar com pulo duplo. ${TM}, o Ledgedash Training vem depois disso.`,
     };
@@ -152,7 +152,7 @@ const RULES = [
   ({ t }) => {
     const h = habit(t.levantar);
     return h && {
-      tipo: "erro", peso: 42, titulo: "Levantar previsível",
+      tipo: "erro", peso: 42, titulo: "Levantar previsível", momentos: "levantarPego",
       evidencia: `Caído no chão, você escolheu "${h.name}" em ${h.count} de ${h.n} vezes.`,
       treino: "Alterne entre levantar parado, atacar e rolar para os dois lados.",
     };

@@ -159,6 +159,10 @@ async function answer(url, { method = "GET", body } = {}) {
   const query = Object.fromEntries(searchParams);
   if (pathname === "/golpes") return { personagens: charactersWithMoves(), golpes: characterMoves(query.personagem) };
   if (pathname === "/partidas") return games.index();
+  if (pathname === "/confronto") {
+    const report = games.confront(code, query.eu, query.oponente);
+    if (report) return report;
+  }
   if (pathname === "/partida" && games.games.has(query.arquivo)) return buildReport(games.games.get(query.arquivo));
   if (pathname === "/clipe") {
     if (example) return example.clipes[`${query.de}-${query.ate}`];
