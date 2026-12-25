@@ -1,4 +1,5 @@
 // Um arquivo por partida, com o replay e os cortes de vídeo, que a página do celular sabe abrir.
+// O arquivo do histórico usa o mesmo formato, com as análises comprimidas no lugar do replay.
 const MAGIC = "COACHMEL";
 
 export function pack({ replay, videos, ...info }) {

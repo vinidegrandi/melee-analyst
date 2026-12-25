@@ -42,6 +42,7 @@ export async function startServer(config, { persist = saveConfig, dolphin, addre
   const clients = new Set();
   const state = { vivo: undefined, importando: 0, codigos: {} };
 
+  const gigabytes = (folder) => Math.round(recordings.size(folder) / 1e8) / 10;
   const view = () => {
     return {
       codigo: config.codigo,
@@ -51,7 +52,7 @@ export async function startServer(config, { persist = saveConfig, dolphin, addre
       sugestoes: config.codigo ? [] : Object.entries(state.codigos).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([c]) => c),
       vivo: state.vivo,
       gravacao: recorder?.state,
-      gravacoes: { dias: cleanup.days, gb: Math.round(recordings.size() / 1e8) / 10 },
+      gravacoes: { dias: cleanup.days, gb: gigabytes(recordings.folder), diasCortes: cleanup.clipDays, gbCortes: gigabytes(recordings.cuts) },
       ...history.summary(config.codigo),
     };
   };
@@ -94,9 +95,11 @@ export async function startServer(config, { persist = saveConfig, dolphin, addre
 
   const watcher = new LiveWatcher({ folder: config.pastaReplays, getCode: () => config.codigo, isKnown: (file) => history.has(file) });
   const replayFile = (arquivo) => listReplays(config.pastaReplays).find((r) => path.basename(r.file) === arquivo)?.file;
-  const copies = new CloudCopy({ folder: cloud, recordings, findReplay: replayFile, getCode: () => config.codigo, isBusy: () => Boolean(state.vivo) });
+  const copies = new CloudCopy({
+    folder: cloud, dataFolder: config.pastaDados, listGames: () => history.list(), isOld: (time) => cleanup.isOld(time), recordings, findReplay: replayFile, getCode: () => config.codigo, isBusy: () => Boolean(state.vivo),
+  });
   const cleanup = new Cleanup({
-    recordings, history, days: config.diasGravacao, getCode: () => config.codigo, isBusy: () => Boolean(state.vivo) || importing,
+    recordings, history, days: config.diasGravacao, clipDays: config.diasCortes, cloud: copies, getCode: () => config.codigo, isBusy: () => Boolean(state.vivo) || importing,
     listReplays: () => (fs.existsSync(config.pastaReplays) ? listReplays(config.pastaReplays) : undefined),
   });
   recorder?.on("estado", () => send("estado", view()));
@@ -176,6 +179,7 @@ export async function startServer(config, { persist = saveConfig, dolphin, addre
       req.on("close", () => clients.delete(res));
       return;
     }
+    if (req.method === "GET" && url.pathname === "/partidas") return json(200, history.index());
     if (req.method === "GET" && url.pathname === "/partida") {
       const game = history.games.get(url.searchParams.get("arquivo"));
       return game ? json(200, buildReport(game)) : json(404, { erro: "partida não encontrada" });
@@ -207,12 +211,13 @@ export async function startServer(config, { persist = saveConfig, dolphin, addre
       return file ? sendVideo(req, res, file) : json(404, { erro: "não encontrado" });
     }
     if (req.method === "POST" && url.pathname === "/gravacoes") {
-      const { dias } = await readBody(req);
-      if (!Number.isInteger(dias) || dias < 0 || dias > 365) return json(400, { erro: "prazo inválido" });
+      const { dias = cleanup.days, diasCortes = cleanup.clipDays } = await readBody(req);
+      if (![dias, diasCortes].every((n) => Number.isInteger(n) && n >= 0 && n <= 365)) return json(400, { erro: "prazo inválido" });
       cleanup.days = dias;
-      persist({ diasGravacao: dias });
+      cleanup.clipDays = diasCortes;
+      persist({ diasGravacao: dias, diasCortes });
       send("estado", view());
-      return json(200, { dias });
+      return json(200, { dias, diasCortes });
     }
     if (req.method === "POST" && url.pathname === "/ajuste") {
       const { arquivo, segundos } = await readBody(req);

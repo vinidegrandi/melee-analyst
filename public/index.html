@@ -67,6 +67,8 @@ form { display:flex; flex-wrap:wrap; gap:var(--s2); margin-top:var(--s3); }
 .two { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap:var(--s4) var(--s8); }
 .patterns article { display:grid; grid-template-columns:112px minmax(0, 1fr); gap:var(--s1) var(--s5); padding:var(--s5) 0; border-top:1px solid var(--line); } .patterns article:first-child { border:0; padding-top:var(--s1); }
 .count b { display:block; font-size:var(--t-score); color:var(--bad); }
+.progress article { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--s2) var(--s6); padding:var(--s3) 0; border-top:1px solid var(--line); } .progress article > :first-child { flex:1 1 300px; }
+.line { display:flex; gap:var(--s1); } .line i { width:16px; height:16px; border:2px solid var(--soft); border-radius:3px; } .line .on { background:var(--bad); border-color:var(--bad); } .line .now { position:relative; margin-left:var(--s3); } .line .now::before { content:""; position:absolute; left:-11px; top:-4px; bottom:-4px; width:2px; background:var(--soft); }
 .duel { display:grid; grid-template-columns:minmax(0, 1fr) minmax(96px, 168px) minmax(0, 1fr); gap:var(--s1) var(--s3); align-items:center; margin:var(--s3) 0; text-align:center; } .duel b { font-size:var(--t-lead); } .duel > :first-child { text-align:right; } .duel > :last-child { text-align:left; }
 .duel div div { height:8px; background:var(--line); margin-top:var(--s1); display:flex; } .duel > :first-child div { justify-content:flex-end; } .duel u { background:var(--soft); } .duel > :first-child u { background:var(--accent); }
 .moves { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap:var(--s6); margin-top:var(--s4); }
@@ -152,7 +154,7 @@ function el(tag, props, ...children) {
     if (k === "onclick" || k === "onsubmit") node.addEventListener(k.slice(2), v);
     else if (v !== undefined) node.setAttribute(k, v);
   }
-  node.append(...children.flat().filter((c) => c !== undefined && c !== null && c !== false));
+  node.append(...children.flat(Infinity).filter((c) => c !== undefined && c !== null && c !== false));
   return node;
 }
 const time = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
@@ -188,7 +190,7 @@ function openerView() {
   const input = el("input", { type: "file", multiple: "", id: "replays", style: "max-width:100%" });
   input.addEventListener("change", () => local.open([...input.files]));
   return el("div", {}, el("section", {}, el("h2", {}, "Abrir replays"),
-    el("p", {}, "Escolha os arquivos da pasta Coach de Melee do seu OneDrive, com os vídeos, ou replays .slp. O relatório e os trechos são feitos aqui mesmo, e nada é enviado para a internet."),
+    el("p", {}, "Escolha os arquivos da pasta Coach de Melee do seu OneDrive, com os vídeos das partidas recentes, ou replays .slp. O arquivo Progresso.coach traz todos os relatórios de uma vez, sem vídeo, e mostra a sua progressão. O relatório e os trechos são feitos aqui mesmo, e nada é enviado para a internet."),
     el("p", { style: "margin-top:var(--s3)" }, input),
     state.aviso ? el("p", { role: "status" }, state.aviso) : undefined,
     state.partidas.length && !state.exemplo ? el("button", { onclick: () => { if (confirm("Apagar deste aparelho todos os replays e relatórios?")) local.clear(); } }, "Apagar tudo deste aparelho") : undefined),
@@ -198,12 +200,16 @@ function openerView() {
       el("p", { class: "soft" }, "Projeto de fã, sem ligação com a Nintendo. ", el("a", { href: "https://github.com/vinidegrandi/melee-analyst" }, "Código e licenças"))));
 }
 
-// Por quanto tempo as gravações inteiras ficam no computador.
-function recordingsView({ dias, gb }) {
-  const select = el("select", { id: "days" }, [...new Set([3, 7, 14, 30, dias, 0])].map((n) => el("option", { value: n, ...(n === dias && { selected: "" }) }, n ? `Depois de ${n} dias` : "Nunca")));
-  select.addEventListener("change", () => ask("/gravacoes", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ dias: Number(select.value) }) }));
-  return [el("h3", {}, "Gravações"), el("p", {}, `Ocupam ${dec(gb)} GB neste computador. Os cortes do relatório ficam sempre guardados.`),
-    el("p", {}, el("label", { for: "days" }, "Apagar as gravações inteiras: "), select)];
+// Por quanto tempo as gravações e os cortes ficam no computador.
+function recordingsView({ dias, gb, diasCortes, gbCortes }) {
+  const choice = (id, label, key, value, options) => {
+    const select = el("select", { id }, [...new Set([...options, value, 0])].map((n) => el("option", { value: n, ...(n === value && { selected: "" }) }, n ? `Depois de ${n} dias` : "Nunca")));
+    select.addEventListener("change", () => ask("/gravacoes", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ [key]: Number(select.value) }) }));
+    return el("p", {}, el("label", { for: id }, label), select);
+  };
+  return [el("h3", {}, "Espaço neste computador"), el("p", {}, `As gravações ocupam ${dec(gb)} GB e os cortes, ${dec(gbCortes)} GB. Os relatórios ficam guardados para sempre, sem vídeo.`),
+    choice("days", "Apagar as gravações inteiras: ", "dias", dias, [3, 7, 14, 30]),
+    choice("clip-days", "Apagar os cortes de vídeo: ", "diasCortes", diasCortes, [15, 30, 60, 90])];
 }
 
 function liveView() {
@@ -283,20 +289,41 @@ function movesView() {
     select, el("div", { class: "moves" }, moveList.golpes.map(moveView)), el("p", { class: "soft" }, "Dados do FightCore. A vantagem no escudo foi calculada para o melhor caso."));
 }
 
+// Progressão: cada erro com uma linha do tempo, da primeira partida guardada até a última.
+const CHANGES = { piorou: ["Piorou", "bad"], novo: ["Apareceu agora", "bad"], continua: ["Continua igual", "soft"], melhorou: ["Melhorou, mas ainda aparece", "good"], sumiu: ["Você corrigiu", "good"] };
+let progressCharacter;
+const day = (iso) => new Date(iso).toLocaleDateString("pt-BR");
+const amount = (i, x) => (i.tipo === "numero" ? dec(x) : i.tipo === "dano" ? `${Math.round(x)}%` : pct(x));
+function progressView(all) {
+  const p = all.find((x) => x.personagem === progressCharacter) ?? all[0];
+  const select = el("select", { "aria-label": "Personagem da progressão" }, all.map((x) => el("option", x === p ? { selected: "" } : {}, x.personagem)));
+  select.addEventListener("change", () => { progressCharacter = select.value; render(); });
+  const head = [el("h2", {}, "Sua progressão"), all.length > 1 ? select : el("p", { class: "soft" }, `Com ${p.personagem}.`)];
+  if (p.faltam) return el("section", {}, head, el("p", {}, `Você tem ${p.partidas} de ${p.partidas + p.faltam} partidas de ${p.personagem} para eu comparar antes e agora. Os relatórios já estão sendo guardados.`));
+  const row = (i) => el("article", {},
+    el("div", {}, el("b", {}, i.titulo), el("p", { class: "soft num" }, `Antes ${amount(i, i.antes)}, agora ${amount(i, i.agora)} ${i.nome}.`), i.treino && el("p", { class: "soft" }, "Treino: " + i.treino)),
+    el("div", { class: "line", role: "img", "aria-label": `Apareceu em ${i.linha.filter(Boolean).length} de ${i.linha.length} períodos` }, i.linha.map((on, k) => el("i", { class: [on && "on", k === p.antigos && "now"].filter(Boolean).join(" ") }))));
+  const n = p.agora, b = p.antes;
+  return el("section", {}, head,
+    el("p", {}, `${p.partidas} partidas desde ${day(p.desde)}. “Agora” são as últimas ${p.recentes}, a partir de ${day(p.corte)}.`),
+    p.itens.length ? el("p", { class: "soft" }, "Cada quadradinho é um grupo de partidas, do mais antigo para o mais novo. Cheio quer dizer que o erro apareceu. O traço separa antes de agora.") : el("p", { class: "soft" }, "Nenhum erro se repetiu o bastante para comparar."),
+    Object.entries(CHANGES).map(([status, [label, tone]]) => { const items = p.itens.filter((i) => i.status === status); return items.length ? [el("h3", { class: tone }, `${label} (${items.length})`), el("div", { class: "progress" }, items.map(row))] : undefined; }),
+    el("h3", {}, "Números"), table(["", "Antes", "Agora"], [["Vitórias", pct(b.vitorias), pct(n.vitorias)], ["L-cancel", pct(b.lcancel), pct(n.lcancel)], ["Acertou primeiro", pct(b.neutro), pct(n.neutro)],
+      ["Dano por abertura", dec(b.danoPorAbertura), dec(n.danoPorAbertura)], ["Aberturas para matar", dec(b.aberturasPorKill), dec(n.aberturasPorKill)], ["Voltou ao palco", pct(b.recuperacao), pct(n.recuperacao)]]),
+    el("p", { class: "soft" }, "Os oponentes também mudam de uma partida para outra, então uma diferença pequena pode ser acaso."));
+}
+
 function overviewView(g) {
   if (!g) return el("section", {}, el("h2", {}, "Ainda sem histórico"), el("p", { class: "soft" }, "Esta parte usa só partidas contra pessoas."));
-  const s = g.estilo, m = s.marthOuPeach, now = g.evolucao?.agora, before = g.evolucao?.antes;
-  return el("div", {},
+  const s = g.estilo, m = s.marthOuPeach;
+  return el("div", {}, progressView(g.progresso),
     el("section", {}, el("h2", {}, `Últimas ${g.partidas} partidas de ${g.personagem}`),
       el("p", { class: "soft" }, `${g.vitorias} vitórias`),
       g.padroes.length ? [el("h3", {}, "O que mais te mata"), patternsView(g.padroes)] : undefined,
       el("h3", {}, "O que mais se repete"),
       g.conselhos.prioridades.length ? el("ol", {}, adviceItems(g.conselhos.prioridades)) : el("p", { class: "soft" }, "Nenhum problema se repete."),
       el("h3", {}, "O que já é seu ponto forte"),
-      g.conselhos.acertos.length ? el("ul", {}, adviceItems(g.conselhos.acertos)) : el("p", { class: "soft" }, "Ainda nada consistente."),
-      now ? [el("h3", {}, "Você está melhorando?"), table(["", "Antes", "Agora"], [
-        ["L-cancel", pct(before.lcancel), pct(now.lcancel)], ["Acertou primeiro", pct(before.neutro), pct(now.neutro)],
-        ["Dano por abertura", dec(before.danoPorAbertura), dec(now.danoPorAbertura)], ["Voltou ao palco", pct(before.recuperacao), pct(now.recuperacao)]])] : undefined),
+      g.conselhos.acertos.length ? el("ul", {}, adviceItems(g.conselhos.acertos)) : el("p", { class: "soft" }, "Ainda nada consistente.")),
     el("section", {}, el("h2", {}, "Personagem para o seu estilo"),
       s.pronto ? [
         el("p", {}, `Entre Marth e Peach, seu jeito de jogar hoje está mais perto de ${m.sugestao} (Marth ${m.Marth}%, Peach ${m.Peach}%).`),
@@ -312,11 +339,14 @@ async function open(arquivo) {
   const res = await ask("/partida?arquivo=" + encodeURIComponent(arquivo));
   if (res.ok) { chosen = await res.json(); tab = "partida"; render(); }
 }
+let everyGame;
+async function showEveryGame() { everyGame = await (await ask("/partidas")).json(); render(); }
 const listView = () => el("section", { class: "games" }, el("h2", {}, "Partidas"), state.partidas.length
-  ? table(["Quando", "Confronto", "Fase", "Resultado"], state.partidas.map((g) => [
+  ? [table(["Quando", "Confronto", "Fase", "Resultado"], (everyGame ?? state.partidas).map((g) => [
       new Date(g.data).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }),
       el("button", { class: "link", onclick: () => open(g.arquivo) }, `${g.eu} contra ${g.oponente}`), g.fase,
-      el("span", { class: resultClass(g.resultado) }, g.resultado + (g.contraCpu ? " (CPU)" : ""))]))
+      el("span", { class: resultClass(g.resultado) }, g.resultado + (g.contraCpu ? " (CPU)" : ""))])),
+    !everyGame && state.totalPartidas > state.partidas.length && el("button", { style: "margin-top:var(--s3)", onclick: showEveryGame }, `Ver todas as ${state.totalPartidas} partidas`)]
   : el("p", { class: "soft" }, "Nenhuma partida analisada."));
 
 async function saveCode(code) {
@@ -554,7 +584,7 @@ async function showCloud(change) {
   const c = await res.json();
   $("cloud").replaceChildren(el("h2", {}, "Ver longe de casa"), ...[
     !res.ok ? el("p", { class: "bad" }, c.erro) : !c.disponivel ? el("p", { class: "soft" }, "Não achei o OneDrive neste computador.") : [
-      el("p", {}, c.ligado ? `Depois de cada partida, o relatório e os cortes vão para ${c.pasta}. No celular, abra esses arquivos na página do coach.` : "Copie o relatório e os cortes de cada partida para o seu OneDrive. A gravação inteira fica só aqui."),
+      el("p", {}, c.ligado ? `Depois de cada partida, o relatório e os cortes vão para ${c.pasta}. O arquivo Progresso.coach junta todos os relatórios, sem vídeo. No celular, abra esses arquivos na página do coach.` : "Copie o relatório e os cortes de cada partida para o seu OneDrive. A gravação inteira fica só aqui."),
       el("button", { class: "clip", onclick: () => showCloud({ ligado: !c.ligado }) }, c.ligado ? "Parar de copiar" : "Copiar para o meu OneDrive")]].flat());
 }
 function showPhone(info) {
@@ -586,7 +616,7 @@ events.addEventListener("aparelho", (e) => {
 events.addEventListener("estado", (e) => {
   const next = JSON.parse(e.data);
   const newGame = state && tab === "vivo" && next.ultima && next.ultima.arquivo !== state.ultima?.arquivo && !next.importando && !state.importando;
-  state = next;
+  state = next; everyGame = undefined;
   if (newGame) { tab = "partida"; chosen = undefined; }
   render();
 });

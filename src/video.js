@@ -133,8 +133,24 @@ export class Recordings {
     return out;
   }
 
-  /** Espaço que as gravações ocupam, em bytes. */
-  size = () => fs.readdirSync(this.folder).reduce((total, name) => total + fs.statSync(path.join(this.folder, name)).size, 0);
+  /** Os cortes guardados, com o replay de onde cada um saiu. Só entram arquivos com o nome que esta classe dá. */
+  clips() {
+    const owner = new Map(Object.entries(readJson(this.savedFile, {})).map(([key, name]) => [name, key.slice(0, key.lastIndexOf("/"))]));
+    return fs.readdirSync(this.cuts).filter((name) => this.cutFile(name))
+      .map((name) => ({ name, arquivo: owner.get(name), madeAt: fs.statSync(path.join(this.cuts, name)).mtimeMs }));
+  }
+
+  deleteClip(name) {
+    const file = this.cutFile(name);
+    if (!file) return;
+    fs.unlinkSync(file);
+    const saved = Object.entries(readJson(this.savedFile, {})).filter(([, value]) => value !== name);
+    fs.writeFileSync(`${this.savedFile}.parcial`, JSON.stringify(Object.fromEntries(saved)));
+    fs.renameSync(`${this.savedFile}.parcial`, this.savedFile);
+  }
+
+  /** Espaço que as gravações e os cortes ocupam, em bytes. */
+  size = (folder = this.folder) => fs.readdirSync(folder).reduce((total, name) => total + fs.statSync(path.join(folder, name)).size, 0);
 
   async run(file, skip, seconds, out) {
     const partial = `${out}.parcial`;

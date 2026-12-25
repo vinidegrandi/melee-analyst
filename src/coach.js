@@ -4,10 +4,12 @@ import { deathPatterns } from "./deaths.js";
 import { explainResult } from "./matchup.js";
 import { moveName } from "./names.js";
 import { moveCard } from "./moves.js";
+import { progressOf } from "./progress.js";
 import { styleReport } from "./style.js";
 import { describeDeath } from "./markdown.js";
 
 const RECENT = 20;
+const LISTED = 50;
 
 function clipsFor(item, momentos) {
   if (!item.momentos) return [];
@@ -60,15 +62,21 @@ export class Games {
     return this.list().filter((g) => !g.contraCpu && (!code || !g.eu.codigo || sameCode(g.eu.codigo, code)));
   }
 
+  /** Uma linha por partida. */
+  index() {
+    return this.list().map((g) => ({
+      arquivo: g.arquivo, data: g.data, fase: g.fase, resultado: g.resultado, contraCpu: g.contraCpu,
+      eu: g.eu.personagem, oponente: g.oponente.personagem, nome: g.oponente.nome ?? g.oponente.codigo,
+    }));
+  }
+
   /** Tudo o que a página mostra fora da partida ao vivo. */
   summary(code) {
     const games = this.list();
     return {
       ultima: games[0] && buildReport(games[0]),
-      partidas: games.slice(0, 50).map((g) => ({
-        arquivo: g.arquivo, data: g.data, fase: g.fase, resultado: g.resultado, contraCpu: g.contraCpu,
-        eu: g.eu.personagem, oponente: g.oponente.personagem, nome: g.oponente.nome ?? g.oponente.codigo,
-      })),
+      partidas: this.index().slice(0, LISTED),
+      totalPartidas: games.length,
       geral: this.overview(code),
     };
   }
@@ -79,7 +87,6 @@ export class Games {
     if (!recent.length) return undefined;
     const main = [...Map.groupBy(recent, (g) => g.eu.personagem)].sort((a, b) => b[1].length - a[1].length)[0];
     const [personagem, sameCharacter] = main;
-    const half = Math.floor(sameCharacter.length / 2);
     const summarize = (list) =>
       coach({ meus: sumTotals(list.map((g) => g.meus)), dele: sumTotals(list.map((g) => g.dele)), personagem });
     return {
@@ -88,10 +95,9 @@ export class Games {
       vitorias: sameCharacter.filter((g) => g.resultado === "vitória").length,
       conselhos: summarize(sameCharacter),
       padroes: deathPatterns(sameCharacter),
-      // Compara a metade mais nova com a mais antiga.
-      evolucao: half >= 3
-        ? { agora: summarize(sameCharacter.slice(0, half)).numeros, antes: summarize(sameCharacter.slice(half)).numeros }
-        : undefined,
+      // Aqui entram todas as partidas guardadas, uma lista para cada personagem que a pessoa jogou.
+      progresso: [...Map.groupBy(games, (g) => g.eu.personagem)].map(([name, list]) => progressOf(list, name))
+        .sort((a, b) => (b.personagem === personagem) - (a.personagem === personagem) || b.partidas - a.partidas),
       estilo: styleReport(recent),
     };
   }

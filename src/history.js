@@ -15,8 +15,7 @@ export class History extends Games {
     for (const file of fs.readdirSync(this.folder).filter((f) => f.endsWith(".json"))) {
       try {
         const game = JSON.parse(fs.readFileSync(path.join(this.folder, file), "utf8"));
-        // Análise de uma versão antiga: fica de fora e é refeita a partir do replay.
-        if (game.versao === VERSION) this.games.set(game.arquivo, game);
+        this.games.set(game.arquivo, game);
       } catch {
         console.error(`Análise ilegível, vou refazer: ${file}`);
       }
@@ -25,7 +24,8 @@ export class History extends Games {
 
   has(file) {
     const name = path.basename(file);
-    return this.games.has(name) || this.skipped.has(name);
+    // Análise de uma versão antiga é refeita se o replay ainda existir. Se não existir, a antiga fica valendo.
+    return this.games.get(name)?.versao === VERSION || this.skipped.has(name);
   }
 
   /** Já foi lida, e não há mais nada a tirar dela. */

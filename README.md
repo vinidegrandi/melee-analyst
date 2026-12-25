@@ -27,6 +27,8 @@ Quando o mesmo golpe te mata mais de uma vez, o relatório junta essas mortes, d
 
 O visual tem dois temas originais, **Lâmina** (azul, abre com Marth) e **Pétala** (rosa, abre com Peach). O botão **Visual** troca de um para o outro.
 
+A aba **Evolução e personagem** abre com a sua **progressão**. O coach guarda todos os relatórios para sempre, sem vídeo, e compara as partidas antigas com as últimas: quais erros você corrigiu, quais melhoraram, quais continuam e quais apareceram agora. Ela começa com 10 partidas de um mesmo personagem.
+
 A aba **Golpes** tem o frame data dos 26 personagens.
 
 ## Vídeo das partidas
@@ -34,11 +36,13 @@ A aba **Golpes** tem o frame data dos 26 personagens.
 Quando você abre o coach no Windows, ele abre um OBS só dele e grava enquanto fica aberto: só a janela do jogo, com o som do jogo e sem microfone. Ao fechar o coach, a gravação para. O relatório corta dali os momentos que mostra. Uma partida sem gravação aparece com bonecos simples.
 
 - `npm run obs` instala essa cópia do OBS em `obs/`. Um OBS que você já tenha, com as suas configurações, não é alterado.
-- As gravações ficam em `dados/gravacoes` e ocupam cerca de 2 GB por hora. O coach apaga as que têm mais de 7 dias e guarda os cortes. Antes de apagar, ele confere se cada corte está salvo e abre. Só apaga gravações que ele mesmo fez. O prazo muda na aba **Ao vivo**, onde também dá para escolher **Nunca**.
+- As gravações ficam em `dados/gravacoes` e ocupam cerca de 2 GB por hora. O coach apaga as que têm mais de 7 dias e guarda os cortes. Antes de apagar, ele confere se cada corte está salvo e abre. Só apaga gravações que ele mesmo fez.
+- Os cortes saem 30 dias depois da partida, também dos arquivos no OneDrive. Daí em diante o relatório mostra os bonecos, feitos a partir do replay.
+- Os dois prazos mudam na aba **Ao vivo**, onde também dá para escolher **Nunca**.
 - Se um corte começar cedo ou tarde demais, use **Começar 0,5 s antes** ou **depois**. O ajuste vale para a partida toda.
 - Para abrir sem gravar, use `npm start -- --sem-gravar`.
 
-Em **Celular**, a opção **Copiar para o meu OneDrive** põe um arquivo por partida na pasta `Coach de Melee`, com o replay e os cortes. Ela começa desligada. A gravação inteira não sai do computador.
+Em **Celular**, a opção **Copiar para o meu OneDrive** põe um arquivo por partida na pasta `Coach de Melee`, com o replay e os cortes. Ela começa desligada. O arquivo `Progresso.coach` junta todos os relatórios, sem vídeo, para ver a progressão no celular. A gravação inteira não sai do computador.
 
 ## No celular, sem o computador
 

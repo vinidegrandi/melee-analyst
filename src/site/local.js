@@ -8,6 +8,8 @@ import { characterMoves, charactersWithMoves } from "../moves.js";
 const events = new EventTarget();
 const games = new Games();
 let code, message, example, videoUrl;
+// Análises que vieram do arquivo de histórico do computador, sem replay nem vídeo.
+let past = [];
 let codes = new Set();
 
 const store = new Promise((resolve, reject) => {
@@ -56,6 +58,17 @@ function analyze(name, { bytes, date }) {
   return undefined;
 }
 
+async function addHistory(bytes) {
+  const text = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+  past = [...new Map([...past, ...JSON.parse(text)].map((g) => [g.arquivo, g])).values()];
+  await write("ajustes", "historico", past);
+}
+
+/** O que foi lido de um replay neste aparelho vale mais que a cópia do histórico. */
+function includePast() {
+  for (const game of past) if (!games.games.has(game.arquivo) && (!game.eu.codigo || sameCode(game.eu.codigo, code))) games.games.set(game.arquivo, game);
+}
+
 async function open(files) {
   example = undefined;
   const problems = [];
@@ -72,11 +85,20 @@ async function open(files) {
       const packed = unpack(replay.bytes);
       if (packed) {
         name = packed.arquivo;
+        const isHistory = packed.tipo === "historico";
         replay = { bytes: packed.replay, date: packed.data };
         if (!code && packed.codigo) {
           code = readCode(packed.codigo);
           await write("ajustes", "codigo", code).catch(() => {});
           await reanalyzeAll();
+        }
+        if (isHistory) {
+          await addHistory(packed.replay).catch((error) => {
+            if (!past.length) throw error;
+            saved = false;
+          });
+          includePast();
+          continue;
         }
         for (const { de, ate, bytes } of packed.videos) {
           const key = `${name}/${de}-${ate}`;
@@ -97,7 +119,7 @@ async function open(files) {
   }
   const ok = files.length - problems.length;
   message = [
-    ok && `${ok === 1 ? "1 replay aberto" : `${ok} replays abertos`}.`,
+    ok && `${ok === 1 ? "1 arquivo aberto" : `${ok} arquivos abertos`}.`,
     ok && !code && "Falta informar o seu código do Slippi, aqui em cima.",
     !saved && "O navegador não deixou guardar, então eles somem quando você fechar a página.",
     ...problems,
@@ -112,8 +134,10 @@ const videos = new Map();
 async function reanalyzeAll() {
   games.games.clear();
   codes = new Set();
+  past = (await read("ajustes", "historico").catch(() => undefined)) ?? past;
   const names = await run("replays", "readonly", (s) => s.getAllKeys()).catch(() => []);
   for (const name of new Set([...names, ...memory.keys()])) analyze(name, memory.get(name) ?? (await read("replays", name)));
+  includePast();
 }
 
 async function clear() {
@@ -122,6 +146,7 @@ async function clear() {
   await run("videos", "readwrite", (s) => s.clear()).catch(() => {});
   memory.clear();
   videos.clear();
+  past = [];
   games.games.clear();
   codes = new Set();
   code = undefined;
@@ -133,11 +158,12 @@ async function answer(url, { method = "GET", body } = {}) {
   const { pathname, searchParams } = new URL(url, "http://local");
   const query = Object.fromEntries(searchParams);
   if (pathname === "/golpes") return { personagens: charactersWithMoves(), golpes: characterMoves(query.personagem) };
+  if (pathname === "/partidas") return games.index();
   if (pathname === "/partida" && games.games.has(query.arquivo)) return buildReport(games.games.get(query.arquivo));
   if (pathname === "/clipe") {
     if (example) return example.clipes[`${query.de}-${query.ate}`];
     const replay = memory.get(query.arquivo) ?? (await read("replays", query.arquivo));
-    if (!replay) throw new Error("Não achei mais este replay.");
+    if (!replay) throw new Error("Este relatório veio do histórico, sem o replay. Para ver o trecho, abra também o arquivo desta partida.");
     return buildClip({ file: replay.bytes, from: Number(query.de), to: Number(query.ate), me: games.games.get(query.arquivo).eu.indice });
   }
   if (pathname === "/video") {

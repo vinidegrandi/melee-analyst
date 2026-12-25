@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import zlib from "node:zlib";
 import { test } from "node:test";
 import { setTimeout as sleep } from "node:timers/promises";
 import { coach } from "../src/advice.js";
@@ -12,11 +13,12 @@ import { buildClip } from "../src/clip/clip.js";
 import { PlaybackDolphin } from "../src/clip/dolphin.js";
 import { characterMoves, charactersWithMoves, moveCard } from "../src/moves.js";
 import { localAddresses } from "../src/phone.js";
+import { MIN_PROGRESS, progressOf } from "../src/progress.js";
 import { deathPatterns } from "../src/deaths.js";
 import { buildSite } from "../src/site/build.js";
 import { Cleanup } from "../src/cleanup.js";
 import { History } from "../src/history.js";
-import { packageName } from "../src/cloud.js";
+import { CloudCopy, HISTORY_FILE, packageName } from "../src/cloud.js";
 import { unpack } from "../src/package.js";
 import { Recorder } from "../src/recorder.js";
 import { Recordings } from "../src/video.js";
@@ -164,7 +166,7 @@ async function withServer(run, options = {}) {
   fs.mkdirSync(pastaReplays);
   await options.before?.(pastaReplays);
   const app = await startServer(
-    { codigo: options.codigo, pastaReplays, porta: 0, pastaDados: path.join(base, "dados") },
+    { codigo: options.codigo, pastaReplays, porta: 0, pastaDados: path.join(base, "dados"), diasCortes: options.diasCortes },
     { persist: () => {}, addresses: () => ["127.0.0.1"], cloud: options.cloud },
   );
   try {
@@ -346,14 +348,14 @@ test("mostra o vídeo da partida e copia para a nuvem só depois de ligar", { sk
     const post = (body) => fetch(`${app.url}/nuvem`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
     await post({ ligado: true });
     await app.copies.working;
-    assert.deepEqual(fs.readdirSync(cloud), [packageName(game)]);
+    assert.deepEqual(new Set(fs.readdirSync(cloud)), new Set([packageName(game), HISTORY_FILE]));
     const bytes = fs.readFileSync(path.join(cloud, packageName(game)));
     const packed = unpack(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.length));
     assert.equal(packed.codigo, "AITC#138");
     assert.equal(packed.replay.byteLength, fs.statSync(path.join(pastaReplays, "Game_1.slp")).size);
     assert.ok(packed.videos.some((v) => v.de === de && v.ate === ate));
     assert.throws(() => unpack(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.length - 9)), /incompleto/);
-  }, { codigo: "AITC#138", cloud, before: async (folder) => fs.copyFileSync(await peachLoss(), path.join(folder, "Game_1.slp")) });
+  }, { codigo: "AITC#138", cloud, diasCortes: 0, before: async (folder) => fs.copyFileSync(await peachLoss(), path.join(folder, "Game_1.slp")) });
 });
 
 test("sem o OBS do coach, avisa e segue sem gravar", async () => {
@@ -379,7 +381,7 @@ test("só apaga gravação antiga do coach, com os cortes conferidos", { skip: !
   const replays = () => [{ file: replayPath, mtimeMs: fs.statSync(replayPath).mtimeMs }];
   let code = "AITC#138";
   let busy = false;
-  const cleanup = new Cleanup({ recordings, history, listReplays: replays, getCode: () => code, isBusy: () => busy, days: 7 });
+  const cleanup = new Cleanup({ recordings, history, listReplays: replays, getCode: () => code, isBusy: () => busy, days: 7, clipDays: 30 });
   const later = (days) => START + 190_000 + days * 86_400_000;
   const kept = async (why, now = later(8)) => {
     assert.deepEqual(await cleanup.run(now), [], why);
@@ -413,4 +415,97 @@ test("só apaga gravação antiga do coach, com os cortes conferidos", { skip: !
   assert.deepEqual(await cleanup.run(later(8)), [name]);
   assert.deepEqual(fs.readdirSync(recordings.folder), ["ferias.mkv"], "o que não é do coach fica");
   await recordings.check(await recordings.cut(clip), trecho.ate - trecho.de + 1);
+
+  // Os cortes saem depois, 30 dias após a partida. O relatório e o replay ficam.
+  const other = path.join(recordings.cuts, "meu.mp4");
+  fs.writeFileSync(other, "x");
+  await cleanup.run(later(29));
+  assert.ok(recordings.clips().length > 0);
+  for (const { name: cut } of recordings.clips()) fs.utimesSync(path.join(recordings.cuts, cut), new Date(START), new Date(START));
+  cleanup.clipDays = 0;
+  await cleanup.run(later(400));
+  assert.ok(recordings.clips().length > 0, "prazo em nunca");
+  cleanup.clipDays = 30;
+  await cleanup.run(later(31));
+  assert.deepEqual(fs.readdirSync(recordings.cuts), ["meu.mp4"]);
+  await assert.rejects(recordings.cut(clip), /não tem gravação/);
+  assert.equal(new History(base).list().length, 1);
+  assert.ok(fs.existsSync(replayPath));
+});
+
+test("na nuvem, tira os vídeos antigos e guarda todos os relatórios em um arquivo", async () => {
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), "nuvem-"));
+  const file = await peachLoss();
+  const game = { arquivo: "a.slp", ...analyzeReplay(file, "AITC#138") };
+  const video = path.join(base, "corte.mp4");
+  fs.writeFileSync(video, "vídeo");
+  let old = false;
+  const copy = new CloudCopy({
+    folder: path.join(base, "nuvem"), dataFolder: base, recordings: { cut: async () => video }, listGames: () => [game],
+    findReplay: () => file, getCode: () => "AITC#138", isBusy: () => false, isOld: () => old,
+  });
+  const read = (name) => {
+    const bytes = fs.readFileSync(path.join(copy.folder, name));
+    return unpack(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.length));
+  };
+  copy.enable([game]);
+  await copy.working;
+  assert.ok(read(packageName(game)).videos.length > 0);
+  await copy.dropVideos([]);
+  assert.ok(read(packageName(game)).videos.length > 0);
+  await copy.dropVideos([game]);
+  const dropped = read(packageName(game));
+  assert.equal(dropped.videos.length, 0);
+  assert.deepEqual(Buffer.from(dropped.replay), fs.readFileSync(file), "o replay fica igual");
+
+  const history = read(HISTORY_FILE);
+  assert.equal(history.tipo, "historico");
+  assert.deepEqual(JSON.parse(zlib.gunzipSync(Buffer.from(history.replay))), JSON.parse(JSON.stringify([game])));
+  old = true;
+  copy.add(game);
+  await copy.working;
+  assert.equal(read(packageName(game)).videos.length, 0, "não volta a copiar vídeo antigo");
+});
+
+test("mostra quais erros sumiram, melhoraram, continuam ou apareceram", () => {
+  const death = { golpe: "bair", percentual: 90, suicidio: false };
+  const game = (i, { ok, deaths = 0, centro = 50, dodges = 0 }) => ({
+    arquivo: `${i}.slp`, data: new Date(Date.UTC(2026, 0, 1 + i)).toISOString(), resultado: "derrota", eu: { personagem: "Marth" }, oponente: { personagem: "Fox" },
+    minhasMortes: Array(deaths).fill(death), dele: emptyTotals(),
+    meus: { ...emptyTotals(), partidas: 1, quadros: 7200, lcancelOk: ok, lcancelErro: 100 - ok, quadrosNoCentro: centro, quadrosComparados: 100, rolamentos: dodges },
+  });
+  const run = (before, now) => {
+    const games = Array.from({ length: 20 }, (_, i) => game(i, i < 10 ? before : now));
+    return Object.fromEntries(progressOf(games.toReversed(), "Marth").itens.map((i) => [i.titulo, i]));
+  };
+  const a = run({ ok: 40, deaths: 2, centro: 30 }, { ok: 90, deaths: 0, centro: 30, dodges: 30 });
+  assert.equal(a["L-cancel"].status, "sumiu");
+  assert.deepEqual([a["L-cancel"].antes, a["L-cancel"].agora], [0.4, 0.9]);
+  assert.deepEqual(a["L-cancel"].linha, [true, true, false, false]);
+  assert.equal(a["Morrer para aéreo para trás (bair)"].status, "sumiu");
+  assert.equal(a["Posição no palco"].status, "continua");
+  assert.equal(a["Rolamentos e esquivas demais"].status, "novo");
+  assert.equal(run({ ok: 40 }, { ok: 60 })["L-cancel"].status, "melhorou");
+  assert.equal(run({ ok: 60 }, { ok: 40 })["L-cancel"].status, "piorou");
+  assert.equal(run({ ok: 74 }, { ok: 76 })["L-cancel"], undefined, "passar do limite por pouco não é correção");
+  assert.equal(progressOf([game(0, { ok: 40 })], "Marth").faltam, MIN_PROGRESS - 1);
+});
+
+test("cada erro do coach tem um número para acompanhar", () => {
+  const titles = [...fs.readFileSync(new URL("../src/advice.js", import.meta.url), "utf8").matchAll(/tipo: "erro"[^}]*?titulo: "([^"]+)"/g)].map((m) => m[1]);
+  const progress = fs.readFileSync(new URL("../src/progress.js", import.meta.url), "utf8");
+  assert.ok(titles.length > 15);
+  for (const title of titles) assert.ok(progress.includes(`"${title}": {`), title);
+});
+
+test("análise antiga continua no histórico até ser refeita", async () => {
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), "historico-"));
+  const file = await peachLoss();
+  new History(base).add(file, "AITC#138");
+  const [json] = fs.readdirSync(path.join(base, "partidas")).filter((f) => f.endsWith(".json"));
+  const saved = path.join(base, "partidas", json);
+  fs.writeFileSync(saved, JSON.stringify({ ...JSON.parse(fs.readFileSync(saved)), versao: 0 }));
+  const history = new History(base);
+  assert.equal(history.list().length, 1);
+  assert.equal(history.has(file), false);
 });
