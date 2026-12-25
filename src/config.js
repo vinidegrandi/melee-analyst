@@ -42,6 +42,7 @@ export function loadConfig(overrides = {}) {
     porta: Number(overrides.porta ?? saved.porta ?? 4455),
     celular: saved.celular,
     nuvem: saved.nuvem === true,
+    diasGravacao: saved.diasGravacao ?? 7,
     gravar: overrides.gravar ?? saved.gravar ?? true,
     pastaDados: overrides.pastaDados ?? path.join(ROOT, "dados"),
   };

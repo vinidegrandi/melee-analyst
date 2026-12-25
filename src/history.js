@@ -11,6 +11,7 @@ export class History extends Games {
     this.folder = path.join(folder, "partidas");
     fs.mkdirSync(this.folder, { recursive: true });
     this.skipped = new Set();
+    this.unreadable = new Set();
     for (const file of fs.readdirSync(this.folder).filter((f) => f.endsWith(".json"))) {
       try {
         const game = JSON.parse(fs.readFileSync(path.join(this.folder, file), "utf8"));
@@ -25,6 +26,11 @@ export class History extends Games {
   has(file) {
     const name = path.basename(file);
     return this.games.has(name) || this.skipped.has(name);
+  }
+
+  /** Já foi lida, e não há mais nada a tirar dela. */
+  isSettled(file) {
+    return this.has(file) && !this.unreadable.has(path.basename(file));
   }
 
   /** Analisa e guarda. Devolve a partida, ou o motivo de ter sido ignorada. */

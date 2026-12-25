@@ -34,7 +34,7 @@ A aba **Golpes** tem o frame data dos 26 personagens.
 Quando você abre o coach no Windows, ele abre um OBS só dele e grava enquanto fica aberto: só a janela do jogo, com o som do jogo e sem microfone. Ao fechar o coach, a gravação para. O relatório corta dali os momentos que mostra. Uma partida sem gravação aparece com bonecos simples.
 
 - `npm run obs` instala essa cópia do OBS em `obs/`. Um OBS que você já tenha, com as suas configurações, não é alterado.
-- As gravações ficam em `dados/gravacoes` e ocupam cerca de 2 GB por hora. O coach não apaga nenhuma.
+- As gravações ficam em `dados/gravacoes` e ocupam cerca de 2 GB por hora. O coach apaga as que têm mais de 7 dias e guarda os cortes. Antes de apagar, ele confere se cada corte está salvo e abre. Só apaga gravações que ele mesmo fez. O prazo muda na aba **Ao vivo**, onde também dá para escolher **Nunca**.
 - Se um corte começar cedo ou tarde demais, use **Começar 0,5 s antes** ou **depois**. O ajuste vale para a partida toda.
 - Para abrir sem gravar, use `npm start -- --sem-gravar`.
 

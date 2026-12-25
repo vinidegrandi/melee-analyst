@@ -41,6 +41,7 @@ export class Recordings {
     this.cuts = path.join(dataFolder, "cortes");
     this.startsFile = path.join(dataFolder, "gravacoes.json");
     this.offsetsFile = path.join(dataFolder, "ajustes.json");
+    this.savedFile = path.join(dataFolder, "cortes.json");
     this.ffmpeg = ffmpeg;
     this.running = new Map();
     fs.mkdirSync(this.folder, { recursive: true });
@@ -72,21 +73,68 @@ export class Recordings {
     return undefined;
   }
 
+  /** Só as gravações que o próprio coach começou: o nome é do OBS dele e a hora bate com a que ele anotou. */
+  own() {
+    const starts = readJson(this.startsFile, []);
+    return fs.readdirSync(this.folder).filter((f) => /^\d{4}-\d\d-\d\d \d\d-\d\d-\d\d\.mkv$/.test(f)).flatMap((name) => {
+      const file = path.join(this.folder, name);
+      const start = starts.find((ms) => Math.abs(ms - startFromName(name)) <= 2500);
+      return start === undefined ? [] : [{ file, start, end: fs.statSync(file).mtimeMs }];
+    });
+  }
+
+  moment = ({ arquivo, gameStart }, frame) => gameStart + ((frame - FIRST_FRAME) / FPS + this.offset(arquivo)) * 1000;
+  source = (clip) => this.find(this.moment(clip, clip.from), this.moment(clip, clip.to));
+
+  /** Lê o corte inteiro e confere se ele tem os quadros que deveria. */
+  async check(file, frames) {
+    const expected = Math.min(frames, MAX_SECONDS * FPS);
+    const found = await new Promise((resolve, reject) => {
+      execFile(this.ffmpeg, ["-v", "error", "-xerror", "-i", file, "-map", "0:v:0", "-f", "framemd5", "-"], { timeout: 120_000, windowsHide: true, maxBuffer: 1e7 }, (error, out, stderr) =>
+        error || stderr ? reject(new Error("o vídeo não abre")) : resolve(out.split("\n").filter((line) => line && !line.startsWith("#")).length));
+    }).catch((error) => {
+      fs.rmSync(file, { force: true }); // para ser refeito na próxima vez
+      throw error;
+    });
+    if (found < expected - 3) {
+      fs.rmSync(file, { force: true });
+      throw new Error("o vídeo está incompleto");
+    }
+  }
+
   /** Devolve o caminho do corte. `gameStart` é a hora em que a partida começou. */
   async cut({ arquivo, gameStart, from, to }) {
     if (!this.ffmpeg) throw missing("O cortador de vídeo não foi instalado.");
-    const at = (frame) => gameStart + ((frame - FIRST_FRAME) / FPS + this.offset(arquivo)) * 1000;
-    const recording = this.find(at(from), at(to));
-    if (!recording) throw missing("Esta partida não tem gravação.");
+    const clip = { arquivo, gameStart, from, to };
+    const key = `${arquivo}/${from}-${to}`;
+    const recording = this.source(clip);
+    if (!recording) {
+      // A gravação já foi apagada, mas o corte ficou.
+      const saved = this.cutFile(readJson(this.savedFile, {})[key] ?? "");
+      if (saved) return saved;
+      throw missing("Esta partida não tem gravação.");
+    }
     const seconds = Math.min(MAX_SECONDS, (to - from + 1) / FPS);
-    const skip = (at(from) - recording.start) / 1000;
+    const skip = (this.moment(clip, from) - recording.start) / 1000;
     const id = crypto.createHash("sha256").update(JSON.stringify([recording.file, skip, seconds])).digest("hex").slice(0, 24);
     const out = path.join(this.cuts, `${id}.mp4`);
-    if (fs.existsSync(out)) return out;
+    if (fs.existsSync(out)) return this.remember(key, out);
     if (!this.running.has(id)) this.running.set(id, this.run(recording.file, skip, seconds, out).finally(() => this.running.delete(id)));
     await this.running.get(id);
+    return this.remember(key, out);
+  }
+
+  remember(key, out) {
+    const saved = readJson(this.savedFile, {});
+    if (saved[key] !== path.basename(out)) {
+      fs.writeFileSync(`${this.savedFile}.parcial`, JSON.stringify({ ...saved, [key]: path.basename(out) }));
+      fs.renameSync(`${this.savedFile}.parcial`, this.savedFile);
+    }
     return out;
   }
+
+  /** Espaço que as gravações ocupam, em bytes. */
+  size = () => fs.readdirSync(this.folder).reduce((total, name) => total + fs.statSync(path.join(this.folder, name)).size, 0);
 
   async run(file, skip, seconds, out) {
     const partial = `${out}.parcial`;

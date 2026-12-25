@@ -10,6 +10,7 @@ import { PlaybackDolphin } from "./clip/dolphin.js";
 import { ROOT, saveConfig } from "./config.js";
 import { characterMoves, charactersWithMoves } from "./moves.js";
 import { listReplays, LiveWatcher } from "./live.js";
+import { Cleanup } from "./cleanup.js";
 import { CloudCopy, cloudFolder } from "./cloud.js";
 import { Recorder } from "./recorder.js";
 import { Recordings } from "./video.js";
@@ -50,6 +51,7 @@ export async function startServer(config, { persist = saveConfig, dolphin, addre
       sugestoes: config.codigo ? [] : Object.entries(state.codigos).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([c]) => c),
       vivo: state.vivo,
       gravacao: recorder?.state,
+      gravacoes: { dias: cleanup.days, gb: Math.round(recordings.size() / 1e8) / 10 },
       ...history.summary(config.codigo),
     };
   };
@@ -66,6 +68,7 @@ export async function startServer(config, { persist = saveConfig, dolphin, addre
       return result;
     } catch (error) {
       history.skipped.add(path.basename(file));
+      history.unreadable.add(path.basename(file));
       return { ignorada: `não consegui ler o replay (${error.message})` };
     }
   };
@@ -92,6 +95,10 @@ export async function startServer(config, { persist = saveConfig, dolphin, addre
   const watcher = new LiveWatcher({ folder: config.pastaReplays, getCode: () => config.codigo, isKnown: (file) => history.has(file) });
   const replayFile = (arquivo) => listReplays(config.pastaReplays).find((r) => path.basename(r.file) === arquivo)?.file;
   const copies = new CloudCopy({ folder: cloud, recordings, findReplay: replayFile, getCode: () => config.codigo, isBusy: () => Boolean(state.vivo) });
+  const cleanup = new Cleanup({
+    recordings, history, days: config.diasGravacao, getCode: () => config.codigo, isBusy: () => Boolean(state.vivo) || importing,
+    listReplays: () => (fs.existsSync(config.pastaReplays) ? listReplays(config.pastaReplays) : undefined),
+  });
   recorder?.on("estado", () => send("estado", view()));
   watcher.on("vivo", (live) => {
     state.vivo = live;
@@ -199,9 +206,20 @@ export async function startServer(config, { persist = saveConfig, dolphin, addre
       const file = recordings.cutFile(url.pathname.slice("/corte/".length));
       return file ? sendVideo(req, res, file) : json(404, { erro: "não encontrado" });
     }
+    if (req.method === "POST" && url.pathname === "/gravacoes") {
+      const { dias } = await readBody(req);
+      if (!Number.isInteger(dias) || dias < 0 || dias > 365) return json(400, { erro: "prazo inválido" });
+      cleanup.days = dias;
+      persist({ diasGravacao: dias });
+      send("estado", view());
+      return json(200, { dias });
+    }
     if (req.method === "POST" && url.pathname === "/ajuste") {
       const { arquivo, segundos } = await readBody(req);
       if (!history.games.has(arquivo) || !Number.isFinite(segundos)) return json(400, { erro: "ajuste inválido" });
+      const { minhasMortes, minhasKills, data } = history.games.get(arquivo);
+      const recorded = [...minhasMortes, ...minhasKills].some(({ trecho }) => recordings.source({ arquivo, gameStart: Date.parse(data), from: trecho.de, to: trecho.ate }));
+      if (!recorded) return json(409, { erro: "A gravação desta partida já foi apagada, então o corte não pode mais mudar." });
       const ajuste = recordings.adjust(arquivo, segundos);
       copies.add(history.games.get(arquivo));
       return json(200, { ajuste });
@@ -243,6 +261,7 @@ export async function startServer(config, { persist = saveConfig, dolphin, addre
   watcher.start();
   const imported = importBacklog().then(() => {
     if (config.nuvem && cloud) copies.enable(history.list());
+    cleanup.start();
   });
   recorder?.start();
   return {
@@ -252,6 +271,7 @@ export async function startServer(config, { persist = saveConfig, dolphin, addre
     copies,
     async close() {
       watcher.stop();
+      cleanup.stop();
       for (const res of clients) res.end();
       phoneAccess.stop();
       server.close();

@@ -198,6 +198,14 @@ function openerView() {
       el("p", { class: "soft" }, "Projeto de fã, sem ligação com a Nintendo. ", el("a", { href: "https://github.com/vinidegrandi/melee-analyst" }, "Código e licenças"))));
 }
 
+// Por quanto tempo as gravações inteiras ficam no computador.
+function recordingsView({ dias, gb }) {
+  const select = el("select", { id: "days" }, [...new Set([3, 7, 14, 30, dias, 0])].map((n) => el("option", { value: n, ...(n === dias && { selected: "" }) }, n ? `Depois de ${n} dias` : "Nunca")));
+  select.addEventListener("change", () => ask("/gravacoes", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ dias: Number(select.value) }) }));
+  return [el("h3", {}, "Gravações"), el("p", {}, `Ocupam ${dec(gb)} GB neste computador. Os cortes do relatório ficam sempre guardados.`),
+    el("p", {}, el("label", { for: "days" }, "Apagar as gravações inteiras: "), select)];
+}
+
 function liveView() {
   if (local) return openerView();
   const v = state.vivo, rec = state.gravacao;
@@ -205,7 +213,7 @@ function liveView() {
   if (!v) return el("section", {}, el("h2", {}, "Esperando a próxima partida"),
     el("p", { class: "soft" }, state.pastaExiste ? "Jogue no Slippi com esta página aberta. Quando a partida acabar, o relatório aparece sozinho."
       : `A pasta de replays ainda não existe: ${state.pasta}. O Slippi cria essa pasta na primeira partida.`),
-    note && el("p", { class: "soft" }, note));
+    note && el("p", { class: "soft" }, note), ...(onPhone ? [] : recordingsView(state.gravacoes)));
   return el("section", {}, el("p", { class: "soft num" }, `${v.fase}, ${time(v.segundo)}`),
     el("div", { class: "fight" }, [...v.jogadores].sort((a, b) => Boolean(b.voce) - Boolean(a.voce)).map((p) => el("div", {},
       el("h2", { class: p.voce ? "me" : undefined }, p.personagem + (p.voce ? " (você)" : "")),
@@ -524,6 +532,7 @@ $("sound").addEventListener("click", () => { video.muted = !video.muted; showSou
 for (const button of $("sync").querySelectorAll("button")) button.addEventListener("click", async () => {
   const res = await ask("/ajuste", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ arquivo: request.arquivo, segundos: Number(button.dataset.by) }) });
   if (res.ok) loadClip(turn, $("clip-title").textContent);
+  else $("clip-status").textContent = (await res.json()).erro;
 });
 $("previous").addEventListener("click", () => loadClip(turn - 1, $("clip-title").textContent));
 $("following").addEventListener("click", () => loadClip(turn + 1, $("clip-title").textContent));

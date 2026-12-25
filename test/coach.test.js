@@ -14,6 +14,8 @@ import { characterMoves, charactersWithMoves, moveCard } from "../src/moves.js";
 import { localAddresses } from "../src/phone.js";
 import { deathPatterns } from "../src/deaths.js";
 import { buildSite } from "../src/site/build.js";
+import { Cleanup } from "../src/cleanup.js";
+import { History } from "../src/history.js";
 import { packageName } from "../src/cloud.js";
 import { unpack } from "../src/package.js";
 import { Recorder } from "../src/recorder.js";
@@ -359,4 +361,56 @@ test("sem o OBS do coach, avisa e segue sem gravar", async () => {
   await recorder.start();
   assert.deepEqual(recorder.state, { gravando: false, semObs: true });
   await recorder.stop();
+});
+
+test("só apaga gravação antiga do coach, com os cortes conferidos", { skip: !hasFfmpeg }, async () => {
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), "limpeza-"));
+  const replayPath = path.join(base, "Game_1.slp");
+  fs.copyFileSync(await peachLoss(), replayPath);
+  fs.utimesSync(replayPath, new Date(), new Date(START + 176_000));
+  const recordings = new Recordings({ dataFolder: base });
+  fakeRecording(recordings, 300, 190);
+  const [name] = fs.readdirSync(recordings.folder);
+  const file = path.join(recordings.folder, name);
+  const mine = path.join(recordings.folder, "ferias.mkv");
+  fs.writeFileSync(mine, "x");
+  fs.utimesSync(mine, new Date(0), new Date(0));
+  const history = new History(base);
+  const replays = () => [{ file: replayPath, mtimeMs: fs.statSync(replayPath).mtimeMs }];
+  let code = "AITC#138";
+  let busy = false;
+  const cleanup = new Cleanup({ recordings, history, listReplays: replays, getCode: () => code, isBusy: () => busy, days: 7 });
+  const later = (days) => START + 190_000 + days * 86_400_000;
+  const kept = async (why, now = later(8)) => {
+    assert.deepEqual(await cleanup.run(now), [], why);
+    assert.ok(fs.existsSync(file), why);
+  };
+
+  await kept("o coach não anotou esta gravação como dele");
+  recordings.noteStart(START - 5000);
+  await kept("a partida ainda não foi analisada");
+  history.add(replayPath, code);
+  await kept("ainda não fez 7 dias", later(6));
+  code = undefined;
+  await kept("sem código");
+  code = "AITC#138";
+  busy = true;
+  await kept("partida em andamento");
+  busy = false;
+  cleanup.days = 0;
+  await kept("prazo em nunca");
+  cleanup.days = 7;
+  const { ffmpeg } = recordings;
+  recordings.ffmpeg = "/nao/existe";
+  await kept("não conseguiu cortar");
+  recordings.ffmpeg = ffmpeg;
+
+  // Um corte estragado impede a limpeza e é refeito na seguinte.
+  const { trecho } = history.list()[0].minhasMortes[0];
+  const clip = { arquivo: "Game_1.slp", gameStart: START, from: trecho.de, to: trecho.ate };
+  fs.writeFileSync(await recordings.cut(clip), "estragado");
+  await kept("corte estragado");
+  assert.deepEqual(await cleanup.run(later(8)), [name]);
+  assert.deepEqual(fs.readdirSync(recordings.folder), ["ferias.mkv"], "o que não é do coach fica");
+  await recordings.check(await recordings.cut(clip), trecho.ate - trecho.de + 1);
 });
