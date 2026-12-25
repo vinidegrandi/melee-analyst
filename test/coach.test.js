@@ -604,7 +604,7 @@ test("soma os resultados por confronto e fase", async () => {
 
 test("o guia dentro do app tem todas as partes e só links https", () => {
   const { secoes, confrontos } = readingGuide();
-  assert.deepEqual(secoes.map((s) => s.id), ["comecar", "semanas", "golpes", "tecnicas", "confrontos", "master"]);
+  assert.deepEqual(secoes.map((s) => s.id), ["comecar", "semanas", "videos", "golpes", "tecnicas", "confrontos", "master"]);
   const known = ["p", "nota", "h", "lista", "ordem", "tabela", "golpes", "semanas", "confrontos", "faixas"];
   for (const block of secoes.flatMap((s) => s.blocos)) {
     assert.ok(known.includes(Object.keys(block)[0]), JSON.stringify(block).slice(0, 80));

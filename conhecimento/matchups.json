@@ -4,6 +4,7 @@
    "seuLado": [
     "Seu agarrão vale muito aqui: no Final Destination, uthrow seguido de novo agarrão ou uair rende dano alto. Em palco com plataforma, troque por uair e utilt antes que ele caia nela.",
     "Fique perto o bastante para ele não ganhar espaço de corrida. Dash dance do outro lado do palco dá liberdade para ele fazer laser e escolher a hora de entrar.",
+    "Use o fair para segurar a entrada dele. Contra dash attack, faça pulo curto para trás com fair atrasado. Contra pulo curto, faça fair cedo sem sair do lugar.",
     "Quando ele sair do palco, espere o lado que ele escolher: dtilt cobre a borda, fair cobre side-B alto.",
     "O Marth costuma matar o Fox perto de 115%, com cerca de 6 aberturas por stock."
    ],
@@ -61,7 +62,7 @@
     "ftilt": "Pega você no ar. Não pule na frente dela sem motivo. Sai no quadro 5. No escudo fica em -16: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 85%.",
     "dash": "Se você defender, puna na hora. Sai no quadro 6. No escudo fica em -23: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 65%.",
     "dthrow": "Ela espera seu tech. Varie entre ficar no lugar, rolar e levantar atacando.",
-    "up-b": "Segure a borda e obrigue ela a aparecer no palco: a aterrissagem é longa e dá um fsmash."
+    "up-b": "Segure a borda e obrigue ela a aparecer no palco. Se ela começar perto, suba logo; se começar longe, espere mais. A aterrissagem é longa e dá um fsmash."
    },
    "treino": [
     "Tech chase ao contrário: treinar tech no lugar e tech roll sem padrão.",

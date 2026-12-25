@@ -207,6 +207,217 @@
    ]
   },
   {
+   "id": "videos",
+   "titulo": "Vídeos para assistir",
+   "blocos": [
+    {
+     "p": "Estes são os vídeos do canal [SSBM Tutorials](https://www.youtube.com/@ssbmtutorials) que mais servem para você agora, na ordem do plano de 4 semanas. As 27 playlists do canal têm 161 vídeos diferentes."
+    },
+    {
+     "nota": "Escolhi pelo título, pela playlist e pela duração. O YouTube não me deixou assistir nem ler as transcrições, então ainda não confirmei o conteúdo."
+    },
+    {
+     "h": "Junto com o plano"
+    },
+    {
+     "tabela": {
+      "colunas": [
+       "Vídeo",
+       "Duração",
+       "Quando ver"
+      ],
+      "linhas": [
+       [
+        "[Pulo curto](https://www.youtube.com/watch?v=QF66L9UFvPo)",
+        "1:22",
+        "Semana 1"
+       ],
+       [
+        "[Fast fall](https://www.youtube.com/watch?v=VfMV4POaOI0)",
+        "1:02",
+        "Semana 1"
+       ],
+       [
+        "[Dash dance](https://www.youtube.com/watch?v=vG3hIEI-oAk)",
+        "1:08",
+        "Semana 1"
+       ],
+       [
+        "[Wavedash](https://www.youtube.com/watch?v=_EcPgWGiEhk)",
+        "1:47",
+        "Semana 1"
+       ],
+       [
+        "[Ataques aéreos](https://www.youtube.com/watch?v=I6kSiiKUtZU)",
+        "1:41",
+        "Semana 2"
+       ],
+       [
+        "[L-cancel](https://www.youtube.com/watch?v=WNuYq7_nwzY)",
+        "1:35",
+        "Semana 2"
+       ],
+       [
+        "[O que é o jogo neutro](https://www.youtube.com/watch?v=MCPC202uwR4)",
+        "1:24",
+        "Semana 2"
+       ],
+       [
+        "[DI](https://www.youtube.com/watch?v=XdTLRNTABpw)",
+        "5:42",
+        "Semana 4"
+       ],
+       [
+        "[Agachar ao apanhar (crouch cancel)](https://www.youtube.com/watch?v=72aidPrzScA)",
+        "1:20",
+        "Semana 4"
+       ],
+       [
+        "[Smash DI](https://www.youtube.com/watch?v=CO7YD9KqNhY)",
+        "4:45",
+        "Depois da semana 4"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "De Marth"
+    },
+    {
+     "tabela": {
+      "colunas": [
+       "Vídeo",
+       "Duração",
+       "Quando ver"
+      ],
+      "linhas": [
+       [
+        "[Você é jogador de Marth?](https://www.youtube.com/watch?v=IiVzSzuuv88)",
+        "5:51",
+        "Para escolher o personagem"
+       ],
+       [
+        "[Como treinar o Marth](https://www.youtube.com/watch?v=NB29clCzTcM)",
+        "5:29",
+        "Depois de saber wavedash e L-cancel"
+       ],
+       [
+        "[Agarrões seguidos (chaingrab)](https://www.youtube.com/watch?v=HSEcRDiOSqk)",
+        "3:39",
+        "Semana 3"
+       ],
+       [
+        "[Como se aproximar](https://www.youtube.com/watch?v=vkI8krzFrro)",
+        "4:20",
+        "Semana 3"
+       ],
+       [
+        "[Edgeguard em Fox e Falco, parte 1](https://www.youtube.com/watch?v=8LoaduZZTA8)",
+        "8:01",
+        "Semana 4"
+       ],
+       [
+        "[Edgeguard em Fox e Falco, parte 2](https://www.youtube.com/watch?v=z4CBle2C3Qs)",
+        "4:28",
+        "Semana 4"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "De Peach"
+    },
+    {
+     "tabela": {
+      "colunas": [
+       "Vídeo",
+       "Duração",
+       "Quando ver"
+      ],
+      "linhas": [
+       [
+        "[Você é jogador de Peach?](https://www.youtube.com/watch?v=2zUiyEvVSGw)",
+        "6:57",
+        "Para escolher o personagem"
+       ],
+       [
+        "[Como treinar a Peach](https://www.youtube.com/watch?v=4z3zzQpT2tE)",
+        "5:31",
+        "Semana 2"
+       ],
+       [
+        "[Como se aproximar com nabos](https://www.youtube.com/watch?v=59mYddryFw0)",
+        "3:41",
+        "Semana 3"
+       ],
+       [
+        "[Combos em Fox, Falco e Captain Falcon](https://www.youtube.com/watch?v=3AD5VY2peas)",
+        "2:13",
+        "Semana 3"
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Quando perder para alguém"
+    },
+    {
+     "tabela": {
+      "colunas": [
+       "Vídeo",
+       "Duração",
+       "Contra"
+      ],
+      "linhas": [
+       [
+        "[Por que você perde para o Fox](https://www.youtube.com/watch?v=ZkmWi1wt1r8)",
+        "20:57",
+        "Fox"
+       ],
+       [
+        "[Não perca mais para o Falco](https://www.youtube.com/watch?v=n9_mG3hCqvo)",
+        "10:50",
+        "Falco"
+       ],
+       [
+        "[Marth contra Sheik](https://www.youtube.com/watch?v=VXJd6Qu2B-0)",
+        "11:26",
+        "Sheik, de Marth"
+       ],
+       [
+        "[Como vencer a Sheik](https://www.youtube.com/watch?v=0ovbvriy1HY)",
+        "7:20",
+        "Sheik"
+       ],
+       [
+        "[Como vencer o Marth](https://www.youtube.com/watch?v=Z-Btw2WMleg)",
+        "5:38",
+        "Marth"
+       ],
+       [
+        "[Jigglypuff com qualquer personagem](https://www.youtube.com/watch?v=lyU9wdootjg)",
+        "9:07",
+        "Jigglypuff"
+       ],
+       [
+        "[Como vencer os Ice Climbers](https://www.youtube.com/watch?v=mwD3bRniC5g)",
+        "5:28",
+        "Ice Climbers"
+       ],
+       [
+        "[Personagens menos comuns](https://www.youtube.com/watch?v=m1O6e0qCGDA)",
+        "9:15",
+        "Tiers mais baixas"
+       ]
+      ]
+     }
+    },
+    {
+     "nota": "Pule o vídeo \"The COMPLETE Beginners' Guide\": o próprio canal marcou como desatualizado."
+    }
+   ]
+  },
+  {
    "id": "golpes",
    "titulo": "Golpes primeiro",
    "blocos": [
@@ -309,6 +520,10 @@
         "Virar dentro do dash inicial, que dura 15 quadros nos dois. É a base do jogo do Marth."
        ],
        [
+        "[Parar a corrida agachando](https://dignitas.gg/articles/blogs/smash/12567/get-low-the-science-of-crouching)",
+        "Quando o dash inicial já virou corrida, segure para baixo. O personagem para, e você pode usar escudo, golpe ou agarrão na hora. De Marth, termine em dtilt ou agarrão."
+       ],
+       [
         "[Powershield](https://ssbwiki.com/powershield)",
         "Golpe físico: escudo nos primeiros 4 quadros. Projétil: nos primeiros 2, e reflete."
        ],
@@ -332,6 +547,70 @@
      }
     },
     {
+     "h": "Como chegar perto, de Marth"
+    },
+    {
+     "lista": [
+      "**Avance aos poucos.** Misture dash dance e caminhada, e mantenha o centro do palco.",
+      "**O dtilt é seu principal golpe de chão.** Ele sai direto do agachamento, então agachar ou fazer wavedash já deixa você pronto para usar.",
+      "**Não ataque no vazio.** Os aéreos dele demoram a acabar. Bata quando tiver certeza, ou recue e puna."
+     ]
+    },
+    {
+     "nota": "Resumo das [notas de um jogador de Marth](https://melee-matchups.github.io/rambles/how%20to%20marth%20-%20Footsies.html)."
+    },
+    {
+     "h": "Agarrões seguidos do Marth em Fox e Falco"
+    },
+    {
+     "p": "No Final Destination, um uthrow pode virar outro agarrão. Aprenda primeiro até 30%, que já rende bastante dano, e só depois o final."
+    },
+    {
+     "tabela": {
+      "colunas": [
+       "O que fazer",
+       "Fox",
+       "Falco"
+      ],
+      "linhas": [
+       [
+        "Agarrar de novo sem sair do lugar",
+        "Até 19%",
+        "Até 15%, ou 30% se o DI for pouco"
+       ],
+       [
+        "Agarrar de novo virando (pivô)",
+        "Depois de 19%",
+        "De 30% a 40%"
+       ],
+       [
+        "Trocar para uair e utilt",
+        "Perto de 60%",
+        "De 40% a 60%"
+       ],
+       [
+        "Terminar com fsmash",
+        "De 60% a 80%",
+        "De 50% a 90%"
+       ],
+       [
+        "Terminar com up-B",
+        "De 70% a 100%",
+        "De 90% a 120%"
+       ]
+      ]
+     }
+    },
+    {
+     "nota": "As porcentagens vêm das [notas de um jogador](https://melee-matchups.github.io/solo-practice/punish-situations.html) e mudam com o DI. Com DI leve para trás de você, o pivô pode ser necessário antes, segundo [este guia](https://dignitas.gg/articles/tips-to-counter-marths-grab-game-as-fox-and-falco)."
+    },
+    {
+     "h": "Treino da Peach no escudo"
+    },
+    {
+     "p": "Deixe a CPU no escudo, respondendo com agarrão. Acerte nair, fair ou bair com float cancel e desça rápido. Se ela agarrar você, faltou distância ou fast fall. O exercício vem [deste treino de Peach](https://smashboards.com/threads/training-peach-with-the-20xx-pack.383314/)."
+    },
+    {
      "h": "Defesa"
     },
     {
@@ -339,7 +618,21 @@
       "**[DI](https://ssbwiki.com/DI).** O analógico no fim do impacto muda o ângulo em até 18 graus. Para sobreviver: golpe para cima, DI para o lado; golpe para o lado, DI para cima e para dentro.",
       "**Fugir de combo.** DI para longe de quem bate.",
       "**[Smash DI](https://ssbwiki.com/SDI).** Toques no analógico durante o impacto, para sair de golpes de vários acertos e do uair.",
-      "**[Agachar](https://ssbwiki.com/Crouch_cancel).** Reduz em um terço a força do golpe. Em porcentagem baixa você nem cai, e responde na hora."
+      "**[Agachar](https://ssbwiki.com/Crouch_cancel).** Reduz em um terço a força do golpe. Em porcentagem baixa você nem cai, e responde na hora.",
+      "**Quando não agachar.** Contra golpes de vários acertos e em porcentagem média ou alta: você fica perto e apanha mais, segundo este [guia sobre agachar](https://dignitas.gg/articles/blogs/smash/12567/get-low-the-science-of-crouching).",
+      "**Segurar para baixo ao apanhar (ASDI).** Funciona até sem estar agachado: com o golpe fraco, você gruda no chão e responde antes.",
+      "**[Waveshine](https://www.ssbwiki.com/Waveshine) do Fox.** Na versão NTSC, Marth e Peach não caem com o shine, então ele pode emendar outro golpe. SDI para longe atrapalha a sequência."
+     ]
+    },
+    {
+     "h": "Sair do escudo"
+    },
+    {
+     "lista": [
+      "**Evite só soltar o botão.** Isso leva [15 quadros](https://www.ssbwiki.com/Out_of_shield). Agarrão e pulo saem direto do escudo, e o wavedash começa pelo pulo.",
+      "**De Marth:** o agarrão alcança longe e resolve quase tudo. O up-B acerta no quadro 6, mas errar deixa você indefeso.",
+      "**De Peach:** agarrão, ou pulo com nair, que acerta por volta do quadro 8 pela conta do frame data.",
+      "**Contra a pressão de Fox e Falco:** não segure até o escudo quebrar. Procure a brecha entre dois golpes para agarrar ou sair com wavedash."
      ]
     },
     {
@@ -351,10 +644,11 @@
     {
      "lista": [
       "**Fox e Falco:** side-B e up-B vão em linha. De Marth, dtilt na borda e fair no alto. De Peach, nabo e dsmash.",
-      "**Sheik:** segurar a borda obriga o up-B a cair no palco, com 30 a 39 quadros de pausa.",
+      "**Sheik:** segurar a borda obriga o up-B a cair no palco, com 30 a 39 quadros de pausa. Se ela começar o up-B perto, suba logo. Se começar longe, espere mais, segundo [este guia](https://dignitas.gg/articles/how-to-edgeguard-sheik-in-super-smash-bros-melee).",
       "**Captain Falcon e Ganondorf:** voltam mal, e o Falcon não chega direto na borda em segurança.",
       "**Peach, jogando de Marth:** fique no palco e cubra as opções da borda.",
-      "**A sua volta de Marth** é previsível. Guardar o segundo pulo é a regra número um."
+      "**A sua volta de Marth** é previsível. Guardar o segundo pulo é a regra número um.",
+      "**[Marth killer](https://www.ssbwiki.com/Marth_killer).** Alguém com escudo leve na borda faz seu up-B bater no escudo e pega a borda antes de você. Contra isso, volte por cima da borda em vez de mirar nela."
      ]
     }
    ]
@@ -427,7 +721,7 @@
     },
     {
      "lista": [
-      "**YouTube:** não consegui ler os vídeos, então nada aqui vem deles. Usei guias escritos, frame data e replays.",
+      "**YouTube:** consigo ver os títulos e as playlists, mas não os vídeos nem as transcrições. Usei guias escritos, frame data e replays.",
       "**Ranqueado:** não achei o rating inicial nem a duração das temporadas.",
       "**Personagens menos comuns:** os conselhos vêm do perfil de cada um e do frame data, sem guia próprio. As suas partidas valem mais."
      ]
