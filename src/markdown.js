@@ -54,7 +54,11 @@ ${bullets(explicacao.seuLado)}
 
 ${bullets(explicacao.ladoDele)}
 
-## Como você morreu
+${report.padroes.length ? `## O que mais te matou
+
+${bullets(report.padroes.map((p) => `**${p.titulo}**, ${p.mortes} de ${p.total} mortes. ${p.emComum.join(" ")}`))}
+
+` : ""}## Como você morreu
 
 ${bullets(report.minhasMortes.map(describeDeath))}${matchupSection(notes, eu.personagem, oponente.personagem)}
 `;

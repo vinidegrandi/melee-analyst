@@ -12,6 +12,7 @@ import { buildClip } from "../src/clip/clip.js";
 import { PlaybackDolphin } from "../src/clip/dolphin.js";
 import { characterMoves, charactersWithMoves, moveCard } from "../src/moves.js";
 import { localAddresses } from "../src/phone.js";
+import { deathPatterns } from "../src/deaths.js";
 import { buildSite } from "../src/site/build.js";
 import { startServer } from "../src/server.js";
 import { MIN_GAMES, styleReport } from "../src/style.js";
@@ -269,4 +270,21 @@ test("a página publicada não leva dados de jogadores", async () => {
   const example = fs.readFileSync(path.join(out, "exemplo.json"), "utf8");
   assert.doesNotMatch(example, /AITC|AMANDA|Mandy|desync|\w#\d/i);
   assert.ok(Object.keys(JSON.parse(example).clipes).length > 5);
+});
+
+test("junta as mortes pelo mesmo golpe, em uma partida e em várias", async () => {
+  const game = { arquivo: "a.slp", ...analyzeReplay(await peachLoss(), "AITC#138") };
+  const [bair, ...others] = deathPatterns([game]);
+  assert.equal(others.length, 0, "golpe que matou uma vez não é padrão");
+  assert.match(bair.titulo, /bair/);
+  assert.deepEqual([bair.mortes, bair.total], [2, 4]);
+  assert.deepEqual(bair.trechos.map((t) => t.legenda), ["1:12, 101%", "2:54, 135%"]);
+  assert.ok(bair.emComum.every((fact) => !/todas/.test(fact)), "as duas saíram por lados diferentes");
+
+  const other = { ...game, arquivo: "b.slp", oponente: { ...game.oponente, personagem: "Falco" } };
+  const across = deathPatterns([game, other]);
+  assert.deepEqual([across[0].mortes, across[0].partidas, across[0].oponentes], [4, 2, ["Fox", "Falco"]]);
+  assert.deepEqual(new Set(across[0].trechos.map((t) => t.arquivo)), new Set(["a.slp", "b.slp"]));
+  assert.equal(across[0].dica, undefined, "a dica de um confronto não vale para outro");
+  assert.equal(across.length, 3, "agora down-b e usmash também se repetem");
 });

@@ -21,6 +21,8 @@ As análises ficam em `dados/partidas`, em `.md` e em `.json`.
 
 Cada morte e cada conselho tem um botão **Ver**, que mostra o trecho do replay animado na página, com velocidade lenta e quadro a quadro. Os personagens aparecem como bonecos simples, com a posição, o tempo e a direção do replay, e ficam amarelos quando o golpe está na parte que acerta.
 
+Quando o mesmo golpe te mata mais de uma vez, o relatório junta essas mortes, diz o que elas têm em comum e toca os trechos em sequência. A aba **Evolução e personagem** faz o mesmo com as suas últimas partidas.
+
 **Abrir no jogo** mostra o mesmo trecho com os gráficos do Melee, no Dolphin de replays do Slippi Launcher. Para ver as hitboxes ali, ligue “Optional: Enable Develop Mode” nos Gecko Codes desse Dolphin e use R + direcional digital para a direita.
 
 O visual tem dois temas originais, **Lâmina** (azul, abre com Marth) e **Pétala** (rosa, abre com Peach). O botão **Visual** troca de um para o outro.

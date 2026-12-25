@@ -1,5 +1,6 @@
 import { coach } from "./advice.js";
 import { sameCode, sumTotals } from "./analyze.js";
+import { deathPatterns } from "./deaths.js";
 import { explainResult } from "./matchup.js";
 import { moveName } from "./names.js";
 import { moveCard } from "./moves.js";
@@ -34,7 +35,7 @@ export function buildReport(game) {
   const weight = { ...game.dele.golpesQueAbrem };
   for (const [move, n] of Object.entries(game.dele.golpesQueMatam)) weight[move] = (weight[move] ?? 0) + n * 3;
   const golpes = Object.entries(weight).sort((a, b) => b[1] - a[1]).map(([move]) => moveCard(game.oponente.personagem, move)).filter(Boolean).slice(0, 4);
-  return { ...game, golpes, conselhos, explicacao: explainResult(game, conselhos), mortes: game.minhasMortes.map((d) => ({ texto: describeDeath(d), trecho: d.trecho })) };
+  return { ...game, padroes: deathPatterns([game]), golpes, conselhos, explicacao: explainResult(game, conselhos), mortes: game.minhasMortes.map((d) => ({ texto: describeDeath(d), trecho: d.trecho })) };
 }
 
 /** As partidas analisadas e o que elas dizem juntas. Quem guarda em disco ou no celular estende esta classe. */
@@ -79,6 +80,7 @@ export class Games {
       partidas: sameCharacter.length,
       vitorias: sameCharacter.filter((g) => g.resultado === "vitória").length,
       conselhos: summarize(sameCharacter),
+      padroes: deathPatterns(sameCharacter),
       // Compara a metade mais nova com a mais antiga.
       evolucao: half >= 3
         ? { agora: summarize(sameCharacter.slice(0, half)).numeros, antes: summarize(sameCharacter.slice(half)).numeros }
