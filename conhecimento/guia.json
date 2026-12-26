@@ -214,10 +214,10 @@
    "titulo": "Videos to watch",
    "blocos": [
     {
-     "p": "These are the 28 videos from the [SSBM Tutorials](https://www.youtube.com/@ssbmtutorials) channel that help you most right now, in the order of the 4-week plan. The last column tells you what to bring to practice."
+     "p": "These are 31 videos in the order of the 4-week plan: 28 from the [SSBM Tutorials](https://www.youtube.com/@ssbmtutorials) channel and 3 about neutral that you picked. The last column tells you what to bring to practice."
     },
     {
-     "nota": "I read everything said in all of them and looked at still frames from four: both practice routines, the short hop video and edgeguarding part 2. I cannot see motion or rhythm, so watch them to get the timing of the inputs."
+     "nota": "I read everything said in all of them and looked at still frames from seven: both practice routines, the short hop video, edgeguarding part 2 and the three about neutral. I cannot see motion or rhythm, so watch them to get the timing of the inputs."
     },
     {
      "h": "Along with the plan"
@@ -279,6 +279,35 @@
         "[Smash DI](https://www.youtube.com/watch?v=CO7YD9KqNhY) (4:45)",
         "After week 4",
         "Each kind of move needs a different method. The summary is in Techniques."
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Neutral and decisions"
+    },
+    {
+     "tabela": {
+      "colunas": [
+       "Video",
+       "When to watch",
+       "What to take from it"
+      ],
+      "linhas": [
+       [
+        "[The Fundamental Intentions of Neutral](https://www.youtube.com/watch?v=eWiEDxImVn4) (10:01)",
+        "Week 2",
+        "Take space, attack or whiff punish: each one beats another. It uses a very simplified Melee, so it is easy to follow."
+       ],
+       [
+        "[3 Tips to Make You a Better Melee Player](https://www.youtube.com/watch?v=7TuJTa46yYw) (12:42)",
+        "Week 3",
+        "Know the options, act with a purpose, and watch your opponent."
+       ],
+       [
+        "[How Top Players Beat You](https://www.youtube.com/watch?v=YedJ3Mux0WA) (7:23)",
+        "Week 4",
+        "Ask if you have to play the situation. The example is Marth vs Dr. Mario."
        ]
       ]
      }
@@ -617,6 +646,124 @@
       "**Your own recovery as Marth** is predictable. Saving your double jump is rule number one.",
       "**[Marth killer](https://www.ssbwiki.com/Marth_killer).** Someone at ledge light shields so your up-B hits the shield, and takes the ledge before you. Against that, recover above the ledge instead of aiming for it."
      ]
+    }
+   ]
+  },
+  {
+   "id": "neutral",
+   "titulo": "Neutral",
+   "blocos": [
+    {
+     "h": "Three things to do"
+    },
+    {
+     "p": "Neutral is when nobody has the advantage. Strip it down and there are only three things to do, and each one beats another. The idea comes from [The Fundamental Intentions of Neutral](https://www.youtube.com/watch?v=eWiEDxImVn4)."
+    },
+    {
+     "tabela": {
+      "colunas": [
+       "What you do",
+       "Beats",
+       "Loses to",
+       "If you guess wrong"
+      ],
+      "linhas": [
+       [
+        "**Take space:** move forward without attacking",
+        "Whiff punishing",
+        "Attacking",
+        "You get hit"
+       ],
+       [
+        "**Attack**",
+        "Taking space",
+        "Whiff punishing",
+        "You get hit"
+       ],
+       [
+        "**Whiff punish:** step out of range, then hit the endlag",
+        "Attacking",
+        "Taking space",
+        "You only lose some space"
+       ]
+      ]
+     }
+    },
+    {
+     "p": "Make whiff punishing your default. It is the only one where a wrong guess does not get you hit, and beginners who swing at everything lose to it."
+    },
+    {
+     "lista": [
+      "**Why it works.** People need about 15 frames to react to what they see. Step into their range and back out, and their move comes out after you are gone.",
+      "**When it fails.** If you keep backing off, you end up in the corner, where you cannot dash back anymore. Move forward or attack before you get there.",
+      "**Sometimes, go first.** An attack that comes out within those 15 frames is too fast to react to. It is a guess, so do not make it a habit."
+     ]
+    },
+    {
+     "h": "Read your opponent"
+    },
+    {
+     "tabela": {
+      "colunas": [
+       "What they keep doing",
+       "What to try"
+      ],
+      "linhas": [
+       [
+        "Swinging at everything",
+        "Give up a little space and punish the endlag, or put an aerial in front of you before they get there."
+       ],
+       [
+        "Dashing back every time",
+        "Move forward without attacking. You take the space for free and push them toward the corner."
+       ],
+       [
+        "Running in without attacking",
+        "Hit them."
+       ]
+      ]
+     }
+    },
+    {
+     "h": "Do you have to play this?"
+    },
+    {
+     "p": "When the same situation keeps beating you, ask if you have to be in it at all. If you still have room to dash back, the answer is usually no. This comes from Pipsqueak, in [How Top Players Beat You](https://www.youtube.com/watch?v=YedJ3Mux0WA)."
+    },
+    {
+     "lista": [
+      "**Add new options.** If you always answer the same way, your opponent only has to remember a few things. Something new makes them think, even if it is a little worse on paper.",
+      "**Look at the worst case.** Getting hit lightly is better than getting hit by the move that takes your stock.",
+      "**Example, Marth vs Dr. Mario.** He beats your short hop fair with a spot dodge into dsmash. Double jump and come down later, wavedash past him, or land on the side platform."
+     ]
+    },
+    {
+     "h": "Three questions"
+    },
+    {
+     "p": "RadarSSBM boils improvement down to these, in [3 Tips to Make You a Better Melee Player](https://www.youtube.com/watch?v=7TuJTa46yYw):"
+    },
+    {
+     "ordem": [
+      "**What are my options, and theirs?** Learn one new answer each time you play. Example: Falco is offstage. Does he have his double jump? Can he reach a platform? If side-B is all he has left and you have time, take the ledge.",
+      "**Why am I doing this?** If you have no answer, do not do it. Between two moves that are equally easy to punish, use the one that kills.",
+      "**What is my opponent doing right now?** Shielding in their range protects you. Shielding out of their range only stops you from moving."
+     ]
+    },
+    {
+     "nota": "The same move with a different timing counts as a new option. Try changing the timing before you look for another move."
+    },
+    {
+     "h": "Who to watch"
+    },
+    {
+     "lista": [
+      "**Zain, for Marth.** He builds a wall with aerials that stay in place or drift back, and whiff punishes people who wait for them. Little by little, his space reaches the edge of the stage.",
+      "**Armada, for Peach.** RadarSSBM calls him the best example of playing with purpose: every option is there for a reason, even when it does not work."
+     ]
+    },
+    {
+     "nota": "A drill of ours, not from the videos: play one game where you only attack after your opponent whiffs or lands. You will lose some exchanges, but you will start to see their endlag."
     }
    ]
   },
@@ -971,7 +1118,7 @@
       "Replay numbers: [slippi-ranked-stats](https://github.com/Joey-Farah/slippi-ranked-stats).",
       "Marth: [SmashG0D](https://smashboards.com/threads/smashg0ds-marth-matchup-guide.411200/), [melee-matchups](https://melee-matchups.github.io/) and [DIG Lucky](https://dignitas.gg/articles/news/smash/13707/smash-bros-melee-marth-guide-by-dig-lucky).",
       "Peach: [Max Yield](https://dignitas.gg/articles/max-yield-princess-peach) and [annotated frame data](https://smashboards.com/threads/royal-academy-finishing-school-peach-frame-data-application-thread.431376/).",
-      "Videos: [SSBM Tutorials](https://www.youtube.com/@ssbmtutorials), with a link to each one in the videos section.",
+      "Videos: [SSBM Tutorials](https://www.youtube.com/@ssbmtutorials), [Pipsqueak](https://www.youtube.com/@PipsqueakSSBM), [RadarSSBM](https://www.youtube.com/@Radarssbm) and [Darwin Ding](https://www.youtube.com/@gaiyanghadao), with a link to each one in the videos section.",
       "Improvement: [order of techniques](https://smashboards.com/threads/basic-tech-skill-guide.342302/) and [practice routine](https://dignitas.gg/articles/practice-routine-a-guide-on-how-to-grind)."
      ]
     }
