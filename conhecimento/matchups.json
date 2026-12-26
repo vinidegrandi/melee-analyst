@@ -6,6 +6,8 @@
     "Fique perto o bastante para ele não ganhar espaço de corrida. Dash dance do outro lado do palco dá liberdade para ele fazer laser e escolher a hora de entrar.",
     "Use o fair para segurar a entrada dele. Contra dash attack, faça pulo curto para trás com fair atrasado. Contra pulo curto, faça fair cedo sem sair do lugar.",
     "Quando ele sair do palco, espere o lado que ele escolher: dtilt cobre a borda, fair cobre side-B alto.",
+    "Ele entra quase sempre com nair ou dair em pulo curto. Em % baixa, agache contra o nair e responda. Contra o dair não adianta: saia com Smash DI.",
+    "No escudo, agarre depois do primeiro shine ou do aéreo. Se ele só fizer dash dance, mire o golpe no fundo do dash dance, não onde ele está.",
     "O Marth costuma matar o Fox perto de 115%, com cerca de 6 aberturas por stock."
    ],
    "ladoDele": [
@@ -28,11 +30,15 @@
    "seuLado": [
     "O laser é o que segura você. Ande com escudo rápido (powershield), pule por cima com fair ou aceite um laser para ganhar chão, mas não espere de longe.",
     "Um agarrão no Final Destination pode levar o stock inteiro. Ele cai rápido e volta mal ao palco, então cada abertura precisa virar saída do palco.",
+    "Puna o primeiro laser. De longe, faça wavedash para a frente. A meia distância, um wavedash para trás faz o aéreo dele errar.",
+    "Para chegar sem apanhar, corra e ponha o escudo direto do dash.",
+    "Fora do palco ele quase sempre volta com side-B na altura do palco. Espere com jab. Depois disso, só resta o up-B.",
     "O Marth costuma matar o Falco perto de 109%, com cerca de 6 aberturas por stock."
    ],
    "ladoDele": [
     "Ele quer prender você com laser e cair em cima com dair, seguindo com shine e outro dair.",
     "Quando você pula em pânico no canto, ele acerta bair e mata.",
+    "De costas para você, ele quer bair ou utilt. Espere o golpe passar antes de entrar.",
     "O Falco costuma matar o Marth perto de 118%, com cerca de 6 aberturas por stock."
    ],
    "golpes": {
@@ -50,11 +56,16 @@
    "seuLado": [
     "Jogue no chão com dash dance e dtilt. Sua espada alcança mais que os golpes dela, então faça ela atacar primeiro.",
     "Sem plataforma ela não escapa: Final Destination é seu melhor palco. Uthrow em utilt funciona por volta de 20% a 35%.",
+    "Você quer o agarrão. Ele aparece depois do dtilt, depois do fair, quando o dash attack dela erra e no pouso dela.",
+    "Agarrou: uthrow, utilt e uair no segundo pulo. Sem esse pulo, ela volta mal.",
+    "Perto da borda, fthrow seguido de dsmash cobre quase todo tech.",
+    "Uma ou duas agulhas não viram combo. Não corra por impaciência.",
     "O Marth costuma matar a Sheik perto de 125%, com cerca de 7 aberturas por stock."
    ],
    "ladoDele": [
     "Ela quer agarrar, usar dthrow e reagir ao seu tech. Também encaixa ftilt em fair para matar.",
     "Ela passa por baixo de nair e fair altos com dash attack ou agarrão, e isso vira muito dano.",
+    "No seu escudo, ela costuma emendar jab depois do aéreo. Espere esse jab, o ftilt ou o dtilt para agarrar.",
     "A Sheik costuma matar o Marth perto de 117%, com cerca de 6 aberturas por stock."
    ],
    "golpes": {
@@ -95,7 +106,9 @@
   "Marth": {
    "seuLado": [
     "No espelho, a paciência ganha. Segure o centro, use dtilt e só ataque quando ele errar um golpe.",
-    "Fair em fair, fair em dair e agarrão em % baixa são as sequências mais simples."
+    "Fair em fair, fair em dair e agarrão em % baixa são as sequências mais simples.",
+    "O fair dele dura pouco: acerte antes, ou logo depois. Perto do cabo a espada é fraca, então entrar vale mais que ficar na ponta.",
+    "Quando ele cair em cima de você, fique embaixo. Muita gente usa side-B para frear a queda."
    ],
    "ladoDele": [
     "Ele quer que você ataque primeiro para punir com agarrão ou fsmash na ponta.",
@@ -137,6 +150,8 @@
    "seuLado": [
     "Sua espada alcança mais que o bair dela. Segure o centro e afaste com nair até uns 20% e fair depois disso.",
     "Ela morre cedo. Fthrow ou dthrow seguido de fsmash na ponta mata a partir de % média.",
+    "Em % baixa, agache quando ela subir com um aéreo e responda com ftilt ou fsmash. Ela não pousa a tempo.",
+    "Conte os pulos dela. Sem pulos sobrando, dair, dtilt ou fair fecham a volta.",
     "O Marth costuma matar a Jigglypuff perto de 118%, com cerca de 7 aberturas por stock."
    ],
    "ladoDele": [
@@ -158,6 +173,8 @@
    "seuLado": [
     "Evite o agarrão a qualquer custo: é aí que você perde o stock. Use fair e dtilt no alcance máximo e pule para plataforma quando apertarem.",
     "Separe os dois e mate o Nana primeiro. Sozinho, o Popo fica fraco e volta mal.",
+    "O wavedash deles termina com uma pausa. Fique fora do alcance e puna ali.",
+    "Fora do palco, a Nana sempre gasta o pulo perto da borda. Espere esse momento.",
     "O Marth costuma matar os Ice Climbers perto de 126%, com cerca de 10 aberturas por stock."
    ],
    "ladoDele": [
@@ -560,6 +577,8 @@
     "Em % baixa, agache e devolva dsmash quando ele acertar nair. É a sua melhor resposta.",
     "Um agarrão rende uthrow e novo agarrão por muito tempo, já que ele cai rápido. Sem DI, funciona de uns 18% até perto de 100%.",
     "No edgeguard, jogue um nabo na linha do up-B e prepare a segunda opção: nair ou dsmash na borda.",
+    "Agachar resolve o nair, mas não o dair. Contra o dair, saia com Smash DI.",
+    "No escudo, responda depois do primeiro shine ou do aéreo, com agarrão ou nair.",
     "A Peach costuma matar o Fox perto de 117%, com cerca de 6 aberturas por stock."
    ],
    "ladoDele": [
@@ -583,11 +602,13 @@
     "Flutue na altura do pulo dele para passar por cima do laser e aterrissar com nair ou dair.",
     "Um agarrão rende muito: uthrow e novo agarrão funciona sem DI de uns 16% até passar de 100%.",
     "Ele volta mal. Nabo ou fair na altura da borda costuma fechar o stock.",
+    "Puna o primeiro laser com dash attack, ou corra e ponha o escudo direto do dash.",
     "A Peach costuma matar o Falco perto de 112%, com cerca de 6 aberturas por stock."
    ],
    "ladoDele": [
     "Ele quer travar você no chão com laser e cair com dair e shine.",
     "Ele ganha mais trocas no neutro que você neste matchup. Você compensa matando mais cedo e no edgeguard.",
+    "De costas para você, ele quer bair ou utilt. Espere o golpe passar antes de entrar.",
     "O Falco costuma matar a Peach perto de 130%, com cerca de 7 aberturas por stock."
    ],
    "golpes": {
@@ -605,11 +626,13 @@
    "seuLado": [
     "Fair recuando é sua principal ferramenta. Flutue na altura do pulo inteiro, acima do fair dela.",
     "Segure a borda sempre que ela sair do palco e puna o up-B que aparece no palco.",
+    "Finja entrar e pare fora do alcance para o dash attack dela errar. Em % baixa, agachar também pune o dash attack, mas não segura o agarrão.",
     "A Peach costuma matar a Sheik perto de 125%, com cerca de 7 aberturas por stock."
    ],
    "ladoDele": [
     "Ela quer agarrar você no escudo e usar dthrow, ou acertar ftilt e fair.",
     "As agulhas punem quem puxa nabo longe dela. Puxe só quando ela estiver em plataforma.",
+    "No seu escudo, ela costuma emendar jab depois do aéreo. Espere esse jab, o ftilt ou o dtilt para agarrar.",
     "A Sheik costuma matar a Peach perto de 133%, com cerca de 7 aberturas por stock."
    ],
    "golpes": {
@@ -653,6 +676,8 @@
     "Entre depois do golpe dele, não durante. Os aéreos dele têm bastante pausa no fim.",
     "Em % baixa, agache contra fair e dtilt fora da ponta e devolva dsmash ou agarrão.",
     "Nabo obriga ele a pular ou defender. Entre junto com o nabo.",
+    "Pouse atrás dele. Ele não tem resposta forte para trás.",
+    "Contra o fsmash, defenda e saia do escudo com wavedash para punir.",
     "A Peach costuma matar o Marth perto de 123%, com cerca de 7 aberturas por stock."
    ],
    "ladoDele": [
@@ -693,6 +718,7 @@
    "seuLado": [
     "É considerado o matchup mais difícil da Peach. Jogue no chão, com nabo e dash attack, e não dispute altura.",
     "Ela morre cedo: um acerto limpo de usmash ou fair em % média já ameaça o stock.",
+    "Quase todo bair dela no seu escudo pode ser punido com nair ou bair em float cancel. Corra e ponha o escudo esperando o bair. Se ele não vier, wavedash para trás.",
     "A Peach costuma matar a Jigglypuff perto de 123%, com cerca de 8 aberturas por stock."
    ],
    "ladoDele": [
@@ -715,6 +741,8 @@
    "seuLado": [
     "Flutue fora do alcance do agarrão e ataque em diagonal, de cima, com dair e fair.",
     "Seu fair separa os dois. Mate o Nana primeiro e o resto fica fácil.",
+    "O wavedash deles termina com uma pausa. Fique fora do alcance e puna ali.",
+    "Fora do palco, a Nana sempre gasta o pulo perto da borda. Espere esse momento.",
     "A Peach costuma matar os Ice Climbers perto de 126%, com cerca de 8 aberturas por stock."
    ],
    "ladoDele": [

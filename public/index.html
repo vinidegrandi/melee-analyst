@@ -90,7 +90,7 @@ canvas { display:block; width:100%; aspect-ratio:16/9; border-radius:var(--r); b
 .rec { font-weight:600; display:inline-flex; align-items:center; gap:var(--s2); background:var(--card); border-radius:var(--r); padding:var(--s1) var(--s3); } .rec::before { content:""; width:10px; height:10px; border-radius:50%; background:var(--rec); }
 .wait i { display:block; height:20px; margin:var(--s3) 0; border-radius:var(--r); background:var(--raise); } .wait i:first-child { width:40%; height:32px; } .wait i:last-child { width:70%; }
 @media (max-width:600px) {
-  .cards thead { display:none; } .cards tr { display:block; padding:var(--s3) 0; border-top:1px solid var(--line); } .cards td { display:block; border:0; padding:var(--s1) 0; } .cards td:first-child { font-weight:600; } .cards .label { display:block; font-size:var(--t-small); }
+  .cards thead { display:none; } .cards tr { display:block; padding:var(--s3) 0; border-top:1px solid var(--line); } .cards td { display:block; border:0; padding:var(--s1) 0; } .cards td:first-child { font-weight:600; } .cards .label { display:inline; } .cards .label::after { content:": "; }
   section { padding:var(--s4); } dialog { padding:var(--s3); } .tabs button { padding-inline:var(--s4); } .duel { gap:var(--s1) var(--s2); }
   .versus { font-size:2.25rem; } .patterns article { grid-template-columns:minmax(0, 1fr); } .count { display:flex; gap:var(--s2); align-items:baseline; }
   .games th:nth-child(3), .games td:nth-child(3) { display:none; }
