@@ -3,206 +3,206 @@
  "secoes": [
   {
    "id": "comecar",
-   "titulo": "Marth ou Peach",
+   "titulo": "Marth or Peach",
    "blocos": [
     {
-     "p": "Comece de Marth, mas jogue cerca de dez partidas com cada um antes de fechar a escolha. O Marth pune mais fácil e a Peach sobrevive mais."
+     "p": "Start with Marth, but play about ten games with each before you settle. Marth punishes more easily, and Peach survives longer."
     },
     {
      "tabela": {
       "colunas": [
-       "O que comparar",
+       "What to compare",
        "Marth",
        "Peach"
       ],
       "linhas": [
        [
-        "Ideia do jogo",
-        "Manter distância com a espada e punir o erro",
-        "Flutuar perto do chão, usar nabos e ganhar as trocas"
+        "Game plan",
+        "Keep your distance with the sword and punish mistakes",
+        "Float close to the ground, use turnips and win trades"
        ],
        [
-        "Movimento",
-        "Rápido, com o 4º [wavedash](https://www.ssbwiki.com/Wavedash) mais longo do jogo",
-        "Lento, com um dos wavedashes mais curtos do jogo"
+        "Movement",
+        "Fast, with the 4th longest [wavedash](https://www.ssbwiki.com/Wavedash) in the game",
+        "Slow, with one of the shortest wavedashes in the game"
        ],
        [
-        "Técnica que define o personagem",
-        "Acertar com a ponta da espada",
-        "Float cancel: atacar flutuando e pousar com só 4 quadros de pausa"
+        "Defining technique",
+        "Hitting with the tipper",
+        "Float cancel: attack while floating and land with only 4 frames of lag"
        ],
        [
-        "Volta ao palco",
-        "Consegue em 83% das vezes",
-        "Consegue em 90% das vezes"
+        "Recovery",
+        "Makes it back 83% of the time",
+        "Makes it back 90% of the time"
        ],
        [
-        "Costuma morrer com",
+        "Usually dies at",
         "110%",
         "122%"
        ],
        [
-        "Costuma matar com",
+        "Usually kills at",
         "117%",
         "121%"
        ],
        [
-        "Posição na [tier list](https://www.ssbwiki.com/tier_list) de 2021",
-        "2º",
-        "7º"
+        "Spot on the 2021 [tier list](https://www.ssbwiki.com/tier_list)",
+        "2nd",
+        "7th"
        ],
        [
-        "O que mais incomoda",
-        "Volta previsível e quem consegue entrar perto",
-        "Jigglypuff e personagens que não a deixam pousar"
+        "Biggest problems",
+        "A predictable recovery, and anyone who gets in close",
+        "Jigglypuff, and characters that never let her land"
        ]
       ]
      }
     },
     {
-     "nota": "As porcentagens são medianas de [6,1 milhões de replays](https://github.com/Joey-Farah/slippi-ranked-stats) de ranqueado."
+     "nota": "The percentages are medians from [6.1 million ranked replays](https://github.com/Joey-Farah/slippi-ranked-stats)."
     },
     {
-     "h": "Por que começar de Marth"
-    },
-    {
-     "lista": [
-      "**Os fundamentos dele servem para qualquer personagem.** Distância, dash dance e punição continuam úteis se você trocar depois.",
-      "**Ele pune bem Fox e Falco.** Os dois são cerca de metade dos oponentes do Marth nessa base de replays.",
-      "**A técnica central da Peach só serve para ela.** O float cancel exige bastante treino antes de o jogo começar a render."
-     ]
-    },
-    {
-     "nota": "Nem todo mundo concorda. O canal SSBM Tutorials acha a [Peach mais fácil para começar](https://www.youtube.com/watch?v=2zUiyEvVSGw), porque o float cancel tira peso do L-cancel. Por isso vale jogar as dez partidas com cada um."
-    },
-    {
-     "p": "Fique com a Peach se você gostar mais de esperar, defender e trocar golpes do que de correr e punir. A aba **Evolução** mostra qual combina mais com o seu jogo."
-    },
-    {
-     "h": "O que copiar do Zain, de Marth"
-    },
-    {
-     "p": "Copie os hábitos, não os combos. O Zain é o [número 1 do ranking do verão de 2026](https://www.ssbwiki.com/SSBMRank_Summer_2026). O [perfil dele](https://www.ssbwiki.com/Zain) e uma [análise da Team Liquid](https://teamliquid.com/news/2021/11/18/melees-ouroboros-the-spirit-of-red-marth) destacam:"
+     "h": "Why start with Marth"
     },
     {
      "lista": [
-      "**Dash dance para provocar.** Ele fica fora do alcance, espera o golpe errar e pune. Comece tentando só isso: recuar com dash e agarrar a aterrissagem.",
-      "**Agachar antes de apanhar (crouch cancel).** Em porcentagem baixa, você quase não sai do lugar e responde na hora.",
-      "**Punição que termina em vida.** Contra Fox e Falco, um agarrão dele vira muito dano ou uma saída do palco."
+      "**His fundamentals work for any character.** Spacing, dash dance and punishing stay useful if you switch later.",
+      "**He punishes Fox and Falco hard.** They are about half of the opponents Marth faces in that replay data.",
+      "**Peach's core technique only works for her.** Float cancel takes a lot of practice before the game starts to click."
      ]
     },
     {
-     "h": "O que copiar do Armada, de Peach"
+     "nota": "Not everyone agrees. The SSBM Tutorials channel thinks [Peach is easier to start with](https://www.youtube.com/watch?v=2zUiyEvVSGw), because float cancel makes L-cancel matter less. That is why the ten games with each are worth it."
     },
     {
-     "p": "O Armada parou de competir sozinho em [setembro de 2018](https://liquipedia.net/smash/Armada) e ainda é a grande referência da Peach."
+     "p": "Go with Peach if you would rather wait, defend and trade hits than run in and punish. The **Progress** tab shows which one fits how you play."
+    },
+    {
+     "h": "What to copy from Zain, for Marth"
+    },
+    {
+     "p": "Copy the habits, not the combos. Zain is [number 1 in the Summer 2026 ranking](https://www.ssbwiki.com/SSBMRank_Summer_2026). His [profile](https://www.ssbwiki.com/Zain) and an [analysis by Team Liquid](https://teamliquid.com/news/2021/11/18/melees-ouroboros-the-spirit-of-red-marth) point out:"
     },
     {
      "lista": [
-      "**Nabo com precisão.** Jogue o nabo para abrir caminho e entre logo atrás.",
-      "**Abertura pequena vira vida.** Um [perfil de 2016](https://thevaultpublication.com/2016/03/10/the-five-gods-of-melee-chapter-3-armada) destaca as perseguições com uair, os nabos e o edgeguard longe do palco.",
-      "**Ajuste entre partidas.** Ele perdia a primeira partida e virava o set. Depois de cada derrota, escolha uma única coisa para mudar na próxima."
+      "**Dash dance as bait.** He stays out of range, waits for the whiff and punishes. Start with just that: dash back and grab the landing.",
+      "**Crouch cancel.** At low percent you barely move and can answer right away.",
+      "**Punishes that end in a stock.** Against Fox and Falco, one grab turns into big damage or puts them offstage."
      ]
     },
     {
-     "p": "Contra a Jigglypuff, o próprio Armada [trocava a Peach pelo Young Link](https://smashboards.com/threads/inside-the-mind-of-a-hyper-adapter-article-backup.426714/). De Peach, não se cobre tanto nesse confronto."
+     "h": "What to copy from Armada, for Peach"
+    },
+    {
+     "p": "Armada stopped competing in singles in [September 2018](https://liquipedia.net/smash/Armada) and is still the reference for Peach."
+    },
+    {
+     "lista": [
+      "**Precise turnips.** Throw the turnip to open the way and go in right behind it.",
+      "**Small openings become stocks.** A [2016 profile](https://thevaultpublication.com/2016/03/10/the-five-gods-of-melee-chapter-3-armada) highlights his uair chases, his turnips and his edgeguards far offstage.",
+      "**Adapting between games.** He would lose game 1 and still win the set. After each loss, pick one thing to change in the next game."
+     ]
+    },
+    {
+     "p": "Against Jigglypuff, Armada himself [switched from Peach to Young Link](https://smashboards.com/threads/inside-the-mind-of-a-hyper-adapter-article-backup.426714/). Go easy on yourself in that matchup."
     }
    ]
   },
   {
    "id": "semanas",
-   "titulo": "Primeiras 4 semanas",
+   "titulo": "First 4 weeks",
    "blocos": [
     {
-     "p": "Treine 15 minutos por dia no UnclePunch e jogue em seguida, com no máximo três coisas novas por vez. Sessões curtas todo dia rendem mais que uma longa no fim de semana, segundo esta [rotina de treino](https://dignitas.gg/articles/practice-routine-a-guide-on-how-to-grind)."
+     "p": "Practice 15 minutes a day in UnclePunch and play right after, with at most three new things at a time. Short daily sessions beat one long weekend session, according to this [practice routine](https://dignitas.gg/articles/practice-routine-a-guide-on-how-to-grind)."
     },
     {
      "semanas": [
       {
-       "foco": "Andar bem",
-       "treino": "Pulo curto, fast fall, dash dance e wavedash, devagar.",
-       "passe": "Acertar o pulo curto 8 vezes em 10."
+       "foco": "Move well",
+       "treino": "Short hop, fast fall, dash dance and wavedash, slowly.",
+       "passe": "Hit 8 out of 10 short hops."
       },
       {
-       "foco": "Atacar e pousar sem travar",
-       "treino": "Pulo curto, aéreo, fast fall e L-cancel no mesmo movimento.",
-       "passe": "Acertar o L-cancel 8 vezes em 10, parado e depois andando."
+       "foco": "Attack and land without getting stuck",
+       "treino": "Short hop, aerial, fast fall and L-cancel in one motion.",
+       "passe": "Hit 8 out of 10 L-cancels, first standing still and then moving."
       },
       {
-       "foco": "Punir",
-       "treino": "Marth: agarrão, uthrow e novo agarrão no Fox. Peach: float cancel e dsmash agachando.",
-       "passe": "Tirar mais de 20% por abertura nas partidas."
+       "foco": "Punish",
+       "treino": "Marth: grab, uthrow and regrab on Fox. Peach: float cancel and crouch cancel into dsmash.",
+       "passe": "Average more than 20% per opening in your games."
       },
       {
-       "foco": "Defender e fechar a vida",
-       "treino": "DI, tech no chão e segurar a borda.",
-       "passe": "Fazer pelo menos uma tentativa de edgeguard por partida."
+       "foco": "Defend and close out the stock",
+       "treino": "DI, teching and holding ledge.",
+       "passe": "Try at least one edgeguard per game."
       }
      ]
     },
     {
-     "nota": "Os critérios para passar são nossos, para você ter um alvo. Não achei meta oficial para nenhum deles."
+     "nota": "The pass marks are ours, so you have a target. I found no official number for any of them."
     },
     {
-     "h": "Um dia de treino"
+     "h": "One day of practice"
     },
     {
      "ordem": [
-      "Wavedash para os dois lados, 2 minutos.",
-      "Dash dance mudando o ritmo, 2 minutos.",
-      "Pulo curto, aéreo, fast fall e L-cancel, 5 minutos.",
-      "O foco da semana, 6 minutos.",
-      "Partidas, com um único objetivo escolhido antes de começar."
+      "Wavedash in both directions, 2 minutes.",
+      "Dash dance with changing rhythm, 2 minutes.",
+      "Short hop, aerial, fast fall and L-cancel, 5 minutes.",
+      "The week's focus, 6 minutes.",
+      "Games, with a single goal picked before you start."
      ]
     },
     {
-     "p": "Depois de cada derrota, responda uma pergunta: por que perdi a última troca antes de morrer? O [guia do lloD](https://docs.google.com/document/d/1xwPP5AgM_qw6AIwGnP2t7n2hlyb3j2K--JDMlOPx_bA/mobilebasic), jogador de Peach, trata essa pergunta como o centro da evolução."
+     "p": "After each loss, answer one question: why did I lose the last exchange before I died? The [guide by lloD](https://docs.google.com/document/d/1xwPP5AgM_qw6AIwGnP2t7n2hlyb3j2K--JDMlOPx_bA/mobilebasic), a Peach player, treats that question as the core of improving."
     },
     {
-     "h": "Erros que mais custam vidas no começo"
+     "h": "Mistakes that cost the most stocks early on"
     },
     {
      "tabela": {
       "colunas": [
-       "Erro",
-       "O que acontece",
-       "O que fazer"
+       "Mistake",
+       "What happens",
+       "What to do"
       ],
       "linhas": [
        [
-        "Atacar colado no escudo",
-        "O golpe termina e você é agarrado",
-        "Bata com a ponta do alcance ou recue e espere"
+        "Attacking right up against a shield",
+        "Your move ends and you get grabbed",
+        "Hit from max range, or back off and wait"
        ],
        [
-        "Pousar sem L-cancel",
-        "A pausa do aéreo dobra",
-        "Aperte L, R ou Z até 7 quadros antes de tocar o chão"
+        "Landing without L-cancel",
+        "The landing lag doubles",
+        "Press L, R or Z up to 7 frames before you touch the ground"
        ],
        [
-        "Gastar o segundo pulo cedo fora do palco",
-        "A volta fica previsível e curta",
-        "Guarde o pulo até o oponente se comprometer"
+        "Using your double jump early offstage",
+        "Your recovery gets short and predictable",
+        "Save it until your opponent commits"
        ],
        [
-        "Ficar parado no escudo",
-        "Agarrão, ou shine do Fox e do Falco",
-        "Saia com wavedash, pulo ou agarrão"
+        "Sitting in shield",
+        "You get grabbed, or shined by Fox and Falco",
+        "Leave with a wavedash, a jump or a grab"
        ],
        [
-        "Esquecer o DI",
-        "Você morre bem antes do necessário",
-        "Golpe para cima: analógico para o lado. Golpe para o lado: para cima e para dentro"
+        "Forgetting to DI",
+        "You die much earlier than you should",
+        "Hit upward: stick to the side. Hit sideways: up and in"
        ],
        [
-        "Rolar sempre para o mesmo lado",
-        "O oponente espera no lugar certo",
-        "Varie com ficar parado, andar e escudo"
+        "Always rolling the same way",
+        "Your opponent waits in the right spot",
+        "Mix in staying put, walking and shield"
        ],
        [
-        "Voltar pelo mesmo caminho toda vez",
-        "O edgeguard fica fácil",
-        "Alterne borda, palco e plataforma"
+        "Recovering the same way every time",
+        "The edgeguard is easy",
+        "Alternate between ledge, stage and platform"
        ]
       ]
      }
@@ -211,221 +211,221 @@
   },
   {
    "id": "videos",
-   "titulo": "Vídeos para assistir",
+   "titulo": "Videos to watch",
    "blocos": [
     {
-     "p": "Estes são os 28 vídeos do canal [SSBM Tutorials](https://www.youtube.com/@ssbmtutorials) que mais servem para você agora, na ordem do plano de 4 semanas. A última coluna diz o que levar para o treino."
+     "p": "These are the 28 videos from the [SSBM Tutorials](https://www.youtube.com/@ssbmtutorials) channel that help you most right now, in the order of the 4-week plan. The last column tells you what to bring to practice."
     },
     {
-     "nota": "Li a fala inteira de todos e olhei imagens paradas de quatro: os dois de como treinar, o de pulo curto e a parte 2 do edgeguard. Movimento e ritmo eu não vejo, então assista para pegar o tempo dos comandos. Os vídeos são em inglês."
+     "nota": "I read everything said in all of them and looked at still frames from four: both practice routines, the short hop video and edgeguarding part 2. I cannot see motion or rhythm, so watch them to get the timing of the inputs."
     },
     {
-     "h": "Junto com o plano"
+     "h": "Along with the plan"
     },
     {
      "tabela": {
       "colunas": [
-       "Vídeo",
-       "Quando ver",
-       "O que tirar dele"
+       "Video",
+       "When to watch",
+       "What to take from it"
       ],
       "linhas": [
        [
-        "[Pulo curto](https://www.youtube.com/watch?v=QF66L9UFvPo) (1:22)",
-        "Semana 1",
-        "Pense em soltar o botão, não em apertar rápido. Comece com o Bowser, que dá mais tempo, e vá subindo na lista que aparece na tela."
+        "[Short hop](https://www.youtube.com/watch?v=QF66L9UFvPo) (1:22)",
+        "Week 1",
+        "Think about letting go of the button, not about pressing it fast. Start with Bowser, who gives you more time, and work up the list shown on screen."
        ],
        [
         "[Fast fall](https://www.youtube.com/watch?v=VfMV4POaOI0) (1:02)",
-        "Semana 1",
-        "O toque para baixo só vale depois do topo do pulo. Treine com alguém que cai devagar."
+        "Week 1",
+        "Tapping down only works after the peak of the jump. Practice with a character that falls slowly."
        ],
        [
         "[Dash dance](https://www.youtube.com/watch?v=vG3hIEI-oAk) (1:08)",
-        "Semana 1",
-        "O dash tem um limite de distância. Passou dele, virar fica lento."
+        "Week 1",
+        "The dash has a maximum distance. Past that point, turning around is slow."
        ],
        [
         "[Wavedash](https://www.youtube.com/watch?v=_EcPgWGiEhk) (1:47)",
-        "Semana 1",
-        "Você desliza sem mudar o lado para onde olha. De Marth, wavedash seguido de dtilt já é uma aproximação."
+        "Week 1",
+        "You slide without changing the way you face. For Marth, wavedash into dtilt is already an approach."
        ],
        [
-        "[Ataques aéreos](https://www.youtube.com/watch?v=I6kSiiKUtZU) (1:41)",
-        "Semana 2",
-        "Ataque com o C-stick, para o analógico ficar livre para o fast fall e a direção."
+        "[Aerials](https://www.youtube.com/watch?v=I6kSiiKUtZU) (1:41)",
+        "Week 2",
+        "Attack with the C-stick, so the control stick is free for fast fall and drift."
        ],
        [
         "[L-cancel](https://www.youtube.com/watch?v=WNuYq7_nwzY) (1:35)",
-        "Semana 2",
-        "O tempo muda quando o golpe acerta. Treine no vazio e também em alguém."
+        "Week 2",
+        "The timing changes when the move connects. Practice on nothing and on a target."
        ],
        [
-        "[O que é o jogo neutro](https://www.youtube.com/watch?v=MCPC202uwR4) (1:24)",
-        "Semana 2",
-        "É a hora em que ninguém tem vantagem. Quem acerta primeiro passa a punir."
+        "[What neutral is](https://www.youtube.com/watch?v=MCPC202uwR4) (1:24)",
+        "Week 2",
+        "It is when nobody has the advantage. Whoever lands the first hit gets to punish."
        ],
        [
         "[DI](https://www.youtube.com/watch?v=XdTLRNTABpw) (5:42)",
-        "Semana 4",
-        "Conta a direção do analógico no fim do impacto. Para sobreviver é uma direção, para fugir de combo é quase a oposta."
+        "Week 4",
+        "What counts is where the stick points at the end of hitlag. Survival DI and combo DI are almost opposites."
        ],
        [
-        "[Agachar ao apanhar (crouch cancel)](https://www.youtube.com/watch?v=72aidPrzScA) (1:20)",
-        "Semana 4",
-        "Bom em porcentagem baixa. Não protege de agarrão nem do dair de Fox e Falco."
+        "[Crouch cancel](https://www.youtube.com/watch?v=72aidPrzScA) (1:20)",
+        "Week 4",
+        "Good at low percent. It does not stop grabs or Fox and Falco dair."
        ],
        [
         "[Smash DI](https://www.youtube.com/watch?v=CO7YD9KqNhY) (4:45)",
-        "Depois da semana 4",
-        "Cada tipo de golpe pede um jeito diferente. O resumo está em Técnicas."
+        "After week 4",
+        "Each kind of move needs a different method. The summary is in Techniques."
        ]
       ]
      }
     },
     {
-     "h": "De Marth"
+     "h": "For Marth"
     },
     {
      "tabela": {
       "colunas": [
-       "Vídeo",
-       "Quando ver",
-       "O que tirar dele"
+       "Video",
+       "When to watch",
+       "What to take from it"
       ],
       "linhas": [
        [
-        "[Você é jogador de Marth?](https://www.youtube.com/watch?v=IiVzSzuuv88) (5:51)",
-        "Para escolher",
-        "Combina com quem gosta de controlar espaço e decidir com calma. Pede conhecer cada confronto."
+        "[Are you a Marth player?](https://www.youtube.com/watch?v=IiVzSzuuv88) (5:51)",
+        "To choose",
+        "He suits players who like to control space and decide calmly. He asks you to know every matchup."
        ],
        [
-        "[Como treinar o Marth](https://www.youtube.com/watch?v=NB29clCzTcM) (5:29)",
-        "Depois de wavedash e L-cancel",
-        "Uma rotina pronta. A parte da borda aparece só na tela, e eu passei para a seção Só de Marth."
+        "[How to practice Marth](https://www.youtube.com/watch?v=NB29clCzTcM) (5:29)",
+        "After wavedash and L-cancel",
+        "A ready-made routine. The ledge drills only appear on screen, so I wrote them down in Marth only."
        ],
        [
-        "[Agarrões seguidos (chaingrab)](https://www.youtube.com/watch?v=HSEcRDiOSqk) (3:39)",
-        "Semana 3",
-        "O que fazer depende do DI. A tabela está em Só de Marth."
+        "[Chaingrab](https://www.youtube.com/watch?v=HSEcRDiOSqk) (3:39)",
+        "Week 3",
+        "What to do depends on the DI. The table is in Marth only."
        ],
        [
-        "[Como se aproximar](https://www.youtube.com/watch?v=vkI8krzFrro) (4:20)",
-        "Semana 3",
-        "Dtilt, dash dance com agarrão e fair subindo. Evite atacar com fsmash quando ninguém tem vantagem."
+        "[How to approach](https://www.youtube.com/watch?v=vkI8krzFrro) (4:20)",
+        "Week 3",
+        "Dtilt, dash dance grab and rising fair. Avoid throwing out fsmash in neutral."
        ],
        [
-        "[Edgeguard em Fox e Falco, parte 1](https://www.youtube.com/watch?v=8LoaduZZTA8) (8:01)",
-        "Semana 4",
-        "Mande para baixo do palco. Cubra uma opção com golpe rápido e reaja ao resto."
+        "[Edgeguarding Fox and Falco, part 1](https://www.youtube.com/watch?v=8LoaduZZTA8) (8:01)",
+        "Week 4",
+        "Send them below the stage. Cover one option with a quick move and react to the rest."
        ],
        [
-        "[Edgeguard em Fox e Falco, parte 2](https://www.youtube.com/watch?v=z4CBle2C3Qs) (4:28)",
-        "Semana 4",
-        "O jab para o side-B. As áreas coloridas na tela mostram qual resposta usar em cada posição."
+        "[Edgeguarding Fox and Falco, part 2](https://www.youtube.com/watch?v=z4CBle2C3Qs) (4:28)",
+        "Week 4",
+        "Jab against side-B. The colored areas on screen show which answer to use from each position."
        ]
       ]
      }
     },
     {
-     "h": "De Peach"
+     "h": "For Peach"
     },
     {
      "tabela": {
       "colunas": [
-       "Vídeo",
-       "Quando ver",
-       "O que tirar dele"
+       "Video",
+       "When to watch",
+       "What to take from it"
       ],
       "linhas": [
        [
-        "[Você é jogador de Peach?](https://www.youtube.com/watch?v=2zUiyEvVSGw) (6:57)",
-        "Para escolher",
-        "Combina com quem prefere golpes fortes e fazer o outro contornar. Ela é lenta e sofre contra quem bate e foge."
+        "[Are you a Peach player?](https://www.youtube.com/watch?v=2zUiyEvVSGw) (6:57)",
+        "To choose",
+        "She suits players who like strong moves and making the opponent work around them. She is slow and struggles against hit and run."
        ],
        [
-        "[Como treinar a Peach](https://www.youtube.com/watch?v=4z3zzQpT2tE) (5:31)",
-        "Semana 2",
-        "Float cancel de alturas diferentes, no escudo e em alguém. Os exemplos com nabo e plataforma aparecem só na tela."
+        "[How to practice Peach](https://www.youtube.com/watch?v=4z3zzQpT2tE) (5:31)",
+        "Week 2",
+        "Float cancel from different heights, on shield and on a target. The turnip and platform examples only appear on screen."
        ],
        [
-        "[Como se aproximar com nabos](https://www.youtube.com/watch?v=59mYddryFw0) (3:41)",
-        "Semana 3",
-        "A altura da flutuação muda o que você ameaça. O resumo está em Só de Peach."
+        "[How to approach with turnips](https://www.youtube.com/watch?v=59mYddryFw0) (3:41)",
+        "Week 3",
+        "Your float height changes what you threaten. The summary is in Peach only."
        ],
        [
-        "[Combos em Fox, Falco e Captain Falcon](https://www.youtube.com/watch?v=3AD5VY2peas) (2:13)",
-        "Semana 3",
-        "Quase tudo começa com dsmash e continua com dash attack em quem fez tech."
+        "[Combos on Fox, Falco and Captain Falcon](https://www.youtube.com/watch?v=3AD5VY2peas) (2:13)",
+        "Week 3",
+        "Almost everything starts with dsmash and continues with dash attack as a tech chase."
        ]
       ]
      }
     },
     {
-     "h": "Quando perder para alguém"
+     "h": "When you lose to someone"
     },
     {
      "tabela": {
       "colunas": [
-       "Vídeo",
-       "Contra",
-       "O que tirar dele"
+       "Video",
+       "Against",
+       "What to take from it"
       ],
       "linhas": [
        [
-        "[Como vencer o Fox](https://www.youtube.com/watch?v=5ayp3eFIT28) (7:36)",
+        "[How to beat Fox](https://www.youtube.com/watch?v=5ayp3eFIT28) (7:36)",
         "Fox",
-        "Agache contra o nair em porcentagem baixa, mas saia do dair com Smash DI. No escudo, agarre depois do primeiro shine."
+        "Crouch cancel his nair at low percent, but Smash DI out of his dair. In shield, grab after the first shine."
        ],
        [
-        "[Não perca mais para o Falco](https://www.youtube.com/watch?v=n9_mG3hCqvo) (10:50)",
+        "[Stop losing to Falco](https://www.youtube.com/watch?v=n9_mG3hCqvo) (10:50)",
         "Falco",
-        "Puna o primeiro laser ou corra e ponha o escudo. Esperar de longe é o que ele quer."
+        "Punish the first laser, or run up and shield. Waiting far away is what he wants."
        ],
        [
-        "[Marth contra Sheik](https://www.youtube.com/watch?v=VXJd6Qu2B-0) (11:26)",
-        "Sheik, de Marth",
-        "Quatro jeitos de conseguir o agarrão, e o que fazer depois dele."
+        "[Marth vs Sheik](https://www.youtube.com/watch?v=VXJd6Qu2B-0) (11:26)",
+        "Sheik, as Marth",
+        "Four ways to get the grab, and what to do after it."
        ],
        [
-        "[Como vencer a Sheik](https://www.youtube.com/watch?v=0ovbvriy1HY) (7:20)",
+        "[How to beat Sheik](https://www.youtube.com/watch?v=0ovbvriy1HY) (7:20)",
         "Sheik",
-        "Finja entrar para ela errar o dash attack. No escudo, espere o jab antes de agarrar."
+        "Fake an approach so she whiffs dash attack. In shield, wait for the jab before you grab."
        ],
        [
-        "[Como vencer o Marth](https://www.youtube.com/watch?v=Z-Btw2WMleg) (5:38)",
+        "[How to beat Marth](https://www.youtube.com/watch?v=Z-Btw2WMleg) (5:38)",
         "Marth",
-        "Os golpes dele duram pouco. Acerte antes ou logo depois, e pouse atrás dele."
+        "His hitboxes are short-lived. Hit just before or right after them, and land behind him."
        ],
        [
-        "[Jigglypuff com qualquer personagem](https://www.youtube.com/watch?v=lyU9wdootjg) (9:07)",
+        "[Jigglypuff with any character](https://www.youtube.com/watch?v=lyU9wdootjg) (9:07)",
         "Jigglypuff",
-        "Conte os pulos dela. De Peach, puna o bair no escudo."
+        "Count her jumps. As Peach, punish her bair on shield."
        ],
        [
-        "[Como vencer os Ice Climbers](https://www.youtube.com/watch?v=mwD3bRniC5g) (5:28)",
+        "[How to beat Ice Climbers](https://www.youtube.com/watch?v=mwD3bRniC5g) (5:28)",
         "Ice Climbers",
-        "Separe os dois e derrube a Nana primeiro. Puna a pausa no fim do wavedash."
+        "Separate them and take out Nana first. Punish the lag at the end of their wavedash."
        ],
        [
-        "[Personagens menos comuns](https://www.youtube.com/watch?v=m1O6e0qCGDA) (9:15)",
-        "Tiers mais baixas",
-        "Recue até o outro se comprometer e entre antes do golpe dele."
+        "[Less common characters](https://www.youtube.com/watch?v=m1O6e0qCGDA) (9:15)",
+        "Lower tiers",
+        "Back off until they commit, then go in before their move comes out."
        ]
       ]
      }
     },
     {
-     "nota": "Pule o vídeo \"The COMPLETE Beginners' Guide\": o próprio canal marcou como desatualizado."
+     "nota": "Skip the video \"The COMPLETE Beginners' Guide\": the channel itself marked it as outdated."
     }
    ]
   },
   {
    "id": "golpes",
-   "titulo": "Golpes primeiro",
+   "titulo": "Moves to learn first",
    "blocos": [
     {
-     "p": "Cinco opções de cada personagem já bastam para o primeiro mês. O link abre a animação com a hitbox no [FightCore](https://www.fightcore.gg): o amarelo marca o corpo do personagem, e as outras cores marcam onde o golpe acerta. O jogo roda a 60 quadros por segundo. A aba **Golpes** tem todos."
+     "p": "Five options per character are enough for the first month. Each link opens the animation with hitboxes on [FightCore](https://www.fightcore.gg): yellow marks the body of the character, and the other colors mark where the move hits. The game runs at 60 frames per second. The **Moves** tab has all of them."
     },
     {
      "h": "Marth"
@@ -436,23 +436,23 @@
       "itens": [
        [
         "agarrão",
-        "Punir aterrissagem e escudo."
+        "Punish landings and shields."
        ],
        [
         "dtilt",
-        "Segurar o chão e bater em quem volta pela borda."
+        "Hold the ground and hit people recovering to ledge."
        ],
        [
         "fair",
-        "Parede de espada para manter distância."
+        "A wall of sword that keeps people out."
        ],
        [
         "fsmash",
-        "Matar: na ponta da espada tira 20%, perto do corpo tira 14%."
+        "Kill: 20% with the tipper, 14% up close."
        ],
        [
         "uair",
-        "Continuar o combo em quem está acima."
+        "Continue the combo on someone above you."
        ]
       ]
      }
@@ -466,432 +466,432 @@
       "itens": [
        [
         "nair",
-        "Sair de pressão e ganhar trocas de perto."
+        "Get out of pressure and win close trades."
        ],
        [
         "dsmash",
-        "Responder agachando em porcentagem baixa."
+        "Answer from crouch at low percent."
        ],
        [
         "fair",
-        "Matar. É lento, use flutuando."
+        "Kill. It is slow, so use it from float."
        ],
        [
         "dash",
-        "Entrar logo atrás do nabo."
+        "Go in right behind the turnip."
        ]
       ]
      }
     },
     {
-     "p": "O quinto é o **nabo**, no B para baixo: controla espaço e faz edgeguard. Puxar leva 29 quadros, então puxe de longe. Veja [a puxada](https://i.fightcore.gg/beta/peach/downb.gif)."
+     "p": "The fifth is the **turnip**, on down-B: it controls space and edgeguards. Pulling one takes 29 frames, so do it from far away. See [the pull](https://i.fightcore.gg/beta/peach/downb.gif)."
     }
    ]
   },
   {
    "id": "tecnicas",
-   "titulo": "Técnicas",
+   "titulo": "Techniques",
    "blocos": [
     {
-     "h": "Movimento e ataque"
+     "h": "Movement and attack"
     },
     {
      "tabela": {
       "colunas": [
-       "Técnica",
-       "Como funciona"
+       "Technique",
+       "How it works"
       ],
       "linhas": [
        [
         "[L-cancel](https://www.ssbwiki.com/L-cancel)",
-        "L, R ou Z até 7 quadros antes de pousar. Corta a aterrissagem do aéreo pela metade. Não vale para especiais."
+        "L, R or Z up to 7 frames before landing. Cuts the landing lag of an aerial in half. Does not work on specials."
        ],
        [
         "Fast fall",
-        "Toque para baixo depois do topo do pulo."
+        "Tap down after the peak of the jump."
        ],
        [
         "SHFFL",
-        "Pulo curto, aéreo, fast fall e L-cancel."
+        "Short hop, aerial, fast fall and L-cancel."
        ],
        [
         "[Wavedash](https://www.ssbwiki.com/Wavedash)",
-        "Pular e fazer airdodge na diagonal para o chão. São 10 quadros sem agir. O pulo sai em 4 quadros no Marth e 5 na Peach."
+        "Jump and airdodge diagonally into the ground. You cannot act for 10 frames. Jumpsquat is 4 frames for Marth and 5 for Peach."
        ],
        [
         "Dash dance",
-        "Virar dentro do dash inicial, que dura 15 quadros nos dois. É a base do jogo do Marth."
+        "Turning around during the initial dash, which lasts 15 frames for both. It is the foundation of Marth's game."
        ],
        [
-        "[Parar a corrida agachando](https://dignitas.gg/articles/blogs/smash/12567/get-low-the-science-of-crouching)",
-        "Quando o dash inicial já virou corrida, segure para baixo. O personagem para, e você pode usar escudo, golpe ou agarrão na hora. De Marth, termine em dtilt ou agarrão."
+        "[Crouch to stop a run](https://dignitas.gg/articles/blogs/smash/12567/get-low-the-science-of-crouching)",
+        "Once the initial dash has become a run, hold down. You stop, and can shield, attack or grab right away. As Marth, end with dtilt or grab."
        ],
        [
         "[Powershield](https://ssbwiki.com/powershield)",
-        "Golpe físico: escudo nos primeiros 4 quadros. Projétil: nos primeiros 2, e reflete."
+        "Physical hit: shield in the first 4 frames. Projectile: in the first 2, and it reflects."
        ],
        [
         "[Tech](https://www.ssbwiki.com/tech)",
-        "L ou R até 20 quadros antes de tocar o chão. Se errar o tempo, são 40 quadros sem poder tentar de novo."
+        "L or R up to 20 frames before you touch the ground. If you mistime it, you cannot try again for 40 frames."
        ],
        [
         "Shield drop",
-        "Descer da plataforma pelo escudo, com o analógico em um ponto estreito para baixo."
+        "Dropping through a platform from shield, with the stick on a narrow spot near the bottom."
        ],
        [
         "[Ledgedash](https://www.ssbwiki.com/Ledgedash)",
-        "Soltar a borda, pular e fazer airdodge para dentro. Deixe para depois: rende 4 quadros de invencibilidade no Marth e nenhum na Peach."
+        "Let go of ledge, jump and airdodge onto the stage. Leave it for later: it gives 4 frames of intangibility to Marth and none to Peach."
        ],
        [
-        "Float cancel, da Peach",
-        "Flutuar baixo, atacar, soltar a flutuação durante o golpe e pousar com 4 quadros. É a técnica mais importante dela."
+        "Float cancel, Peach only",
+        "Float low, attack, release the float during the move and land with 4 frames of lag. It is her most important technique."
        ]
       ]
      }
     },
     {
-     "h": "Defesa"
+     "h": "Defense"
     },
     {
      "lista": [
-      "**[DI](https://ssbwiki.com/DI).** O analógico no fim do impacto muda o ângulo em até 18 graus. Para sobreviver: golpe para cima, DI para o lado; golpe para o lado, DI para cima e para dentro.",
-      "**Fugir de combo.** DI para longe de quem bate e levemente para baixo. É quase o contrário do DI de sobreviver, então decida pela sua porcentagem.",
-      "**[Smash DI](https://ssbwiki.com/SDI).** Toques no analógico durante o impacto, para sair de golpes de vários acertos e do uair.",
-      "**[Agachar](https://ssbwiki.com/Crouch_cancel).** Reduz em um terço a força do golpe. Em porcentagem baixa você nem cai, e responde na hora.",
-      "**Quando não agachar.** Contra golpes de vários acertos e em porcentagem média ou alta: você fica perto e apanha mais, segundo este [guia sobre agachar](https://dignitas.gg/articles/blogs/smash/12567/get-low-the-science-of-crouching). Também não funciona contra agarrão nem contra o dair de Fox e Falco.",
-      "**Segurar para baixo ao apanhar (ASDI).** Funciona até sem estar agachado: com o golpe fraco, você gruda no chão e responde antes.",
-      "**[Waveshine](https://www.ssbwiki.com/Waveshine) do Fox.** Na versão NTSC, Marth e Peach não caem com o shine, então ele pode emendar outro golpe. SDI para longe atrapalha a sequência."
+      "**[DI](https://ssbwiki.com/DI).** The stick at the end of hitlag changes the angle by up to 18 degrees. To survive: hit upward, DI to the side; hit sideways, DI up and in.",
+      "**Escaping combos.** DI away from the attacker and slightly down. It is almost the opposite of survival DI, so decide by your percent.",
+      "**[Smash DI](https://ssbwiki.com/SDI).** Stick taps during hitlag, to get out of multi-hit moves and uair.",
+      "**[Crouch cancel](https://ssbwiki.com/Crouch_cancel).** Cuts knockback by a third. At low percent you do not even fall over, and you can answer right away.",
+      "**When not to crouch.** Against multi-hit moves, and at mid or high percent: you stay close and take more hits, according to this [guide to crouching](https://dignitas.gg/articles/blogs/smash/12567/get-low-the-science-of-crouching). It also does not work against grabs or Fox and Falco dair.",
+      "**Holding down as you get hit (ASDI down).** Works even if you are not crouching: on a weak hit you stick to the ground and answer sooner.",
+      "**[Waveshine](https://www.ssbwiki.com/Waveshine) from Fox.** In the NTSC version, shine does not knock down Marth or Peach, so he can follow up. SDI away disrupts the sequence."
      ]
     },
     {
-     "h": "Qual Smash DI usar"
+     "h": "Which Smash DI to use"
     },
     {
      "tabela": {
       "colunas": [
-       "Golpe",
-       "O que fazer"
+       "Move",
+       "What to do"
       ],
       "linhas": [
        [
-        "Rápido: jab, laser, uair do Fox, shine",
-        "Um toque para o lado, com o C-stick segurado na mesma direção"
+        "Fast: jab, laser, Fox uair, shine",
+        "One tap to the side, holding the C-stick in the same direction"
        ],
        [
-        "Vários acertos: dair do Fox, agulhas da Sheik",
-        "Gire o analógico em um quarto de volta, várias vezes, sempre do mesmo lado"
+        "Multi-hit: Fox dair, Sheik needles",
+        "Quarter circles with the stick, several times, always on the same side"
        ],
        [
-        "Forte, que pode matar",
-        "Um quarto de volta terminando na direção do seu DI"
+        "Strong, may kill",
+        "One quarter circle that ends in your DI direction"
        ]
       ]
      }
     },
     {
-     "nota": "Resumo [deste vídeo sobre Smash DI](https://www.youtube.com/watch?v=CO7YD9KqNhY)."
+     "nota": "Summary of [this Smash DI video](https://www.youtube.com/watch?v=CO7YD9KqNhY)."
     },
     {
-     "h": "Sair do escudo"
+     "h": "Out of shield"
     },
     {
      "lista": [
-      "**Evite só soltar o botão.** Isso leva [15 quadros](https://www.ssbwiki.com/Out_of_shield). Agarrão e pulo saem direto do escudo, e o wavedash começa pelo pulo.",
-      "**De Marth:** o agarrão alcança longe e resolve quase tudo. O up-B acerta no quadro 6, mas errar deixa você indefeso.",
-      "**De Peach:** agarrão, ou pulo com nair, que acerta por volta do quadro 8 pela conta do frame data.",
-      "**Contra a pressão de Fox e Falco:** não segure até o escudo quebrar. Procure a brecha entre dois golpes para agarrar ou sair com wavedash."
+      "**Try not to just let go of shield.** That takes [15 frames](https://www.ssbwiki.com/Out_of_shield). Grab and jump come straight out of shield, and a wavedash starts with the jump.",
+      "**As Marth:** grab has long range and solves almost everything. Up-B hits on frame 6, but whiffing it leaves you helpless.",
+      "**As Peach:** grab, or jump into nair, which hits around frame 8 according to the frame data.",
+      "**Against Fox and Falco pressure:** do not hold shield until it breaks. Look for the gap between two hits to grab or wavedash out."
      ]
     },
     {
-     "h": "Impedir a volta (edgeguard)"
+     "h": "Edgeguarding"
     },
     {
-     "p": "Para quem começa: primeiro segure o palco ou a borda e puna a aterrissagem. Sair do palco vem depois."
+     "p": "For beginners: first hold the stage or the ledge and punish the landing. Going offstage comes later."
     },
     {
      "lista": [
-      "**Fox e Falco:** side-B e up-B vão em linha. De Marth, dtilt na borda e fair no alto. De Peach, nabo e dsmash.",
-      "**Sheik:** segurar a borda obriga o up-B a cair no palco, com 30 a 39 quadros de pausa. Se ela começar o up-B perto, suba logo. Se começar longe, espere mais, segundo [este guia](https://dignitas.gg/articles/how-to-edgeguard-sheik-in-super-smash-bros-melee).",
-      "**Captain Falcon e Ganondorf:** voltam mal, e o Falcon não chega direto na borda em segurança.",
-      "**Peach, jogando de Marth:** fique no palco e cubra as opções da borda.",
-      "**A sua volta de Marth** é previsível. Guardar o segundo pulo é a regra número um.",
-      "**[Marth killer](https://www.ssbwiki.com/Marth_killer).** Alguém com escudo leve na borda faz seu up-B bater no escudo e pega a borda antes de você. Contra isso, volte por cima da borda em vez de mirar nela."
+      "**Fox and Falco:** side-B and up-B travel in a line. As Marth, dtilt at ledge and fair up high. As Peach, turnip and dsmash.",
+      "**Sheik:** holding ledge forces her up-B onto the stage, with 30 to 39 frames of lag. If she starts up-B close, get up right away. If she starts it far away, wait longer, according to [this guide](https://dignitas.gg/articles/how-to-edgeguard-sheik-in-super-smash-bros-melee).",
+      "**Captain Falcon and Ganondorf:** poor recoveries, and Falcon cannot reach the ledge safely.",
+      "**Peach, when you play Marth:** stay on stage and cover her ledge options.",
+      "**Your own recovery as Marth** is predictable. Saving your double jump is rule number one.",
+      "**[Marth killer](https://www.ssbwiki.com/Marth_killer).** Someone at ledge light shields so your up-B hits the shield, and takes the ledge before you. Against that, recover above the ledge instead of aiming for it."
      ]
     }
    ]
   },
   {
    "id": "marth",
-   "titulo": "Só de Marth",
+   "titulo": "Marth only",
    "blocos": [
     {
-     "h": "Como chegar perto"
+     "h": "Approaching"
     },
     {
      "lista": [
-      "**Avance aos poucos.** Misture dash dance e caminhada, e mantenha o centro do palco.",
-      "**O dtilt é seu principal golpe de chão.** Ele sai direto do agachamento, então agachar ou fazer wavedash já deixa você pronto para usar.",
-      "**Não ataque no vazio.** Os aéreos dele demoram a acabar. Bata quando tiver certeza, ou recue e puna.",
-      "**Fair subindo no pulo curto** cobre quase tudo que vem de frente. Só não use colado em quem está no escudo.",
-      "**Contra quem pula muito,** segure o centro e agarre a aterrissagem."
+      "**Move in little by little.** Mix dash dance and walking, and keep center stage.",
+      "**Dtilt is your main ground move.** It comes straight out of crouch, so crouching or wavedashing already leaves you ready to use it.",
+      "**Do not throw out moves at nothing.** His aerials take a while to end. Hit when you are sure, or back off and punish.",
+      "**Rising fair from a short hop** covers almost everything in front of you. Just do not use it right up against a shield.",
+      "**Against people who jump a lot,** hold center stage and grab the landing."
      ]
     },
     {
-     "p": "Os três erros mais comuns, segundo [este vídeo](https://www.youtube.com/watch?v=vkI8krzFrro): avançar com nair, usar fsmash quando ninguém tem vantagem e ficar muito tempo no escudo, que no Marth cobre pouco."
+     "p": "The three most common mistakes, according to [this video](https://www.youtube.com/watch?v=vkI8krzFrro): approaching with nair, using fsmash in neutral, and staying in shield too long, since Marth's shield covers little."
     },
     {
-     "nota": "Resumo das [notas de um jogador de Marth](https://melee-matchups.github.io/rambles/how%20to%20marth%20-%20Footsies.html)."
+     "nota": "Summary of [a Marth player's notes](https://melee-matchups.github.io/rambles/how%20to%20marth%20-%20Footsies.html)."
     },
     {
-     "h": "Rotina de treino"
+     "h": "Practice routine"
     },
     {
-     "p": "Os exercícios vêm do vídeo [Como treinar o Marth](https://www.youtube.com/watch?v=NB29clCzTcM). Escolha dois por dia, não a lista toda."
+     "p": "The drills come from the video [How to practice Marth](https://www.youtube.com/watch?v=NB29clCzTcM). Pick two a day, not the whole list."
     },
     {
      "lista": [
-      "**Recuar na hora certa.** Depois de um fair, um nair ou um dtilt, faça dash para trás o mais cedo que conseguir.",
-      "**Teste do dtilt.** Durante o golpe, segure para trás e o escudo. Quando o escudo aparecer, é o momento em que você já pode agir.",
-      "**Dois fairs em um pulo curto,** avançando e recuando. Escolha um ponto do chão e pouse exatamente nele.",
-      "**Sair do escudo** com fair, dair, up-B ou wavedash seguido de fsmash."
+      "**Back off on time.** After a fair, a nair or a dtilt, dash back as early as you can.",
+      "**The dtilt test.** During the move, hold back and shield. When the shield shows up, that is the moment you can act.",
+      "**Two fairs in one short hop,** moving forward and moving back. Pick a spot on the ground and land exactly on it.",
+      "**Out of shield** with fair, dair, up-B, or wavedash into fsmash."
      ]
     },
     {
-     "h": "Exercícios na borda"
+     "h": "Ledge drills"
     },
     {
      "lista": [
-      "Wavedash para trás até agarrar a borda, com e sem fast fall.",
-      "Soltar a borda, segundo pulo com bair, fast fall e up-B de volta para a borda.",
-      "Correr para fora do palco, segundo pulo com fair e voltar.",
-      "Soltar a borda, pular e pousar no palco com um fair curto."
+      "Wavedash back to grab the ledge, with and without fast fall.",
+      "Let go of ledge, double jump with bair, fast fall and up-B back to ledge.",
+      "Run off the stage, double jump with fair and come back.",
+      "Let go of ledge, jump and land on stage with a short fair."
      ]
     },
     {
-     "nota": "Para saber se já ficou firme: atravesse o palco de wavedash sem errar e faça cinco vezes seguidas nair em pulo curto, pouso sem pausa e dash para trás."
+     "nota": "To know if it has stuck: wavedash across the whole stage without a mistake, and do a short hop nair, a landing without lag and a dash back five times in a row."
     },
     {
-     "h": "Agarrões seguidos em Fox e Falco"
+     "h": "Chaingrabbing Fox and Falco"
     },
     {
-     "p": "No Final Destination, um uthrow pode virar outro agarrão. Aprenda primeiro até 30%, que já rende bastante dano, e só depois o final."
+     "p": "On Final Destination, one uthrow can become another grab. First learn it up to 30%, which already does plenty of damage, and only then the ending."
     },
     {
      "tabela": {
       "colunas": [
-       "O que fazer",
+       "What to do",
        "Fox",
        "Falco"
       ],
       "linhas": [
        [
-        "Agarrar de novo sem sair do lugar",
-        "Até 19%",
-        "Até 15%, ou 30% se o DI for pouco"
+        "Regrab without moving",
+        "Up to 19%",
+        "Up to 15%, or 30% with little DI"
        ],
        [
-        "Agarrar de novo virando (pivô)",
-        "Depois de 19%",
-        "De 30% a 40%"
+        "Regrab turning around (pivot)",
+        "After 19%",
+        "30% to 40%"
        ],
        [
-        "Trocar para uair e utilt",
-        "Perto de 60%",
-        "De 40% a 60%"
+        "Switch to uair and utilt",
+        "Around 60%",
+        "40% to 60%"
        ],
        [
-        "Terminar com fsmash",
-        "De 60% a 80%",
-        "De 50% a 90%"
+        "Finish with fsmash",
+        "60% to 80%",
+        "50% to 90%"
        ],
        [
-        "Terminar com up-B",
-        "De 70% a 100%",
-        "De 90% a 120%"
+        "Finish with up-B",
+        "70% to 100%",
+        "90% to 120%"
        ]
       ]
      }
     },
     {
-     "nota": "As porcentagens vêm das [notas de um jogador](https://melee-matchups.github.io/solo-practice/punish-situations.html) e mudam com o DI. Com DI leve para trás de você, o pivô pode ser necessário antes, segundo [este guia](https://dignitas.gg/articles/tips-to-counter-marths-grab-game-as-fox-and-falco)."
+     "nota": "The percentages come from [a player's notes](https://melee-matchups.github.io/solo-practice/punish-situations.html) and change with DI. With slight DI behind you, the pivot may be needed earlier, according to [this guide](https://dignitas.gg/articles/tips-to-counter-marths-grab-game-as-fox-and-falco)."
     },
     {
-     "p": "Outro jeito de aprender é olhar para onde o oponente vai depois do uthrow. [Este vídeo](https://www.youtube.com/watch?v=HSEcRDiOSqk) divide assim:"
+     "p": "Another way to learn it is to watch where your opponent goes after the uthrow. [This video](https://www.youtube.com/watch?v=HSEcRDiOSqk) splits it like this:"
     },
     {
      "tabela": {
       "colunas": [
-       "Porcentagem",
-       "Ele vai para longe",
-       "Ele sobe reto ou vai um pouco para trás"
+       "Percent",
+       "DI away",
+       "No DI or slightly behind you"
       ],
       "linhas": [
        [
-        "Fox a partir de 17%, Falco de 14%",
-        "Dash curto e agarrão",
-        "Vire e agarre"
+        "Fox from 17%, Falco from 14%",
+        "Short dash and grab",
+        "Turn around and grab"
        ],
        [
-        "Perto de 30%",
-        "Um utilt e novo agarrão",
-        "Um utilt e novo agarrão"
+        "Around 30%",
+        "One utilt and regrab",
+        "One utilt and regrab"
        ],
        [
-        "Perto de 45%",
-        "Continue agarrando",
-        "Utilt e uair até a porcentagem subir"
+        "Around 45%",
+        "Keep grabbing",
+        "Utilt and uair until the percent goes up"
        ],
        [
-        "Perto de 55%",
-        "Fsmash na ponta, para o lado dele",
-        "Um passo e fsmash na ponta"
+        "Around 55%",
+        "Tipper fsmash toward them",
+        "One step and tipper fsmash"
        ]
       ]
      }
     },
     {
      "lista": [
-      "**Agarre cancelando o pulo.** Aperte pulo e agarrão em seguida. Sai mais rápido que agarrar no meio do dash.",
-      "**Falco em 0%** escapa do uthrow indo para trás de você. Comece com fthrow nesse caso."
+      "**Use jump-cancel grabs.** Press jump and then grab right away. It comes out faster than grabbing out of a dash.",
+      "**Falco at 0%** escapes the uthrow with DI behind you. Start with fthrow in that case."
      ]
     },
     {
-     "h": "Impedir a volta de Fox e Falco"
+     "h": "Edgeguarding Fox and Falco"
     },
     {
-     "p": "O objetivo é mandar o oponente para baixo do palco. Escolha a resposta pela posição dele, como mostram a [parte 1](https://www.youtube.com/watch?v=8LoaduZZTA8) e a [parte 2](https://www.youtube.com/watch?v=z4CBle2C3Qs) deste vídeo."
+     "p": "The goal is to send them below the stage. Pick your answer by their position, as shown in [part 1](https://www.youtube.com/watch?v=8LoaduZZTA8) and [part 2](https://www.youtube.com/watch?v=z4CBle2C3Qs) of this video."
     },
     {
      "tabela": {
       "colunas": [
-       "Onde ele está",
-       "O que fazer"
+       "Where they are",
+       "What to do"
       ],
       "linhas": [
        [
-        "Acima do palco e perto",
-        "Pule e acerte fair ou side-B assim que ele começar o up-B."
+        "Above the stage and close",
+        "Jump and hit fair or side-B as soon as they start up-B."
        ],
        [
-        "Acima do palco e longe",
-        "Fique no palco. Um fair cobre o up-B direto. Se ele passar por cima, use uair ou utilt."
+        "Above the stage and far",
+        "Stay on stage. One fair covers the direct up-B. If they go over you, use uair or utilt."
        ],
        [
-        "Na altura do palco",
-        "Jab contra o side-B. Dois jabs pegam a versão curta. Em porcentagem bem alta, dtilt."
+        "Level with the stage",
+        "Jab against side-B. Two jabs catch the shortened version. At very high percent, dtilt."
        ],
        [
-        "Abaixo do palco, perto",
-        "Ande para fora da borda e use o counter. Deixe para depois da semana 4."
+        "Below the stage, close",
+        "Walk off the stage and use counter. Leave it for after week 4."
        ],
        [
-        "Jogado para longe",
-        "Desça atrás com fair fraco ou up-B virado. Também é para depois."
+        "Sent far away",
+        "Drop after them with weak fair or reverse up-B. Also for later."
        ]
       ]
      }
     },
     {
-     "nota": "Treine uma linha por vez, começando pelo jab contra o side-B. Iniciantes de Fox e Falco usam muito o side-B na altura do palco."
+     "nota": "Practice one row at a time, starting with jab against side-B. Beginner Foxes and Falcos use side-B at stage level a lot."
     }
    ]
   },
   {
    "id": "peach",
-   "titulo": "Só de Peach",
+   "titulo": "Peach only",
    "blocos": [
     {
-     "h": "Como chegar perto"
+     "h": "Approaching"
     },
     {
-     "p": "De longe, puxe nabo. De perto, ataque sem nabo, porque bons oponentes batem durante a puxada. A altura da flutuação muda o que você ameaça, segundo [este vídeo](https://www.youtube.com/watch?v=59mYddryFw0):"
+     "p": "From far away, pull turnips. Up close, attack without one, because good opponents hit you during the pull. Your float height changes what you threaten, according to [this video](https://www.youtube.com/watch?v=59mYddryFw0):"
     },
     {
      "tabela": {
       "colunas": [
-       "Altura",
-       "Para que serve",
-       "Cuidado"
+       "Height",
+       "What it is for",
+       "Watch out"
       ],
       "linhas": [
        [
-        "Pulo inteiro",
-        "Jogar nabo de longe",
-        "Atacar daí é fácil de punir"
+        "Full hop",
+        "Throwing turnips from a distance",
+        "Attacking from there is easy to punish"
        ],
        [
-        "Cabeça do oponente",
-        "A mais usada: fica fora do agarrão",
-        "Não repita sempre o mesmo tempo"
+        "Opponent's head",
+        "The most used: out of grab range",
+        "Do not repeat the same timing"
        ],
        [
-        "Rente ao chão",
-        "Pressionar o escudo com float cancel",
-        "Você fica no alcance do agarrão"
+        "Just above the ground",
+        "Pressuring shield with float cancel",
+        "You are in grab range"
        ]
       ]
      }
     },
     {
      "lista": [
-      "**O fair é a aproximação padrão.** Depois dele você ainda escolhe onde pousar: para a frente pega quem foge, para trás pega quem corre em você.",
-      "**Depois de pousar, varie entre quatro opções:** jab, nair ou agarrão no lugar, dash attack, dash para trás, ou pular e flutuar de novo."
+      "**Fair is the standard approach.** After it you still choose where to land: forward catches people who run away, and back catches people who run at you.",
+      "**After landing, mix four options:** jab, nair or grab in place, dash attack, dash back, or jump and float again."
      ]
     },
     {
-     "h": "Float cancel no escudo"
+     "h": "Float cancel on shield"
     },
     {
-     "p": "Deixe a CPU no escudo, respondendo com agarrão. Acerte nair, fair ou bair com float cancel e desça rápido. Se ela agarrar você, faltou distância ou fast fall. O exercício vem [deste treino de Peach](https://smashboards.com/threads/training-peach-with-the-20xx-pack.383314/)."
+     "p": "Set the CPU to shield and answer with grab. Hit nair, fair or bair with float cancel and come down fast. If it grabs you, you were too close or missed the fast fall. The drill comes from [this Peach routine](https://smashboards.com/threads/training-peach-with-the-20xx-pack.383314/)."
     },
     {
-     "h": "Rotina de treino"
+     "h": "Practice routine"
     },
     {
-     "p": "Os exercícios vêm do vídeo [Como treinar a Peach](https://www.youtube.com/watch?v=4z3zzQpT2tE). Escolha dois por dia."
+     "p": "The drills come from the video [How to practice Peach](https://www.youtube.com/watch?v=4z3zzQpT2tE). Pick two a day."
     },
     {
      "lista": [
-      "**Dash dance em cima de uma plataforma.** O espaço curto obriga a controlar o tamanho.",
-      "**Float cancel de alturas diferentes.** O tempo do fast fall muda quando o golpe acerta, então treine também em alguém.",
-      "**Flutuou sem querer no wavedash?** Você segurou o pulo junto com o analógico para baixo. Solte o pulo antes.",
-      "**Alcance do nabo.** Descubra até onde vai cada arremesso, no chão e no ar.",
-      "**Agarrar a borda com fast fall,** a partir de corrida, wavedash e flutuação. Se segurar para baixo tempo demais, você passa direto.",
-      "**Sair do escudo** com nair ou bair em float cancel."
+      "**Dash dance on top of a platform.** The short space forces you to control the size.",
+      "**Float cancel from different heights.** The fast fall timing changes when the move connects, so practice on a target too.",
+      "**Floating by accident when you wavedash?** You held jump together with down. Let go of jump sooner.",
+      "**Turnip range.** Learn how far each throw goes, on the ground and in the air.",
+      "**Grabbing ledge with fast fall,** from a run, a wavedash and a float. If you hold down too long, you fall past it.",
+      "**Out of shield** with float cancel nair or bair."
      ]
     },
     {
-     "h": "Combos em Fox, Falco e Captain Falcon"
+     "h": "Combos on Fox, Falco and Captain Falcon"
     },
     {
      "ordem": [
-      "Acerte um dsmash: agachando contra um nair fraco, depois do uthrow em Fox e Falco, ou quando o escudo ficar pequeno.",
-      "Corra e use dash attack em quem fez tech. Se ele não fez, use outro dash attack ou agarrão.",
-      "Depois do dash attack, tente uair, bair virando e nair, que joga para fora.",
-      "Se conseguir o agarrão, repita uthrow e agarrão até o nair ou o uair matar."
+      "Land a dsmash: crouch cancel a weak nair, do it after uthrow on Fox and Falco, or catch a small shield.",
+      "Run and dash attack to cover the tech. If they miss the tech, use another dash attack or a grab.",
+      "After the dash attack, try uair, reverse bair and nair, which sends them offstage.",
+      "If you get the grab, repeat uthrow and regrab until nair or uair kills."
      ]
     },
     {
-     "nota": "A sequência vem [deste vídeo](https://www.youtube.com/watch?v=3AD5VY2peas). Comece só com os dois primeiros passos."
+     "nota": "The sequence comes from [this video](https://www.youtube.com/watch?v=3AD5VY2peas). Start with just the first two steps."
     },
     {
-     "h": "Impedir a volta de Fox e Falco"
+     "h": "Edgeguarding Fox and Falco"
     },
     {
      "lista": [
-      "**Up-B:** flutue e acerte um aéreo no começo dele, antes de ele sair do lugar.",
-      "**Side-B:** flutue na altura da linha com nair ou bair.",
-      "**Nabo** cobre a volta enquanto você segura o palco. É a opção mais segura para começar."
+      "**Up-B:** float and land an aerial during the startup, before they move.",
+      "**Side-B:** float at the height of the line with nair or bair.",
+      "**Turnips** cover the recovery while you hold the stage. It is the safest option to start with."
      ]
     }
    ]
   },
   {
    "id": "confrontos",
-   "titulo": "Todos os confrontos",
+   "titulo": "All matchups",
    "blocos": [
     {
-     "p": "Caiu contra um personagem que você não conhece? Recue com dash e aéreos até ele se comprometer, entre antes do golpe dele em vez de tentar punir depois, e no escudo espere o segundo golpe. A ideia vem [deste vídeo](https://www.youtube.com/watch?v=m1O6e0qCGDA), que avisa que de Marth isso é mais difícil, porque os golpes dele duram pouco."
+     "p": "Up against a character you do not know? Back off with dashes and aerials until they commit, go in before their move instead of trying to punish it after, and in shield wait for the second hit. The idea comes from [this video](https://www.youtube.com/watch?v=m1O6e0qCGDA), which warns that this is harder as Marth, because his hitboxes are short-lived."
     },
     {
      "confrontos": true
@@ -900,10 +900,10 @@
   },
   {
    "id": "master",
-   "titulo": "Caminho até o Master",
+   "titulo": "The road to Master",
    "blocos": [
     {
-     "p": "O Master começa perto de **2192** de rating, segundo uma [ferramenta da comunidade](https://www.battlecoder.com/battlecoder/projects/slippi-player-lookup). Não achei a tabela oficial do Slippi."
+     "p": "Master starts at about **2192** rating, according to a [community tool](https://www.battlecoder.com/battlecoder/projects/slippi-player-lookup). I did not find an official Slippi table."
     },
     {
      "faixas": [
@@ -940,39 +940,39 @@
      ]
     },
     {
-     "nota": "O Grandmaster fica acima do Master e depende também da posição no placar."
+     "nota": "Grandmaster sits above Master and also depends on your place on the leaderboard."
     },
     {
      "lista": [
-      "**Formato:** cada set é uma [melhor de 3](https://upcomer.com/what-is-slippi-ranked-how-to-use-the-online-super-smash-bros-melee-tool/). A aba **Fases** explica como escolher e banir.",
-      "**Quando jogar:** o ranqueado é grátis [a cada quatro dias](https://is.slippi.ranked.today/), a partir das 5h de São Paulo. Nos outros dias, precisa de assinatura a partir de US$ 5 por mês.",
-      "**Antes de entrar:** jogue sem ranking até terminar a semana 2 do plano. Perder rating enquanto você aprende a se mover só desanima."
+      "**Format:** each set is a [best of 3](https://upcomer.com/what-is-slippi-ranked-how-to-use-the-online-super-smash-bros-melee-tool/). The **Stages** tab explains how to pick and ban.",
+      "**When to play:** ranked is free [every four days](https://is.slippi.ranked.today/), starting at 5 AM São Paulo time. On other days you need a subscription, from US$ 5 a month.",
+      "**Before you queue:** play unranked until you finish week 2 of the plan. Losing rating while you learn to move is just discouraging."
      ]
     },
     {
-     "p": "Os números de jogo quase não mudam entre Platinum e Master, porque cada pessoa enfrenta gente do mesmo nível. Por isso o coach compara você com você mesmo ao longo das semanas."
+     "p": "In-game numbers barely change between Platinum and Master, because everyone faces people of the same level. That is why the coach compares you with yourself over the weeks."
     },
     {
-     "h": "O que ainda não sei"
+     "h": "What I still do not know"
     },
     {
      "lista": [
-      "**YouTube:** leio a fala dos vídeos e olho imagens paradas, com o seu PC ligado e o app Claude aberto. Não vejo o movimento nem ouço o som, então o tempo dos comandos fica para você conferir.",
-      "**Ranqueado:** não achei o rating inicial nem a duração das temporadas.",
-      "**Personagens menos comuns:** os conselhos vêm do perfil de cada um e do frame data, sem guia próprio. As suas partidas valem mais."
+      "**YouTube:** I read what is said in the videos and look at still frames, with your PC on and the Claude app open. I cannot see motion or hear sound, so the timing of the inputs is yours to check.",
+      "**Ranked:** I did not find the starting rating or how long seasons last.",
+      "**Less common characters:** the advice comes from each profile and the frame data, without a dedicated guide. Your own games count for more."
      ]
     },
     {
-     "h": "Fontes"
+     "h": "Sources"
     },
     {
      "lista": [
-      "Frame data e animações: [FightCore](https://www.fightcore.gg), com animações de Emi House, graziel e Lab @ 999.",
-      "Números de replays: [slippi-ranked-stats](https://github.com/Joey-Farah/slippi-ranked-stats).",
-      "Marth: [SmashG0D](https://smashboards.com/threads/smashg0ds-marth-matchup-guide.411200/), [melee-matchups](https://melee-matchups.github.io/) e [DIG Lucky](https://dignitas.gg/articles/news/smash/13707/smash-bros-melee-marth-guide-by-dig-lucky).",
-      "Peach: [Max Yield](https://dignitas.gg/articles/max-yield-princess-peach) e [frame data comentado](https://smashboards.com/threads/royal-academy-finishing-school-peach-frame-data-application-thread.431376/).",
-      "Vídeos: [SSBM Tutorials](https://www.youtube.com/@ssbmtutorials), com o link de cada um na seção de vídeos.",
-      "Evolução: [ordem das técnicas](https://smashboards.com/threads/basic-tech-skill-guide.342302/) e [rotina de treino](https://dignitas.gg/articles/practice-routine-a-guide-on-how-to-grind)."
+      "Frame data and animations: [FightCore](https://www.fightcore.gg), with animations by Emi House, graziel and Lab @ 999.",
+      "Replay numbers: [slippi-ranked-stats](https://github.com/Joey-Farah/slippi-ranked-stats).",
+      "Marth: [SmashG0D](https://smashboards.com/threads/smashg0ds-marth-matchup-guide.411200/), [melee-matchups](https://melee-matchups.github.io/) and [DIG Lucky](https://dignitas.gg/articles/news/smash/13707/smash-bros-melee-marth-guide-by-dig-lucky).",
+      "Peach: [Max Yield](https://dignitas.gg/articles/max-yield-princess-peach) and [annotated frame data](https://smashboards.com/threads/royal-academy-finishing-school-peach-frame-data-application-thread.431376/).",
+      "Videos: [SSBM Tutorials](https://www.youtube.com/@ssbmtutorials), with a link to each one in the videos section.",
+      "Improvement: [order of techniques](https://smashboards.com/threads/basic-tech-skill-guide.342302/) and [practice routine](https://dignitas.gg/articles/practice-routine-a-guide-on-how-to-grind)."
      ]
     }
    ]

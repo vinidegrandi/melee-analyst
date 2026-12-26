@@ -2,1140 +2,1140 @@
  "Marth": {
   "Fox": {
    "seuLado": [
-    "Seu agarrão vale muito aqui: no Final Destination, uthrow seguido de novo agarrão ou uair rende dano alto. Em palco com plataforma, troque por uair e utilt antes que ele caia nela.",
-    "Fique perto o bastante para ele não ganhar espaço de corrida. Dash dance do outro lado do palco dá liberdade para ele fazer laser e escolher a hora de entrar.",
-    "Use o fair para segurar a entrada dele. Contra dash attack, faça pulo curto para trás com fair atrasado. Contra pulo curto, faça fair cedo sem sair do lugar.",
-    "Quando ele sair do palco, espere o lado que ele escolher: dtilt cobre a borda, fair cobre side-B alto.",
-    "Ele entra quase sempre com nair ou dair em pulo curto. Em % baixa, agache contra o nair e responda. Contra o dair não adianta: saia com Smash DI.",
-    "No escudo, agarre depois do primeiro shine ou do aéreo. Se ele só fizer dash dance, mire o golpe no fundo do dash dance, não onde ele está.",
-    "O Marth costuma matar o Fox perto de 115%, com cerca de 6 aberturas por stock."
+    "Your grab is worth a lot here: on Final Destination, uthrow into regrab or uair does heavy damage. On stages with platforms, switch to uair and utilt before he lands on one.",
+    "Stay close enough that he has no room to run. Dash dancing on the far side of the stage lets him laser freely and choose when to go in.",
+    "Use fair to stop his approach. Against dash attack, short hop back with a late fair. Against a short hop, fair early without moving.",
+    "When he goes offstage, wait to see which side he picks: dtilt covers the ledge, fair covers a high side-B.",
+    "He almost always comes in with a short hop nair or dair. At low percent, crouch cancel the nair and answer. That does not work on dair: Smash DI out.",
+    "In shield, grab after the first shine or after the aerial. If he only dash dances, aim at the back of his dash dance, not at where he is.",
+    "Marth usually kills Fox around 115%, with about 6 openings per stock."
    ],
    "ladoDele": [
-    "Ele quer entrar com nair ou dair, encaixar shine e terminar em usmash, ou agarrar e usar uthrow com uair.",
-    "Ele ganha quando você fica no escudo ou na borda: o shine perto da beirada joga você para fora sem altura para voltar.",
-    "O Fox costuma matar o Marth perto de 104%, com cerca de 5 aberturas por stock."
+    "He wants to come in with nair or dair, land a shine and finish with usmash, or grab and use uthrow into uair.",
+    "He wins when you sit in shield or at ledge: a shine near the edge sends you off too low to recover.",
+    "Fox usually kills Marth around 104%, with about 5 openings per stock."
    ],
    "golpes": {
-    "usmash": "É a morte mais comum. Não pouse na frente dele em % alta e use DI para o lado, não para cima. Sai no quadro 7. No escudo fica em -24: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 23%.",
-    "nair": "Recue com dash e puna a aterrissagem com agarrão. Trocar de perto favorece ele. Sai no quadro 4. No escudo, bem feito, fica em 0: não conte com punição garantida. Agachando, você não cai até uns 75%.",
-    "dair": "Não segure o escudo até o fim: ele emenda shine ou agarrão. Saia com roll para o centro ou wavedash para trás. Sai no quadro 5. No escudo, bem feito, fica em -6: não conte com punição garantida.",
-    "uthrow": "Vem uair em seguida. Faça DI para o lado e SDI para fora no primeiro toque do uair."
+    "usmash": "The most common way to die. Do not land in front of him at high percent, and DI to the side, not up. Comes out on frame 7. On shield it is -24: you have time to grab, if you can reach. With crouch cancel, you stay on your feet until about 23%.",
+    "nair": "Dash back and punish the landing with grab. Trading up close favors him. Comes out on frame 4. Done well, it is 0 on shield: do not count on a guaranteed punish. With crouch cancel, you stay on your feet until about 75%.",
+    "dair": "Do not hold shield until the end: he follows with shine or grab. Roll toward center stage or wavedash back to get out. Comes out on frame 5. Done well, it is -6 on shield: do not count on a guaranteed punish.",
+    "uthrow": "Uair comes right after. DI to the side and SDI out on the first hit of the uair."
    },
    "treino": [
-    "Combo em Fox no Final Destination: uthrow, novo agarrão, terminar em fsmash na ponta.",
-    "Edgeguard contra Fox: reagir a side-B e up-B a partir da borda."
+    "Fox combo on Final Destination: uthrow, regrab, finish with tipper fsmash.",
+    "Edgeguarding Fox: react to side-B and up-B from the ledge."
    ]
   },
   "Falco": {
    "seuLado": [
-    "O laser é o que segura você. Ande com escudo rápido (powershield), pule por cima com fair ou aceite um laser para ganhar chão, mas não espere de longe.",
-    "Um agarrão no Final Destination pode levar o stock inteiro. Ele cai rápido e volta mal ao palco, então cada abertura precisa virar saída do palco.",
-    "Puna o primeiro laser. De longe, faça wavedash para a frente. A meia distância, um wavedash para trás faz o aéreo dele errar.",
-    "Para chegar sem apanhar, corra e ponha o escudo direto do dash.",
-    "Fora do palco ele quase sempre volta com side-B na altura do palco. Espere com jab. Depois disso, só resta o up-B.",
-    "O Marth costuma matar o Falco perto de 109%, com cerca de 6 aberturas por stock."
+    "The laser is what holds you back. Move in with quick shields (powershield), jump over it with fair, or take one laser to gain ground, but do not wait far away.",
+    "One grab on Final Destination can take the whole stock. He falls fast and recovers poorly, so every opening needs to end with him offstage.",
+    "Punish the first laser. From far away, wavedash forward. At mid range, a wavedash back makes his aerial whiff.",
+    "To get in without being hit, run and shield straight out of the dash.",
+    "Offstage he almost always comes back with side-B at stage level. Wait with jab. After that, he only has up-B left.",
+    "Marth usually kills Falco around 109%, with about 6 openings per stock."
    ],
    "ladoDele": [
-    "Ele quer prender você com laser e cair em cima com dair, seguindo com shine e outro dair.",
-    "Quando você pula em pânico no canto, ele acerta bair e mata.",
-    "De costas para você, ele quer bair ou utilt. Espere o golpe passar antes de entrar.",
-    "O Falco costuma matar o Marth perto de 118%, com cerca de 6 aberturas por stock."
+    "He wants to pin you with lasers and come down on you with dair, then shine and another dair.",
+    "When you panic jump in the corner, he hits bair and kills.",
+    "With his back to you, he wants bair or utilt. Let the move go by before you go in.",
+    "Falco usually kills Marth around 118%, with about 6 openings per stock."
    ],
    "golpes": {
-    "dair": "Não ataque por baixo dele. Afaste-se com dash e agarre a aterrissagem. Sai no quadro 5. No escudo, bem feito, fica em -2: não conte com punição garantida.",
-    "bair": "É a parede dele perto da borda. Espere passar e entre com dash e agarrão. Sai no quadro 4. No escudo, bem feito, fica em -2: não conte com punição garantida. Agachando, você não cai até uns 65%.",
-    "neutral-b": "O laser trava você por alguns quadros. Aproxime-se entre um tiro e outro, não durante. Sai no quadro 23.",
-    "side-b": "Volta em linha reta. Fique um passo dentro do palco e use fair, ou dtilt se vier na altura da borda. Sai no quadro 18."
+    "dair": "Do not attack from under him. Dash away and grab the landing. Comes out on frame 5. Done well, it is -2 on shield: do not count on a guaranteed punish.",
+    "bair": "It is his wall near the ledge. Wait for it to pass, then dash in and grab. Comes out on frame 4. Done well, it is -2 on shield: do not count on a guaranteed punish. With crouch cancel, you stay on your feet until about 65%.",
+    "neutral-b": "The laser freezes you for a few frames. Move in between shots, not during them. Comes out on frame 23.",
+    "side-b": "He comes back in a straight line. Stand one step in from the edge and use fair, or dtilt if he comes in at ledge height. Comes out on frame 18."
    },
    "treino": [
-    "Powershield contra laser, 5 minutos.",
-    "Combo em Falco: uthrow, novo agarrão, uair, fsmash."
+    "Powershield lasers, 5 minutes.",
+    "Falco combo: uthrow, regrab, uair, fsmash."
    ]
   },
   "Sheik": {
    "seuLado": [
-    "Jogue no chão com dash dance e dtilt. Sua espada alcança mais que os golpes dela, então faça ela atacar primeiro.",
-    "Sem plataforma ela não escapa: Final Destination é seu melhor palco. Uthrow em utilt funciona por volta de 20% a 35%.",
-    "Você quer o agarrão. Ele aparece depois do dtilt, depois do fair, quando o dash attack dela erra e no pouso dela.",
-    "Agarrou: uthrow, utilt e uair no segundo pulo. Sem esse pulo, ela volta mal.",
-    "Perto da borda, fthrow seguido de dsmash cobre quase todo tech.",
-    "Uma ou duas agulhas não viram combo. Não corra por impaciência.",
-    "O Marth costuma matar a Sheik perto de 125%, com cerca de 7 aberturas por stock."
+    "Play on the ground with dash dance and dtilt. Your sword outranges her moves, so make her attack first.",
+    "Without platforms she cannot escape: Final Destination is your best stage. Uthrow into utilt works around 20% to 35%.",
+    "You want the grab. It shows up after dtilt, after fair, when her dash attack whiffs and when she lands.",
+    "Got the grab: uthrow, utilt, and uair on her double jump. Without that jump, she recovers poorly.",
+    "Near the ledge, fthrow into dsmash covers almost every tech.",
+    "One or two needles do not lead to a combo. Do not rush in out of impatience.",
+    "Marth usually kills Sheik around 125%, with about 7 openings per stock."
    ],
    "ladoDele": [
-    "Ela quer agarrar, usar dthrow e reagir ao seu tech. Também encaixa ftilt em fair para matar.",
-    "Ela passa por baixo de nair e fair altos com dash attack ou agarrão, e isso vira muito dano.",
-    "No seu escudo, ela costuma emendar jab depois do aéreo. Espere esse jab, o ftilt ou o dtilt para agarrar.",
-    "A Sheik costuma matar o Marth perto de 117%, com cerca de 6 aberturas por stock."
+    "She wants to grab, dthrow and react to your tech. She also links ftilt into fair to kill.",
+    "She goes under high nairs and fairs with dash attack or grab, and that turns into a lot of damage.",
+    "On your shield, she often adds a jab after the aerial. Wait for that jab, ftilt or dtilt, then grab.",
+    "Sheik usually kills Marth around 117%, with about 6 openings per stock."
    ],
    "golpes": {
-    "fair": "É o golpe que mata na lateral. Em % alta, faça DI para cima e para dentro. Sai no quadro 5. No escudo, bem feito, fica em -1: não conte com punição garantida. Agachando, você não cai até uns 77%.",
-    "ftilt": "Pega você no ar. Não pule na frente dela sem motivo. Sai no quadro 5. No escudo fica em -16: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 85%.",
-    "dash": "Se você defender, puna na hora. Sai no quadro 6. No escudo fica em -23: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 65%.",
-    "dthrow": "Ela espera seu tech. Varie entre ficar no lugar, rolar e levantar atacando.",
-    "up-b": "Segure a borda e obrigue ela a aparecer no palco. Se ela começar perto, suba logo; se começar longe, espere mais. A aterrissagem é longa e dá um fsmash."
+    "fair": "It is the move that kills off the side. At high percent, DI up and in. Comes out on frame 5. Done well, it is -1 on shield: do not count on a guaranteed punish. With crouch cancel, you stay on your feet until about 77%.",
+    "ftilt": "It catches you in the air. Do not jump in front of her without a reason. Comes out on frame 5. On shield it is -16: you have time to grab, if you can reach. With crouch cancel, you stay on your feet until about 85%.",
+    "dash": "If you shield it, punish right away. Comes out on frame 6. On shield it is -23: you have time to grab, if you can reach. With crouch cancel, you stay on your feet until about 65%.",
+    "dthrow": "She is waiting for your tech. Mix up tech in place, tech rolls, and getup attack when you miss the tech.",
+    "up-b": "Hold ledge and force her to appear on stage. If she starts close, get up right away; if she starts far away, wait longer. The landing is long enough for an fsmash."
    },
    "treino": [
-    "Tech chase ao contrário: treinar tech no lugar e tech roll sem padrão.",
-    "Edgeguard contra Sheik: segurar a borda e punir a aterrissagem do up-B."
+    "Reverse tech chase: practice tech in place and tech rolls with no pattern.",
+    "Edgeguarding Sheik: hold ledge and punish the up-B landing."
    ]
   },
   "Captain Falcon": {
    "seuLado": [
-    "Deixe ele vir. Dtilt corta a corrida e nair no lugar corta o pulo. Quem se joga primeiro costuma perder.",
-    "Ele volta mal ao palco: jogue para fora cedo e cubra a volta com fair, dair ou segurando a borda.",
-    "O Marth costuma matar o Captain Falcon perto de 120%, com cerca de 6 aberturas por stock."
+    "Let him come to you. Dtilt stops his run and a nair in place stops his jump. Whoever dives in first usually loses.",
+    "He recovers poorly: send him offstage early and cover the recovery with fair, dair or by holding ledge.",
+    "Marth usually kills Captain Falcon around 120%, with about 6 openings per stock."
    ],
    "ladoDele": [
-    "Ele é mais rápido e entra com nair. Uma abertura vira uair, uair e joelhada fora do palco.",
-    "Ele pune cada golpe seu no vazio com agarrão e corre atrás do seu tech.",
-    "O Captain Falcon costuma matar o Marth perto de 101%, com cerca de 5 aberturas por stock."
+    "He is faster and comes in with nair. One opening becomes uair, uair and knee offstage.",
+    "He punishes every whiff with a grab and chases your tech.",
+    "Captain Falcon usually kills Marth around 101%, with about 5 openings per stock."
    ],
    "golpes": {
-    "fair": "A joelhada mata cedo. No fim de uma sequência de uair, faça DI para longe dele. Sai no quadro 14. No escudo, bem feito, fica em +1: não conte com punição garantida. Agachando, você não cai até uns 34%.",
-    "nair": "Em % baixa, agache e responda com agarrão ou dtilt. Sai no quadro 7. No escudo, bem feito, fica em -2: não conte com punição garantida. Agachando, você não cai até uns 85%.",
-    "dair": "A pisada é lenta. Saia de baixo e agarre quando ele pousar. Sai no quadro 16. No escudo, bem feito, fica em -3: não conte com punição garantida.",
-    "uair": "Emenda várias vezes. Faça DI para o lado e guarde o segundo pulo. Sai no quadro 6. No escudo, bem feito, fica em 0: não conte com punição garantida. Agachando, você não cai até uns 68%.",
-    "side-b": "Pule no lugar e puna a parada. Sai no quadro 15."
+    "fair": "The knee kills early. At the end of a uair string, DI away from him. Comes out on frame 14. Done well, it is +1 on shield: do not count on a guaranteed punish. With crouch cancel, you stay on your feet until about 34%.",
+    "nair": "At low percent, crouch cancel and answer with grab or dtilt. Comes out on frame 7. Done well, it is -2 on shield: do not count on a guaranteed punish. With crouch cancel, you stay on your feet until about 85%.",
+    "dair": "The stomp is slow. Get out from under him and grab when he lands. Comes out on frame 16. Done well, it is -3 on shield: do not count on a guaranteed punish.",
+    "uair": "It links into itself several times. DI to the side and save your double jump. Comes out on frame 6. Done well, it is 0 on shield: do not count on a guaranteed punish. With crouch cancel, you stay on your feet until about 68%.",
+    "side-b": "Jump in place and punish the endlag. Comes out on frame 15."
    },
    "treino": [
-    "Esperar com dash dance e punir nair com agarrão.",
-    "Edgeguard contra Falcon: fair e volta com up-B."
+    "Wait with dash dance and punish nair with grab.",
+    "Edgeguarding Falcon: fair, then come back with up-B."
    ]
   },
   "Marth": {
    "seuLado": [
-    "No espelho, a paciência ganha. Segure o centro, use dtilt e só ataque quando ele errar um golpe.",
-    "Fair em fair, fair em dair e agarrão em % baixa são as sequências mais simples.",
-    "O fair dele dura pouco: acerte antes, ou logo depois. Perto do cabo a espada é fraca, então entrar vale mais que ficar na ponta.",
-    "Quando ele cair em cima de você, fique embaixo. Muita gente usa side-B para frear a queda."
+    "In the ditto, patience wins. Hold center stage, use dtilt and only attack when he whiffs.",
+    "Fair into fair, fair into dair, and grabs at low percent are the simplest sequences.",
+    "His fair does not last long: hit before it, or right after. The sword is weak near the hilt, so getting inside beats staying at tipper range.",
+    "When he is falling onto you, stay under him. Many players use side-B to stall their fall."
    ],
    "ladoDele": [
-    "Ele quer que você ataque primeiro para punir com agarrão ou fsmash na ponta.",
-    "Perto da borda, ele usa dtilt para cobrir sua volta: seu up-B é previsível."
+    "He wants you to attack first so he can punish with grab or tipper fsmash.",
+    "Near the ledge, he uses dtilt to cover your recovery: your up-B is predictable."
    ],
    "golpes": {
-    "fsmash": "Pega na ponta. Fique muito perto ou fora do alcance, nunca na distância média. No escudo é punição garantida, se você alcançar. Sai no quadro 10. No escudo fica em -27: dá tempo de agarrar, se você alcançar.",
-    "dtilt": "Pule por cima ou espere acabar. Não corra em direção a ele. Sai no quadro 7. No escudo fica em -6: difícil de punir.",
-    "fair": "Defenda ou recue e agarre a aterrissagem. Sai no quadro 4. No escudo, bem feito, fica em 0: não conte com punição garantida. Agachando, você não cai até uns 70%.",
-    "uthrow": "Faça DI para o lado e caia longe dele."
+    "fsmash": "It hits with the tipper. Be very close or out of range, never at mid range. On shield it is a guaranteed punish, if you can reach. Comes out on frame 10. On shield it is -27: you have time to grab, if you can reach.",
+    "dtilt": "Jump over it or wait for it to end. Do not run at him. Comes out on frame 7. On shield it is -6: hard to punish.",
+    "fair": "Shield or back off, then grab the landing. Comes out on frame 4. Done well, it is 0 on shield: do not count on a guaranteed punish. With crouch cancel, you stay on your feet until about 70%.",
+    "uthrow": "DI to the side and land away from him."
    },
    "treino": [
-    "Dash dance com punição: recuar e agarrar golpe no vazio."
+    "Dash dance punish: dash back and grab a whiffed move."
    ]
   },
   "Peach": {
    "seuLado": [
-    "Fique no chão, onde você é mais rápido. Dtilt e dash dance seguram o dash attack e os golpes flutuando.",
-    "Na borda não precisa se arriscar: fique dentro do palco, cubra todas as opções dela e gaste o segundo pulo e a flutuação.",
-    "Em % baixa ela agacha e responde. Prefira agarrão a fair de perto.",
-    "O Marth costuma matar a Peach perto de 131%, com cerca de 7 aberturas por stock."
+    "Stay on the ground, where you are faster. Dtilt and dash dance hold off dash attack and floating aerials.",
+    "At the ledge there is no need to take risks: stay on stage, cover all her options and make her use up her double jump and float.",
+    "At low percent she crouch cancels and hits back. Up close, prefer grab over fair.",
+    "Marth usually kills Peach around 131%, with about 7 openings per stock."
    ],
    "ladoDele": [
-    "Ela quer que você acerte um golpe fraco enquanto ela está agachada, para devolver dsmash.",
-    "Os nabos obrigam você a pular ou defender, e aí ela entra flutuando com fair ou nair.",
-    "A Peach costuma matar o Marth perto de 123%, com cerca de 7 aberturas por stock."
+    "She wants you to land a weak hit while she is crouching, so she can hit back with dsmash.",
+    "Turnips force you to jump or shield, and then she floats in with fair or nair.",
+    "Peach usually kills Marth around 123%, with about 7 openings per stock."
    ],
    "golpes": {
-    "dsmash": "Nunca ataque de perto alguém agachado em % baixa. Se defender o dsmash inteiro, puna. Sai no quadro 5. No escudo fica em -10: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 54%.",
-    "dash": "Defenda e puna, ou corte com dtilt antes. Sai no quadro 6. No escudo fica em -22: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 38%.",
-    "fair": "Demora para sair. Acerte antes com fair ou saia da frente. Sai no quadro 16. No escudo, bem feito, fica em -4: não conte com punição garantida. Agachando, você não cai até uns 38%.",
-    "down-b": "Quando ela puxar o nabo, avance. Se já puxou, corte o nabo com nair ou fair, ou pegue no ar. Sai no quadro 29."
+    "dsmash": "Never attack a crouching opponent up close at low percent. If you shield the whole dsmash, punish. Comes out on frame 5. On shield it is -10: you have time to grab, if you can reach. With crouch cancel, you stay on your feet until about 54%.",
+    "dash": "Shield and punish, or stop it first with dtilt. Comes out on frame 6. On shield it is -22: you have time to grab, if you can reach. With crouch cancel, you stay on your feet until about 38%.",
+    "fair": "It takes a while to come out. Hit first with fair or get out of the way. Comes out on frame 16. Done well, it is -4 on shield: do not count on a guaranteed punish. With crouch cancel, you stay on your feet until about 38%.",
+    "down-b": "When she pulls a turnip, move in. If she already has one, knock the turnip down with nair or fair, or catch it in the air. Comes out on frame 29."
    },
    "treino": [
-    "Cobrir as opções da borda: getup, roll e ataque, sempre a partir da mesma distância."
+    "Cover the ledge options: getup, roll and attack, always from the same distance."
    ]
   },
   "Jigglypuff": {
    "seuLado": [
-    "Sua espada alcança mais que o bair dela. Segure o centro e afaste com nair até uns 20% e fair depois disso.",
-    "Ela morre cedo. Fthrow ou dthrow seguido de fsmash na ponta mata a partir de % média.",
-    "Em % baixa, agache quando ela subir com um aéreo e responda com ftilt ou fsmash. Ela não pousa a tempo.",
-    "Conte os pulos dela. Sem pulos sobrando, dair, dtilt ou fair fecham a volta.",
-    "O Marth costuma matar a Jigglypuff perto de 118%, com cerca de 7 aberturas por stock."
+    "Your sword outranges her bair. Hold center stage and keep her away with nair until about 20%, and with fair after that.",
+    "She dies early. Fthrow or dthrow into tipper fsmash kills from mid percent.",
+    "At low percent, crouch when she rises with an aerial and answer with ftilt or fsmash. She cannot land in time.",
+    "Count her jumps. When she has none left, dair, dtilt or fair ends the recovery.",
+    "Marth usually kills Jigglypuff around 118%, with about 7 openings per stock."
    ],
    "ladoDele": [
-    "Ela quer empurrar você para fora com vários bair e matar no ar, longe do palco.",
-    "Se você errar um golpe grande de perto, ela dorme (Rest) em você e o stock acaba.",
-    "A Jigglypuff costuma matar o Marth perto de 101%, com cerca de 6 aberturas por stock."
+    "She wants to push you out with several bairs and kill you in the air, far from the stage.",
+    "If you whiff a big move up close, she uses Rest on you and the stock is gone.",
+    "Jigglypuff usually kills Marth around 101%, with about 6 openings per stock."
    ],
    "golpes": {
-    "bair": "Em % baixa dá para agachar e responder. Depois, recue e acerte a volta dela. Sai no quadro 9. No escudo, bem feito, fica em -3: não conte com punição garantida. Agachando, você não cai até uns 75%.",
-    "down-b": "Se ela errar o Rest, você tem tempo de carregar um fsmash na ponta. Não tenha pressa. Sai no quadro 1.",
-    "side-b": "Defenda ou recue e puna com fair ou agarrão. Sai no quadro 12."
+    "bair": "At low percent you can crouch cancel and answer. After that, back off and hit her as she returns. Comes out on frame 9. Done well, it is -3 on shield: do not count on a guaranteed punish. With crouch cancel, you stay on your feet until about 75%.",
+    "down-b": "If she whiffs Rest, you have time to charge a tipper fsmash. Do not rush. Comes out on frame 1.",
+    "side-b": "Shield or back off, and punish with fair or grab. Comes out on frame 12."
    },
    "treino": [
-    "Fsmash na ponta sem se mover e depois de um passo para trás.",
-    "Punição de Rest: andar até a distância certa e soltar carregado."
+    "Tipper fsmash without moving, and then after one step back.",
+    "Rest punish: walk to the right distance and release a charged one."
    ]
   },
   "Ice Climbers": {
    "seuLado": [
-    "Evite o agarrão a qualquer custo: é aí que você perde o stock. Use fair e dtilt no alcance máximo e pule para plataforma quando apertarem.",
-    "Separe os dois e mate o Nana primeiro. Sozinho, o Popo fica fraco e volta mal.",
-    "O wavedash deles termina com uma pausa. Fique fora do alcance e puna ali.",
-    "Fora do palco, a Nana sempre gasta o pulo perto da borda. Espere esse momento.",
-    "O Marth costuma matar os Ice Climbers perto de 126%, com cerca de 10 aberturas por stock."
+    "Avoid the grab at all costs: that is where you lose the stock. Use fair and dtilt at max range, and jump to a platform when they close in.",
+    "Separate the two and kill Nana first. Alone, Popo is weak and recovers poorly.",
+    "Their wavedash ends with lag. Stay out of range and punish right there.",
+    "Offstage, Nana always uses her jump near the ledge. Wait for that moment.",
+    "Marth usually kills Ice Climbers around 126%, with about 10 openings per stock."
    ],
    "ladoDele": [
-    "Eles querem o agarrão. Com os dois juntos, um agarrão pode render o stock inteiro.",
-    "Eles avançam com wavedash longo e dsmash quando você aterrissa perto.",
-    "Os Ice Climbers costumam matar o Marth perto de 112%, com cerca de 6 aberturas por stock."
+    "They want the grab. With both together, one grab can be the whole stock.",
+    "They come in with a long wavedash and dsmash when you land close.",
+    "Ice Climbers usually kill Marth around 112%, with about 6 openings per stock."
    ],
    "golpes": {
-    "agarrão": "Fique em movimento e não segure o escudo perto deles. Sai no quadro 7.",
-    "neutral-b": "O gelo corre pelo chão. Pule por cima e ataque. Sai no quadro 15.",
-    "dsmash": "Sai rápido dos dois lados. Aterrisse longe ou defenda e afaste. Sai no quadro 6. No escudo fica em -22: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 31%."
+    "agarrão": "Keep moving and do not hold shield near them. Comes out on frame 7.",
+    "neutral-b": "The ice slides along the ground. Jump over it and attack. Comes out on frame 15.",
+    "dsmash": "It comes out fast on both sides. Land far away, or shield it and make space. Comes out on frame 6. On shield it is -22: you have time to grab, if you can reach. With crouch cancel, you stay on your feet until about 31%."
    },
    "treino": [
-    "Fair recuando, sempre no alcance máximo."
+    "Retreating fair, always at max range."
    ]
   },
   "Samus": {
    "seuLado": [
-    "Segure o centro e espere. Ela é lenta no ar e difícil de matar de lado, então mantenha ela em cima de você com uair e fair.",
-    "Jab ou fair derruba míssil. Não gaste o escudo inteiro com isso.",
-    "O Marth costuma matar a Samus perto de 136%, com cerca de 8 aberturas por stock."
+    "Hold center stage and wait. She is slow in the air and hard to kill off the side, so keep her above you with uair and fair.",
+    "Jab or fair knocks down missiles. Do not spend your whole shield on them.",
+    "Marth usually kills Samus around 136%, with about 8 openings per stock."
    ],
    "ladoDele": [
-    "Ela quer manter distância com míssil e tiro carregado, e agachar para devolver dsmash ou dtilt em % baixa.",
-    "Quando você pressiona o escudo dela, ela sai com up-B.",
-    "A Samus costuma matar o Marth perto de 118%, com cerca de 7 aberturas por stock."
+    "She wants to keep her distance with missiles and charge shot, and crouch cancel into dsmash or dtilt at low percent.",
+    "When you pressure her shield, she gets out with up-B.",
+    "Samus usually kills Marth around 118%, with about 7 openings per stock."
    ],
    "golpes": {
-    "up-b": "É a saída do escudo dela. Pressione com dtilt de longe, espere o up-B e puna a queda. Sai no quadro 4.",
-    "neutral-b": "Carregado mata. Guarde o escudo ou pule quando ela estiver com carga cheia. Sai no quadro 14.",
-    "agarrão": "É longo e lento. Se errar, você tem tempo de punir. Sai no quadro 18.",
-    "dsmash": "Vem depois do agachamento. Não ataque de perto em % baixa. Sai no quadro 6. No escudo fica em -22: dá tempo de agarrar, se você alcançar."
+    "up-b": "It is her out of shield option. Pressure with dtilt from a distance, wait for the up-B and punish the fall. Comes out on frame 4.",
+    "neutral-b": "It kills when charged. Be ready to shield or jump when she has a full charge. Comes out on frame 14.",
+    "agarrão": "It is long and slow. If it whiffs, you have time to punish. Comes out on frame 18.",
+    "dsmash": "It comes from crouch. Do not attack up close at low percent. Comes out on frame 6. On shield it is -22: you have time to grab, if you can reach."
    },
    "treino": [
-    "Aproximação contra projétil: andar, defender, andar."
+    "Approaching through projectiles: walk, shield, walk."
    ]
   },
   "Pikachu": {
    "seuLado": [
-    "Fique no centro. Ele alcança pouco, então recue um passo e acerte quando ele chegar.",
-    "Fthrow ou dthrow por volta de 40% prepara fsmash na ponta se ele fizer DI para fora.",
-    "O Marth costuma matar o Pikachu perto de 126%, com cerca de 8 aberturas por stock."
+    "Stay in center stage. He has short range, so take a step back and hit him as he comes in.",
+    "Fthrow or dthrow around 40% sets up tipper fsmash if he DIs away.",
+    "Marth usually kills Pikachu around 126%, with about 8 openings per stock."
    ],
    "ladoDele": [
-    "Ele quer ficar embaixo de você e acertar uair várias vezes, levando para fora do palco.",
-    "Ele é ótimo no edgeguard contra você. Varie a altura da volta e não use sempre up-B na borda.",
-    "O Pikachu costuma matar o Marth perto de 101%, com cerca de 6 aberturas por stock."
+    "He wants to get under you and hit uair over and over, carrying you offstage.",
+    "He is great at edgeguarding you. Vary the height of your recovery and do not always up-B to ledge.",
+    "Pikachu usually kills Marth around 101%, with about 6 openings per stock."
    ],
    "golpes": {
-    "uair": "Não fique em cima dele. Volte para o chão pelo lado. Sai no quadro 3. No escudo fica em -10: dá tempo de agarrar, se você alcançar.",
-    "usmash": "É a morte principal dele. Não pouse na frente em % alta. Sai no quadro 8. No escudo fica em -22: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 15%.",
-    "nair": "Ele atravessa seu escudo com ele. Vire o agarrão para o outro lado. Sai no quadro 3. No escudo, bem feito, fica em 0: não conte com punição garantida. Agachando, você não cai até uns 68%.",
-    "up-b": "Segure a borda e espere: ele tem poucos destinos, e no palco a aterrissagem é punível. Sai no quadro 13."
+    "uair": "Do not stay above him. Come back to the ground from the side. Comes out on frame 3. On shield it is -10: you have time to grab, if you can reach.",
+    "usmash": "It is his main kill move. Do not land in front of him at high percent. Comes out on frame 8. On shield it is -22: you have time to grab, if you can reach. With crouch cancel, you stay on your feet until about 15%.",
+    "nair": "He goes through your shield with it. Turn around to grab on the other side. Comes out on frame 3. Done well, it is 0 on shield: do not count on a guaranteed punish. With crouch cancel, you stay on your feet until about 68%.",
+    "up-b": "Hold ledge and wait: he has few places to go, and on stage the landing is punishable. Comes out on frame 13."
    },
    "treino": [
-    "Edgeguard segurando a borda e reagindo a três destinos: borda, palco e plataforma."
+    "Edgeguard by holding ledge and reacting to three destinations: ledge, stage and platform."
    ]
   },
   "Luigi": {
    "seuLado": [
-    "Afaste com fair e dtilt. Ele chega de wavedash e precisa estar muito perto para valer.",
-    "Fora do palco ele volta devagar e em linha reta. Dtilt ou dair na borda acaba com o stock.",
-    "O Marth costuma matar o Luigi perto de 125%, com cerca de 7 aberturas por stock."
+    "Keep him away with fair and dtilt. He comes in with wavedash and has to be very close to be dangerous.",
+    "Offstage he recovers slowly and in a straight line. Dtilt or dair at ledge ends the stock.",
+    "Marth usually kills Luigi around 125%, with about 7 openings per stock."
    ],
    "ladoDele": [
-    "Ele quer chegar com wavedash, encaixar nair ou jab e terminar com up-B colado em você.",
-    "No escudo ele escorrega para trás, então seu agarrão muitas vezes não alcança.",
-    "O Luigi costuma matar o Marth perto de 114%, com cerca de 6 aberturas por stock."
+    "He wants to wavedash in, land nair or jab and finish with a point-blank up-B.",
+    "In shield he slides back, so your grab often does not reach.",
+    "Luigi usually kills Marth around 114%, with about 6 openings per stock."
    ],
    "golpes": {
-    "up-b": "Colado mata muito cedo. Se errar, ele cai sem defesa: puna com fsmash. Sai no quadro 5.",
-    "nair": "Sai muito rápido. Não emende golpes lentos de perto. Sai no quadro 3. No escudo, bem feito, fica em +1: não conte com punição garantida. Agachando, você não cai até uns 49%.",
-    "dsmash": "Mata em % alta. Recue em vez de trocar. Sai no quadro 5. No escudo fica em -14: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 40%.",
-    "fsmash": "Só alcança perto. Fique na ponta da espada. Sai no quadro 12. No escudo fica em -22: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 36%."
+    "up-b": "Point-blank it kills very early. If it whiffs, he falls helpless: punish with fsmash. Comes out on frame 5.",
+    "nair": "It comes out very fast. Do not string slow moves together up close. Comes out on frame 3. Done well, it is +1 on shield: do not count on a guaranteed punish. With crouch cancel, you stay on your feet until about 49%.",
+    "dsmash": "It kills at high percent. Back off instead of trading. Comes out on frame 5. On shield it is -14: you have time to grab, if you can reach. With crouch cancel, you stay on your feet until about 40%.",
+    "fsmash": "It only reaches up close. Stay at tipper range. Comes out on frame 12. On shield it is -22: you have time to grab, if you can reach. With crouch cancel, you stay on your feet until about 36%."
    },
    "treino": [
-    "Punir escudo de longe: dtilt e wavedash para a frente com agarrão."
+    "Punish shield from afar: dtilt, and wavedash forward into grab."
    ]
   },
   "Ganondorf": {
    "seuLado": [
-    "Você é bem mais rápido. Entre e saia do alcance dele, use nair e dtilt e agarre quando ele errar.",
-    "Ele cai rápido: uthrow rende uair e fair. Fora do palco, quase tudo mata.",
-    "O Marth costuma matar o Ganondorf perto de 128%, com cerca de 6 aberturas por stock."
+    "You are much faster. Weave in and out of his range, use nair and dtilt, and grab when he whiffs.",
+    "He falls fast: uthrow leads to uair and fair. Offstage, almost anything kills.",
+    "Marth usually kills Ganondorf around 128%, with about 6 openings per stock."
    ],
    "ladoDele": [
-    "Ele precisa de poucos acertos: em geral, 4 ou 5 aberturas bastam para levar um stock seu.",
-    "Ele espera você pular ou aterrissar na frente dele para soltar fair ou uair.",
-    "O Ganondorf costuma matar o Marth perto de 98%, com cerca de 4 aberturas por stock."
+    "He needs few hits: usually 4 or 5 openings are enough to take a stock from you.",
+    "He waits for you to jump or land in front of him to throw out fair or uair.",
+    "Ganondorf usually kills Marth around 98%, with about 4 openings per stock."
    ],
    "golpes": {
-    "fair": "Bate forte até em escudo. Fique fora do alcance e entre depois que ele cair. Sai no quadro 14. No escudo, bem feito, fica em -3: não conte com punição garantida. Agachando, você não cai até uns 23%.",
-    "uair": "Pega dos dois lados. Não flutue nem caia reto em cima dele. Sai no quadro 6. No escudo, bem feito, fica em -5: não conte com punição garantida. Agachando, você não cai até uns 46%.",
-    "dair": "Se você estiver embaixo ou fora do palco, é morte. Saia pelo lado. Sai no quadro 16. No escudo, bem feito, fica em -6: não conte com punição garantida.",
-    "utilt": "É lento demais. Se ele carregar, agarre ou use fsmash na ponta. Sai no quadro 81. No escudo fica em -17: dá tempo de agarrar, se você alcançar.",
-    "jab": "É a resposta rápida dele de perto. Não fique tão perto. Sai no quadro 3. No escudo fica em -10: dá tempo de agarrar, se você alcançar."
+    "fair": "It hits hard even on shield. Stay out of range and go in after he lands. Comes out on frame 14. Done well, it is -3 on shield: do not count on a guaranteed punish. With crouch cancel, you stay on your feet until about 23%.",
+    "uair": "It hits on both sides. Do not float or fall straight down onto him. Comes out on frame 6. Done well, it is -5 on shield: do not count on a guaranteed punish. With crouch cancel, you stay on your feet until about 46%.",
+    "dair": "If you are under him or offstage, you are dead. Get out to the side. Comes out on frame 16. Done well, it is -6 on shield: do not count on a guaranteed punish.",
+    "utilt": "It is far too slow. If he charges it, grab or use tipper fsmash. Comes out on frame 81. On shield it is -17: you have time to grab, if you can reach.",
+    "jab": "It is his quick answer up close. Do not stay that close. Comes out on frame 3. On shield it is -10: you have time to grab, if you can reach."
    },
    "treino": [
-    "Entrar e sair do alcance com dash dance, sem atacar primeiro."
+    "Weave in and out of range with dash dance, without attacking first."
    ]
   },
   "Yoshi": {
    "seuLado": [
-    "Ele não consegue pular do escudo, então pressione e agarre quando ele defender.",
-    "Fora do palco, bata no segundo pulo: ele depende só dele para voltar.",
-    "O Marth costuma matar o Yoshi perto de 141%, com cerca de 8 aberturas por stock."
+    "He cannot jump out of shield, so pressure him and grab when he shields.",
+    "Offstage, hit his double jump: it is all he has to recover.",
+    "Marth usually kills Yoshi around 141%, with about 8 openings per stock."
    ],
    "ladoDele": [
-    "Ele usa a armadura do segundo pulo para atravessar seu golpe e responder.",
-    "Ele mata com dsmash e fair e junta dano com dair quando você fica embaixo.",
-    "O Yoshi costuma matar o Marth perto de 117%, com cerca de 6 aberturas por stock."
+    "He uses the armor on his double jump to go through your move and hit back.",
+    "He kills with dsmash and fair, and builds damage with dair when you are under him.",
+    "Yoshi usually kills Marth around 117%, with about 6 openings per stock."
    ],
    "golpes": {
-    "dair": "Junta muito dano no escudo. Saia de baixo dele. Sai no quadro 18. No escudo fica em -10: dá tempo de agarrar, se você alcançar.",
-    "dsmash": "Sai rápido e mata. Não aterrisse tão perto. Sai no quadro 6. No escudo fica em -21: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 48%.",
-    "nair": "É a resposta rápida dele de perto. Ataque na ponta da espada. Sai no quadro 3. No escudo, bem feito, fica em +1: não conte com punição garantida. Agachando, você não cai até uns 58%.",
-    "agarrão": "É lento. Pule ou recue e puna. Sai no quadro 19."
+    "dair": "It does a lot of damage to shields. Get out from under him. Comes out on frame 18. On shield it is -10: you have time to grab, if you can reach.",
+    "dsmash": "It comes out fast and kills. Do not land that close. Comes out on frame 6. On shield it is -21: you have time to grab, if you can reach. With crouch cancel, you stay on your feet until about 48%.",
+    "nair": "It is his quick answer up close. Attack at tipper range. Comes out on frame 3. Done well, it is +1 on shield: do not count on a guaranteed punish. With crouch cancel, you stay on your feet until about 58%.",
+    "agarrão": "It is slow. Jump or back off, then punish. Comes out on frame 19."
    },
    "treino": [
-    "Contar o segundo pulo dele antes de sair do palco."
+    "Track his double jump before you go offstage."
    ]
   },
   "Dr. Mario": {
    "seuLado": [
-    "Passe pelas pílulas com fair ou bair, ou defenda andando. Não espere no alcance delas.",
-    "Ele volta mal. Jogue para fora e cubra a altura da borda com dtilt.",
-    "O Marth costuma matar o Dr. Mario perto de 119%, com cerca de 7 aberturas por stock."
+    "Get through pills with fair or bair, or shield as you walk in. Do not wait in their range.",
+    "He recovers poorly. Send him offstage and cover ledge height with dtilt.",
+    "Marth usually kills Dr. Mario around 119%, with about 7 openings per stock."
    ],
    "ladoDele": [
-    "Ele quer prender você com pílula e chegar com nair ou agarrão.",
-    "Fora do palco, ele cobre sua volta com bair e pílulas.",
-    "O Dr. Mario costuma matar o Marth perto de 111%, com cerca de 7 aberturas por stock."
+    "He wants to pin you with pills and come in with nair or grab.",
+    "Offstage, he covers your recovery with bair and pills.",
+    "Dr. Mario usually kills Marth around 111%, with about 7 openings per stock."
    ],
    "golpes": {
-    "fair": "Demora para sair, mas mata. Acerte antes ou recue. Sai no quadro 18. No escudo, bem feito, fica em -3: não conte com punição garantida. Agachando, você não cai até uns 19%.",
-    "fsmash": "Mata cedo e só alcança perto. Fique na ponta da espada. Sai no quadro 12. No escudo fica em -19: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 28%.",
-    "dsmash": "Vem depois de um escudo mal pressionado. Recue. Sai no quadro 5. No escudo fica em -15: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 36%.",
-    "neutral-b": "Corte a pílula com fair ou deixe passar por baixo. Sai no quadro 14."
+    "fair": "It takes a while to come out, but it kills. Hit first or back off. Comes out on frame 18. Done well, it is -3 on shield: do not count on a guaranteed punish. With crouch cancel, you stay on your feet until about 19%.",
+    "fsmash": "It kills early and only reaches up close. Stay at tipper range. Comes out on frame 12. On shield it is -19: you have time to grab, if you can reach. With crouch cancel, you stay on your feet until about 28%.",
+    "dsmash": "It comes after badly spaced shield pressure. Back off. Comes out on frame 5. On shield it is -15: you have time to grab, if you can reach. With crouch cancel, you stay on your feet until about 36%.",
+    "neutral-b": "Knock the pill down with fair, or let it pass under you. Comes out on frame 14."
    },
    "treino": [
-    "Atravessar pílulas com fair e aterrissar fora do alcance dele."
+    "Get through pills with fair and land out of his range."
    ]
   },
   "Mario": {
    "seuLado": [
-    "Alcance e velocidade estão do seu lado. Segure o centro e corte a entrada com dtilt.",
-    "Ele tem poucos golpes que matam e volta mal, então edgeguard simples resolve.",
-    "O Marth costuma matar o Mario perto de 125%, com cerca de 8 aberturas por stock."
+    "Range and speed are on your side. Hold center stage and stop his approach with dtilt.",
+    "He has few kill moves and recovers poorly, so simple edgeguards do the job.",
+    "Marth usually kills Mario around 125%, with about 8 openings per stock."
    ],
    "ladoDele": [
-    "Ele usa bola de fogo para entrar e emenda utilt, uair e bair em você.",
-    "A capa vira você ao contrário na volta e pode custar o stock.",
-    "O Mario costuma matar o Marth perto de 117%, com cerca de 6 aberturas por stock."
+    "He uses fireballs to come in, then links utilt, uair and bair on you.",
+    "The cape turns you around during your recovery and can cost you the stock.",
+    "Mario usually kills Marth around 117%, with about 6 openings per stock."
    ],
    "golpes": {
-    "neutral-b": "Corte a bola com fair ou pule por cima. Sai no quadro 14.",
-    "side-b": "A capa inverte sua direção. Volte por baixo, direto na borda. Sai no quadro 12.",
-    "fsmash": "É o golpe que mais mata. Não aterrisse na frente. Sai no quadro 12. No escudo fica em -19: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 36%.",
-    "dsmash": "Sai rápido dos dois lados. Recue em vez de rolar para trás dele. Sai no quadro 5. No escudo fica em -16: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 49%."
+    "neutral-b": "Knock the fireball down with fair, or jump over it. Comes out on frame 14.",
+    "side-b": "The cape turns you around. Recover low, straight to the ledge. Comes out on frame 12.",
+    "fsmash": "It is his biggest kill move. Do not land in front. Comes out on frame 12. On shield it is -19: you have time to grab, if you can reach. With crouch cancel, you stay on your feet until about 36%.",
+    "dsmash": "It comes out fast on both sides. Back off instead of rolling behind him. Comes out on frame 5. On shield it is -16: you have time to grab, if you can reach. With crouch cancel, you stay on your feet until about 49%."
    },
    "treino": [
-    "Dtilt no alcance máximo contra quem corre em você."
+    "Dtilt at max range against someone running at you."
    ]
   },
   "Donkey Kong": {
    "seuLado": [
-    "Ele é grande e cai rápido: fair, uair e uthrow emendam por muito tempo.",
-    "A volta dele quase não sobe. Mande baixo com dtilt e segure a borda.",
-    "O Marth costuma matar o Donkey Kong perto de 138%, com cerca de 7 aberturas por stock."
+    "He is big and falls fast: fair, uair and uthrow combo for a long time.",
+    "His recovery barely goes up. Send him low with dtilt and hold ledge.",
+    "Marth usually kills Donkey Kong around 138%, with about 7 openings per stock."
    ],
    "ladoDele": [
-    "Ele quer agarrar e carregar você para fora, ou acertar bair de longe.",
-    "Com o soco carregado, qualquer erro seu custa o stock.",
-    "O Donkey Kong costuma matar o Marth perto de 115%, com cerca de 5 aberturas por stock."
+    "He wants to grab you and carry you offstage, or hit bair from a distance.",
+    "With a charged punch, any mistake costs you the stock.",
+    "Donkey Kong usually kills Marth around 115%, with about 5 openings per stock."
    ],
    "golpes": {
-    "bair": "É a parede dele. Espere acabar e entre pelo chão. Sai no quadro 7. No escudo, bem feito, fica em 0: não conte com punição garantida. Agachando, você não cai até uns 68%.",
-    "neutral-b": "Se estiver carregado, mantenha distância e faça ele gastar no vazio. Sai no quadro 17.",
-    "up-b": "É a saída do escudo dele. Pressione de longe e puna o fim do giro. Sai no quadro 3.",
-    "dsmash": "Mata em % média. Não role para perto. Sai no quadro 10. No escudo fica em -36: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 33%."
+    "bair": "It is his wall. Wait for it to end and go in on the ground. Comes out on frame 7. Done well, it is 0 on shield: do not count on a guaranteed punish. With crouch cancel, you stay on your feet until about 68%.",
+    "neutral-b": "If it is charged, keep your distance and make him waste it. Comes out on frame 17.",
+    "up-b": "It is his out of shield option. Pressure from a distance and punish the end of the spin. Comes out on frame 3.",
+    "dsmash": "It kills at mid percent. Do not roll in close. Comes out on frame 10. On shield it is -36: you have time to grab, if you can reach. With crouch cancel, you stay on your feet until about 33%."
    },
    "treino": [
-    "Juggle: uthrow, uair, uair e esperar a aterrissagem."
+    "Juggle: uthrow, uair, uair, then wait for the landing."
    ]
   },
   "Link": {
    "seuLado": [
-    "Chegue perto com calma: de perto ele não tem saída rápida além do up-B.",
-    "Ele cai rápido e é pesado. Uthrow e uair rendem bastante dano.",
-    "O Marth costuma matar o Link perto de 122%, com cerca de 7 aberturas por stock."
+    "Get close patiently: up close he has no quick way out other than up-B.",
+    "He falls fast and is heavy. Uthrow and uair do plenty of damage.",
+    "Marth usually kills Link around 122%, with about 7 openings per stock."
    ],
    "ladoDele": [
-    "Ele quer que você corra para cima de bumerangue, bomba e flecha.",
-    "De perto, ele espera seu erro no escudo para soltar up-B.",
-    "O Link costuma matar o Marth perto de 130%, com cerca de 8 aberturas por stock."
+    "He wants you to run into the boomerang, bombs and arrows.",
+    "Up close, he waits for your mistake on his shield to use up-B.",
+    "Link usually kills Marth around 130%, with about 8 openings per stock."
    ],
    "golpes": {
-    "up-b": "É a resposta do escudo dele. Pare fora do alcance, espere e puna a queda. Sai no quadro 8.",
-    "side-b": "Cuidado com a volta do bumerangue pelas costas. Sai no quadro 27.",
-    "agarrão": "É longo e lento. Se errar, puna com fsmash. Sai no quadro 11.",
-    "dair": "Cai com a espada para baixo e pode quicar em você. Saia do lado e puna. Sai no quadro 13. No escudo fica em -14: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 16%.",
-    "nair": "Sai rápido e dura bastante. Não entre de frente. Sai no quadro 4. No escudo, bem feito, fica em -1: não conte com punição garantida. Agachando, você não cai até uns 78%."
+    "up-b": "It is his answer from shield. Stop out of range, wait and punish the fall. Comes out on frame 8.",
+    "side-b": "Watch out for the boomerang coming back from behind. Comes out on frame 27.",
+    "agarrão": "It is long and slow. If it whiffs, punish with fsmash. Comes out on frame 11.",
+    "dair": "He falls with the sword pointing down and can bounce on you. Get out to the side and punish. Comes out on frame 13. On shield it is -14: you have time to grab, if you can reach. With crouch cancel, you stay on your feet until about 16%.",
+    "nair": "It comes out fast and lasts a while. Do not go in head-on. Comes out on frame 4. Done well, it is -1 on shield: do not count on a guaranteed punish. With crouch cancel, you stay on your feet until about 78%."
    },
    "treino": [
-    "Aproximação contra projétil: andar, defender, andar."
+    "Approaching through projectiles: walk, shield, walk."
    ]
   },
   "Young Link": {
    "seuLado": [
-    "Ele é leve e alcança menos que você. Acertos na ponta matam cedo.",
-    "Tire dele o tempo de puxar bomba: pressione sempre que ele parar.",
-    "O Marth costuma matar o Young Link perto de 113%, com cerca de 7 aberturas por stock."
+    "He is light and has less range than you. Tippers kill early.",
+    "Do not give him time to pull a bomb: pressure him whenever he stops.",
+    "Marth usually kills Young Link around 113%, with about 7 openings per stock."
    ],
    "ladoDele": [
-    "Ele quer manter distância com flecha, bumerangue e bomba.",
-    "De perto, nair com pouca aterrissagem vira pressão no seu escudo.",
-    "O Young Link costuma matar o Marth perto de 127%, com cerca de 8 aberturas por stock."
+    "He wants to keep his distance with arrows, boomerang and bombs.",
+    "Up close, his nair has little landing lag and pressures your shield.",
+    "Young Link usually kills Marth around 127%, with about 8 openings per stock."
    ],
    "golpes": {
-    "nair": "É o melhor golpe dele de perto. Recue e pegue a aterrissagem. Sai no quadro 4. No escudo, bem feito, fica em 0: não conte com punição garantida. Agachando, você não cai até uns 71%.",
-    "dair": "Se pegar no fim, manda para baixo. Não fique embaixo dele perto da borda. Sai no quadro 13. No escudo fica em -14: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 26%.",
-    "down-b": "Quando ele puxar a bomba, avance. Se já puxou, espere ele soltar. Sai no quadro 16.",
-    "agarrão": "É lento. Puna se errar. Sai no quadro 11."
+    "nair": "It is his best move up close. Back off and catch the landing. Comes out on frame 4. Done well, it is 0 on shield: do not count on a guaranteed punish. With crouch cancel, you stay on your feet until about 71%.",
+    "dair": "A late hit sends you down. Do not stay under him near the ledge. Comes out on frame 13. On shield it is -14: you have time to grab, if you can reach. With crouch cancel, you stay on your feet until about 26%.",
+    "down-b": "When he pulls a bomb, move in. If he already has one, wait for him to let go of it. Comes out on frame 16.",
+    "agarrão": "It is slow. Punish the whiff. Comes out on frame 11."
    },
    "treino": [
-    "Aproximação contra projétil: andar, defender, andar."
+    "Approaching through projectiles: walk, shield, walk."
    ]
   },
   "Mr. Game & Watch": {
    "seuLado": [
-    "Ele morre muito cedo. Uma abertura com fsmash na ponta pode bastar.",
-    "O escudo dele é pequeno. Dtilt e fair acertam por baixo e por cima.",
-    "O Marth costuma matar o Mr. Game & Watch perto de 107%, com cerca de 6 aberturas por stock."
+    "He dies very early. One opening with tipper fsmash can be enough.",
+    "His shield is small. Dtilt and fair poke under and over it.",
+    "Marth usually kills Mr. Game & Watch around 107%, with about 6 openings per stock."
    ],
    "ladoDele": [
-    "Ele quer acertar primeiro: dtilt e dsmash têm força para matar.",
-    "Ele usa golpes que duram bastante para você esbarrar neles.",
-    "O Mr. Game & Watch costuma matar o Marth perto de 113%, com cerca de 6 aberturas por stock."
+    "He wants to hit first: dtilt and dsmash are strong enough to kill.",
+    "He uses long-lasting moves for you to run into.",
+    "Mr. Game & Watch usually kills Marth around 113%, with about 6 openings per stock."
    ],
    "golpes": {
-    "dtilt": "Levanta e pode matar. Recue e puna. Sai no quadro 6. No escudo fica em -12: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 23%.",
-    "dsmash": "Mata em % alta. Não role para perto. Sai no quadro 15. No escudo fica em -10: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 20%.",
-    "bair": "Dura bastante e não aceita L-cancel. Espere ele pousar e puna. Sai no quadro 10.",
-    "side-b": "O martelo é sorte: pode não fazer nada ou matar na hora. Não fique na frente. Sai no quadro 16."
+    "dtilt": "It pops you up and can kill. Back off and punish. Comes out on frame 6. On shield it is -12: you have time to grab, if you can reach. With crouch cancel, you stay on your feet until about 23%.",
+    "dsmash": "It kills at high percent. Do not roll in close. Comes out on frame 15. On shield it is -10: you have time to grab, if you can reach. With crouch cancel, you stay on your feet until about 20%.",
+    "bair": "It lasts a while and cannot be L-canceled. Wait for him to land and punish. Comes out on frame 10.",
+    "side-b": "The hammer is luck: it can do nothing or kill on the spot. Do not stand in front of him. Comes out on frame 16."
    },
    "treino": [
-    "Fsmash na ponta depois de um passo para trás."
+    "Tipper fsmash after one step back."
    ]
   },
   "Mewtwo": {
    "seuLado": [
-    "Ele é alto, leve e fácil de acertar no ar. Fair e uair rendem muito.",
-    "Pressione quando ele carregar a bola: a volta para o escudo é o melhor momento de agarrar.",
-    "O Marth costuma matar o Mewtwo perto de 132%, com cerca de 8 aberturas por stock."
+    "He is tall, light and easy to hit in the air. Fair and uair do a lot of work.",
+    "Pressure him while he charges Shadow Ball: the moment he goes back to shield is the best time to grab.",
+    "Marth usually kills Mewtwo around 132%, with about 8 openings per stock."
    ],
    "ladoDele": [
-    "Ele quer encaixar dtilt no ar e agarrar para jogar você para cima.",
-    "Ele se move de wavedash longo e volta de longe com teleporte.",
-    "O Mewtwo costuma matar o Marth perto de 128%, com cerca de 8 aberturas por stock."
+    "He wants to land dtilt to pop you up, or grab to throw you upward.",
+    "He moves with long wavedashes and recovers from far away with teleport.",
+    "Mewtwo usually kills Marth around 128%, with about 8 openings per stock."
    ],
    "golpes": {
-    "neutral-b": "Carregada, mata. Guarde o escudo ou pule. Sai no quadro 17.",
-    "up-b": "O teleporte não machuca. Segure a borda ou espere no palco e puna.",
-    "dtilt": "Começa as sequências dele. Fique fora do alcance do rabo. Sai no quadro 5. No escudo fica em -8: o agarrão entra se você for rápido. Agachando, você não cai até uns 90%.",
-    "uthrow": "É a morte principal em % alta. Evite escudo parado."
+    "neutral-b": "It kills when charged. Be ready to shield or jump. Comes out on frame 17.",
+    "up-b": "The teleport does no damage. Hold ledge or wait on stage, then punish.",
+    "dtilt": "It starts his combos. Stay out of range of the tail. Comes out on frame 5. On shield it is -8: a grab works if you are quick. With crouch cancel, you stay on your feet until about 90%.",
+    "uthrow": "It is the main way to die at high percent. Do not sit in shield."
    },
    "treino": [
-    "Reagir ao teleporte: borda ou palco."
+    "React to the teleport: ledge or stage."
    ]
   },
   "Roy": {
    "seuLado": [
-    "Você alcança mais e o golpe forte dele é perto do cabo. Lute na ponta da sua espada.",
-    "Ele cai rápido: uthrow em uair ou novo agarrão rende muito, e o edgeguard é simples.",
-    "O Marth costuma matar o Roy perto de 113%, com cerca de 6 aberturas por stock."
+    "You have more range, and his strong hit is near the hilt. Fight at tipper range.",
+    "He falls fast: uthrow into uair or regrab does a lot, and the edgeguard is simple.",
+    "Marth usually kills Roy around 113%, with about 6 openings per stock."
    ],
    "ladoDele": [
-    "Ele quer dtilt ou agarrão para emendar fsmash de perto.",
-    "Ele também tem agarrão longo. Não ache que está fora de alcance.",
-    "O Roy costuma matar o Marth perto de 115%, com cerca de 7 aberturas por stock."
+    "He wants dtilt or grab to link into a close fsmash.",
+    "He also has a long grab. Do not assume you are out of range.",
+    "Roy usually kills Marth around 115%, with about 7 openings per stock."
    ],
    "golpes": {
-    "fsmash": "Mata cedo de perto. Fique longe ou puna depois do erro. Sai no quadro 12. No escudo fica em -31: dá tempo de agarrar, se você alcançar.",
-    "dtilt": "É o que inicia as sequências dele. Pule por cima ou espere. Sai no quadro 8. No escudo fica em -4: difícil de punir. Agachando, você não cai até uns 42%.",
-    "neutral-b": "Carregar deixa ele parado. Agarre ou acerte na ponta. Sai no quadro 16.",
-    "down-b": "Contra-ataque. Se ele usa muito, espere um instante e puna. Sai no quadro 8."
+    "fsmash": "It kills early up close. Stay away, or punish after the whiff. Comes out on frame 12. On shield it is -31: you have time to grab, if you can reach.",
+    "dtilt": "It is what starts his combos. Jump over it or wait. Comes out on frame 8. On shield it is -4: hard to punish. With crouch cancel, you stay on your feet until about 42%.",
+    "neutral-b": "Charging keeps him in place. Grab or hit with the tipper. Comes out on frame 16.",
+    "down-b": "A counter. If he uses it a lot, wait a moment and punish. Comes out on frame 8."
    },
    "treino": [
-    "Combo em quem cai rápido: uthrow, uair, fair e fsmash."
+    "Combo on fastfallers: uthrow, uair, fair and fsmash."
    ]
   },
   "Ness": {
    "seuLado": [
-    "Alcance é tudo: ele precisa colar em você. Corte a entrada com fair e dtilt.",
-    "A volta depende do raio acertar o próprio Ness. Entre na frente do raio ou bata nele antes.",
-    "O Marth costuma matar o Ness perto de 124%, com cerca de 7 aberturas por stock."
+    "Range is everything: he has to be right on you. Stop his approach with fair and dtilt.",
+    "His recovery depends on PK Thunder hitting Ness himself. Get in front of it or hit him before it does.",
+    "Marth usually kills Ness around 124%, with about 7 openings per stock."
    ],
    "ladoDele": [
-    "Ele quer entrar com golpes aéreos rentes ao chão e emendar dair e fair.",
-    "Em % alta, o bthrow mata. O agarrão dele é a maior ameaça.",
-    "O Ness costuma matar o Marth perto de 122%, com cerca de 7 aberturas por stock."
+    "He wants to come in with low aerials and link dair and fair.",
+    "At high percent, bthrow kills. His grab is the biggest threat.",
+    "Ness usually kills Marth around 122%, with about 7 openings per stock."
    ],
    "golpes": {
-    "bthrow": "Mata em % alta perto da borda. Faça DI para cima e para dentro.",
-    "dair": "Rente ao chão, prende você. Defenda e afaste. Sai no quadro 20. No escudo fica em -7: o agarrão entra se você for rápido.",
-    "up-b": "Toque no raio ou acerte ele no meio da volta. Sai no quadro 19.",
-    "side-b": "Se o fogo pegar, faça SDI para fora e não role. Sai no quadro 20."
+    "bthrow": "It kills at high percent near the ledge. DI up and in.",
+    "dair": "Just above the ground, it locks you in place. Shield it and make space. Comes out on frame 20. On shield it is -7: a grab works if you are quick.",
+    "up-b": "Touch the PK Thunder, or hit him in the middle of his recovery. Comes out on frame 19.",
+    "side-b": "If the fire hits, SDI out and do not roll. Comes out on frame 20."
    },
    "treino": [
-    "Edgeguard contra Ness: sair com fair antes do raio completar a volta."
+    "Edgeguarding Ness: go out with fair before PK Thunder loops back."
    ]
   },
   "Bowser": {
    "seuLado": [
-    "Ele é grande e lento. Entre e saia do alcance e acumule dano com fair e uair.",
-    "Mantenha ele no ar: a aterrissagem é o pior momento dele.",
-    "O Marth costuma matar o Bowser perto de 138%, com cerca de 7 aberturas por stock."
+    "He is big and slow. Weave in and out of his range and build damage with fair and uair.",
+    "Keep him in the air: landing is his worst moment.",
+    "Marth usually kills Bowser around 138%, with about 7 openings per stock."
    ],
    "ladoDele": [
-    "Ele quer que você ataque o escudo para sair com up-B.",
-    "Ele aguenta muito dano e devolve com poucos golpes fortes.",
-    "O Bowser costuma matar o Marth perto de 108%, com cerca de 7 aberturas por stock."
+    "He wants you to attack his shield so he can get out with up-B.",
+    "He takes a lot of damage and pays it back with a few strong hits.",
+    "Bowser usually kills Marth around 108%, with about 7 openings per stock."
    ],
    "golpes": {
-    "up-b": "É a melhor defesa dele e sai do escudo. Pare fora do alcance, espere e puna. Sai no quadro 5.",
-    "side-b": "A garra é um agarrão. Recue e puna o erro. Sai no quadro 16.",
-    "neutral-b": "O fogo empurra você para a borda. Pule por cima ou faça SDI para fora. Sai no quadro 23.",
-    "fsmash": "Muito lento e muito forte. Se ele carregar, saia e puna. Sai no quadro 29. No escudo fica em -24: dá tempo de agarrar, se você alcançar."
+    "up-b": "It is his best defense, and it works out of shield. Stop out of range, wait and punish. Comes out on frame 5.",
+    "side-b": "The claw is a grab. Back off and punish the whiff. Comes out on frame 16.",
+    "neutral-b": "The fire pushes you toward the ledge. Jump over it or SDI out. Comes out on frame 23.",
+    "fsmash": "Very slow and very strong. If he charges it, get out and punish. Comes out on frame 29. On shield it is -24: you have time to grab, if you can reach."
    },
    "treino": [
-    "Atrair o up-B do escudo: chegar, parar, punir."
+    "Bait up-B out of shield: get close, stop, punish."
    ]
   },
   "Kirby": {
    "seuLado": [
-    "Ele quase não consegue entrar em você. Dtilt e fair no alcance máximo resolvem boa parte.",
-    "Ele é leve: fsmash na ponta mata cedo.",
-    "O Marth costuma matar o Kirby perto de 116%, com cerca de 8 aberturas por stock."
+    "He can barely get in on you. Dtilt and fair at max range solve most of it.",
+    "He is light: tipper fsmash kills early.",
+    "Marth usually kills Kirby around 116%, with about 8 openings per stock."
    ],
    "ladoDele": [
-    "Ele agacha por baixo de golpes altos e responde com dtilt ou agarrão.",
-    "Ele espera você perto da borda para levar os dois para fora.",
-    "O Kirby costuma matar o Marth perto de 111%, com cerca de 7 aberturas por stock."
+    "He crouches under high moves and answers with dtilt or grab.",
+    "He waits for you near the ledge to take you both offstage.",
+    "Kirby usually kills Marth around 111%, with about 7 openings per stock."
    ],
    "golpes": {
-    "fsmash": "É um dos que mais matam. Fique fora do alcance do chute. Sai no quadro 13. No escudo fica em -28: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 49%.",
-    "utilt": "Emenda em % baixa. Não caia em cima dele. Sai no quadro 4. No escudo fica em -14: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 58%.",
-    "dair": "Prende você até o chão. Saia da frente e puna. Sai no quadro 18. No escudo fica em -7: o agarrão entra se você for rápido.",
-    "up-b": "A lâmina cobre a subida e a descida. Defenda e puna a aterrissagem. Sai no quadro 2."
+    "fsmash": "It is one of his best kill moves. Stay out of range of the kick. Comes out on frame 13. On shield it is -28: you have time to grab, if you can reach. With crouch cancel, you stay on your feet until about 49%.",
+    "utilt": "It links into itself at low percent. Do not fall onto him. Comes out on frame 4. On shield it is -14: you have time to grab, if you can reach. With crouch cancel, you stay on your feet until about 58%.",
+    "dair": "It drags you to the ground. Get out of the way and punish. Comes out on frame 18. On shield it is -7: a grab works if you are quick.",
+    "up-b": "The blade covers the way up and the way down. Shield it and punish the landing. Comes out on frame 2."
    },
    "treino": [
-    "Dtilt no alcance máximo contra quem agacha."
+    "Dtilt at max range against someone crouching."
    ]
   },
   "Pichu": {
    "seuLado": [
-    "Ele é o mais leve do jogo e se machuca com os próprios golpes elétricos. Jogue com segurança.",
-    "Ele alcança muito pouco. Recue um passo e acerte na ponta.",
-    "O Marth costuma matar o Pichu perto de 127%, com cerca de 7 aberturas por stock."
+    "He is the lightest character in the game and hurts himself with his own electric moves. Play safe.",
+    "He has very little range. Take a step back and hit with the tipper.",
+    "Marth usually kills Pichu around 127%, with about 7 openings per stock."
    ],
    "ladoDele": [
-    "Ele quer entrar por baixo com nair e uair e juntar vários acertos.",
-    "Ele é pequeno e rápido: golpes altos passam por cima dele.",
-    "O Pichu costuma matar o Marth perto de 112%, com cerca de 7 aberturas por stock."
+    "He wants to come in low with nair and uair and rack up hits.",
+    "He is small and fast: high moves go over him.",
+    "Pichu usually kills Marth around 112%, with about 7 openings per stock."
    ],
    "golpes": {
-    "uair": "Emenda várias vezes. Não fique em cima dele. Sai no quadro 4. No escudo, bem feito, fica em -6: não conte com punição garantida.",
-    "fsmash": "Acerta várias vezes. Defenda até o fim e puna. Sai no quadro 16. No escudo fica em -31: dá tempo de agarrar, se você alcançar.",
-    "up-b": "Ele tem poucos destinos. Segure a borda e puna a aterrissagem. Sai no quadro 13."
+    "uair": "It links into itself several times. Do not stay above him. Comes out on frame 4. Done well, it is -6 on shield: do not count on a guaranteed punish.",
+    "fsmash": "It hits several times. Shield until it ends and punish. Comes out on frame 16. On shield it is -31: you have time to grab, if you can reach.",
+    "up-b": "He has few places to go. Hold ledge and punish the landing. Comes out on frame 13."
    },
    "treino": [
-    "Dtilt e fair baixos contra personagem pequeno."
+    "Low dtilt and fair against a small character."
    ]
   },
   "Zelda": {
    "seuLado": [
-    "Ela é lenta: entre e saia do alcance com dash dance e puna cada golpe no vazio.",
-    "Ela flutua e volta com teleporte previsível. Mantenha ela no ar com uair e fair.",
-    "O Marth costuma matar a Zelda perto de 128%, com cerca de 7 aberturas por stock."
+    "She is slow: weave in and out of range with dash dance and punish every whiff.",
+    "She is floaty and recovers with a predictable teleport. Keep her in the air with uair and fair.",
+    "Marth usually kills Zelda around 128%, with about 7 openings per stock."
    ],
    "ladoDele": [
-    "Ela espera você pular na direção dela para acertar o chute (fair ou bair) no ponto exato, que mata cedo.",
-    "De perto, dsmash e dtilt dela saem rápido e tiram você do lugar.",
-    "A Zelda costuma matar o Marth perto de 105%, com cerca de 6 aberturas por stock."
+    "She waits for you to jump at her to land the kick (fair or bair) at the sweet spot, which kills early.",
+    "Up close, her dsmash and dtilt come out fast and move you out of position.",
+    "Zelda usually kills Marth around 105%, with about 6 openings per stock."
    ],
    "golpes": {
-    "fair": "No ponto exato mata cedo, fora dele quase não faz nada. Não pule reto para cima dela. Sai no quadro 8. No escudo, bem feito, fica em +1: não conte com punição garantida. Agachando, você não cai até uns 25%.",
-    "bair": "É o mesmo chute, para trás. Não persiga pelas costas. Sai no quadro 5. No escudo, bem feito, fica em +1: não conte com punição garantida. Agachando, você não cai até uns 25%.",
-    "dsmash": "Sai muito rápido. Aterrisse fora do alcance. Sai no quadro 4. No escudo fica em -12: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 84%.",
-    "up-b": "Espere ela reaparecer e puna a parada."
+    "fair": "The sweet spot kills early, and anywhere else it does almost nothing. Do not jump straight at her. Comes out on frame 8. Done well, it is +1 on shield: do not count on a guaranteed punish. With crouch cancel, you stay on your feet until about 25%.",
+    "bair": "It is the same kick, backward. Do not chase her from behind. Comes out on frame 5. Done well, it is +1 on shield: do not count on a guaranteed punish. With crouch cancel, you stay on your feet until about 25%.",
+    "dsmash": "It comes out very fast. Land out of range. Comes out on frame 4. On shield it is -12: you have time to grab, if you can reach. With crouch cancel, you stay on your feet until about 84%.",
+    "up-b": "Wait for her to reappear and punish the lag."
    },
    "treino": [
-    "Entrar e sair do alcance com dash dance e agarrar no erro."
+    "Weave in and out of range with dash dance and grab the whiff."
    ]
   }
  },
  "Peach": {
   "Fox": {
    "seuLado": [
-    "Em % baixa, agache e devolva dsmash quando ele acertar nair. É a sua melhor resposta.",
-    "Um agarrão rende uthrow e novo agarrão por muito tempo, já que ele cai rápido. Sem DI, funciona de uns 18% até perto de 100%.",
-    "No edgeguard, jogue um nabo na linha do up-B e prepare a segunda opção: nair ou dsmash na borda.",
-    "Agachar resolve o nair, mas não o dair. Contra o dair, saia com Smash DI.",
-    "No escudo, responda depois do primeiro shine ou do aéreo, com agarrão ou nair.",
-    "A Peach costuma matar o Fox perto de 117%, com cerca de 6 aberturas por stock."
+    "At low percent, crouch cancel his nair and hit back with dsmash. It is your best answer.",
+    "One grab gives you uthrow and regrab for a long time, since he falls fast. Without DI, it works from about 18% to nearly 100%.",
+    "When edgeguarding, throw a turnip into the up-B line and have a second option ready: nair, or dsmash at ledge.",
+    "Crouch cancel handles nair, but not dair. Smash DI out of dair.",
+    "In shield, answer after the first shine or the aerial, with grab or nair.",
+    "Peach usually kills Fox around 117%, with about 6 openings per stock."
    ],
    "ladoDele": [
-    "Ele quer juntar dano com dair e shine e matar com usmash. Contra você, quase toda morte vem daí ou de uthrow com uair.",
-    "Ele não deixa você puxar nabo de graça e pega seu pouso quando a flutuação acaba.",
-    "O Fox costuma matar a Peach perto de 112%, com cerca de 6 aberturas por stock."
+    "He wants to build damage with dair and shine and kill with usmash. Against you, almost every kill comes from that or from uthrow into uair.",
+    "He does not let you pull turnips for free, and he catches your landing when the float ends.",
+    "Fox usually kills Peach around 112%, with about 6 openings per stock."
    ],
    "golpes": {
-    "usmash": "É a morte principal. Não aterrisse na frente dele em % alta. Pouse em plataforma ou na borda. Sai no quadro 7. No escudo fica em -24: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 24%.",
-    "dair": "Agachar não segura este. Faça SDI para fora e saia do lugar. Sai no quadro 5. No escudo, bem feito, fica em -6: não conte com punição garantida.",
-    "uair": "Vem depois do uthrow. Faça DI para o lado e SDI no primeiro toque. Sai no quadro 8. No escudo, bem feito, fica em -2: não conte com punição garantida. Agachando, você não cai até uns 33%.",
-    "neutral-b": "O laser só junta dano. Avance com calma, sem correr reto. Sai no quadro 10."
+    "usmash": "It is the main way to die. Do not land in front of him at high percent. Land on a platform or on the ledge. Comes out on frame 7. On shield it is -24: you have time to grab, if you can reach. With crouch cancel, you stay on your feet until about 24%.",
+    "dair": "Crouch cancel does not stop this one. SDI out and get away. Comes out on frame 5. Done well, it is -6 on shield: do not count on a guaranteed punish.",
+    "uair": "It comes after uthrow. DI to the side and SDI on the first hit. Comes out on frame 8. Done well, it is -2 on shield: do not count on a guaranteed punish. With crouch cancel, you stay on your feet until about 33%.",
+    "neutral-b": "The laser only builds damage. Move in calmly, without running straight at him. Comes out on frame 10."
    },
    "treino": [
-    "Agachar e soltar dsmash contra nair.",
-    "Uthrow e novo agarrão em Fox, começando em 20%."
+    "Crouch cancel nair into dsmash.",
+    "Uthrow and regrab on Fox, starting at 20%."
    ]
   },
   "Falco": {
    "seuLado": [
-    "Flutue na altura do pulo dele para passar por cima do laser e aterrissar com nair ou dair.",
-    "Um agarrão rende muito: uthrow e novo agarrão funciona sem DI de uns 16% até passar de 100%.",
-    "Ele volta mal. Nabo ou fair na altura da borda costuma fechar o stock.",
-    "Puna o primeiro laser com dash attack, ou corra e ponha o escudo direto do dash.",
-    "A Peach costuma matar o Falco perto de 112%, com cerca de 6 aberturas por stock."
+    "Float at the height of his jump to go over the laser and land with nair or dair.",
+    "One grab does a lot: uthrow and regrab works without DI from about 16% to past 100%.",
+    "He recovers poorly. A turnip or a fair at ledge height usually closes the stock.",
+    "Punish the first laser with dash attack, or run and shield straight out of the dash.",
+    "Peach usually kills Falco around 112%, with about 6 openings per stock."
    ],
    "ladoDele": [
-    "Ele quer travar você no chão com laser e cair com dair e shine.",
-    "Ele ganha mais trocas no neutro que você neste matchup. Você compensa matando mais cedo e no edgeguard.",
-    "De costas para você, ele quer bair ou utilt. Espere o golpe passar antes de entrar.",
-    "O Falco costuma matar a Peach perto de 130%, com cerca de 7 aberturas por stock."
+    "He wants to pin you to the ground with lasers and come down with dair and shine.",
+    "He wins neutral more often than you in this matchup. You make up for it with earlier kills and edgeguards.",
+    "With his back to you, he wants bair or utilt. Let the move go by before you go in.",
+    "Falco usually kills Peach around 130%, with about 7 openings per stock."
    ],
    "golpes": {
-    "neutral-b": "Defenda andando ou flutue por cima. Puxar nabo no meio dos tiros custa caro. Sai no quadro 23.",
-    "side-b": "Linha reta: nabo ou dsmash na borda. Sai no quadro 18.",
-    "dair": "Não ataque por baixo. Recue e agarre a aterrissagem. Sai no quadro 5. No escudo, bem feito, fica em -2: não conte com punição garantida.",
-    "bair": "É a parede dele. Espere passar e entre com dash attack. Sai no quadro 4. No escudo, bem feito, fica em -2: não conte com punição garantida. Agachando, você não cai até uns 66%."
+    "neutral-b": "Shield as you walk in, or float over it. Pulling turnips between shots costs you. Comes out on frame 23.",
+    "side-b": "Straight line: turnip, or dsmash at ledge. Comes out on frame 18.",
+    "dair": "Do not attack from below. Back off and grab the landing. Comes out on frame 5. Done well, it is -2 on shield: do not count on a guaranteed punish.",
+    "bair": "It is his wall. Wait for it to pass and go in with dash attack. Comes out on frame 4. Done well, it is -2 on shield: do not count on a guaranteed punish. With crouch cancel, you stay on your feet until about 66%."
    },
    "treino": [
-    "Powershield contra laser, 5 minutos.",
-    "Uthrow e novo agarrão em Falco."
+    "Powershield lasers, 5 minutes.",
+    "Uthrow and regrab on Falco."
    ]
   },
   "Sheik": {
    "seuLado": [
-    "Fair recuando é sua principal ferramenta. Flutue na altura do pulo inteiro, acima do fair dela.",
-    "Segure a borda sempre que ela sair do palco e puna o up-B que aparece no palco.",
-    "Finja entrar e pare fora do alcance para o dash attack dela errar. Em % baixa, agachar também pune o dash attack, mas não segura o agarrão.",
-    "A Peach costuma matar a Sheik perto de 125%, com cerca de 7 aberturas por stock."
+    "Retreating fair is your main tool. Float at full hop height, above her fair.",
+    "Hold ledge whenever she goes offstage and punish the up-B that lands on stage.",
+    "Fake an approach and stop out of range so her dash attack whiffs. At low percent, crouch cancel also punishes dash attack, but it does not stop her grab.",
+    "Peach usually kills Sheik around 125%, with about 7 openings per stock."
    ],
    "ladoDele": [
-    "Ela quer agarrar você no escudo e usar dthrow, ou acertar ftilt e fair.",
-    "As agulhas punem quem puxa nabo longe dela. Puxe só quando ela estiver em plataforma.",
-    "No seu escudo, ela costuma emendar jab depois do aéreo. Espere esse jab, o ftilt ou o dtilt para agarrar.",
-    "A Sheik costuma matar a Peach perto de 133%, com cerca de 7 aberturas por stock."
+    "She wants to grab your shield and dthrow, or land ftilt and fair.",
+    "Needles punish pulling turnips from afar. Only pull when she is on a platform.",
+    "On your shield, she often adds a jab after the aerial. Wait for that jab, ftilt or dtilt, then grab.",
+    "Sheik usually kills Peach around 133%, with about 7 openings per stock."
    ],
    "golpes": {
-    "fair": "Mata na lateral. Em % alta, faça DI para cima e para dentro. Sai no quadro 5. No escudo, bem feito, fica em -1: não conte com punição garantida. Agachando, você não cai até uns 79%.",
-    "ftilt": "Acerta sua flutuação baixa. Suba um pouco ou recue. Sai no quadro 5. No escudo fica em -16: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 86%.",
-    "dthrow": "Em % baixa, faça DI para dentro. Depois disso, para fora.",
-    "neutral-b": "As agulhas cortam nabo e flutuação. Não fique na mesma altura dela à distância. Sai no quadro 4.",
-    "up-b": "Ela fica vulnerável quando reaparece. Segure a borda e espere."
+    "fair": "It kills off the side. At high percent, DI up and in. Comes out on frame 5. Done well, it is -1 on shield: do not count on a guaranteed punish. With crouch cancel, you stay on your feet until about 79%.",
+    "ftilt": "It hits your low float. Go a little higher or back off. Comes out on frame 5. On shield it is -16: you have time to grab, if you can reach. With crouch cancel, you stay on your feet until about 86%.",
+    "dthrow": "At low percent, DI in. After that, DI away.",
+    "neutral-b": "Needles stop turnips and float. Do not stay level with her at a distance. Comes out on frame 4.",
+    "up-b": "She is vulnerable when she reappears. Hold ledge and wait."
    },
    "treino": [
-    "Fair recuando em flutuação alta.",
-    "Tech sem padrão contra dthrow."
+    "Retreating fair from a high float.",
+    "Tech with no pattern after dthrow."
    ]
   },
   "Captain Falcon": {
    "seuLado": [
-    "Agache em % baixa e devolva dsmash. Se ele entrar sempre com nair, é punição atrás de punição.",
-    "Uthrow e novo agarrão funciona sem DI de uns 4% até 70% e pouco. É a sua maior fonte de dano aqui.",
-    "Ele volta mal. Nabo e dsmash na borda matam cedo.",
-    "A Peach costuma matar o Captain Falcon perto de 124%, com cerca de 6 aberturas por stock."
+    "Crouch cancel at low percent and hit back with dsmash. If he always comes in with nair, it is punish after punish.",
+    "Uthrow and regrab works without DI from about 4% to just over 70%. It is your biggest source of damage here.",
+    "He recovers poorly. Turnips and dsmash at ledge kill early.",
+    "Peach usually kills Captain Falcon around 124%, with about 6 openings per stock."
    ],
    "ladoDele": [
-    "Ele quer pegar sua flutuação com nair e uair e terminar com joelhada.",
-    "Ele é rápido o bastante para punir você toda vez que a flutuação acaba.",
-    "O Captain Falcon costuma matar a Peach perto de 112%, com cerca de 6 aberturas por stock."
+    "He wants to catch your float with nair and uair and finish with knee.",
+    "He is fast enough to punish you every time your float ends.",
+    "Captain Falcon usually kills Peach around 112%, with about 6 openings per stock."
    ],
    "golpes": {
-    "fair": "A joelhada mata. Depois de um uair, faça DI para fora e guarde o segundo pulo. Sai no quadro 14. No escudo, bem feito, fica em +1: não conte com punição garantida. Agachando, você não cai até uns 34%.",
-    "nair": "Em % baixa, agache e use dsmash. Em % alta, recue. Sai no quadro 7. No escudo, bem feito, fica em -2: não conte com punição garantida. Agachando, você não cai até uns 86%.",
-    "dair": "A pisada é lenta. Saia de baixo. Sai no quadro 16. No escudo, bem feito, fica em -3: não conte com punição garantida.",
-    "side-b": "Agache no chão ou pule no lugar. Puna a parada. Sai no quadro 15.",
-    "agarrão": "O dthrow vira tech chase. Varie o tech. Sai no quadro 7."
+    "fair": "The knee kills. After a uair, DI away and save your double jump. Comes out on frame 14. Done well, it is +1 on shield: do not count on a guaranteed punish. With crouch cancel, you stay on your feet until about 34%.",
+    "nair": "At low percent, crouch cancel into dsmash. At high percent, back off. Comes out on frame 7. Done well, it is -2 on shield: do not count on a guaranteed punish. With crouch cancel, you stay on your feet until about 86%.",
+    "dair": "The stomp is slow. Get out from under him. Comes out on frame 16. Done well, it is -3 on shield: do not count on a guaranteed punish.",
+    "side-b": "Crouch on the ground or jump in place. Punish the endlag. Comes out on frame 15.",
+    "agarrão": "Dthrow becomes a tech chase. Mix up your tech. Comes out on frame 7."
    },
    "treino": [
-    "Agachar e soltar dsmash contra nair de Falcon.",
-    "Uthrow e novo agarrão em Falcon."
+    "Crouch cancel Falcon nair into dsmash.",
+    "Uthrow and regrab on Falcon."
    ]
   },
   "Marth": {
    "seuLado": [
-    "Entre depois do golpe dele, não durante. Os aéreos dele têm bastante pausa no fim.",
-    "Em % baixa, agache contra fair e dtilt fora da ponta e devolva dsmash ou agarrão.",
-    "Nabo obriga ele a pular ou defender. Entre junto com o nabo.",
-    "Pouse atrás dele. Ele não tem resposta forte para trás.",
-    "Contra o fsmash, defenda e saia do escudo com wavedash para punir.",
-    "A Peach costuma matar o Marth perto de 123%, com cerca de 7 aberturas por stock."
+    "Go in after his move, not during it. His aerials have plenty of endlag.",
+    "At low percent, crouch cancel non-tipper fairs and dtilts and hit back with dsmash or grab.",
+    "Turnips force him to jump or shield. Go in together with the turnip.",
+    "Land behind him. He has no strong answer in that direction.",
+    "Against fsmash, shield it and wavedash out of shield to punish.",
+    "Peach usually kills Marth around 123%, with about 7 openings per stock."
    ],
    "ladoDele": [
-    "Ele alcança mais que você. Se você flutuar na distância da espada, ele acerta de graça.",
-    "Na borda, ele prefere esperar no palco e cobrir todas as suas opções.",
-    "O Marth costuma matar a Peach perto de 131%, com cerca de 7 aberturas por stock."
+    "He has more range than you. If you float at sword distance, he hits you for free.",
+    "At the ledge, he prefers to wait on stage and cover all your options.",
+    "Marth usually kills Peach around 131%, with about 7 openings per stock."
    ],
    "golpes": {
-    "fsmash": "Pega na ponta. Fique muito perto ou fora do alcance. Sai no quadro 10. No escudo fica em -27: dá tempo de agarrar, se você alcançar.",
-    "fair": "É a parede dele. Aterrisse atrás dele ou espere cair. Sai no quadro 4. No escudo, bem feito, fica em 0: não conte com punição garantida. Agachando, você não cai até uns 71%.",
-    "dtilt": "Corta dash attack e agarrão. Pule por cima ou flutue baixo só depois que ele errar. Sai no quadro 7. No escudo fica em -6: difícil de punir.",
-    "uthrow": "Faça DI para o lado e caia longe, de preferência em plataforma."
+    "fsmash": "It hits with the tipper. Be very close or out of range. Comes out on frame 10. On shield it is -27: you have time to grab, if you can reach.",
+    "fair": "It is his wall. Land behind him or wait for him to fall. Comes out on frame 4. Done well, it is 0 on shield: do not count on a guaranteed punish. With crouch cancel, you stay on your feet until about 71%.",
+    "dtilt": "It stops dash attack and grab. Jump over it, or float low only after he whiffs. Comes out on frame 7. On shield it is -6: hard to punish.",
+    "uthrow": "DI to the side and land far away, ideally on a platform."
    },
    "treino": [
-    "Voltar ao palco variando: flutuação alta, borda e up-B baixo."
+    "Mix up your recovery: high float, ledge and low up-B."
    ]
   },
   "Peach": {
    "seuLado": [
-    "No espelho, o chão manda. Agache em % baixa e puna quem ataca primeiro.",
-    "Pegue os nabos dela no ar e devolva."
+    "In the ditto, the ground rules. Crouch cancel at low percent and punish whoever attacks first.",
+    "Catch her turnips in the air and throw them back."
    ],
    "ladoDele": [
-    "Ela quer que você acerte um golpe fraco para devolver dsmash.",
-    "Partidas são longas: em geral, os dois lados morrem só perto de 137%."
+    "She wants you to land a weak hit so she can hit back with dsmash.",
+    "Games are long: on average, both sides only die around 137%."
    ],
    "golpes": {
-    "dsmash": "Não ataque de perto alguém agachado. No escudo, puna depois do último giro. Sai no quadro 5. No escudo fica em -10: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 55%.",
-    "dash": "Defenda e puna. Sai no quadro 6. No escudo fica em -22: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 39%.",
-    "fair": "Demora para sair. Nair na frente ganha. Sai no quadro 16. No escudo, bem feito, fica em -4: não conte com punição garantida. Agachando, você não cai até uns 39%.",
-    "down-b": "Avance quando ela puxar o nabo. Sai no quadro 29."
+    "dsmash": "Do not attack a crouching opponent up close. On shield, punish after the last spin. Comes out on frame 5. On shield it is -10: you have time to grab, if you can reach. With crouch cancel, you stay on your feet until about 55%.",
+    "dash": "Shield and punish. Comes out on frame 6. On shield it is -22: you have time to grab, if you can reach. With crouch cancel, you stay on your feet until about 39%.",
+    "fair": "It takes a while to come out. Nair first beats it. Comes out on frame 16. Done well, it is -4 on shield: do not count on a guaranteed punish. With crouch cancel, you stay on your feet until about 39%.",
+    "down-b": "Move in when she pulls a turnip. Comes out on frame 29."
    },
    "treino": [
-    "Pegar nabo no ar e devolver."
+    "Catch a turnip in the air and throw it back."
    ]
   },
   "Jigglypuff": {
    "seuLado": [
-    "É considerado o matchup mais difícil da Peach. Jogue no chão, com nabo e dash attack, e não dispute altura.",
-    "Ela morre cedo: um acerto limpo de usmash ou fair em % média já ameaça o stock.",
-    "Quase todo bair dela no seu escudo pode ser punido com nair ou bair em float cancel. Corra e ponha o escudo esperando o bair. Se ele não vier, wavedash para trás.",
-    "A Peach costuma matar a Jigglypuff perto de 123%, com cerca de 8 aberturas por stock."
+    "This is considered Peach's hardest matchup. Play on the ground, with turnips and dash attack, and do not fight her for height.",
+    "She dies early: a clean usmash or fair at mid percent already threatens the stock.",
+    "Almost every bair on your shield can be punished with float cancel nair or bair. Run up and shield, expecting the bair. If it does not come, wavedash back.",
+    "Peach usually kills Jigglypuff around 123%, with about 8 openings per stock."
    ],
    "ladoDele": [
-    "Ela passa por cima do seu alcance com bair e recua antes da sua resposta.",
-    "Ela não se arrisca: espera sua flutuação acabar e pega a queda.",
-    "A Jigglypuff costuma matar a Peach perto de 126%, com cerca de 8 aberturas por stock."
+    "She goes over your range with bair and backs off before you can answer.",
+    "She takes no risks: she waits for your float to end and catches the fall.",
+    "Jigglypuff usually kills Peach around 126%, with about 8 openings per stock."
    ],
    "golpes": {
-    "bair": "É o que decide a luta. Não flutue na altura dela. Fique no chão e entre depois do golpe. Sai no quadro 9. No escudo, bem feito, fica em -3: não conte com punição garantida. Agachando, você não cai até uns 77%.",
-    "down-b": "Rest de perto mata. Se errar, use usmash carregado. Sai no quadro 1.",
-    "side-b": "Defenda e puna, ou recue. Sai no quadro 12.",
-    "fair": "Tem pouca pausa. Não persiga de frente no ar. Sai no quadro 7. No escudo, bem feito, fica em -3: não conte com punição garantida. Agachando, você não cai até uns 77%."
+    "bair": "It is what decides the matchup. Do not float at her height. Stay on the ground and go in after the move. Comes out on frame 9. Done well, it is -3 on shield: do not count on a guaranteed punish. With crouch cancel, you stay on your feet until about 77%.",
+    "down-b": "Rest kills up close. If it whiffs, use a charged usmash. Comes out on frame 1.",
+    "side-b": "Shield and punish, or back off. Comes out on frame 12.",
+    "fair": "It has little lag. Do not chase her head-on in the air. Comes out on frame 7. Done well, it is -3 on shield: do not count on a guaranteed punish. With crouch cancel, you stay on your feet until about 77%."
    },
    "treino": [
-    "Nabo e dash attack em sequência.",
-    "Usmash carregado em punição de Rest."
+    "Turnip into dash attack.",
+    "Charged usmash as a Rest punish."
    ]
   },
   "Ice Climbers": {
    "seuLado": [
-    "Flutue fora do alcance do agarrão e ataque em diagonal, de cima, com dair e fair.",
-    "Seu fair separa os dois. Mate o Nana primeiro e o resto fica fácil.",
-    "O wavedash deles termina com uma pausa. Fique fora do alcance e puna ali.",
-    "Fora do palco, a Nana sempre gasta o pulo perto da borda. Espere esse momento.",
-    "A Peach costuma matar os Ice Climbers perto de 126%, com cerca de 8 aberturas por stock."
+    "Float out of grab range and attack diagonally from above, with dair and fair.",
+    "Your fair separates the two. Kill Nana first and the rest gets easy.",
+    "Their wavedash ends with lag. Stay out of range and punish right there.",
+    "Offstage, Nana always uses her jump near the ledge. Wait for that moment.",
+    "Peach usually kills Ice Climbers around 126%, with about 8 openings per stock."
    ],
    "ladoDele": [
-    "Eles querem agarrar você. Dsmash no escudo deles costuma virar agarrão.",
-    "Eles deslizam com wavedash para dentro quando você aterrissa.",
-    "Os Ice Climbers costumam matar a Peach perto de 119%, com cerca de 7 aberturas por stock."
+    "They want to grab you. Dsmash on their shield usually gets you grabbed.",
+    "They slide in with wavedash when you land.",
+    "Ice Climbers usually kill Peach around 119%, with about 7 openings per stock."
    ],
    "golpes": {
-    "agarrão": "Não aterrisse na frente. Flutue até eles gastarem o wavedash. Sai no quadro 7.",
-    "neutral-b": "O gelo corre no chão. Flutue por cima. Sai no quadro 15.",
-    "dsmash": "Sai rápido. Não troque de perto. Sai no quadro 6. No escudo fica em -22: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 32%.",
-    "usmash": "Pega você em cima. Não caia reto. Sai no quadro 14. No escudo fica em -23: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 27%."
+    "agarrão": "Do not land in front. Float until they spend their wavedash. Comes out on frame 7.",
+    "neutral-b": "The ice slides along the ground. Float over it. Comes out on frame 15.",
+    "dsmash": "It comes out fast. Do not trade up close. Comes out on frame 6. On shield it is -22: you have time to grab, if you can reach. With crouch cancel, you stay on your feet until about 32%.",
+    "usmash": "It catches you from below. Do not fall straight down. Comes out on frame 14. On shield it is -23: you have time to grab, if you can reach. With crouch cancel, you stay on your feet until about 27%."
    },
    "treino": [
-    "Fair em flutuação alta com aterrissagem recuada."
+    "Fair from a high float, landing as you back off."
    ]
   },
   "Samus": {
    "seuLado": [
-    "As duas personagens demoram a morrer. Ganhe o centro, pegue os mísseis com nabo e acumule dano.",
-    "Quando ela tocar jab no seu corpo, segure para baixo e responda com dsmash.",
-    "A Peach costuma matar a Samus perto de 142%, com cerca de 8 aberturas por stock."
+    "Both characters take long to die. Win center stage, catch missiles with your turnip and build damage.",
+    "When her jab touches you, hold down and answer with dsmash.",
+    "Peach usually kills Samus around 142%, with about 8 openings per stock."
    ],
    "ladoDele": [
-    "Ela quer distância, tiro carregado e agachar para devolver dsmash.",
-    "No escudo, ela sai com up-B e quebra sua pressão.",
-    "A Samus costuma matar a Peach perto de 134%, com cerca de 8 aberturas por stock."
+    "She wants distance, charge shot, and to crouch cancel into dsmash.",
+    "In shield, she gets out with up-B and breaks your pressure.",
+    "Samus usually kills Peach around 134%, with about 8 openings per stock."
    ],
    "golpes": {
-    "up-b": "Pressione com um golpe só, espere e puna a queda. Sai no quadro 4.",
-    "neutral-b": "Carregado mata. Guarde o escudo. Sai no quadro 14.",
-    "agarrão": "É lento. Se errar, dash attack. Sai no quadro 18.",
-    "dsmash": "Vem do agachamento em % baixa. Prefira agarrão. Sai no quadro 6. No escudo fica em -22: dá tempo de agarrar, se você alcançar."
+    "up-b": "Pressure with a single hit, wait and punish the fall. Comes out on frame 4.",
+    "neutral-b": "It kills when charged. Be ready to shield. Comes out on frame 14.",
+    "agarrão": "It is slow. If it whiffs, dash attack. Comes out on frame 18.",
+    "dsmash": "It comes from crouch at low percent. Prefer grab. Comes out on frame 6. On shield it is -22: you have time to grab, if you can reach."
    },
    "treino": [
-    "Um golpe no escudo, parar e punir o up-B."
+    "One hit on shield, stop, and punish the up-B."
    ]
   },
   "Pikachu": {
    "seuLado": [
-    "Fique no chão e use dsmash e nair quando ele chegar. Ele alcança pouco.",
-    "Ele é leve. Um fair ou usmash em % média já ameaça.",
-    "A Peach costuma matar o Pikachu perto de 131%, com cerca de 8 aberturas por stock."
+    "Stay on the ground and use dsmash and nair when he comes in. He has short range.",
+    "He is light. A fair or usmash at mid percent is already a threat.",
+    "Peach usually kills Pikachu around 131%, with about 8 openings per stock."
    ],
    "ladoDele": [
-    "Ele quer ficar embaixo da sua flutuação com uair.",
-    "Ele volta de muito longe, então edgeguard rende menos do que contra Fox.",
-    "O Pikachu costuma matar a Peach perto de 108%, com cerca de 8 aberturas por stock."
+    "He wants to get under your float with uair.",
+    "He recovers from very far, so edgeguarding pays off less than against Fox.",
+    "Pikachu usually kills Peach around 108%, with about 8 openings per stock."
    ],
    "golpes": {
-    "uair": "Não flutue em cima dele. Desça pelo lado. Sai no quadro 3. No escudo fica em -10: dá tempo de agarrar, se você alcançar.",
-    "usmash": "Mata cedo. Não aterrisse na frente em % alta. Sai no quadro 8. No escudo fica em -22: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 16%.",
-    "nair": "Atravessa o escudo. Responda para o lado certo. Sai no quadro 3. No escudo, bem feito, fica em 0: não conte com punição garantida. Agachando, você não cai até uns 69%.",
-    "neutral-b": "O raio corre no chão. Flutue por cima ou use nabo. Sai no quadro 18."
+    "uair": "Do not float above him. Come down from the side. Comes out on frame 3. On shield it is -10: you have time to grab, if you can reach.",
+    "usmash": "It kills early. Do not land in front of him at high percent. Comes out on frame 8. On shield it is -22: you have time to grab, if you can reach. With crouch cancel, you stay on your feet until about 16%.",
+    "nair": "It goes through your shield. Answer on the correct side. Comes out on frame 3. Done well, it is 0 on shield: do not count on a guaranteed punish. With crouch cancel, you stay on your feet until about 69%.",
+    "neutral-b": "The bolt runs along the ground. Float over it or use a turnip. Comes out on frame 18."
    },
    "treino": [
-    "Aterrissagem segura: gastar a flutuação para o lado, não para baixo."
+    "Safe landing: spend your float going sideways, not down."
    ]
   },
   "Luigi": {
    "seuLado": [
-    "Use fair e nabo para manter ele longe. Ele precisa estar colado para render.",
-    "Ele volta devagar. Nabo e dsmash na borda resolvem.",
-    "A Peach costuma matar o Luigi perto de 134%, com cerca de 8 aberturas por stock."
+    "Use fair and turnips to keep him away. He has to be right on you to do damage.",
+    "He recovers slowly. Turnips and dsmash at ledge do the job.",
+    "Peach usually kills Luigi around 134%, with about 8 openings per stock."
    ],
    "ladoDele": [
-    "Ele chega de wavedash e responde rápido com nair.",
-    "Ele também agacha e devolve dsmash.",
-    "O Luigi costuma matar a Peach perto de 124%, com cerca de 7 aberturas por stock."
+    "He comes in with wavedash and answers quickly with nair.",
+    "He also crouch cancels and hits back with dsmash.",
+    "Luigi usually kills Peach around 124%, with about 7 openings per stock."
    ],
    "golpes": {
-    "up-b": "Colado mata cedo. Não fique no escudo tão perto dele. Sai no quadro 5.",
-    "nair": "Sai tão rápido quanto o seu. Não dispute de perto. Sai no quadro 3. No escudo, bem feito, fica em +1: não conte com punição garantida. Agachando, você não cai até uns 50%.",
-    "dsmash": "Recue e puna com dash attack. Sai no quadro 5. No escudo fica em -14: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 41%.",
-    "fsmash": "Só alcança perto. Lute com fair. Sai no quadro 12. No escudo fica em -22: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 37%."
+    "up-b": "Point-blank it kills early. Do not stay in shield that close to him. Comes out on frame 5.",
+    "nair": "It comes out as fast as yours. Do not contest it up close. Comes out on frame 3. Done well, it is +1 on shield: do not count on a guaranteed punish. With crouch cancel, you stay on your feet until about 50%.",
+    "dsmash": "Back off and punish with dash attack. Comes out on frame 5. On shield it is -14: you have time to grab, if you can reach. With crouch cancel, you stay on your feet until about 41%.",
+    "fsmash": "It only reaches up close. Fight with fair. Comes out on frame 12. On shield it is -22: you have time to grab, if you can reach. With crouch cancel, you stay on your feet until about 37%."
    },
    "treino": [
-    "Fair e recuo no escudo."
+    "Fair on shield and back off."
    ]
   },
   "Ganondorf": {
    "seuLado": [
-    "Agache em % baixa e devolva dsmash. Ele é grande e lento para sair.",
-    "Uthrow e golpes aéreos rendem muito, e ele volta mal: use nabo e dsmash na borda.",
-    "A Peach costuma matar o Ganondorf perto de 137%, com cerca de 7 aberturas por stock."
+    "Crouch cancel at low percent and hit back with dsmash. He is big and slow to get away.",
+    "Uthrow and aerials do a lot, and he recovers poorly: use turnips and dsmash at ledge.",
+    "Peach usually kills Ganondorf around 137%, with about 7 openings per stock."
    ],
    "ladoDele": [
-    "Ele precisa de poucos acertos e espera sua flutuação chegar na altura do fair.",
-    "Se você ficar no escudo, ele bate forte e recua.",
-    "O Ganondorf costuma matar a Peach perto de 115%, com cerca de 5 aberturas por stock."
+    "He needs few hits, and waits for your float to reach fair height.",
+    "If you sit in shield, he hits hard and backs off.",
+    "Ganondorf usually kills Peach around 115%, with about 5 openings per stock."
    ],
    "golpes": {
-    "fair": "Não flutue na altura do peito dele. Fique mais baixo ou fora do alcance. Sai no quadro 14. No escudo, bem feito, fica em -3: não conte com punição garantida. Agachando, você não cai até uns 23%.",
-    "uair": "Pega dos dois lados. Desça longe dele. Sai no quadro 6. No escudo, bem feito, fica em -5: não conte com punição garantida. Agachando, você não cai até uns 47%.",
-    "dair": "Não fique embaixo. No escudo, puna se ele cair perto. Sai no quadro 16. No escudo, bem feito, fica em -6: não conte com punição garantida.",
-    "jab": "É a resposta rápida dele. Um golpe e recue. Sai no quadro 3. No escudo fica em -10: dá tempo de agarrar, se você alcançar."
+    "fair": "Do not float at chest height. Stay lower or out of range. Comes out on frame 14. Done well, it is -3 on shield: do not count on a guaranteed punish. With crouch cancel, you stay on your feet until about 23%.",
+    "uair": "It hits on both sides. Come down far from him. Comes out on frame 6. Done well, it is -5 on shield: do not count on a guaranteed punish. With crouch cancel, you stay on your feet until about 47%.",
+    "dair": "Do not stay under him. On shield, punish if he lands close. Comes out on frame 16. Done well, it is -6 on shield: do not count on a guaranteed punish.",
+    "jab": "It is his quick answer. Hit once and back off. Comes out on frame 3. On shield it is -10: you have time to grab, if you can reach."
    },
    "treino": [
-    "Agachar e soltar dsmash contra aéreo de Ganondorf em % baixa."
+    "Crouch cancel a Ganondorf aerial into dsmash at low percent."
    ]
   },
   "Yoshi": {
    "seuLado": [
-    "Ele não pula do escudo. Pressione com nair e agarre.",
-    "Bata no segundo pulo com nabo ou nair. Sem ele, a volta acaba.",
-    "A Peach costuma matar o Yoshi perto de 136%, com cerca de 7 aberturas por stock."
+    "He cannot jump out of shield. Pressure with nair and grab.",
+    "Hit his double jump with a turnip or nair. Without it, his recovery is over.",
+    "Peach usually kills Yoshi around 136%, with about 7 openings per stock."
    ],
    "ladoDele": [
-    "Ele atravessa seu golpe com a armadura do segundo pulo.",
-    "Os ovos param sua flutuação e o puxão de nabo.",
-    "O Yoshi costuma matar a Peach perto de 132%, com cerca de 7 aberturas por stock."
+    "He goes through your move with the armor on his double jump.",
+    "Eggs stop your float and your turnip pulls.",
+    "Yoshi usually kills Peach around 132%, with about 7 openings per stock."
    ],
    "golpes": {
-    "dair": "Junta muito dano no escudo. Saia de baixo. Sai no quadro 18. No escudo fica em -10: dá tempo de agarrar, se você alcançar.",
-    "dsmash": "Sai rápido e mata. Não aterrisse tão perto. Sai no quadro 6. No escudo fica em -21: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 49%.",
-    "nair": "Tão rápido quanto o seu. Ataque com fair de mais longe. Sai no quadro 3. No escudo, bem feito, fica em +1: não conte com punição garantida. Agachando, você não cai até uns 59%.",
-    "up-b": "O ovo vem em arco. Avance por baixo ou pegue com nabo. Sai no quadro 18."
+    "dair": "It does a lot of damage to shields. Get out from under him. Comes out on frame 18. On shield it is -10: you have time to grab, if you can reach.",
+    "dsmash": "It comes out fast and kills. Do not land that close. Comes out on frame 6. On shield it is -21: you have time to grab, if you can reach. With crouch cancel, you stay on your feet until about 49%.",
+    "nair": "As fast as yours. Attack with fair from farther away. Comes out on frame 3. Done well, it is +1 on shield: do not count on a guaranteed punish. With crouch cancel, you stay on your feet until about 59%.",
+    "up-b": "The egg comes in an arc. Move in under it or hit it with a turnip. Comes out on frame 18."
    },
    "treino": [
-    "Contar o segundo pulo dele antes de ir para a borda."
+    "Track his double jump before you go to the ledge."
    ]
   },
   "Dr. Mario": {
    "seuLado": [
-    "Nabo cancela pílula. Avance atrás do nabo e use dash attack.",
-    "Ele volta mal: nabo e dsmash na borda.",
-    "A Peach costuma matar o Dr. Mario perto de 128%, com cerca de 8 aberturas por stock."
+    "Turnips cancel pills. Follow the turnip in and use dash attack.",
+    "He recovers poorly: turnips and dsmash at ledge.",
+    "Peach usually kills Dr. Mario around 128%, with about 8 openings per stock."
    ],
    "ladoDele": [
-    "Ele quer prender você com pílula e chegar com nair ou agarrão.",
-    "Este matchup é mais parelho do que parece. Quem abre mais vezes ganha.",
-    "O Dr. Mario costuma matar a Peach perto de 126%, com cerca de 8 aberturas por stock."
+    "He wants to pin you with pills and come in with nair or grab.",
+    "This matchup is closer than it looks. Whoever gets more openings wins.",
+    "Dr. Mario usually kills Peach around 126%, with about 8 openings per stock."
    ],
    "golpes": {
-    "fair": "Demora, mas mata. Nair na frente ganha. Sai no quadro 18. No escudo, bem feito, fica em -3: não conte com punição garantida. Agachando, você não cai até uns 20%.",
-    "fsmash": "Mata cedo de perto. Não aterrisse na frente. Sai no quadro 12. No escudo fica em -19: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 29%.",
-    "dsmash": "Recue e puna com dash attack. Sai no quadro 5. No escudo fica em -15: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 37%.",
-    "neutral-b": "Flutue por cima da pílula ou corte com nabo. Sai no quadro 14."
+    "fair": "It is slow, but it kills. Nair first beats it. Comes out on frame 18. Done well, it is -3 on shield: do not count on a guaranteed punish. With crouch cancel, you stay on your feet until about 20%.",
+    "fsmash": "It kills early up close. Do not land in front. Comes out on frame 12. On shield it is -19: you have time to grab, if you can reach. With crouch cancel, you stay on your feet until about 29%.",
+    "dsmash": "Back off and punish with dash attack. Comes out on frame 5. On shield it is -15: you have time to grab, if you can reach. With crouch cancel, you stay on your feet until about 37%.",
+    "neutral-b": "Float over the pill or stop it with a turnip. Comes out on frame 14."
    },
    "treino": [
-    "Nabo e dash attack em sequência."
+    "Turnip into dash attack."
    ]
   },
   "Mario": {
    "seuLado": [
-    "Nabo cancela bola de fogo. Entre logo atrás.",
-    "Ele tem poucos golpes que matam. Jogue com paciência e varie a aterrissagem.",
-    "A Peach costuma matar o Mario perto de 132%, com cerca de 8 aberturas por stock."
+    "Turnips cancel fireballs. Go in right behind them.",
+    "He has few kill moves. Play patiently and mix up your landings.",
+    "Peach usually kills Mario around 132%, with about 8 openings per stock."
    ],
    "ladoDele": [
-    "Ele entra com bola de fogo e emenda utilt e uair em você no ar.",
-    "Na borda, a capa vira você ao contrário.",
-    "O Mario costuma matar a Peach perto de 141%, com cerca de 9 aberturas por stock."
+    "He comes in with fireballs and links utilt and uair on you in the air.",
+    "At the ledge, the cape turns you around.",
+    "Mario usually kills Peach around 141%, with about 9 openings per stock."
    ],
    "golpes": {
-    "neutral-b": "Flutue por cima ou use nabo. Sai no quadro 14.",
-    "side-b": "Volte baixo, direto na borda. Sai no quadro 12.",
-    "fsmash": "É o que mais mata. Não aterrisse na frente. Sai no quadro 12. No escudo fica em -19: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 37%.",
-    "dsmash": "Sai rápido dos dois lados. Não role para trás dele. Sai no quadro 5. No escudo fica em -16: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 50%."
+    "neutral-b": "Float over it or use a turnip. Comes out on frame 14.",
+    "side-b": "Recover low, straight to the ledge. Comes out on frame 12.",
+    "fsmash": "It is his best kill move. Do not land in front. Comes out on frame 12. On shield it is -19: you have time to grab, if you can reach. With crouch cancel, you stay on your feet until about 37%.",
+    "dsmash": "It comes out fast on both sides. Do not roll behind him. Comes out on frame 5. On shield it is -16: you have time to grab, if you can reach. With crouch cancel, you stay on your feet until about 50%."
    },
    "treino": [
-    "Nabo e dash attack em sequência."
+    "Turnip into dash attack."
    ]
   },
   "Donkey Kong": {
    "seuLado": [
-    "Ele é um alvo enorme: dsmash, dair e uthrow rendem muito dano.",
-    "A volta quase não sobe. Nabo e dsmash na borda resolvem.",
-    "A Peach costuma matar o Donkey Kong perto de 147%, com cerca de 7 aberturas por stock."
+    "He is a huge target: dsmash, dair and uthrow do a lot of damage.",
+    "His recovery barely goes up. Turnips and dsmash at ledge do the job.",
+    "Peach usually kills Donkey Kong around 147%, with about 7 openings per stock."
    ],
    "ladoDele": [
-    "Ele usa bair para cortar sua flutuação.",
-    "Com o soco carregado ou um agarrão perto da borda, seu stock acaba.",
-    "O Donkey Kong costuma matar a Peach perto de 127%, com cerca de 7 aberturas por stock."
+    "He uses bair to stop your float.",
+    "With a charged punch, or a grab near the ledge, your stock is gone.",
+    "Donkey Kong usually kills Peach around 127%, with about 7 openings per stock."
    ],
    "golpes": {
-    "bair": "Não flutue na altura dele. Entre pelo chão com dash attack. Sai no quadro 7. No escudo, bem feito, fica em 0: não conte com punição garantida. Agachando, você não cai até uns 70%.",
-    "neutral-b": "Se estiver carregado, faça ele gastar no vazio. Sai no quadro 17.",
-    "up-b": "É a saída do escudo dele. Recue e puna o fim do giro. Sai no quadro 3.",
-    "dsmash": "Mata em % média. Não role para perto. Sai no quadro 10. No escudo fica em -36: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 34%."
+    "bair": "Do not float at his height. Go in on the ground with dash attack. Comes out on frame 7. Done well, it is 0 on shield: do not count on a guaranteed punish. With crouch cancel, you stay on your feet until about 70%.",
+    "neutral-b": "If it is charged, make him waste it. Comes out on frame 17.",
+    "up-b": "It is his out of shield option. Back off and punish the end of the spin. Comes out on frame 3.",
+    "dsmash": "It kills at mid percent. Do not roll in close. Comes out on frame 10. On shield it is -36: you have time to grab, if you can reach. With crouch cancel, you stay on your feet until about 34%."
    },
    "treino": [
-    "Uthrow seguido de uair em personagem que cai rápido."
+    "Uthrow into uair on fastfallers."
    ]
   },
   "Link": {
    "seuLado": [
-    "Nabos ganham da maioria dos projéteis dele. Avance por trás deles.",
-    "De perto ele só tem up-B para sair do escudo. Bata uma vez e espere.",
-    "A Peach costuma matar o Link perto de 131%, com cerca de 8 aberturas por stock."
+    "Turnips beat most of his projectiles. Move in behind them.",
+    "Up close he only has up-B out of shield. Hit once and wait.",
+    "Peach usually kills Link around 131%, with about 8 openings per stock."
    ],
    "ladoDele": [
-    "Ele quer distância com bumerangue, bomba e flecha.",
-    "Ele corta sua flutuação com nair e espada.",
-    "O Link costuma matar a Peach perto de 139%, com cerca de 9 aberturas por stock."
+    "He wants distance, with boomerang, bombs and arrows.",
+    "He stops your float with nair and his sword.",
+    "Link usually kills Peach around 139%, with about 9 openings per stock."
    ],
    "golpes": {
-    "up-b": "É a resposta do escudo dele. Espere e puna a queda. Sai no quadro 8.",
-    "side-b": "Cuidado com a volta do bumerangue. Sai no quadro 27.",
-    "agarrão": "É longo e lento. Se errar, dash attack. Sai no quadro 11.",
-    "dair": "Pode quicar em você. Saia do lado e puna. Sai no quadro 13. No escudo fica em -14: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 17%.",
-    "nair": "Sai rápido e dura. Não entre de frente. Sai no quadro 4. No escudo, bem feito, fica em -1: não conte com punição garantida. Agachando, você não cai até uns 79%."
+    "up-b": "It is his answer from shield. Wait and punish the fall. Comes out on frame 8.",
+    "side-b": "Watch out for the returning boomerang. Comes out on frame 27.",
+    "agarrão": "It is long and slow. If it whiffs, dash attack. Comes out on frame 11.",
+    "dair": "It can bounce on you. Get out to the side and punish. Comes out on frame 13. On shield it is -14: you have time to grab, if you can reach. With crouch cancel, you stay on your feet until about 17%.",
+    "nair": "It comes out fast and lasts. Do not go in head-on. Comes out on frame 4. Done well, it is -1 on shield: do not count on a guaranteed punish. With crouch cancel, you stay on your feet until about 79%."
    },
    "treino": [
-    "Nabo e dash attack em sequência."
+    "Turnip into dash attack."
    ]
   },
   "Young Link": {
    "seuLado": [
-    "Ele é leve. Fair, usmash e dsmash matam cedo.",
-    "Troque projétil por projétil com nabo e avance quando ele puxar a bomba.",
-    "A Peach costuma matar o Young Link perto de 123%, com cerca de 7 aberturas por stock."
+    "He is light. Fair, usmash and dsmash kill early.",
+    "Trade projectile for projectile with turnips, and move in when he pulls a bomb.",
+    "Peach usually kills Young Link around 123%, with about 7 openings per stock."
    ],
    "ladoDele": [
-    "Ele quer distância e sabe segurar você com flecha e bomba.",
-    "De perto, nair com pouca aterrissagem pressiona seu escudo.",
-    "O Young Link costuma matar a Peach perto de 144%, com cerca de 9 aberturas por stock."
+    "He wants distance and knows how to hold you off with arrows and bombs.",
+    "Up close, his nair has little landing lag and pressures your shield.",
+    "Young Link usually kills Peach around 144%, with about 9 openings per stock."
    ],
    "golpes": {
-    "nair": "É o melhor golpe dele de perto. Recue e puna a aterrissagem. Sai no quadro 4. No escudo, bem feito, fica em 0: não conte com punição garantida. Agachando, você não cai até uns 72%.",
-    "dair": "No fim do golpe, manda para baixo. Não fique embaixo perto da borda. Sai no quadro 13. No escudo fica em -14: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 27%.",
-    "down-b": "Quando ele puxar a bomba, avance. Sai no quadro 16.",
-    "agarrão": "É lento. Puna se errar. Sai no quadro 11."
+    "nair": "It is his best move up close. Back off and punish the landing. Comes out on frame 4. Done well, it is 0 on shield: do not count on a guaranteed punish. With crouch cancel, you stay on your feet until about 72%.",
+    "dair": "Late in the move, it sends you down. Do not stay below him near the ledge. Comes out on frame 13. On shield it is -14: you have time to grab, if you can reach. With crouch cancel, you stay on your feet until about 27%.",
+    "down-b": "When he pulls a bomb, move in. Comes out on frame 16.",
+    "agarrão": "It is slow. Punish the whiff. Comes out on frame 11."
    },
    "treino": [
-    "Nabo contra projétil: cancelar e avançar."
+    "Turnips against projectiles: cancel them and move in."
    ]
   },
   "Mr. Game & Watch": {
    "seuLado": [
-    "Ele morre muito cedo. Um dsmash ou fair limpo em % média já pode bastar.",
-    "O escudo dele é pequeno e seu nair fura fácil.",
-    "A Peach costuma matar o Mr. Game & Watch perto de 115%, com cerca de 6 aberturas por stock."
+    "He dies very early. A clean dsmash or fair at mid percent can be enough.",
+    "His shield is small, and your nair pokes it easily.",
+    "Peach usually kills Mr. Game & Watch around 115%, with about 6 openings per stock."
    ],
    "ladoDele": [
-    "Ele quer acertar primeiro com dtilt e dsmash.",
-    "Ele deixa golpes longos na frente para você esbarrar.",
-    "O Mr. Game & Watch costuma matar a Peach perto de 123%, com cerca de 7 aberturas por stock."
+    "He wants to hit first with dtilt and dsmash.",
+    "He leaves long-lasting moves out for you to run into.",
+    "Mr. Game & Watch usually kills Peach around 123%, with about 7 openings per stock."
    ],
    "golpes": {
-    "dtilt": "Levanta e pode matar. Recue e puna. Sai no quadro 6. No escudo fica em -12: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 23%.",
-    "dsmash": "Mata em % alta. Não aterrisse na frente. Sai no quadro 15. No escudo fica em -10: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 20%.",
-    "bair": "Dura bastante e não aceita L-cancel. Espere ele pousar e puna. Sai no quadro 10.",
-    "side-b": "O martelo é sorte: pode matar na hora. Não fique na frente. Sai no quadro 16."
+    "dtilt": "It pops you up and can kill. Back off and punish. Comes out on frame 6. On shield it is -12: you have time to grab, if you can reach. With crouch cancel, you stay on your feet until about 23%.",
+    "dsmash": "It kills at high percent. Do not land in front. Comes out on frame 15. On shield it is -10: you have time to grab, if you can reach. With crouch cancel, you stay on your feet until about 20%.",
+    "bair": "It lasts a while and cannot be L-canceled. Wait for him to land and punish. Comes out on frame 10.",
+    "side-b": "The hammer is luck: it can kill on the spot. Do not stand in front of him. Comes out on frame 16."
    },
    "treino": [
-    "Fair e nair em flutuação baixa no escudo."
+    "Fair and nair from a low float on shield."
    ]
   },
   "Mewtwo": {
    "seuLado": [
-    "Ele é alto e leve: dair e nair em flutuação baixa pegam fácil.",
-    "Fique perto. Longe, ele carrega a bola de graça.",
-    "A Peach costuma matar o Mewtwo perto de 136%, com cerca de 7 aberturas por stock."
+    "He is tall and light: dair and nair from a low float hit easily.",
+    "Stay close. From far away, he charges Shadow Ball for free.",
+    "Peach usually kills Mewtwo around 136%, with about 7 openings per stock."
    ],
    "ladoDele": [
-    "Ele quer dtilt no ar e agarrar para uthrow em % alta.",
-    "Ele volta de longe com teleporte.",
-    "O Mewtwo costuma matar a Peach perto de 128%, com cerca de 9 aberturas por stock."
+    "He wants dtilt to pop you up, and grabs for uthrow at high percent.",
+    "He recovers from far away with teleport.",
+    "Mewtwo usually kills Peach around 128%, with about 9 openings per stock."
    ],
    "golpes": {
-    "neutral-b": "Carregada, mata. Guarde o escudo. Sai no quadro 17.",
-    "up-b": "O teleporte não machuca. Espere e puna a parada.",
-    "dtilt": "Começa as sequências dele. Lute de cima, com dair. Sai no quadro 5. No escudo fica em -8: o agarrão entra se você for rápido. Agachando, você não cai até uns 92%.",
-    "uthrow": "Mata em % alta. Não fique no escudo."
+    "neutral-b": "It kills when charged. Be ready to shield. Comes out on frame 17.",
+    "up-b": "The teleport does no damage. Wait and punish the lag.",
+    "dtilt": "It starts his combos. Fight from above, with dair. Comes out on frame 5. On shield it is -8: a grab works if you are quick. With crouch cancel, you stay on your feet until about 92%.",
+    "uthrow": "It kills at high percent. Do not stay in shield."
    },
    "treino": [
-    "Reagir ao teleporte: borda ou palco."
+    "React to the teleport: ledge or stage."
    ]
   },
   "Roy": {
    "seuLado": [
-    "Agache e devolva dsmash: longe do cabo, os golpes dele são fracos.",
-    "Ele cai rápido e volta mal. Uthrow, nabo e dsmash na borda resolvem.",
-    "A Peach costuma matar o Roy perto de 121%, com cerca de 6 aberturas por stock."
+    "Crouch cancel into dsmash: away from the hilt, his moves are weak.",
+    "He falls fast and recovers poorly. Uthrow, turnips and dsmash at ledge do the job.",
+    "Peach usually kills Roy around 121%, with about 6 openings per stock."
    ],
    "ladoDele": [
-    "Ele quer dtilt ou agarrão para encaixar fsmash de perto.",
-    "Ele corta sua flutuação com a espada, mesmo sem machucar tanto.",
-    "O Roy costuma matar a Peach perto de 128%, com cerca de 9 aberturas por stock."
+    "He wants dtilt or grab to land a close fsmash.",
+    "He stops your float with the sword, even if it does not hurt much.",
+    "Roy usually kills Peach around 128%, with about 9 openings per stock."
    ],
    "golpes": {
-    "fsmash": "Mata cedo de perto. No erro, puna com dash attack. Sai no quadro 12. No escudo fica em -31: dá tempo de agarrar, se você alcançar.",
-    "dtilt": "Inicia as sequências dele. Flutue baixo por cima. Sai no quadro 8. No escudo fica em -4: difícil de punir. Agachando, você não cai até uns 43%.",
-    "neutral-b": "Carregar deixa ele parado. Agarre. Sai no quadro 16.",
-    "down-b": "Contra-ataque. Agarre em vez de bater. Sai no quadro 8."
+    "fsmash": "It kills early up close. On a whiff, punish with dash attack. Comes out on frame 12. On shield it is -31: you have time to grab, if you can reach.",
+    "dtilt": "It starts his combos. Float low over it. Comes out on frame 8. On shield it is -4: hard to punish. With crouch cancel, you stay on your feet until about 43%.",
+    "neutral-b": "Charging keeps him in place. Grab. Comes out on frame 16.",
+    "down-b": "A counter. Grab instead of hitting. Comes out on frame 8."
    },
    "treino": [
-    "Agachar e soltar dsmash contra espada."
+    "Crouch cancel a sword hit into dsmash."
    ]
   },
   "Ness": {
    "seuLado": [
-    "Fair e nabo mantêm ele longe. Ele precisa colar em você.",
-    "Jogue um nabo no caminho do raio: ele perde a volta.",
-    "A Peach costuma matar o Ness perto de 130%, com cerca de 8 aberturas por stock."
+    "Fair and turnips keep him away. He has to be right on you.",
+    "Throw a turnip into the path of PK Thunder: he loses his recovery.",
+    "Peach usually kills Ness around 130%, with about 8 openings per stock."
    ],
    "ladoDele": [
-    "Ele quer entrar rente ao chão com aéreos e agarrar.",
-    "Em % alta, o bthrow mata.",
-    "O Ness costuma matar a Peach perto de 132%, com cerca de 8 aberturas por stock."
+    "He wants to come in low with aerials and grab.",
+    "At high percent, bthrow kills.",
+    "Ness usually kills Peach around 132%, with about 8 openings per stock."
    ],
    "golpes": {
-    "bthrow": "Mata perto da borda. Faça DI para cima e para dentro.",
-    "dair": "Prende você no escudo. Afaste. Sai no quadro 20. No escudo fica em -7: o agarrão entra se você for rápido.",
-    "up-b": "Nabo ou corpo no caminho do raio. Sai no quadro 19.",
-    "side-b": "Se o fogo pegar, faça SDI para fora. Sai no quadro 20."
+    "bthrow": "It kills near the ledge. DI up and in.",
+    "dair": "It locks you in shield. Make space. Comes out on frame 20. On shield it is -7: a grab works if you are quick.",
+    "up-b": "Put a turnip or your body in the path of PK Thunder. Comes out on frame 19.",
+    "side-b": "If the fire hits, SDI out. Comes out on frame 20."
    },
    "treino": [
-    "Nabo no up-B, com ele em alturas diferentes."
+    "Turnip his up-B, with him at different heights."
    ]
   },
   "Bowser": {
    "seuLado": [
-    "Ele é enorme: dsmash inteiro e dair rendem muito dano.",
-    "Mantenha ele no ar com uair e nair. A aterrissagem é o pior momento dele.",
-    "A Peach costuma matar o Bowser perto de 149%, com cerca de 7 aberturas por stock."
+    "He is huge: a full dsmash and dair do a lot of damage.",
+    "Keep him in the air with uair and nair. Landing is his worst moment.",
+    "Peach usually kills Bowser around 149%, with about 7 openings per stock."
    ],
    "ladoDele": [
-    "Ele quer que você ataque o escudo para sair com up-B.",
-    "Ele aguenta muito dano: em geral, só morre perto de 150%.",
-    "O Bowser costuma matar a Peach perto de 113%, com cerca de 7 aberturas por stock."
+    "He wants you to attack his shield so he can get out with up-B.",
+    "He takes a lot of damage: on average, he only dies around 150%.",
+    "Bowser usually kills Peach around 113%, with about 7 openings per stock."
    ],
    "golpes": {
-    "up-b": "Bata uma vez, recue e puna o fim do giro. Sai no quadro 5.",
-    "side-b": "A garra é um agarrão. Flutue por cima. Sai no quadro 16.",
-    "neutral-b": "O fogo derruba nabo e flutuação. Vá por cima ou espere acabar. Sai no quadro 23.",
-    "fsmash": "Muito lento. Saia e puna. Sai no quadro 29. No escudo fica em -24: dá tempo de agarrar, se você alcançar."
+    "up-b": "Hit once, back off and punish the end of the spin. Comes out on frame 5.",
+    "side-b": "The claw is a grab. Float over it. Comes out on frame 16.",
+    "neutral-b": "The fire knocks down turnips and stops float. Go over it or wait for it to end. Comes out on frame 23.",
+    "fsmash": "Very slow. Get out and punish. Comes out on frame 29. On shield it is -24: you have time to grab, if you can reach."
    },
    "treino": [
-    "Um golpe no escudo, parar e punir o up-B."
+    "One hit on shield, stop, and punish the up-B."
    ]
   },
   "Kirby": {
    "seuLado": [
-    "Fair e nabo no alcance máximo. Ele quase não consegue entrar.",
-    "Ele é leve: usmash e fair matam cedo.",
-    "A Peach costuma matar o Kirby perto de 126%, com cerca de 7 aberturas por stock."
+    "Fair and turnips at max range. He can barely get in.",
+    "He is light: usmash and fair kill early.",
+    "Peach usually kills Kirby around 126%, with about 7 openings per stock."
    ],
    "ladoDele": [
-    "Ele agacha por baixo da sua flutuação e responde com dtilt.",
-    "Ele quer levar você para fora do palco e cair junto.",
-    "O Kirby costuma matar a Peach perto de 127%, com cerca de 9 aberturas por stock."
+    "He crouches under your float and answers with dtilt.",
+    "He wants to take you offstage and fall with you.",
+    "Kirby usually kills Peach around 127%, with about 9 openings per stock."
    ],
    "golpes": {
-    "fsmash": "É um dos que mais matam. Fique fora do alcance do chute. Sai no quadro 13. No escudo fica em -28: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 50%.",
-    "utilt": "Não caia em cima dele em % baixa. Sai no quadro 4. No escudo fica em -14: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 59%.",
-    "dair": "Prende você. Saia da frente e puna. Sai no quadro 18. No escudo fica em -7: o agarrão entra se você for rápido.",
-    "up-b": "A lâmina cobre subida e descida. Defenda e puna. Sai no quadro 2."
+    "fsmash": "It is one of his best kill moves. Stay out of range of the kick. Comes out on frame 13. On shield it is -28: you have time to grab, if you can reach. With crouch cancel, you stay on your feet until about 50%.",
+    "utilt": "Do not fall onto him at low percent. Comes out on frame 4. On shield it is -14: you have time to grab, if you can reach. With crouch cancel, you stay on your feet until about 59%.",
+    "dair": "It drags you down. Get out of the way and punish. Comes out on frame 18. On shield it is -7: a grab works if you are quick.",
+    "up-b": "The blade covers the way up and down. Shield and punish. Comes out on frame 2."
    },
    "treino": [
-    "Dsmash contra quem agacha."
+    "Dsmash against someone crouching."
    ]
   },
   "Pichu": {
    "seuLado": [
-    "Ele é o mais leve do jogo. Quase qualquer golpe forte em % média mata.",
-    "Dsmash e nair cobrem a entrada dele.",
-    "A Peach costuma matar o Pichu perto de 127%, com cerca de 6 aberturas por stock."
+    "He is the lightest character in the game. Almost any strong move at mid percent kills.",
+    "Dsmash and nair cover his approach.",
+    "Peach usually kills Pichu around 127%, with about 6 openings per stock."
    ],
    "ladoDele": [
-    "Ele quer ficar embaixo da sua flutuação com uair.",
-    "Ele é pequeno: golpes altos passam por cima.",
-    "O Pichu costuma matar a Peach perto de 120%, com cerca de 9 aberturas por stock."
+    "He wants to get under your float with uair.",
+    "He is small: high moves go over him.",
+    "Pichu usually kills Peach around 120%, with about 9 openings per stock."
    ],
    "golpes": {
-    "uair": "Desça pelo lado, não reto. Sai no quadro 4. No escudo, bem feito, fica em -6: não conte com punição garantida.",
-    "fsmash": "Acerta várias vezes. Defenda até o fim e puna. Sai no quadro 16. No escudo fica em -31: dá tempo de agarrar, se você alcançar.",
-    "up-b": "Poucos destinos. Segure a borda e puna. Sai no quadro 13."
+    "uair": "Come down from the side, not straight. Comes out on frame 4. Done well, it is -6 on shield: do not count on a guaranteed punish.",
+    "fsmash": "It hits several times. Shield until it ends and punish. Comes out on frame 16. On shield it is -31: you have time to grab, if you can reach.",
+    "up-b": "Few places to go. Hold ledge and punish. Comes out on frame 13."
    },
    "treino": [
-    "Dsmash e nair em flutuação baixa contra alvo pequeno."
+    "Dsmash and nair from a low float against a small target."
    ]
   },
   "Zelda": {
    "seuLado": [
-    "Ela é lenta e flutua como você. Ganhe o centro com nabo e dash attack.",
-    "Ela volta com teleporte: segure a borda e puna a parada.",
-    "A Peach costuma matar a Zelda perto de 134%, com cerca de 7 aberturas por stock."
+    "She is slow and floaty like you. Win center stage with turnips and dash attack.",
+    "She recovers with teleport: hold ledge and punish the lag.",
+    "Peach usually kills Zelda around 134%, with about 7 openings per stock."
    ],
    "ladoDele": [
-    "Ela espera sua flutuação na altura do chute, que mata cedo no ponto exato.",
-    "De perto, dsmash dela sai mais rápido que o seu.",
-    "A Zelda costuma matar a Peach perto de 115%, com cerca de 6 aberturas por stock."
+    "She waits for your float to reach kick height, and the kick kills early at the sweet spot.",
+    "Up close, her dsmash comes out faster than yours.",
+    "Zelda usually kills Peach around 115%, with about 6 openings per stock."
    ],
    "golpes": {
-    "fair": "No ponto exato mata cedo. Não flutue reto na altura dela. Sai no quadro 8. No escudo, bem feito, fica em +1: não conte com punição garantida. Agachando, você não cai até uns 26%.",
-    "bair": "É o mesmo chute, para trás. Não persiga pelas costas. Sai no quadro 5. No escudo, bem feito, fica em +1: não conte com punição garantida. Agachando, você não cai até uns 26%.",
-    "dsmash": "Sai muito rápido. Bata de mais longe. Sai no quadro 4. No escudo fica em -12: dá tempo de agarrar, se você alcançar. Agachando, você não cai até uns 86%.",
-    "fsmash": "Acerta várias vezes. Defenda até o fim. Sai no quadro 16. No escudo fica em -7: o agarrão entra se você for rápido. Agachando, você não cai até uns 31%."
+    "fair": "The sweet spot kills early. Do not float straight at her height. Comes out on frame 8. Done well, it is +1 on shield: do not count on a guaranteed punish. With crouch cancel, you stay on your feet until about 26%.",
+    "bair": "It is the same kick, backward. Do not chase her from behind. Comes out on frame 5. Done well, it is +1 on shield: do not count on a guaranteed punish. With crouch cancel, you stay on your feet until about 26%.",
+    "dsmash": "It comes out very fast. Hit from farther away. Comes out on frame 4. On shield it is -12: you have time to grab, if you can reach. With crouch cancel, you stay on your feet until about 86%.",
+    "fsmash": "It hits several times. Shield until it ends. Comes out on frame 16. On shield it is -7: a grab works if you are quick. With crouch cancel, you stay on your feet until about 31%."
    },
    "treino": [
-    "Nabo e dash attack em sequência."
+    "Turnip into dash attack."
    ]
   }
  }

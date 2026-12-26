@@ -1,22 +1,22 @@
-# Conhecimento de matchups
+# Matchup knowledge
 
-`matchups.json` é opcional. O coach lê esse arquivo e mostra as notas no relatório, dos dois lados da partida:
+`matchups.json` is optional. The coach reads this file and shows the notes in the report, for both sides of the match:
 
 ```json
 {
   "Marth": {
     "Fox": {
-      "seuLado": ["O que o Marth deve buscar."],
-      "ladoDele": ["O que o Fox está tentando fazer."],
-      "golpes": { "usmash": "Como evitar ou punir este golpe do oponente." },
-      "treino": ["O que praticar."]
+      "seuLado": ["What Marth should look for."],
+      "ladoDele": ["What Fox is trying to do."],
+      "golpes": { "usmash": "How to avoid or punish this move." },
+      "treino": ["What to practice."]
     }
   }
 }
 ```
 
-A primeira chave é o seu personagem e a segunda é a do oponente. Os nomes e golpes seguem o `slippi-js`.
+The first key is your character and the second is the opponent's. Names and moves follow `slippi-js`.
 
 # Frame data
 
-`golpes.json` traz os golpes dos 26 personagens, montado a partir dos dados publicados pelo [FightCore](https://www.fightcore.gg) (GPL-3.0). `noEscudo` e `agachar` foram calculados, não vêm de lá. As animações de hitbox são links para o FightCore; nenhuma foi copiada para cá.
+`golpes.json` has the moves of all 26 characters, built from the data published by [FightCore](https://www.fightcore.gg) (GPL-3.0). `noEscudo` and `agachar` were calculated and don't come from there. Hitbox animations are links to FightCore; none was copied here.

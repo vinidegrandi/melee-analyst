@@ -25,7 +25,7 @@
    "https://saumirah.github.io/projects/Melee-SQL.html"
   ],
   "revisado": "2026-12-25",
-  "limites": "Medidas em unidades do jogo; largura é metade do chão. Confiança alta: guias diferentes concordam e explicam o motivo. Média: um guia explica, ou os perfis dos dois personagens apontam para o mesmo stage. Baixa: lista sem motivo escrito ou dedução minha pelo peso e pelo estilo. Muitos guias são de 2007 a 2018. A altura das plataformas laterais do Fountain of Dreams varia e ficou null."
+  "limites": "Measured in game units; width is half of the ground. High confidence: different guides agree and explain why. Medium: one guide explains it, or both character profiles point to the same stage. Low: a list with no written reason, or my own deduction from weight and style. Many of the guides are from 2007 to 2018. The height of the side platforms on Fountain of Dreams changes, so it was left as null."
  },
  "regras": {
   "iniciais": [
@@ -38,32 +38,32 @@
   "alternativas": [
    3
   ],
-  "banimentos": "Em torneio varia por evento. O comum: na primeira partida os dois vão riscando stages até sobrar um. Depois, quem ganhou bane um e quem perdeu escolhe entre os outros. Em melhor de 5 costuma não haver ban.",
-  "ranqueado": "Melhor de 3. Na primeira partida há cinco stages, sem o Pokémon Stadium: um jogador risca um, o outro risca dois, o primeiro risca mais um, e joga-se no que sobrou. Da segunda em diante entra o Pokémon Stadium: quem ganhou bane um dos seis e quem perdeu escolhe. Quem escolhe não pode voltar ao último stage em que venceu nesse set. Depois do stage, quem ganhou escolhe o personagem primeiro e quem perdeu escolhe por último.",
+  "banimentos": "In tournaments it varies by event. The common format: in game 1 both players strike stages until one is left. After that, the winner bans one and the loser picks from the rest. In a best of 5 there is usually no ban.",
+  "ranqueado": "Best of 3. Game 1 has five stages, without Pokémon Stadium: one player strikes one, the other strikes two, the first strikes one more, and you play on what is left. From game 2 on, Pokémon Stadium is added: the winner bans one of the six and the loser picks. Whoever picks cannot go back to the last stage they won on in that set. After the stage, the winner picks a character first and the loser picks last.",
   "ranqueadoDetalhes": {
    "segundosParaRiscarOuBanir": 30,
    "segundosParaOUltimoRisco": 10,
    "segundosParaEscolherStage": 30,
    "segundosParaEscolherPersonagem": 45,
-   "seOTempoAcabar": "O Slippi usa o que estiver marcado ou o primeiro stage disponível da lista.",
-   "empate": "Partida extra de uma stock e 3 minutos, no mesmo stage e com os mesmos personagens.",
+   "seOTempoAcabar": "Slippi uses whatever is selected, or the first available stage on the list.",
+   "empate": "A one-stock, 3-minute extra game, on the same stage and with the same characters.",
    "stadiumTransforma": true,
    "fonte": [
     "https://github.com/project-slippi/slippi-ssbm-c/blob/main/Scenes/Ranked/GameSetup.c",
     "https://github.com/project-slippi/slippi-ssbm-asm",
     "https://github.com/project-slippi/dolphin"
    ],
-   "revisaoDoCodigo": "novembro de 2026"
+   "revisaoDoCodigo": "November 2026"
   },
   "naoEncontrado": [
-   "Texto oficial do Slippi com estas regras: elas vêm da leitura do código público.",
-   "Como o Slippi decide quem risca primeiro."
+   "An official Slippi text with these rules: they come from reading the public code.",
+   "How Slippi decides who strikes first."
   ]
  },
  "fases": {
   "31": {
    "nome": "Battlefield",
-   "resumo": "O mais equilibrado: três plataformas e limites médios.",
+   "resumo": "The most balanced one: three platforms and average blast zones.",
    "largura": 68.4,
    "plataformas": 3,
    "limites": {
@@ -72,12 +72,12 @@
     "baixo": -108.8
    },
    "favorece": [
-    "Quem controla o centro por baixo das plataformas",
-    "Quem segue bem o adversário de plataforma em plataforma"
+    "Players who control center stage from under the platforms",
+    "Players who follow the opponent well from platform to platform"
    ],
    "cuidados": [
-    "A beirada atrapalha a volta: dá para bater por baixo do stage e não agarrar.",
-    "Cair em cima da plataforma sem plano dá combo de graça ao adversário."
+    "The ledge gets in the way of recovering: you can hit the underside of the stage and miss the grab.",
+    "Landing on a platform without a plan gives your opponent a free combo."
    ],
    "medidas": {
     "ladoEsquerdo": -224,
@@ -111,7 +111,7 @@
   },
   "32": {
    "nome": "Final Destination",
-   "resumo": "Chão aberto e nenhuma plataforma: agarrão e projétil valem mais.",
+   "resumo": "Open ground and no platforms: grabs and projectiles are worth more.",
    "largura": 85.57,
    "plataformas": 0,
    "limites": {
@@ -120,13 +120,13 @@
     "baixo": -140
    },
    "favorece": [
-    "Sequências de agarrão em quem cai rápido, como Fox e Falco",
-    "Personagens com projétil",
-    "Quem ganha a disputa no chão"
+    "Chaingrabs on fastfallers like Fox and Falco",
+    "Characters with projectiles",
+    "Whoever wins the ground game"
    ],
    "cuidados": [
-    "Sem plataforma, não há onde pousar para fugir de combo.",
-    "A volta tem menos opções, porque só resta a beirada e o chão."
+    "With no platforms, there is nowhere to land to escape combos.",
+    "Recovering has fewer options, because only the ledge and the ground are left."
    ],
    "medidas": {
     "ladoEsquerdo": -246,
@@ -138,7 +138,7 @@
   },
   "28": {
    "nome": "Dream Land",
-   "resumo": "O maior de todos: limites distantes, stocks longos e plataformas altas.",
+   "resumo": "The biggest of all: distant blast zones, long stocks and high platforms.",
    "largura": 77.27,
    "plataformas": 3,
    "limites": {
@@ -147,12 +147,12 @@
     "baixo": -123
    },
    "favorece": [
-    "Personagens flutuantes, que voltam de longe",
-    "Quem corre muito e gosta de espaço"
+    "Floaty characters, who recover from far away",
+    "Characters who run a lot and like space"
    ],
    "cuidados": [
-    "A árvore sopra vento para um dos lados e muda sua distância.",
-    "Seu golpe de morte precisa de bem mais porcentagem aqui."
+    "The tree blows wind to one side and changes your spacing.",
+    "Your kill move needs a lot more percent here."
    ],
    "medidas": {
     "ladoEsquerdo": -255,
@@ -186,7 +186,7 @@
   },
   "8": {
    "nome": "Yoshi's Story",
-   "resumo": "O menor: todo mundo morre cedo e as plataformas são baixas.",
+   "resumo": "The smallest: everyone dies early and the platforms are low.",
    "largura": 56,
    "plataformas": 3,
    "limites": {
@@ -195,13 +195,13 @@
     "baixo": -91
    },
    "favorece": [
-    "Quem mata com um golpe só",
-    "Espadas longas, que alcançam quem está na plataforma"
+    "Characters who kill with a single hit",
+    "Long swords, which reach people on the platforms"
    ],
    "cuidados": [
-    "A nuvem Randall aparece fora do stage quando os segundos do relógio passam de 4 para 9. Fica à direita com a dezena ímpar e à esquerda com a dezena par.",
-    "O stage é inclinado perto da beirada.",
-    "Você também morre cedo: use DI sempre."
+    "The Randall cloud appears outside the stage when the seconds on the clock go from 4 to 9. It is on the right when the tens digit is odd and on the left when it is even.",
+    "The stage is slanted near the edge.",
+    "You die early too: always DI."
    ],
    "medidas": {
     "ladoEsquerdo": -175.7,
@@ -235,7 +235,7 @@
   },
   "2": {
    "nome": "Fountain of Dreams",
-   "resumo": "Lados curtos e teto alto, com plataformas laterais que sobem e descem.",
+   "resumo": "Short sides and a high ceiling, with side platforms that move up and down.",
    "largura": 63.35,
    "plataformas": 3,
    "limites": {
@@ -244,12 +244,12 @@
     "baixo": -146.25
    },
    "favorece": [
-    "Quem mata para os lados",
-    "Quem sofre com o usmash do Fox, porque o teto é alto"
+    "Characters who kill off the sides",
+    "Characters who struggle with Fox usmash, because the ceiling is high"
    ],
    "cuidados": [
-    "As plataformas laterais mudam de altura sem aviso e estragam L-cancel e combo.",
-    "O chão curto deixa pouco espaço para recuar."
+    "The side platforms change height without warning and ruin L-cancels and combos.",
+    "The short ground leaves little room to back off."
    ],
    "medidas": {
     "ladoEsquerdo": -198.75,
@@ -283,7 +283,7 @@
   },
   "3": {
    "nome": "Pokémon Stadium",
-   "resumo": "Chão largo, teto baixo e duas plataformas, com transformações.",
+   "resumo": "Wide ground, low ceiling and two platforms, with transformations.",
    "largura": 87.75,
    "plataformas": 2,
    "limites": {
@@ -292,12 +292,12 @@
     "baixo": -111
    },
    "favorece": [
-    "Fox e Falco, que matam para cima",
-    "Quem usa espaço para dash dance e projétil"
+    "Fox and Falco, who kill off the top",
+    "Players who use space for dash dance and projectiles"
    ],
    "cuidados": [
-    "O stage se transforma no meio da partida, também no ranked. As formas com parede são perigosas contra Fox e Falco.",
-    "Na transformação, o mais seguro é esperar o stage voltar ao normal."
+    "The stage transforms in the middle of the game, in ranked too. The forms with walls are dangerous against Fox and Falco.",
+    "During a transformation, the safest thing is to wait for the stage to go back to normal."
    ],
    "medidas": {
     "ladoEsquerdo": -230,
@@ -332,7 +332,7 @@
    "piores": [
     2
    ],
-   "porque": "O teto baixo faz o usmash e o uair matarem cedo. No Fountain o teto é alto e ele demora mais para matar.",
+   "porque": "The low ceiling makes usmash and uair kill early. On Fountain the ceiling is high and he takes longer to kill.",
    "confianca": "alta",
    "fontes": [
     "https://smashboards.com/guides/where-are-you-taking-me.287/",
@@ -348,7 +348,7 @@
     31,
     2
    ],
-   "porque": "O laser domina o chão aberto. A volta dele é curta, e a beirada do Battlefield complica ainda mais.",
+   "porque": "Lasers rule open ground. His recovery is short, and the Battlefield ledge makes it even harder.",
    "confianca": "media",
    "fontes": [
     "https://dignitas.gg/articles/blogs/smash/12068/stage-choice-where-will-you-succeed",
@@ -364,7 +364,7 @@
    "piores": [
     28
    ],
-   "porque": "No Final Destination cada agarrão rende muito. No Yoshi's a espada alcança as plataformas. No Dream Land elas são altas demais e o adversário vive mais.",
+   "porque": "On Final Destination every grab does a lot. On Yoshi's the sword reaches the platforms. On Dream Land they are too high and opponents live longer.",
    "confianca": "alta",
    "fontes": [
     "https://smashboards.com/guides/where-are-you-taking-me.287/",
@@ -382,7 +382,7 @@
    "piores": [
     32
    ],
-   "porque": "As plataformas ajudam a Sheik a combar e a voltar. No Final Destination ela perde opções de volta e é punida ao pousar.",
+   "porque": "Platforms help Sheik combo and recover. On Final Destination she loses recovery options and gets punished when she lands.",
    "confianca": "media",
    "fontes": [
     "https://smashboards.com/guides/where-are-you-taking-me.287/",
@@ -399,7 +399,7 @@
    "piores": [
     2
    ],
-   "porque": "Ele precisa de espaço para correr. O chão curto e as plataformas móveis do Fountain atrapalham.",
+   "porque": "He needs room to run. The short ground and moving platforms of Fountain get in his way.",
    "confianca": "alta",
    "fontes": [
     "https://smashboards.com/guides/where-are-you-taking-me.287/",
@@ -416,7 +416,7 @@
    "piores": [
     8
    ],
-   "porque": "Ela volta de longe e vive muito no Dream Land. No Yoshi's os limites curtos tiram essa vantagem. Contra Fox e Falco, o pior é o Pokémon Stadium.",
+   "porque": "She recovers from far away and lives long on Dream Land. On Yoshi's the close blast zones take that edge away. Against Fox and Falco, the worst is Pokémon Stadium.",
    "confianca": "media",
    "fontes": [
     "https://smashboards.com/guides/where-are-you-taking-me.287/",
@@ -433,7 +433,7 @@
    "piores": [
     8
    ],
-   "porque": "O espaço fora do stage é onde ela joga. Leve como é, no Yoshi's ela morre cedo.",
+   "porque": "Offstage space is where she plays. As light as she is, she dies early on Yoshi's.",
    "confianca": "alta",
    "fontes": [
     "https://smashboards.com/guides/where-are-you-taking-me.287/",
@@ -449,7 +449,7 @@
    "piores": [
     28
    ],
-   "porque": "O chão aberto favorece o agarrão e os blocos de gelo. No Dream Land o vento e as plataformas altas separam a dupla.",
+   "porque": "Open ground favors their grab and the ice blocks. On Dream Land the wind and the high platforms split the pair.",
    "confianca": "media",
    "fontes": [
     "https://dignitas.gg/articles/blogs/smash/12068/stage-choice-where-will-you-succeed",
@@ -465,7 +465,7 @@
     8,
     31
    ],
-   "porque": "Ela é pesada e vive muito em stage grande ou de teto alto. No Yoshi's os Shy Guys atrapalham os projéteis.",
+   "porque": "She is heavy and lives long on big stages or under high ceilings. On Yoshi's the Shy Guys get in the way of her projectiles.",
    "confianca": "media",
    "fontes": [
     "https://smashboards.com/guides/where-are-you-taking-me.287/",
@@ -482,7 +482,7 @@
    "piores": [
     8
    ],
-   "porque": "Os guias discordam sobre ele. Leve, tende a morrer cedo no Yoshi's.",
+   "porque": "The guides disagree about him. He is light and tends to die early on Yoshi's.",
    "confianca": "baixa",
    "fontes": [
     "https://smashboards.com/threads/official-2015-peach-stage-discussion.393381/",
@@ -497,7 +497,7 @@
    "piores": [
     2
    ],
-   "porque": "O wavedash longo aproveita o chão largo.",
+   "porque": "His long wavedash makes good use of wide ground.",
    "confianca": "baixa",
    "fontes": [
     "https://dignitas.gg/articles/blogs/smash/12068/stage-choice-where-will-you-succeed",
@@ -512,7 +512,7 @@
    "piores": [
     32
    ],
-   "porque": "Ele mata com um golpe e alcança as plataformas. Sem elas, fica lento demais para entrar.",
+   "porque": "He kills with one hit and reaches the platforms. Without them, he is too slow to get in.",
    "confianca": "media",
    "fontes": [
     "https://smashboards.com/threads/official-2015-peach-stage-discussion.393381/",
@@ -528,7 +528,7 @@
    "piores": [
     32
    ],
-   "porque": "Ele usa as plataformas para escapar e pressionar. Sem nenhuma, perde boa parte do jogo.",
+   "porque": "He uses platforms to escape and to pressure. With none, he loses a good part of his game.",
    "confianca": "alta",
    "fontes": [
     "https://dignitas.gg/articles/blogs/smash/12068/stage-choice-where-will-you-succeed",
@@ -545,7 +545,7 @@
     28,
     2
    ],
-   "porque": "As pílulas rendem com as plataformas do Battlefield. Em stage grande ele demora a matar.",
+   "porque": "Pills work well with the Battlefield platforms. On big stages he takes long to kill.",
    "confianca": "media",
    "fontes": [
     "https://smashboards.com/threads/official-2015-peach-stage-discussion.393381/",
@@ -559,7 +559,7 @@
    "piores": [
     28
    ],
-   "porque": "Volta mal, então prefere stage pequeno. O pior é dedução minha pelo tamanho.",
+   "porque": "He recovers poorly, so he prefers small stages. The worst one is my own deduction from size.",
    "confianca": "baixa",
    "fontes": [
     "https://smashboards.com/threads/guide-to-stages-and-counter-picking-strategies.95025/",
@@ -571,7 +571,7 @@
     8
    ],
    "piores": [],
-   "porque": "Aparece como bom para ele numa lista antiga, sem motivo escrito.",
+   "porque": "It shows up as good for him on an old list, with no written reason.",
    "confianca": "baixa",
    "fontes": [
     "https://smashboards.com/threads/ylinks-official-stage-ban-and-counter-pick-guide.179907/"
@@ -584,7 +584,7 @@
    "piores": [
     31
    ],
-   "porque": "Projéteis gostam de chão aberto. As listas não explicam o motivo.",
+   "porque": "Projectiles like open ground. The lists do not explain why.",
    "confianca": "baixa",
    "fontes": [
     "https://smashboards.com/threads/counterpicking-stages.383958",
@@ -596,7 +596,7 @@
     2
    ],
    "piores": [],
-   "porque": "As paredes e as plataformas baixas ajudam a volta e os aéreos dele.",
+   "porque": "The walls and low platforms help his recovery and his aerials.",
    "confianca": "baixa",
    "fontes": [
     "https://smashboards.com/guides/where-are-you-taking-me.287/"
@@ -609,7 +609,7 @@
    "piores": [
     8
    ],
-   "porque": "É dos mais leves do jogo, então stage pequeno pesa contra. O resto vem de uma lista sem motivo escrito.",
+   "porque": "He is one of the lightest in the game, so small stages work against him. The rest comes from a list with no written reason.",
    "confianca": "baixa",
    "fontes": [
     "https://smashboards.com/threads/ylinks-official-stage-ban-and-counter-pick-guide.179907/"
@@ -622,7 +622,7 @@
    "piores": [
     8
    ],
-   "porque": "Leve e flutuante: vive mais com limites distantes. É dedução pelo peso e por uma lista antiga.",
+   "porque": "Light and floaty: he lives longer with distant blast zones. This is a deduction from his weight and from an old list.",
    "confianca": "baixa",
    "fontes": [
     "https://smashboards.com/threads/ylinks-official-stage-ban-and-counter-pick-guide.179907/"
@@ -636,7 +636,7 @@
    "piores": [
     28
    ],
-   "porque": "A espada dele rende em stage pequeno. No Dream Land falta alcance e ele demora a matar.",
+   "porque": "His sword works well on small stages. On Dream Land he lacks range and takes long to kill.",
    "confianca": "media",
    "fontes": [
     "https://smashboards.com/threads/counterpicking-stages.383958",
@@ -648,7 +648,7 @@
    "piores": [
     2
    ],
-   "porque": "Só achei uma lista antiga, sem motivo escrito.",
+   "porque": "I only found an old list, with no written reason.",
    "confianca": "baixa",
    "fontes": [
     "https://smashboards.com/threads/ylinks-official-stage-ban-and-counter-pick-guide.179907/"
@@ -661,7 +661,7 @@
    "piores": [
     32
    ],
-   "porque": "Grande e lento: sofre em chão aberto contra projétil e agarrão.",
+   "porque": "Big and slow: he struggles on open ground against projectiles and grabs.",
    "confianca": "baixa",
    "fontes": [
     "https://smashboards.com/threads/ylinks-official-stage-ban-and-counter-pick-guide.179907/"
@@ -674,7 +674,7 @@
    "piores": [
     8
    ],
-   "porque": "Leve e flutuante, vive mais em stage grande. Duas listas concordam.",
+   "porque": "Light and floaty, he lives longer on big stages. Two lists agree.",
    "confianca": "media",
    "fontes": [
     "https://smashboards.com/threads/counterpicking-stages.383958",
@@ -688,7 +688,7 @@
    "piores": [
     8
    ],
-   "porque": "É o mais leve do jogo. O pior é dedução pelo peso.",
+   "porque": "He is the lightest in the game. The worst one is a deduction from his weight.",
    "confianca": "baixa",
    "fontes": [
     "https://smashboards.com/threads/ylinks-official-stage-ban-and-counter-pick-guide.179907/"
@@ -701,7 +701,7 @@
    "piores": [
     32
    ],
-   "porque": "Lenta, ela depende das plataformas para não ser cercada. Só achei uma lista antiga.",
+   "porque": "She is slow and depends on platforms to avoid being cornered. I only found an old list.",
    "confianca": "baixa",
    "fontes": [
     "https://smashboards.com/threads/ylinks-official-stage-ban-and-counter-pick-guide.179907/"
@@ -714,21 +714,21 @@
     "escolher": [
      {
       "fase": 32,
-      "porque": "Sem plataforma, uthrow e novo agarrão rendem a stock."
+      "porque": "With no platforms, uthrow and regrab are worth the stock."
      },
      {
       "fase": 2,
-      "porque": "O teto alto atrasa o usmash dele, e sua espada alcança as plataformas."
+      "porque": "The high ceiling delays his usmash, and your sword reaches the platforms."
      }
     ],
     "banir": [
      {
       "fase": 28,
-      "porque": "Ele tem espaço para correr e fugir para plataformas altas."
+      "porque": "He has room to run and escape to high platforms."
      },
      {
       "fase": 3,
-      "porque": "O teto baixo e as transformações com parede ajudam o Fox."
+      "porque": "The low ceiling and the transformations with walls help Fox."
      }
     ],
     "confianca": "alta",
@@ -737,23 +737,23 @@
      "https://dignitas.gg/articles/marth-vs-fox-how-stage-choice-affects-the-matchup",
      "https://melee-matchups.github.io/"
     ],
-    "nota": "Um guia de 2018 gosta do Pokémon Stadium para o Marth. Só pule o ban se você já souber lidar com as transformações."
+    "nota": "One 2018 guide likes Pokémon Stadium for Marth. Only skip the ban if you already know how to handle the transformations."
    },
    "Falco": {
     "escolher": [
      {
       "fase": 32,
-      "porque": "Uma abertura pode levar a stock, porque ele cai rápido e volta mal."
+      "porque": "One opening can take the stock, because he falls fast and recovers poorly."
      },
      {
       "fase": 2,
-      "porque": "Espaço curto atrapalha o laser. Cuidado com bair e fsmash para os lados."
+      "porque": "Tight space gets in the way of his laser. Watch out for bair and fsmash off the sides."
      }
     ],
     "banir": [
      {
       "fase": 28,
-      "porque": "Os guias de Marth concordam no ban: ele foge para as plataformas altas."
+      "porque": "Marth guides agree on this ban: he escapes to the high platforms."
      }
     ],
     "confianca": "media",
@@ -762,27 +762,27 @@
      "https://melee-matchups.github.io/",
      "https://saumirah.github.io/projects/Melee-SQL.html"
     ],
-    "nota": "Os 2.332 jogos de um jogador de Falco mostram o contrário: contra Marth, ele ganhou 56% no Final Destination e 40% no Dream Land, com umas 60 partidas em cada. Teste e veja os seus números."
+    "nota": "2,332 games from one Falco player show the opposite: against Marth, he won 56% on Final Destination and 40% on Dream Land, with about 60 games on each. Try it and look at your own numbers."
    },
    "Sheik": {
     "escolher": [
      {
       "fase": 32,
-      "porque": "Tira as plataformas de que ela precisa para combar e voltar."
+      "porque": "It takes away the platforms she needs to combo and recover."
      },
      {
       "fase": 3,
-      "porque": "Espaço para o seu dash dance. Atenção às agulhas de longe."
+      "porque": "Room for your dash dance. Watch out for needles from far away."
      }
     ],
     "banir": [
      {
       "fase": 28,
-      "porque": "Ela vive demais aqui."
+      "porque": "She lives too long here."
      },
      {
       "fase": 31,
-      "porque": "As plataformas ajudam o combo e a volta dela."
+      "porque": "The platforms help her combos and her recovery."
      }
     ],
     "confianca": "alta",
@@ -795,21 +795,21 @@
     "escolher": [
      {
       "fase": 2,
-      "porque": "É o pior stage dele: falta espaço para correr."
+      "porque": "It is his worst stage: there is no room to run."
      },
      {
       "fase": 32,
-      "porque": "Seu agarrão rende, mas ele também ganha chão para correr."
+      "porque": "Your grab does well, but he also gets ground to run on."
      }
     ],
     "banir": [
      {
       "fase": 28,
-      "porque": "Tem o espaço que ele quer."
+      "porque": "It has the space he wants."
      },
      {
       "fase": 3,
-      "porque": "Chão largo para dash dance e combos."
+      "porque": "Wide ground for dash dance and combos."
      }
     ],
     "confianca": "alta",
@@ -823,40 +823,40 @@
     "escolher": [
      {
       "fase": 32,
-      "porque": "Premia quem acerta o agarrão primeiro."
+      "porque": "It rewards whoever lands the first grab."
      }
     ],
     "banir": [
      {
       "fase": 28,
-      "porque": "Os dois demoram a matar e o jogo vira paciência."
+      "porque": "Both take long to kill and the game turns into patience."
      }
     ],
     "confianca": "media",
     "fontes": [
      "https://melee-matchups.github.io/"
     ],
-    "nota": "No espelho o stage ajuda os dois igual. Escolha onde você se sente melhor."
+    "nota": "In the ditto the stage helps both the same. Pick where you feel best."
    },
    "Peach": {
     "escolher": [
      {
       "fase": 32,
-      "porque": "Dá para ver e pegar os nabos, sem plataforma no meio."
+      "porque": "You can see and catch the turnips, with no platforms in the way."
      },
      {
       "fase": 8,
-      "porque": "Limites curtos tiram a sobrevivência dela."
+      "porque": "Close blast zones take away her survival."
      }
     ],
     "banir": [
      {
       "fase": 28,
-      "porque": "É o melhor stage da Peach. O mesmo utilt mata perto de 133% aqui e de 104% no Yoshi's."
+      "porque": "It is Peach's best stage. The same utilt kills around 133% here and 104% on Yoshi's."
      },
      {
       "fase": 2,
-      "porque": "É a outra escolha comum dela contra Marth."
+      "porque": "It is her other common pick against Marth."
      }
     ],
     "confianca": "alta",
@@ -871,21 +871,21 @@
     "escolher": [
      {
       "fase": 32,
-      "porque": "Sem plataforma, ela pousa onde você quer."
+      "porque": "With no platforms, she lands where you want."
      },
      {
       "fase": 8,
-      "porque": "Ela é leve e morre cedo."
+      "porque": "She is light and dies early."
      }
     ],
     "banir": [
      {
       "fase": 28,
-      "porque": "Espaço fora do stage é o jogo dela."
+      "porque": "Offstage space is her game."
      },
      {
       "fase": 2,
-      "porque": "O teto alto segura seus golpes para cima."
+      "porque": "The high ceiling holds back your upward kill moves."
      }
     ],
     "confianca": "alta",
@@ -899,17 +899,17 @@
     "escolher": [
      {
       "fase": 8,
-      "porque": "Plataformas baixas separam a dupla e você mata cedo."
+      "porque": "Low platforms split the pair and you kill early."
      },
      {
       "fase": 28,
-      "porque": "É o pior stage deles. Vale mesmo não sendo um bom stage seu."
+      "porque": "It is their worst stage. Worth it even if it is not one of your good ones."
      }
     ],
     "banir": [
      {
       "fase": 32,
-      "porque": "O chão aberto é onde o agarrão deles rende mais."
+      "porque": "Open ground is where their grab does the most."
      }
     ],
     "confianca": "media",
@@ -922,21 +922,21 @@
     "escolher": [
      {
       "fase": 32,
-      "porque": "Seu melhor stage: chão aberto e agarrão que rende."
+      "porque": "Your best stage: open ground and grabs that pay off."
      },
      {
       "fase": 8,
-      "porque": "Você mata antes, e os Shy Guys atrapalham os mísseis."
+      "porque": "You kill earlier, and the Shy Guys get in the way of missiles."
      }
     ],
     "banir": [
      {
       "fase": 28,
-      "porque": "Bom para ela e ruim para você."
+      "porque": "Good for her and bad for you."
      },
      {
       "fase": 2,
-      "porque": "O teto alto faz a Samus viver muito."
+      "porque": "The high ceiling lets Samus live long."
      }
     ],
     "confianca": "media",
@@ -950,17 +950,17 @@
     "escolher": [
      {
       "fase": 32,
-      "porque": "Seu melhor stage: chão aberto e agarrão que rende."
+      "porque": "Your best stage: open ground and grabs that pay off."
      },
      {
       "fase": 8,
-      "porque": "Ele é leve e morre cedo."
+      "porque": "He is light and dies early."
      }
     ],
     "banir": [
      {
       "fase": 28,
-      "porque": "É o pior stage do Marth: plataformas altas e stocks longos."
+      "porque": "It is Marth's worst stage: high platforms and long stocks."
      }
     ],
     "confianca": "baixa",
@@ -973,17 +973,17 @@
     "escolher": [
      {
       "fase": 32,
-      "porque": "Seu melhor stage: chão aberto e agarrão que rende."
+      "porque": "Your best stage: open ground and grabs that pay off."
      }
     ],
     "banir": [
      {
       "fase": 28,
-      "porque": "É o pior stage do Marth: plataformas altas e stocks longos."
+      "porque": "It is Marth's worst stage: high platforms and long stocks."
      },
      {
       "fase": 3,
-      "porque": "O chão largo ajuda o wavedash dele."
+      "porque": "Wide ground helps his wavedash."
      }
     ],
     "confianca": "baixa",
@@ -995,17 +995,17 @@
     "escolher": [
      {
       "fase": 32,
-      "porque": "Sem plataforma, ele demora a entrar na sua distância."
+      "porque": "With no platforms, he takes a while to get into your range."
      },
      {
       "fase": 2,
-      "porque": "O teto alto dá tempo contra golpes para cima."
+      "porque": "The high ceiling buys time against his upward moves."
      }
     ],
     "banir": [
      {
       "fase": 8,
-      "porque": "Ele mata com um golpe em stage pequeno."
+      "porque": "He kills with one hit on small stages."
      }
     ],
     "confianca": "media",
@@ -1019,17 +1019,17 @@
     "escolher": [
      {
       "fase": 2,
-      "porque": "Sua espada passa pelas plataformas e mata para os lados."
+      "porque": "Your sword goes through the platforms and kills off the sides."
      },
      {
       "fase": 32,
-      "porque": "Tira as plataformas que ele usa para fugir."
+      "porque": "It takes away the platforms he uses to escape."
      }
     ],
     "banir": [
      {
       "fase": 28,
-      "porque": "Sua espada não alcança as plataformas, e ele ganha espaço para o edgeguard."
+      "porque": "Your sword does not reach the platforms, and he gets room to edgeguard."
      }
     ],
     "confianca": "alta",
@@ -1042,17 +1042,17 @@
     "escolher": [
      {
       "fase": 32,
-      "porque": "Seu melhor stage: chão aberto e agarrão que rende."
+      "porque": "Your best stage: open ground and grabs that pay off."
      },
      {
       "fase": 2,
-      "porque": "Ele não gosta deste stage, e você alcança as plataformas."
+      "porque": "He does not like this stage, and you reach the platforms."
      }
     ],
     "banir": [
      {
       "fase": 31,
-      "porque": "As pílulas dele rendem mais aqui."
+      "porque": "His pills do more here."
      }
     ],
     "confianca": "baixa",
@@ -1064,13 +1064,13 @@
     "escolher": [
      {
       "fase": 32,
-      "porque": "Seu melhor stage: chão aberto e agarrão que rende."
+      "porque": "Your best stage: open ground and grabs that pay off."
      }
     ],
     "banir": [
      {
       "fase": 8,
-      "porque": "Stage pequeno ajuda a volta curta dele."
+      "porque": "A small stage helps his short recovery."
      }
     ],
     "confianca": "baixa",
@@ -1082,13 +1082,13 @@
     "escolher": [
      {
       "fase": 32,
-      "porque": "Ele não tem plataforma para escapar dos seus combos."
+      "porque": "He has no platform to escape your combos."
      }
     ],
     "banir": [
      {
       "fase": 28,
-      "porque": "É o pior stage do Marth: plataformas altas e stocks longos."
+      "porque": "It is Marth's worst stage: high platforms and long stocks."
      }
     ],
     "confianca": "baixa",
@@ -1098,13 +1098,13 @@
     "escolher": [
      {
       "fase": 8,
-      "porque": "Pouco espaço para bumerangue e bomba."
+      "porque": "Little room for boomerang and bombs."
      }
     ],
     "banir": [
      {
       "fase": 28,
-      "porque": "É o pior stage do Marth: plataformas altas e stocks longos."
+      "porque": "It is Marth's worst stage: high platforms and long stocks."
      }
     ],
     "confianca": "baixa",
@@ -1116,17 +1116,17 @@
     "escolher": [
      {
       "fase": 32,
-      "porque": "Seu melhor stage: chão aberto e agarrão que rende."
+      "porque": "Your best stage: open ground and grabs that pay off."
      }
     ],
     "banir": [
      {
       "fase": 2,
-      "porque": "Ajuda a volta e os aéreos dele."
+      "porque": "It helps his recovery and his aerials."
      },
      {
       "fase": 28,
-      "porque": "É o pior stage do Marth: plataformas altas e stocks longos."
+      "porque": "It is Marth's worst stage: high platforms and long stocks."
      }
     ],
     "confianca": "baixa",
@@ -1138,13 +1138,13 @@
     "escolher": [
      {
       "fase": 8,
-      "porque": "Ele é dos mais leves do jogo e morre muito cedo."
+      "porque": "He is one of the lightest in the game and dies very early."
      }
     ],
     "banir": [
      {
       "fase": 28,
-      "porque": "É o pior stage do Marth: plataformas altas e stocks longos."
+      "porque": "It is Marth's worst stage: high platforms and long stocks."
      }
     ],
     "confianca": "baixa",
@@ -1156,17 +1156,17 @@
     "escolher": [
      {
       "fase": 8,
-      "porque": "Leve e grande: morre cedo aqui."
+      "porque": "Light and big: he dies early here."
      },
      {
       "fase": 32,
-      "porque": "Seu melhor stage: chão aberto e agarrão que rende."
+      "porque": "Your best stage: open ground and grabs that pay off."
      }
     ],
     "banir": [
      {
       "fase": 28,
-      "porque": "Bom para quem flutua e ruim para você."
+      "porque": "Good for floaty characters and bad for you."
      }
     ],
     "confianca": "baixa",
@@ -1178,21 +1178,21 @@
     "escolher": [
      {
       "fase": 32,
-      "porque": "Seu melhor stage: chão aberto e agarrão que rende."
+      "porque": "Your best stage: open ground and grabs that pay off."
      },
      {
       "fase": 28,
-      "porque": "É ruim para o Roy, então aqui não precisa banir."
+      "porque": "It is bad for Roy, so there is no need to ban here."
      }
     ],
     "banir": [
      {
       "fase": 8,
-      "porque": "É onde a espada dele mais rende."
+      "porque": "It is where his sword does the most."
      },
      {
       "fase": 2,
-      "porque": "É a outra boa escolha dele."
+      "porque": "It is his other good pick."
      }
     ],
     "confianca": "media",
@@ -1204,13 +1204,13 @@
     "escolher": [
      {
       "fase": 32,
-      "porque": "Seu melhor stage: chão aberto e agarrão que rende."
+      "porque": "Your best stage: open ground and grabs that pay off."
      }
     ],
     "banir": [
      {
       "fase": 28,
-      "porque": "É o pior stage do Marth: plataformas altas e stocks longos."
+      "porque": "It is Marth's worst stage: high platforms and long stocks."
      }
     ],
     "confianca": "baixa",
@@ -1220,13 +1220,13 @@
     "escolher": [
      {
       "fase": 32,
-      "porque": "Chão aberto e um alvo grande: seu alcance ganha."
+      "porque": "Open ground and a big target: your range wins."
      }
     ],
     "banir": [
      {
       "fase": 28,
-      "porque": "É o pior stage do Marth: plataformas altas e stocks longos."
+      "porque": "It is Marth's worst stage: high platforms and long stocks."
      }
     ],
     "confianca": "baixa",
@@ -1238,17 +1238,17 @@
     "escolher": [
      {
       "fase": 8,
-      "porque": "Ele é leve e morre cedo."
+      "porque": "He is light and dies early."
      },
      {
       "fase": 32,
-      "porque": "Seu melhor stage: chão aberto e agarrão que rende."
+      "porque": "Your best stage: open ground and grabs that pay off."
      }
     ],
     "banir": [
      {
       "fase": 28,
-      "porque": "Bom para ele e ruim para você."
+      "porque": "Good for him and bad for you."
      }
     ],
     "confianca": "media",
@@ -1261,17 +1261,17 @@
     "escolher": [
      {
       "fase": 8,
-      "porque": "É o mais leve do jogo."
+      "porque": "He is the lightest in the game."
      },
      {
       "fase": 32,
-      "porque": "Seu melhor stage: chão aberto e agarrão que rende."
+      "porque": "Your best stage: open ground and grabs that pay off."
      }
     ],
     "banir": [
      {
       "fase": 28,
-      "porque": "É o pior stage do Marth: plataformas altas e stocks longos."
+      "porque": "It is Marth's worst stage: high platforms and long stocks."
      }
     ],
     "confianca": "baixa",
@@ -1283,13 +1283,13 @@
     "escolher": [
      {
       "fase": 32,
-      "porque": "Sem plataforma, ela fica fácil de cercar."
+      "porque": "With no platforms, she is easy to corner."
      }
     ],
     "banir": [
      {
       "fase": 28,
-      "porque": "É o pior stage do Marth: plataformas altas e stocks longos."
+      "porque": "It is Marth's worst stage: high platforms and long stocks."
      }
     ],
     "confianca": "baixa",
@@ -1303,21 +1303,21 @@
     "escolher": [
      {
       "fase": 2,
-      "porque": "O teto alto atrasa o usmash dele."
+      "porque": "The high ceiling delays his usmash."
      },
      {
       "fase": 28,
-      "porque": "Seu melhor stage: você volta de longe e vive mais."
+      "porque": "Your best stage: you recover from far away and live longer."
      }
     ],
     "banir": [
      {
       "fase": 3,
-      "porque": "O teto baixo faz o usmash matar cedo."
+      "porque": "The low ceiling makes usmash kill early."
      },
      {
       "fase": 8,
-      "porque": "Pequeno e de teto baixo: ele mata cedo."
+      "porque": "Small and with a low ceiling: he kills early."
      }
     ],
     "confianca": "alta",
@@ -1332,17 +1332,17 @@
     "escolher": [
      {
       "fase": 28,
-      "porque": "Seu melhor stage: você volta de longe e vive mais."
+      "porque": "Your best stage: you recover from far away and live longer."
      },
      {
       "fase": 32,
-      "porque": "Um agarrão rende muito, porque ele cai rápido. Cuidado com o laser."
+      "porque": "One grab does a lot, because he falls fast. Watch out for the laser."
      }
     ],
     "banir": [
      {
       "fase": 3,
-      "porque": "O laser domina o chão largo e ele mata para cima."
+      "porque": "Lasers rule wide ground, and he kills off the top."
      }
     ],
     "confianca": "media",
@@ -1355,21 +1355,21 @@
     "escolher": [
      {
       "fase": 32,
-      "porque": "Tira as plataformas dela. Dois guias gostam para a Peach."
+      "porque": "It takes away her platforms. Two guides like it for Peach."
      },
      {
       "fase": 28,
-      "porque": "Seu melhor stage: você volta de longe e vive mais."
+      "porque": "Your best stage: you recover from far away and live longer."
      }
     ],
     "banir": [
      {
       "fase": 31,
-      "porque": "É o ban mais claro: as plataformas são da Sheik."
+      "porque": "It is the clearest ban: the platforms belong to Sheik."
      },
      {
       "fase": 3,
-      "porque": "Também não costuma ser bom para você aqui."
+      "porque": "It is not usually good for you here either."
      }
     ],
     "confianca": "alta",
@@ -1382,13 +1382,13 @@
     "escolher": [
      {
       "fase": 2,
-      "porque": "É o pior stage dele, sem espaço para correr."
+      "porque": "It is his worst stage, with no room to run."
      }
     ],
     "banir": [
      {
       "fase": 3,
-      "porque": "Chão largo para correr e combar."
+      "porque": "Wide ground to run and combo."
      }
     ],
     "confianca": "media",
@@ -1397,27 +1397,27 @@
      "https://smashboards.com/threads/counterpicking-stages.383958",
      "https://smashboards.com/threads/smashg0ds-marth-matchup-guide.411200/"
     ],
-    "nota": "O Dream Land é bom para os dois. Só escolha se você já aguenta a correria dele."
+    "nota": "Dream Land is good for both. Only pick it if you can already handle his speed."
    },
    "Marth": {
     "escolher": [
      {
       "fase": 28,
-      "porque": "É a sua grande escolha: ele alcança pouco as plataformas e demora a matar."
+      "porque": "It is your big pick: he barely reaches the platforms and takes long to kill."
      },
      {
       "fase": 2,
-      "porque": "É a segunda opção se ele banir o Dream Land."
+      "porque": "It is the second option if he bans Dream Land."
      }
     ],
     "banir": [
      {
       "fase": 32,
-      "porque": "É o melhor stage do Marth."
+      "porque": "It is Marth's best stage."
      },
      {
       "fase": 8,
-      "porque": "Ele alcança as plataformas e mata cedo."
+      "porque": "He reaches the platforms and kills early."
      }
     ],
     "confianca": "alta",
@@ -1431,29 +1431,29 @@
     "escolher": [
      {
       "fase": 28,
-      "porque": "Seu melhor stage: você volta de longe e vive mais."
+      "porque": "Your best stage: you recover from far away and live longer."
      }
     ],
     "banir": [],
     "confianca": "baixa",
     "fontes": [],
-    "nota": "No espelho, o stage ajuda as duas igual. Tire o que você menos gosta."
+    "nota": "In the ditto, the stage helps both the same. Remove the one you like least."
    },
    "Jigglypuff": {
     "escolher": [
      {
       "fase": 32,
-      "porque": "Menos altura para ela passar por cima de você."
+      "porque": "Less height for her to go over you."
      },
      {
       "fase": 8,
-      "porque": "Ela é leve e morre cedo, embora você também morra."
+      "porque": "She is light and dies early, though so do you."
      }
     ],
     "banir": [
      {
       "fase": 28,
-      "porque": "Você gosta dele, mas ela gosta mais: sobra espaço fora do stage."
+      "porque": "You like it, but she likes it more: there is plenty of offstage space."
      }
     ],
     "confianca": "baixa",
@@ -1466,13 +1466,13 @@
     "escolher": [
      {
       "fase": 28,
-      "porque": "É bom para você e o pior para eles."
+      "porque": "It is good for you and the worst for them."
      }
     ],
     "banir": [
      {
       "fase": 32,
-      "porque": "O agarrão da dupla rende mais no chão aberto."
+      "porque": "The pair's grab does more on open ground."
      }
     ],
     "confianca": "media",
@@ -1484,17 +1484,17 @@
     "escolher": [
      {
       "fase": 8,
-      "porque": "Os Shy Guys atrapalham bombas e mísseis, e ela morre antes."
+      "porque": "The Shy Guys get in the way of bombs and missiles, and she dies earlier."
      },
      {
       "fase": 28,
-      "porque": "Vale se você souber ganhar na paciência."
+      "porque": "Worth it if you know how to win by being patient."
      }
     ],
     "banir": [
      {
       "fase": 2,
-      "porque": "Ela vive demais aqui."
+      "porque": "She lives too long here."
      }
     ],
     "confianca": "media",
@@ -1506,21 +1506,21 @@
     "escolher": [
      {
       "fase": 2,
-      "porque": "É a escolha preferida num guia de Peach."
+      "porque": "It is the preferred pick in a Peach guide."
      },
      {
       "fase": 8,
-      "porque": "Ele é leve e morre cedo."
+      "porque": "He is light and dies early."
      }
     ],
     "banir": [
      {
       "fase": 31,
-      "porque": "Tire este ou o Stadium, o que você gostar menos."
+      "porque": "Ban this one or Stadium, whichever you like least."
      },
      {
       "fase": 3,
-      "porque": "Espaço demais para ele correr."
+      "porque": "Too much room for him to run."
      }
     ],
     "confianca": "media",
@@ -1532,13 +1532,13 @@
     "escolher": [
      {
       "fase": 28,
-      "porque": "Seu melhor stage: você volta de longe e vive mais."
+      "porque": "Your best stage: you recover from far away and live longer."
      }
     ],
     "banir": [
      {
       "fase": 3,
-      "porque": "O chão largo ajuda o wavedash dele."
+      "porque": "Wide ground helps his wavedash."
      }
     ],
     "confianca": "baixa",
@@ -1550,21 +1550,21 @@
     "escolher": [
      {
       "fase": 32,
-      "porque": "Ele perde as plataformas e não tem projétil."
+      "porque": "He loses the platforms and has no projectile."
      },
      {
       "fase": 2,
-      "porque": "O teto alto dá mais vida contra os golpes dele."
+      "porque": "The high ceiling helps you live longer against his moves."
      }
     ],
     "banir": [
      {
       "fase": 8,
-      "porque": "Um ou dois golpes já matam aqui."
+      "porque": "One or two hits already kill here."
      },
      {
       "fase": 31,
-      "porque": "Ele alcança as plataformas com facilidade."
+      "porque": "He reaches the platforms easily."
      }
     ],
     "confianca": "alta",
@@ -1578,17 +1578,17 @@
     "escolher": [
      {
       "fase": 32,
-      "porque": "Sem plataformas ele perde boa parte do jogo."
+      "porque": "Without platforms he loses a good part of his game."
      },
      {
       "fase": 2,
-      "porque": "É a segunda opção."
+      "porque": "It is the second option."
      }
     ],
     "banir": [
      {
       "fase": 8,
-      "porque": "Bom para ele e ruim para você."
+      "porque": "Good for him and bad for you."
      }
     ],
     "confianca": "alta",
@@ -1601,21 +1601,21 @@
     "escolher": [
      {
       "fase": 28,
-      "porque": "Seu melhor stage: você volta de longe e vive mais."
+      "porque": "Your best stage: you recover from far away and live longer."
      },
      {
       "fase": 2,
-      "porque": "O teto alto atrasa os golpes dele."
+      "porque": "The high ceiling delays his kill moves."
      }
     ],
     "banir": [
      {
       "fase": 31,
-      "porque": "As pílulas rendem com as plataformas."
+      "porque": "Pills work well with the platforms."
      },
      {
       "fase": 3,
-      "porque": "Também é bom para ele."
+      "porque": "It is also good for him."
      }
     ],
     "confianca": "media",
@@ -1627,13 +1627,13 @@
     "escolher": [
      {
       "fase": 28,
-      "porque": "Seu melhor stage: você volta de longe e vive mais."
+      "porque": "Your best stage: you recover from far away and live longer."
      }
     ],
     "banir": [
      {
       "fase": 8,
-      "porque": "Stage pequeno ajuda a volta curta dele."
+      "porque": "A small stage helps his short recovery."
      }
     ],
     "confianca": "baixa",
@@ -1645,13 +1645,13 @@
     "escolher": [
      {
       "fase": 28,
-      "porque": "Seu melhor stage: você volta de longe e vive mais."
+      "porque": "Your best stage: you recover from far away and live longer."
      }
     ],
     "banir": [
      {
       "fase": 8,
-      "porque": "Limites curtos tiram a vantagem da sua volta."
+      "porque": "Close blast zones take away your recovery advantage."
      }
     ],
     "confianca": "baixa",
@@ -1663,13 +1663,13 @@
     "escolher": [
      {
       "fase": 28,
-      "porque": "Seu melhor stage: você volta de longe e vive mais."
+      "porque": "Your best stage: you recover from far away and live longer."
      }
     ],
     "banir": [
      {
       "fase": 8,
-      "porque": "Limites curtos tiram a vantagem da sua volta."
+      "porque": "Close blast zones take away your recovery advantage."
      }
     ],
     "confianca": "baixa",
@@ -1679,17 +1679,17 @@
     "escolher": [
      {
       "fase": 28,
-      "porque": "Seu melhor stage: você volta de longe e vive mais."
+      "porque": "Your best stage: you recover from far away and live longer."
      }
     ],
     "banir": [
      {
       "fase": 8,
-      "porque": "É a escolha dele contra Peach numa lista antiga."
+      "porque": "It is his pick against Peach on an old list."
      },
      {
       "fase": 2,
-      "porque": "Ajuda a volta e os aéreos dele."
+      "porque": "It helps his recovery and his aerials."
      }
     ],
     "confianca": "baixa",
@@ -1702,13 +1702,13 @@
     "escolher": [
      {
       "fase": 28,
-      "porque": "Seu melhor stage: você volta de longe e vive mais."
+      "porque": "Your best stage: you recover from far away and live longer."
      }
     ],
     "banir": [
      {
       "fase": 32,
-      "porque": "É o melhor stage dele numa lista antiga, sem motivo escrito."
+      "porque": "It is his best stage on an old list, with no written reason."
      }
     ],
     "confianca": "baixa",
@@ -1720,25 +1720,25 @@
     "escolher": [
      {
       "fase": 28,
-      "porque": "Seu melhor stage: você volta de longe e vive mais."
+      "porque": "Your best stage: you recover from far away and live longer."
      }
     ],
     "banir": [],
     "confianca": "baixa",
     "fontes": [],
-    "nota": "O Yoshi's Story é arriscado para os dois. Tire esse só se você não gosta de morrer cedo."
+    "nota": "Yoshi's Story is risky for both. Only ban it if you do not like dying early."
    },
    "Roy": {
     "escolher": [
      {
       "fase": 28,
-      "porque": "É bom para você e ruim para o Roy."
+      "porque": "It is good for you and bad for Roy."
      }
     ],
     "banir": [
      {
       "fase": 8,
-      "porque": "É onde a espada dele mais rende."
+      "porque": "It is where his sword does the most."
      }
     ],
     "confianca": "media",
@@ -1750,13 +1750,13 @@
     "escolher": [
      {
       "fase": 28,
-      "porque": "Seu melhor stage: você volta de longe e vive mais."
+      "porque": "Your best stage: you recover from far away and live longer."
      }
     ],
     "banir": [
      {
       "fase": 8,
-      "porque": "Limites curtos tiram a vantagem da sua volta."
+      "porque": "Close blast zones take away your recovery advantage."
      }
     ],
     "confianca": "baixa",
@@ -1766,17 +1766,17 @@
     "escolher": [
      {
       "fase": 32,
-      "porque": "Ele é grande e lento, e o nabo tem caminho livre."
+      "porque": "He is big and slow, and turnips have a clear path."
      },
      {
       "fase": 28,
-      "porque": "Seu melhor stage: você volta de longe e vive mais."
+      "porque": "Your best stage: you recover from far away and live longer."
      }
     ],
     "banir": [
      {
       "fase": 8,
-      "porque": "Limites curtos tiram a vantagem da sua volta."
+      "porque": "Close blast zones take away your recovery advantage."
      }
     ],
     "confianca": "baixa",
@@ -1788,13 +1788,13 @@
     "escolher": [
      {
       "fase": 32,
-      "porque": "Chão aberto para nabo e dash attack."
+      "porque": "Open ground for turnips and dash attack."
      }
     ],
     "banir": [
      {
       "fase": 28,
-      "porque": "Os dois vivem muito, e é o melhor stage dele."
+      "porque": "Both live long, and it is his best stage."
      }
     ],
     "confianca": "baixa",
@@ -1807,29 +1807,29 @@
     "escolher": [
      {
       "fase": 28,
-      "porque": "Seu melhor stage: você volta de longe e vive mais."
+      "porque": "Your best stage: you recover from far away and live longer."
      }
     ],
     "banir": [],
     "confianca": "baixa",
     "fontes": [],
-    "nota": "O Yoshi's Story é arriscado para os dois. Tire esse só se você não gosta de morrer cedo."
+    "nota": "Yoshi's Story is risky for both. Only ban it if you do not like dying early."
    },
    "Zelda": {
     "escolher": [
      {
       "fase": 28,
-      "porque": "Seu melhor stage: você volta de longe e vive mais."
+      "porque": "Your best stage: you recover from far away and live longer."
      },
      {
       "fase": 32,
-      "porque": "Sem plataforma, ela fica fácil de cercar."
+      "porque": "With no platforms, she is easy to corner."
      }
     ],
     "banir": [
      {
       "fase": 2,
-      "porque": "É o melhor stage dela numa lista antiga."
+      "porque": "It is her best stage on an old list."
      }
     ],
     "confianca": "baixa",

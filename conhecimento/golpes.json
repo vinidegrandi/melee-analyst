@@ -154,7 +154,7 @@
     8
    ],
    "noEscudo": -5,
-   "nota": "vários acertos: vantagem calculada no último",
+   "nota": "multi-hit: advantage calculated on the last hit",
    "imagem": "https://i.fightcore.gg/beta/captainfalcon/usmash.gif",
    "video": "https://i.fightcore.gg/beta/captainfalcon/usmash.webm",
    "fonte": "https://www.fightcore.gg",
@@ -173,7 +173,7 @@
     16
    ],
    "noEscudo": -6,
-   "nota": "vários acertos: vantagem calculada no último",
+   "nota": "multi-hit: advantage calculated on the last hit",
    "imagem": "https://i.fightcore.gg/beta/captainfalcon/dsmash.gif",
    "video": "https://i.fightcore.gg/beta/captainfalcon/dsmash.webm",
    "fonte": "https://www.fightcore.gg",
@@ -469,7 +469,7 @@
     8
    ],
    "noEscudo": -39,
-   "nota": "vários acertos: vantagem calculada no último",
+   "nota": "multi-hit: advantage calculated on the last hit",
    "imagem": "https://i.fightcore.gg/beta/roy/dsmash.gif",
    "video": "https://i.fightcore.gg/beta/roy/dsmash.webm",
    "fonte": "https://www.fightcore.gg",
@@ -1136,7 +1136,7 @@
     4
    ],
    "noEscudo": -14,
-   "nota": "vários acertos: vantagem calculada no último",
+   "nota": "multi-hit: advantage calculated on the last hit",
    "imagem": "https://i.fightcore.gg/beta/ness/dattack.gif",
    "video": "https://i.fightcore.gg/beta/ness/dattack.webm",
    "fonte": "https://www.fightcore.gg",
@@ -1959,7 +1959,7 @@
     1
    ],
    "noEscudo": -30,
-   "nota": "vários acertos: vantagem calculada no último",
+   "nota": "multi-hit: advantage calculated on the last hit",
    "imagem": "https://i.fightcore.gg/beta/mewtwo/usmash.gif",
    "video": "https://i.fightcore.gg/beta/mewtwo/usmash.webm",
    "fonte": "https://www.fightcore.gg",
@@ -2307,7 +2307,7 @@
     2
    ],
    "noEscudo": -4,
-   "nota": "vários acertos: vantagem calculada no último",
+   "nota": "multi-hit: advantage calculated on the last hit",
    "imagem": "https://i.fightcore.gg/beta/link/usmash.gif",
    "video": "https://i.fightcore.gg/beta/link/usmash.webm",
    "fonte": "https://www.fightcore.gg",
@@ -2328,7 +2328,7 @@
     11
    ],
    "noEscudo": -11,
-   "nota": "vários acertos: vantagem calculada no último",
+   "nota": "multi-hit: advantage calculated on the last hit",
    "imagem": "https://i.fightcore.gg/beta/link/dsmash.gif",
    "video": "https://i.fightcore.gg/beta/link/dsmash.webm",
    "fonte": "https://www.fightcore.gg",
@@ -2512,7 +2512,7 @@
     10
    ],
    "noEscudo": -21,
-   "nota": "vários acertos: vantagem calculada no último",
+   "nota": "multi-hit: advantage calculated on the last hit",
    "imagem": "https://i.fightcore.gg/beta/bowser/dtilt.gif",
    "video": "https://i.fightcore.gg/beta/bowser/dtilt.webm",
    "fonte": "https://www.fightcore.gg",
@@ -2549,7 +2549,7 @@
     12
    ],
    "noEscudo": -15,
-   "nota": "vários acertos: vantagem calculada no último",
+   "nota": "multi-hit: advantage calculated on the last hit",
    "imagem": "https://i.fightcore.gg/beta/bowser/usmash.gif",
    "video": "https://i.fightcore.gg/beta/bowser/usmash.webm",
    "fonte": "https://www.fightcore.gg",
@@ -2568,7 +2568,7 @@
     2
    ],
    "noEscudo": -29,
-   "nota": "vários acertos: vantagem calculada no último",
+   "nota": "multi-hit: advantage calculated on the last hit",
    "imagem": "https://i.fightcore.gg/beta/bowser/dsmash.gif",
    "video": "https://i.fightcore.gg/beta/bowser/dsmash.webm",
    "fonte": "https://www.fightcore.gg",
@@ -3247,7 +3247,7 @@
     19
    ],
    "noEscudo": -3,
-   "nota": "vários acertos: vantagem calculada no último",
+   "nota": "multi-hit: advantage calculated on the last hit",
    "imagem": "https://i.fightcore.gg/beta/ganondorf/usmash.gif",
    "video": "https://i.fightcore.gg/beta/ganondorf/usmash.webm",
    "fonte": "https://www.fightcore.gg",
@@ -3267,7 +3267,7 @@
     8
    ],
    "noEscudo": -9,
-   "nota": "vários acertos: vantagem calculada no último",
+   "nota": "multi-hit: advantage calculated on the last hit",
    "imagem": "https://i.fightcore.gg/beta/ganondorf/dsmash.gif",
    "video": "https://i.fightcore.gg/beta/ganondorf/dsmash.webm",
    "fonte": "https://www.fightcore.gg",
@@ -3944,7 +3944,7 @@
     10
    ],
    "noEscudo": -16,
-   "nota": "vários acertos: vantagem calculada no último",
+   "nota": "multi-hit: advantage calculated on the last hit",
    "imagem": "https://i.fightcore.gg/beta/mario/dsmash.gif",
    "video": "https://i.fightcore.gg/beta/mario/dsmash.webm",
    "fonte": "https://www.fightcore.gg",
@@ -4243,7 +4243,7 @@
     13
    ],
    "noEscudo": -15,
-   "nota": "vários acertos: vantagem calculada no último",
+   "nota": "multi-hit: advantage calculated on the last hit",
    "imagem": "https://i.fightcore.gg/beta/drmario/dsmash.gif",
    "video": "https://i.fightcore.gg/beta/drmario/dsmash.webm",
    "fonte": "https://www.fightcore.gg",
@@ -4408,7 +4408,7 @@
     17
    ],
    "noEscudo": -14,
-   "nota": "vários acertos: vantagem calculada no último",
+   "nota": "multi-hit: advantage calculated on the last hit",
    "imagem": "https://i.fightcore.gg/beta/luigi/dsmash.gif",
    "video": "https://i.fightcore.gg/beta/luigi/dsmash.webm",
    "fonte": "https://www.fightcore.gg",
@@ -4667,7 +4667,7 @@
     2
    ],
    "noEscudo": -19,
-   "nota": "vários acertos: vantagem calculada no último",
+   "nota": "multi-hit: advantage calculated on the last hit",
    "imagem": "https://i.fightcore.gg/beta/luigi/dattack.gif",
    "video": "https://i.fightcore.gg/beta/luigi/dattack.webm",
    "fonte": "https://www.fightcore.gg"
@@ -5005,7 +5005,7 @@
     12
    ],
    "noEscudo": -21,
-   "nota": "vários acertos: vantagem calculada no último",
+   "nota": "multi-hit: advantage calculated on the last hit",
    "imagem": "https://i.fightcore.gg/beta/yoshi/dsmash.gif",
    "video": "https://i.fightcore.gg/beta/yoshi/dsmash.webm",
    "fonte": "https://www.fightcore.gg",
@@ -5264,7 +5264,7 @@
     1
    ],
    "noEscudo": -10,
-   "nota": "vários acertos: vantagem calculada no último",
+   "nota": "multi-hit: advantage calculated on the last hit",
    "imagem": "https://i.fightcore.gg/beta/iceclimbers/utilt.gif",
    "video": "https://i.fightcore.gg/beta/iceclimbers/utilt.webm",
    "fonte": "https://www.fightcore.gg",
@@ -5567,7 +5567,7 @@
     2
    ],
    "noEscudo": -22,
-   "nota": "vários acertos: vantagem calculada no último",
+   "nota": "multi-hit: advantage calculated on the last hit",
    "imagem": "https://i.fightcore.gg/beta/pikachu/dsmash.gif",
    "video": "https://i.fightcore.gg/beta/pikachu/dsmash.webm",
    "fonte": "https://www.fightcore.gg"
@@ -5876,7 +5876,7 @@
     12
    ],
    "noEscudo": -10,
-   "nota": "vários acertos: vantagem calculada no último",
+   "nota": "multi-hit: advantage calculated on the last hit",
    "imagem": "https://i.fightcore.gg/beta/peach/dsmash.gif",
    "video": "https://i.fightcore.gg/beta/peach/dsmash.webm",
    "fonte": "https://www.fightcore.gg",
@@ -6126,7 +6126,7 @@
     4
    ],
    "noEscudo": -3,
-   "nota": "vários acertos: vantagem calculada no último",
+   "nota": "multi-hit: advantage calculated on the last hit",
    "imagem": "https://i.fightcore.gg/beta/sheik/utilt.gif",
    "video": "https://i.fightcore.gg/beta/sheik/utilt.webm",
    "fonte": "https://www.fightcore.gg",
@@ -6162,7 +6162,7 @@
     5
    ],
    "noEscudo": -12,
-   "nota": "vários acertos: vantagem calculada no último",
+   "nota": "multi-hit: advantage calculated on the last hit",
    "imagem": "https://i.fightcore.gg/beta/sheik/fsmash.gif",
    "video": "https://i.fightcore.gg/beta/sheik/fsmash.webm",
    "fonte": "https://www.fightcore.gg",
@@ -6181,7 +6181,7 @@
     13
    ],
    "noEscudo": -18,
-   "nota": "vários acertos: vantagem calculada no último",
+   "nota": "multi-hit: advantage calculated on the last hit",
    "imagem": "https://i.fightcore.gg/beta/sheik/usmash.gif",
    "video": "https://i.fightcore.gg/beta/sheik/usmash.webm",
    "fonte": "https://www.fightcore.gg",
@@ -6200,7 +6200,7 @@
     10
    ],
    "noEscudo": -17,
-   "nota": "vários acertos: vantagem calculada no último",
+   "nota": "multi-hit: advantage calculated on the last hit",
    "imagem": "https://i.fightcore.gg/beta/sheik/dsmash.gif",
    "video": "https://i.fightcore.gg/beta/sheik/dsmash.webm",
    "fonte": "https://www.fightcore.gg",
@@ -6596,7 +6596,7 @@
     4
    ],
    "noEscudo": -25,
-   "nota": "vários acertos: vantagem calculada no último",
+   "nota": "multi-hit: advantage calculated on the last hit",
    "imagem": "https://i.fightcore.gg/beta/samus/usmash.gif",
    "video": "https://i.fightcore.gg/beta/samus/usmash.webm",
    "fonte": "https://www.fightcore.gg",
@@ -6615,7 +6615,7 @@
     15
    ],
    "noEscudo": -22,
-   "nota": "vários acertos: vantagem calculada no último",
+   "nota": "multi-hit: advantage calculated on the last hit",
    "imagem": "https://i.fightcore.gg/beta/samus/dsmash.gif",
    "video": "https://i.fightcore.gg/beta/samus/dsmash.webm",
    "fonte": "https://www.fightcore.gg",
@@ -7188,7 +7188,7 @@
     11
    ],
    "noEscudo": -32,
-   "nota": "vários acertos: vantagem calculada no último",
+   "nota": "multi-hit: advantage calculated on the last hit",
    "imagem": "https://i.fightcore.gg/beta/marth/dsmash.gif",
    "video": "https://i.fightcore.gg/beta/marth/dsmash.webm",
    "fonte": "https://www.fightcore.gg",
@@ -8186,7 +8186,7 @@
     2
    ],
    "noEscudo": -2,
-   "nota": "vários acertos: vantagem calculada no último",
+   "nota": "multi-hit: advantage calculated on the last hit",
    "imagem": "https://i.fightcore.gg/beta/younglink/usmash.gif",
    "video": "https://i.fightcore.gg/beta/younglink/usmash.webm",
    "fonte": "https://www.fightcore.gg",
@@ -8207,7 +8207,7 @@
     6
    ],
    "noEscudo": -13,
-   "nota": "vários acertos: vantagem calculada no último",
+   "nota": "multi-hit: advantage calculated on the last hit",
    "imagem": "https://i.fightcore.gg/beta/younglink/dsmash.gif",
    "video": "https://i.fightcore.gg/beta/younglink/dsmash.webm",
    "fonte": "https://www.fightcore.gg",
@@ -8544,7 +8544,7 @@
     1
    ],
    "noEscudo": -7,
-   "nota": "vários acertos: vantagem calculada no último",
+   "nota": "multi-hit: advantage calculated on the last hit",
    "imagem": "https://i.fightcore.gg/beta/zelda/fsmash.gif",
    "video": "https://i.fightcore.gg/beta/zelda/fsmash.webm",
    "fonte": "https://www.fightcore.gg",
@@ -8563,7 +8563,7 @@
     1
    ],
    "noEscudo": -12,
-   "nota": "vários acertos: vantagem calculada no último",
+   "nota": "multi-hit: advantage calculated on the last hit",
    "imagem": "https://i.fightcore.gg/beta/zelda/usmash.gif",
    "video": "https://i.fightcore.gg/beta/zelda/usmash.webm",
    "fonte": "https://www.fightcore.gg",
@@ -8581,7 +8581,7 @@
     11
    ],
    "noEscudo": -12,
-   "nota": "vários acertos: vantagem calculada no último",
+   "nota": "multi-hit: advantage calculated on the last hit",
    "imagem": "https://i.fightcore.gg/beta/zelda/dsmash.gif",
    "video": "https://i.fightcore.gg/beta/zelda/dsmash.webm",
    "fonte": "https://www.fightcore.gg",
@@ -8708,7 +8708,7 @@
     2
    ],
    "noEscudo": -9,
-   "nota": "vários acertos: vantagem calculada no último",
+   "nota": "multi-hit: advantage calculated on the last hit",
    "imagem": "https://i.fightcore.gg/beta/zelda/jab1.gif",
    "video": "https://i.fightcore.gg/beta/zelda/jab1.webm",
    "fonte": "https://www.fightcore.gg"
