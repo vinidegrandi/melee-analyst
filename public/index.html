@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coach de Melee</title>
-<meta name="description" content="Relatórios das suas partidas no Slippi, com o que mais te mata, os trechos e o frame data de cada golpe.">
+<title>Melee Coach</title>
+<meta name="description" content="Reports on your Slippi matches: what kills you most, the clips and the frame data of each move.">
 <style>
 /* Hallmark · v2.0.0 · genre: playful · shape: app screen · theme: custom (Lâmina, Pétala) · redesign: restyle
  * critique: o relatório lidera, o cabeçalho é baixo, o destaque marca só ação, seleção e o lado da pessoa
@@ -113,8 +113,8 @@ canvas { display:block; width:100%; aspect-ratio:16/9; border-radius:var(--r); b
     </g>
   </svg>
   <div>
-    <div class="top"><h1>Coach de Melee</h1><span id="recording" class="rec" hidden>Gravando o jogo</span><button type="button" id="theme"></button><button type="button" id="phone" hidden>Celular</button></div>
-    <p id="status" role="status">Conectando…</p>
+    <div class="top"><h1>Melee Coach</h1><span id="recording" class="rec" hidden>Recording</span><button type="button" id="theme"></button><button type="button" id="phone" hidden>Phone</button></div>
+    <p id="status" role="status">Connecting…</p>
     <nav role="tablist" id="tabs" class="tabs"></nav>
   </div>
 </header>
@@ -123,30 +123,30 @@ canvas { display:block; width:100%; aspect-ratio:16/9; border-radius:var(--r); b
   <div id="view"><section class="wait" aria-hidden="true"><i></i><i></i><i></i></section></div>
 </main>
 <dialog id="phone-dialog" aria-labelledby="phone-title">
-  <h2 id="phone-title">Abrir no celular</h2>
+  <h2 id="phone-title">Open on your phone</h2>
   <div id="phone-body" role="status"></div>
   <button type="button" id="phone-toggle" class="primary" style="margin-top:var(--s3)"></button>
   <div id="cloud" style="margin-top:var(--s8)"></div>
-  <div class="bar"><button type="button" id="phone-close">Fechar</button></div>
+  <div class="bar"><button type="button" id="phone-close">Close</button></div>
 </dialog>
 <dialog id="player" aria-labelledby="clip-title">
   <h2 id="clip-title"></h2>
-  <div id="sequence" class="bar" style="margin:0 0 var(--s2)"><button id="previous">Anterior</button><span id="which" class="num" role="status" style="flex:1; text-align:center"></span><button id="following">Próxima</button></div>
-  <video id="video" playsinline muted hidden aria-label="Gravação do trecho"></video>
-  <canvas id="canvas" role="img" aria-label="Animação do trecho do replay"></canvas>
-  <div class="bar"><button id="play" class="primary">Pausar</button><button id="back" aria-label="Voltar um quadro">−1</button><button id="next" aria-label="Avançar um quadro">+1</button><input id="seek" type="range" min="0" value="0" aria-label="Posição no trecho"><span id="frame" class="soft num"></span></div>
-  <div class="bar" id="video-tools"><button id="source"></button><button id="sound"></button><span id="sync" class="bar"><button data-by="-0.5">Começar 0,5 s antes</button><button data-by="0.5">Começar 0,5 s depois</button></span></div>
-  <div class="bar"><span id="speeds" class="bar"></span><button id="ingame">Abrir no jogo</button><button id="close">Fechar</button></div>
+  <div id="sequence" class="bar" style="margin:0 0 var(--s2)"><button id="previous">Previous</button><span id="which" class="num" role="status" style="flex:1; text-align:center"></span><button id="following">Next</button></div>
+  <video id="video" playsinline muted hidden aria-label="Clip recording"></video>
+  <canvas id="canvas" role="img" aria-label="Replay clip animation"></canvas>
+  <div class="bar"><button id="play" class="primary">Pause</button><button id="back" aria-label="Back one frame">−1</button><button id="next" aria-label="Forward one frame">+1</button><input id="seek" type="range" min="0" value="0" aria-label="Position in the clip"><span id="frame" class="soft num"></span></div>
+  <div class="bar" id="video-tools"><button id="source"></button><button id="sound"></button><span id="sync" class="bar"><button data-by="-0.5">Start 0.5 s earlier</button><button data-by="0.5">Start 0.5 s later</button></span></div>
+  <div class="bar"><span id="speeds" class="bar"></span><button id="ingame">Open in the game</button><button id="close">Close</button></div>
   <div id="clip-moves" class="num" style="min-height:3em"></div>
   <p id="clip-status" class="soft" role="status"></p>
-  <p class="soft" id="legend"><i class="key" style="background:var(--you)"></i>Você<i class="key" style="background:var(--foe)"></i>Oponente<i class="key" style="background:var(--hit)"></i>Golpe acertando<i class="key" style="border-color:var(--missed)"></i>L-cancel perdido<i class="key" style="border-color:var(--safe)"></i>Invencível</p>
-  <details><summary>Como ver as hitboxes no jogo</summary>
-    <p>Uma vez só: no Slippi Launcher, abra Settings, Playback Dolphin, Configure Dolphin. Clique com o botão direito no Melee, Properties, Gecko Codes, e marque “Optional: Enable Develop Mode”.</p>
-    <p>Depois, com o trecho aberto no jogo, segure R e aperte o direcional digital para a direita no controle para ligar ou desligar as hitboxes.</p>
+  <p class="soft" id="legend"><i class="key" style="background:var(--you)"></i>You<i class="key" style="background:var(--foe)"></i>Opponent<i class="key" style="background:var(--hit)"></i>Active hit<i class="key" style="border-color:var(--missed)"></i>Missed L-cancel<i class="key" style="border-color:var(--safe)"></i>Invincible</p>
+  <details><summary>How to see hitboxes in the game</summary>
+    <p>Only once: in the Slippi Launcher, open Settings, Playback Dolphin, Configure Dolphin. Right-click Melee, Properties, Gecko Codes, and check “Optional: Enable Develop Mode”.</p>
+    <p>Then, with the clip open in the game, hold R and press right on the D-pad to turn hitboxes on or off.</p>
   </details>
 </dialog>
 <script>
-const TABS = { vivo: window.coachLocal ? "Replays" : "Ao vivo", partida: "Relatório", geral: "Evolução", confrontos: "Confrontos", fases: "Fases", treino: "Hábitos e treino", guia: "Guia", golpes: "Golpes", lista: "Partidas" };
+const TABS = { vivo: window.coachLocal ? "Replays" : "Live", partida: "Report", geral: "Progress", confrontos: "Matchups", fases: "Stages", treino: "Habits & drills", guia: "Guide", golpes: "Moves", lista: "Matches" };
 // Na página publicada não há servidor: window.coachLocal responde aos mesmos pedidos no próprio aparelho.
 const local = window.coachLocal;
 const ask = (url, options) => (local ? local.ask(url, options) : fetch(url, options));
@@ -165,22 +165,22 @@ function el(tag, props, ...children) {
 }
 const time = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 const pct = (x) => (x == null ? "–" : `${Math.round(x * 100)}%`);
-const dec = (x) => (x == null ? "–" : x.toFixed(1).replace(".", ","));
+const dec = (x) => (x == null ? "–" : x.toFixed(1));
 const list = (items, empty) => items.length ? el("ul", {}, items.map((i) => el("li", {}, i))) : el("p", { class: "soft" }, empty);
-const resultClass = (r) => (r === "vitória" ? "good" : r === "derrota" ? "bad" : "soft");
-const adviceItems = (items) => items.map((i) => el("li", {}, el("b", {}, i.titulo + ". "), i.evidencia, i.treino && el("p", { class: "soft" }, "Treino: " + i.treino), clipButtons(i.titulo, i.trechos)));
+const resultClass = (r) => (r === "win" ? "good" : r === "loss" ? "bad" : "soft");
+const adviceItems = (items) => items.map((i) => el("li", {}, el("b", {}, i.titulo + ". "), i.evidencia, i.treino && el("p", { class: "soft" }, "Drill: " + i.treino), clipButtons(i.titulo, i.trechos)));
 // Conselhos que somam várias partidas não têm um replay só para mostrar.
-const clipButtons = (title, clips) => clips?.length ? el("div", {}, clips.map((c, k) => el("button", { class: "clip", onclick: () => openClips([{ arquivo: shown().arquivo, ...c }], 0, title) }, clips.length > 1 ? `Ver ${k + 1}` : "Ver"))) : undefined;
+const clipButtons = (title, clips) => clips?.length ? el("div", {}, clips.map((c, k) => el("button", { class: "clip", onclick: () => openClips([{ arquivo: shown().arquivo, ...c }], 0, title) }, clips.length > 1 ? `Watch ${k + 1}` : "Watch"))) : undefined;
 // Mortes que se repetem: o que têm em comum e todos os trechos, um atrás do outro.
 function patternsView(patterns) {
   return el("div", { class: "patterns" }, patterns.map((p, i) => el("article", {},
-    el("div", { class: "count", role: "img", "aria-label": `${p.mortes} de ${p.total} mortes` }, el("b", { class: "num" }, `${p.mortes}×`), el("span", { class: "soft" }, `de ${p.total} mortes`)),
+    el("div", { class: "count", role: "img", "aria-label": `${p.mortes} of ${p.total} deaths` }, el("b", { class: "num" }, `${p.mortes}×`), el("span", { class: "soft" }, `of ${p.total} deaths`)),
     el("div", {}, el("h2", {}, p.titulo),
-      p.partidas > 1 ? el("p", { class: "soft" }, `Em ${p.partidas} partidas, contra ${p.oponentes.join(", ")}.`) : undefined,
+      p.partidas > 1 ? el("p", { class: "soft" }, `In ${p.partidas} matches, against ${p.oponentes.join(", ")}.`) : undefined,
       el("p", {}, p.emComum.join(" ")),
-      p.dica && el("p", {}, el("b", {}, "O que fazer. "), p.dica),
-      p.golpe && el("p", { class: "soft num" }, p.golpe.inicio === p.golpe.fim ? `Esse golpe acerta no quadro ${p.golpe.inicio}.` : `Esse golpe acerta do quadro ${p.golpe.inicio} ao ${p.golpe.fim}.`),
-      el("button", { class: i ? "" : "primary", style: "margin:var(--s3) 0 var(--s1)", onclick: () => openClips(p.trechos, 0, p.titulo) }, `Ver ${p.trechos.length === p.mortes ? "as" : "as últimas"} ${p.trechos.length} em sequência`),
+      p.dica && el("p", {}, el("b", {}, "What to do. "), p.dica),
+      p.golpe && el("p", { class: "soft num" }, p.golpe.inicio === p.golpe.fim ? `This move hits on frame ${p.golpe.inicio}.` : `This move hits on frames ${p.golpe.inicio} to ${p.golpe.fim}.`),
+      el("button", { class: i ? "" : "primary", style: "margin:var(--s3) 0 var(--s1)", onclick: () => openClips(p.trechos, 0, p.titulo) }, `Watch ${p.trechos.length === p.mortes ? "all" : "the last"} ${p.trechos.length} in a row`),
       el("div", {}, p.trechos.map((c, k) => el("button", { class: "clip num", onclick: () => openClips(p.trechos, k, p.titulo) }, c.legenda)))))));
 }
 const shown = () => chosen ?? state.ultima;
@@ -195,43 +195,43 @@ function table(head, rows) {
 function openerView() {
   const input = el("input", { type: "file", multiple: "", id: "replays", style: "max-width:100%" });
   input.addEventListener("change", () => local.open([...input.files]));
-  return el("div", {}, el("section", {}, el("h2", {}, "Abrir replays"),
-    el("p", {}, "Escolha os arquivos da pasta Coach de Melee do seu OneDrive, com os vídeos das partidas recentes, ou replays .slp. O arquivo Progresso.coach traz todos os relatórios de uma vez, sem vídeo, e mostra a sua progressão. O relatório e os trechos são feitos aqui mesmo, e nada é enviado para a internet."),
+  return el("div", {}, el("section", {}, el("h2", {}, "Open replays"),
+    el("p", {}, "Choose files from the Melee Coach folder in your OneDrive, with the videos of recent matches, or .slp replays. The Progress.coach file brings every report at once, without video, and shows your progress. The report and the clips are made right here, and nothing is sent to the internet."),
     el("p", { style: "margin-top:var(--s3)" }, input),
     state.aviso ? el("p", { role: "status" }, state.aviso) : undefined,
-    state.partidas.length && !state.exemplo ? el("button", { onclick: () => { if (confirm("Apagar deste aparelho todos os replays e relatórios?")) local.clear(); } }, "Apagar tudo deste aparelho") : undefined),
-    state.partidas.length ? undefined : el("section", {}, el("h2", {}, "Ainda sem replay aqui?"), el("p", {}, "Veja como fica o relatório com uma partida de exemplo, de Peach contra Fox."),
-      el("button", { class: "primary", style: "margin-top:var(--s2)", onclick: async () => { await local.example(); tab = "partida"; render(); } }, "Ver exemplo")),
-    el("section", {}, el("h2", {}, "Onde ficam os replays"), el("p", {}, `No coach do computador, abra Celular e ligue a cópia para o OneDrive. Cada partida vira um arquivo com o relatório e os cortes. Os replays sem vídeo ficam em Documentos, na pasta Slippi.`), el("p", { class: "soft" }, "O acompanhamento ao vivo funciona só no computador."),
-      el("p", { class: "soft" }, "Projeto de fã, sem ligação com a Nintendo. ", el("a", { href: "https://github.com/vinidegrandi/melee-analyst" }, "Código e licenças"))));
+    state.partidas.length && !state.exemplo ? el("button", { onclick: () => { if (confirm("Delete all replays and reports from this device?")) local.clear(); } }, "Delete everything from this device") : undefined),
+    state.partidas.length ? undefined : el("section", {}, el("h2", {}, "No replay here yet?"), el("p", {}, "See what the report looks like with a sample match, Peach vs Fox."),
+      el("button", { class: "primary", style: "margin-top:var(--s2)", onclick: async () => { await local.example(); tab = "partida"; render(); } }, "See the sample")),
+    el("section", {}, el("h2", {}, "Where the replays are"), el("p", {}, `In the coach on your computer, open Phone and turn on the OneDrive copy. Each match becomes one file with the report and the clips. Replays without video are in Documents, in the Slippi folder.`), el("p", { class: "soft" }, "Live tracking only works on the computer."),
+      el("p", { class: "soft" }, "Fan project, not affiliated with Nintendo. ", el("a", { href: "https://github.com/vinidegrandi/melee-analyst" }, "Code and licenses"))));
 }
 
 // Por quanto tempo as gravações e os cortes ficam no computador.
 function recordingsView({ dias, gb, diasCortes, gbCortes }) {
   const choice = (id, label, key, value, options) => {
-    const select = el("select", { id }, [...new Set([...options, value, 0])].map((n) => el("option", { value: n, ...(n === value && { selected: "" }) }, n ? `Depois de ${n} dias` : "Nunca")));
+    const select = el("select", { id }, [...new Set([...options, value, 0])].map((n) => el("option", { value: n, ...(n === value && { selected: "" }) }, n ? `After ${n} days` : "Never")));
     select.addEventListener("change", () => ask("/gravacoes", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ [key]: Number(select.value) }) }));
     return el("p", {}, el("label", { for: id }, label), select);
   };
-  return [el("h3", {}, "Espaço neste computador"), el("p", {}, `As gravações ocupam ${dec(gb)} GB e os cortes, ${dec(gbCortes)} GB. Os relatórios ficam guardados para sempre, sem vídeo.`),
-    choice("days", "Apagar as gravações inteiras: ", "dias", dias, [3, 7, 14, 30]),
-    choice("clip-days", "Apagar os cortes de vídeo: ", "diasCortes", diasCortes, [15, 30, 60, 90])];
+  return [el("h3", {}, "Space on this computer"), el("p", {}, `Recordings take ${dec(gb)} GB and clips take ${dec(gbCortes)} GB. Reports are kept forever, without video.`),
+    choice("days", "Delete full recordings: ", "dias", dias, [3, 7, 14, 30]),
+    choice("clip-days", "Delete video clips: ", "diasCortes", diasCortes, [15, 30, 60, 90])];
 }
 
 function liveView() {
   if (local) return openerView();
   const v = state.vivo, rec = state.gravacao;
-  const note = rec?.erro ?? (rec?.semObs ? "O OBS do coach não está instalado, então os trechos aparecem com bonecos." : undefined);
-  if (!v) return el("section", {}, el("h2", {}, "Esperando a próxima partida"),
-    el("p", { class: "soft" }, state.pastaExiste ? "Jogue no Slippi com esta página aberta. Quando a partida acabar, o relatório aparece sozinho."
-      : `A pasta de replays ainda não existe: ${state.pasta}. O Slippi cria essa pasta na primeira partida.`),
+  const note = rec?.erro ?? (rec?.semObs ? "The coach's OBS is not installed, so clips show stick figures." : undefined);
+  if (!v) return el("section", {}, el("h2", {}, "Waiting for the next match"),
+    el("p", { class: "soft" }, state.pastaExiste ? "Play on Slippi with this page open. When the match ends, the report shows up by itself."
+      : `The replay folder does not exist yet: ${state.pasta}. Slippi creates it on your first match.`),
     note && el("p", { class: "soft" }, note), ...(onPhone ? [] : recordingsView(state.gravacoes)));
   return el("section", {}, el("p", { class: "soft num" }, `${v.fase}, ${time(v.segundo)}`),
     el("div", { class: "fight" }, [...v.jogadores].sort((a, b) => Boolean(b.voce) - Boolean(a.voce)).map((p) => el("div", {},
-      el("h2", { class: p.voce ? "me" : undefined }, p.personagem + (p.voce ? " (você)" : "")),
+      el("h2", { class: p.voce ? "me" : undefined }, p.personagem + (p.voce ? " (you)" : "")),
       el("b", { class: "big num" }, p.percentual == null ? "–" : p.percentual + "%"),
-      el("div", { class: "stocks", role: "img", "aria-label": `${p.vidas ?? "–"} vidas` }, Array.from({ length: Math.max(4, p.vidas ?? 0) }, (_, i) => el("i", { class: i < p.vidas ? "on" : undefined }))),
-      el("p", { class: "soft num" }, `Dano ${p.dano ?? 0}, aberturas ${p.aberturas ?? 0}, L-cancel ${pct(p.lcancel)}`)))));
+      el("div", { class: "stocks", role: "img", "aria-label": `${p.vidas ?? "–"} stocks` }, Array.from({ length: Math.max(4, p.vidas ?? 0) }, (_, i) => el("i", { class: i < p.vidas ? "on" : undefined }))),
+      el("p", { class: "soft num" }, `Damage ${p.dano ?? 0}, openings ${p.aberturas ?? 0}, L-cancel ${pct(p.lcancel)}`)))));
 }
 
 // Uma medida dos dois jogadores, com barras que partem do meio.
@@ -242,43 +242,43 @@ function duel(label, mine, theirs, format, max = Math.max(mine ?? 0, theirs ?? 0
 
 // Dicas gerais do confronto, separadas do que foi medido nesta partida.
 function matchupView(n, mine, theirs) {
-  const parts = [[`O que ${mine} busca`, n.seuLado], [`O que ${theirs} busca`, n.ladoDele], ["Golpes que te pegaram", n.golpes], ["Treino", n.treino]].filter(([, items]) => items.length);
-  return parts.length ? [el("h3", {}, `Dicas para ${mine} contra ${theirs}`), el("div", { class: "two" }, parts.map(([title, items]) => el("div", { style: "" }, el("b", {}, title), list(items))))] : undefined;
+  const parts = [[`What ${mine} wants`, n.seuLado], [`What ${theirs} wants`, n.ladoDele], ["Moves that caught you", n.golpes], ["Drills", n.treino]].filter(([, items]) => items.length);
+  return parts.length ? [el("h3", {}, `Tips for ${mine} vs ${theirs}`), el("div", { class: "two" }, parts.map(([title, items]) => el("div", { style: "" }, el("b", {}, title), list(items))))] : undefined;
 }
 function reportView(r) {
-  if (!r) return el("section", {}, el("h2", {}, "Nenhum relatório ainda"), el("p", { class: "soft" }, "Ele aparece aqui quando a primeira partida 1 contra 1 com mais de 30 segundos acabar."));
+  if (!r) return el("section", {}, el("h2", {}, "No report yet"), el("p", { class: "soft" }, "It shows up here when your first 1v1 match longer than 30 seconds ends."));
   const e = r.explicacao, n = r.conselhos.numeros, d = r.conselhos.numerosDele;
   return el("section", {},
-    el("div", { class: "versus" }, el("span", { class: "me" }, r.eu.personagem), el("i", {}, "contra"), el("span", {}, r.oponente.personagem)),
+    el("div", { class: "versus" }, el("span", { class: "me" }, r.eu.personagem), el("i", {}, "vs"), el("span", {}, r.oponente.personagem)),
     el("p", { class: "result " + resultClass(r.resultado) }, r.resultado[0].toUpperCase() + r.resultado.slice(1)),
-    el("p", { class: "soft num" }, `${r.oponente.nome ?? r.oponente.codigo ?? "Oponente"}, ${r.fase}, ${time(r.duracao)}${r.contraCpu ? ", contra a CPU" : ""}`),
-    r.padroes.length ? [el("h3", {}, "O que mais te matou"), patternsView(r.padroes)] : undefined,
-    el("h3", {}, "O que treinar agora"),
-    r.conselhos.prioridades.length ? el("ol", {}, adviceItems(r.conselhos.prioridades)) : el("p", { class: "soft" }, "Nenhum problema se destacou nesta partida."),
-    el("h3", {}, "O que você fez certo"),
-    r.conselhos.acertos.length ? el("ul", {}, adviceItems(r.conselhos.acertos)) : el("p", { class: "soft" }, "Nada se destacou desta vez."),
-    el("h3", {}, "O que explica o resultado"),
+    el("p", { class: "soft num" }, `${r.oponente.nome ?? r.oponente.codigo ?? "Opponent"}, ${r.fase}, ${time(r.duracao)}${r.contraCpu ? ", against the CPU" : ""}`),
+    r.padroes.length ? [el("h3", {}, "What killed you most"), patternsView(r.padroes)] : undefined,
+    el("h3", {}, "What to practice now"),
+    r.conselhos.prioridades.length ? el("ol", {}, adviceItems(r.conselhos.prioridades)) : el("p", { class: "soft" }, "No problem stood out in this match."),
+    el("h3", {}, "What you did right"),
+    r.conselhos.acertos.length ? el("ul", {}, adviceItems(r.conselhos.acertos)) : el("p", { class: "soft" }, "Nothing stood out this time."),
+    el("h3", {}, "What explains the result"),
     el("div", { class: "two" },
-      el("div", {}, el("b", {}, "Do seu lado"), list(e.seuLado, "Nada se destacou.")),
-      el("div", {}, el("b", {}, `Do lado do oponente (${r.oponente.personagem})`), list(e.ladoDele, "Nada se destacou."))),
-    el("h3", {}, "Como você morreu"), list(r.mortes.map((d) => el("span", {}, d.texto, clipButtons("Como você morreu", [d.trecho]))), "Você não perdeu nenhuma vida."),
+      el("div", {}, el("b", {}, "On your side"), list(e.seuLado, "Nothing stood out.")),
+      el("div", {}, el("b", {}, `On the opponent's side (${r.oponente.personagem})`), list(e.ladoDele, "Nothing stood out."))),
+    el("h3", {}, "How you died"), list(r.mortes.map((d) => el("span", {}, d.texto, clipButtons("How you died", [d.trecho]))), "You didn't lose a single stock."),
     matchupView(e.notas, r.eu.personagem, r.oponente.personagem),
-    r.golpes.length ? [el("h3", {}, `Golpes do ${r.oponente.personagem} que mais pesaram`), el("div", { class: "moves" }, r.golpes.map(moveView))] : undefined,
-    el("h3", {}, "Números"),
-    el("p", { class: "soft" }, "Você à esquerda, oponente à direita."),
-    duel("L-cancel", n.lcancel, d.lcancel, pct, 1), duel("Acertou primeiro", n.neutro, d.neutro, pct, 1),
-    duel("Dano por abertura", n.danoPorAbertura, d.danoPorAbertura, dec), duel("Aberturas para matar", n.aberturasPorKill, d.aberturasPorKill, dec),
-    duel("Voltou ao palco", n.recuperacao, d.recuperacao, pct, 1), duel("Tempo no centro", n.centro, d.centro, pct, 1));
+    r.golpes.length ? [el("h3", {}, `${r.oponente.personagem} moves that mattered most`), el("div", { class: "moves" }, r.golpes.map(moveView))] : undefined,
+    el("h3", {}, "Numbers"),
+    el("p", { class: "soft" }, "You on the left, opponent on the right."),
+    duel("L-cancel", n.lcancel, d.lcancel, pct, 1), duel("Neutral won", n.neutro, d.neutro, pct, 1),
+    duel("Damage per opening", n.danoPorAbertura, d.danoPorAbertura, dec), duel("Openings per kill", n.aberturasPorKill, d.aberturasPorKill, dec),
+    duel("Recovered", n.recuperacao, d.recuperacao, pct, 1), duel("Time at center stage", n.centro, d.centro, pct, 1));
 }
 
 const signed = (n) => (n > 0 ? "+" + n : String(n));
 function moveView(m) {
   const size = Math.max(m.total ?? 0, m.fim);
   return el("div", {}, el("b", {}, m.nome),
-    el("div", { class: "frames", role: "img", "aria-label": `Acerta do quadro ${m.inicio} ao ${m.fim}` }, el("i", { style: `left:${((m.inicio - 1) / size) * 100}%;width:${((m.fim - m.inicio + 1) / size) * 100}%` })),
-    el("p", { class: "num" }, `${m.inicio === m.fim ? `Acerta no quadro ${m.inicio}` : `Acerta do quadro ${m.inicio} ao ${m.fim}`}${m.total ? `, dura ${m.total}` : ""}.`),
-    el("p", { class: "soft num" }, [m.dano?.length && `Dano ${m.dano.join(", ")}`, m.aterrissagem != null && `${m.aterrissagem} quadros ao pousar com L-cancel`, m.noEscudo != null && `${signed(m.noEscudo)} no escudo`].filter(Boolean).join(". ")),
-    m.link && el("a", { href: m.link, target: "_blank", rel: "noopener noreferrer" }, "Ver hitbox no FightCore"));
+    el("div", { class: "frames", role: "img", "aria-label": `Hits on frames ${m.inicio} to ${m.fim}` }, el("i", { style: `left:${((m.inicio - 1) / size) * 100}%;width:${((m.fim - m.inicio + 1) / size) * 100}%` })),
+    el("p", { class: "num" }, `${m.inicio === m.fim ? `Hits on frame ${m.inicio}` : `Hits on frames ${m.inicio} to ${m.fim}`}${m.total ? `, ${m.total} total` : ""}.`),
+    el("p", { class: "soft num" }, [m.dano?.length && `Damage ${m.dano.join(", ")}`, m.aterrissagem != null && `${m.aterrissagem} frames of landing lag with L-cancel`, m.noEscudo != null && `${signed(m.noEscudo)} on shield`].filter(Boolean).join(". ")),
+    m.link && el("a", { href: m.link, target: "_blank", rel: "noopener noreferrer" }, "See hitbox on FightCore"));
 }
 async function loadMoves(character) {
   moveCharacter = character;
@@ -287,41 +287,41 @@ async function loadMoves(character) {
 }
 function movesView() {
   if (!moveCharacter) loadMoves(state.ultima?.eu.personagem ?? "Marth");
-  if (!moveList) return el("section", { class: "wait", role: "status", "aria-label": "Carregando os golpes" }, el("i"), el("i"), el("i"));
-  const select = el("select", { "aria-label": "Personagem" }, moveList.personagens.map((p) => el("option", p === moveCharacter ? { selected: "" } : {}, p)));
+  if (!moveList) return el("section", { class: "wait", role: "status", "aria-label": "Loading moves" }, el("i"), el("i"), el("i"));
+  const select = el("select", { "aria-label": "Character" }, moveList.personagens.map((p) => el("option", p === moveCharacter ? { selected: "" } : {}, p)));
   select.addEventListener("change", () => loadMoves(select.value));
-  return el("section", {}, el("h2", {}, "Golpes"),
-    el("p", { class: "soft" }, "A barra é a duração do golpe. A parte colorida é quando ele acerta; o resto é quando dá para ser punido. No escudo, negativo quer dizer que o oponente age antes de você."),
-    select, el("div", { class: "moves" }, moveList.golpes.map(moveView)), el("p", { class: "soft" }, "Dados do FightCore. A vantagem no escudo foi calculada para o melhor caso."));
+  return el("section", {}, el("h2", {}, "Moves"),
+    el("p", { class: "soft" }, "The bar is the length of the move. The colored part is when it hits; the rest is when it can be punished. On shield, a negative number means the opponent acts before you."),
+    select, el("div", { class: "moves" }, moveList.golpes.map(moveView)), el("p", { class: "soft" }, "Data from FightCore. Advantage on shield was calculated for the best case."));
 }
 
 // Progressão: cada erro com uma linha do tempo, da primeira partida guardada até a última.
-const CHANGES = { piorou: ["Piorou", "bad"], novo: ["Apareceu agora", "bad"], continua: ["Continua igual", "soft"], melhorou: ["Melhorou, mas ainda aparece", "good"], sumiu: ["Você corrigiu", "good"] };
+const CHANGES = { piorou: ["Got worse", "bad"], novo: ["New", "bad"], continua: ["Still the same", "soft"], melhorou: ["Better, but still there", "good"], sumiu: ["You fixed it", "good"] };
 let progressCharacter;
-const day = (iso) => new Date(iso).toLocaleDateString("pt-BR");
+const day = (iso) => new Date(iso).toLocaleDateString("en-GB", { dateStyle: "medium" });
 const amount = (i, x) => (i.tipo === "numero" ? dec(x) : i.tipo === "dano" ? `${Math.round(x)}%` : pct(x));
 function progressView(all) {
   const p = all.find((x) => x.personagem === progressCharacter) ?? all[0];
-  const select = el("select", { "aria-label": "Personagem da progressão" }, all.map((x) => el("option", x === p ? { selected: "" } : {}, x.personagem)));
+  const select = el("select", { "aria-label": "Character for progress" }, all.map((x) => el("option", x === p ? { selected: "" } : {}, x.personagem)));
   select.addEventListener("change", () => { progressCharacter = select.value; render(); });
-  const head = [el("h2", {}, "Sua progressão"), all.length > 1 ? select : el("p", { class: "soft" }, `Com ${p.personagem}.`)];
-  if (p.faltam) return el("section", {}, head, el("p", {}, `Você tem ${p.partidas} de ${p.partidas + p.faltam} partidas de ${p.personagem} para eu comparar antes e agora. Os relatórios já estão sendo guardados.`));
+  const head = [el("h2", {}, "Your progress"), all.length > 1 ? select : el("p", { class: "soft" }, `With ${p.personagem}.`)];
+  if (p.faltam) return el("section", {}, head, el("p", {}, `You have ${p.partidas} of the ${p.partidas + p.faltam} ${p.personagem} matches I need to compare before and now. Your reports are already being saved.`));
   const row = (i) => el("article", {},
-    el("div", {}, el("b", {}, i.titulo), el("p", { class: "soft num" }, `Antes ${amount(i, i.antes)}, agora ${amount(i, i.agora)} ${i.nome}.`), i.treino && el("p", { class: "soft" }, "Treino: " + i.treino)),
-    el("div", { class: "line", role: "img", "aria-label": `Apareceu em ${i.linha.filter(Boolean).length} de ${i.linha.length} períodos` }, i.linha.map((on, k) => el("i", { class: [on && "on", k === p.antigos && "now"].filter(Boolean).join(" ") }))));
+    el("div", {}, el("b", {}, i.titulo), el("p", { class: "soft num" }, `Before ${amount(i, i.antes)}, now ${amount(i, i.agora)} ${i.nome}.`), i.treino && el("p", { class: "soft" }, "Drill: " + i.treino)),
+    el("div", { class: "line", role: "img", "aria-label": `Showed up in ${i.linha.filter(Boolean).length} of ${i.linha.length} periods` }, i.linha.map((on, k) => el("i", { class: [on && "on", k === p.antigos && "now"].filter(Boolean).join(" ") }))));
   const n = p.agora, b = p.antes;
   return el("section", {}, head,
-    el("p", {}, `${p.partidas} partidas desde ${day(p.desde)}. “Agora” são as últimas ${p.recentes}, a partir de ${day(p.corte)}.`),
-    p.itens.length ? el("p", { class: "soft" }, "Cada quadradinho é um grupo de partidas, do mais antigo para o mais novo. Cheio quer dizer que o erro apareceu. O traço separa antes de agora.") : el("p", { class: "soft" }, "Nenhum erro se repetiu o bastante para comparar."),
+    el("p", {}, `${p.partidas} matches since ${day(p.desde)}. “Now” means the last ${p.recentes}, starting ${day(p.corte)}.`),
+    p.itens.length ? el("p", { class: "soft" }, "Each square is a group of matches, from oldest to newest. Filled means the mistake showed up. The line separates before from now.") : el("p", { class: "soft" }, "No mistake repeated enough to compare."),
     Object.entries(CHANGES).map(([status, [label, tone]]) => { const items = p.itens.filter((i) => i.status === status); return items.length ? [el("h3", { class: tone }, `${label} (${items.length})`), el("div", { class: "progress" }, items.map(row))] : undefined; }),
-    el("h3", {}, "Números"), table(["", "Antes", "Agora"], [["Vitórias", pct(b.vitorias), pct(n.vitorias)], ["L-cancel", pct(b.lcancel), pct(n.lcancel)], ["Acertou primeiro", pct(b.neutro), pct(n.neutro)],
-      ["Dano por abertura", dec(b.danoPorAbertura), dec(n.danoPorAbertura)], ["Aberturas para matar", dec(b.aberturasPorKill), dec(n.aberturasPorKill)], ["Voltou ao palco", pct(b.recuperacao), pct(n.recuperacao)]]),
-    el("p", { class: "soft" }, "Os oponentes também mudam de uma partida para outra, então uma diferença pequena pode ser acaso."));
+    el("h3", {}, "Numbers"), table(["", "Before", "Now"], [["Wins", pct(b.vitorias), pct(n.vitorias)], ["L-cancel", pct(b.lcancel), pct(n.lcancel)], ["Neutral won", pct(b.neutro), pct(n.neutro)],
+      ["Damage per opening", dec(b.danoPorAbertura), dec(n.danoPorAbertura)], ["Openings per kill", dec(b.aberturasPorKill), dec(n.aberturasPorKill)], ["Recovered", pct(b.recuperacao), pct(n.recuperacao)]]),
+    el("p", { class: "soft" }, "Opponents also change from match to match, so a small difference can be chance."));
 }
 
-const noGames = () => el("section", {}, el("h2", {}, "Ainda sem partidas"), el("p", { class: "soft" }, "Esta parte usa só partidas contra pessoas. Jogue com o coach aberto e ela se preenche sozinha."));
-const games = (n) => `${n} ${n === 1 ? "partida" : "partidas"}`;
-const moveCounts = (title, items) => el("div", {}, el("b", {}, title), list(items.map((m) => `${m.nome}, ${m.vezes}×`), "Nada ainda."));
+const noGames = () => el("section", {}, el("h2", {}, "No matches yet"), el("p", { class: "soft" }, "This part only uses matches against people. Play with the coach open and it fills in by itself."));
+const games = (n) => `${n} ${n === 1 ? "match" : "matches"}`;
+const moveCounts = (title, items) => el("div", {}, el("b", {}, title), list(items.map((m) => `${m.nome}, ${m.vezes}×`), "Nothing yet."));
 
 // Um confronto de cada vez, com todas as partidas dele.
 let confrontKey, confront;
@@ -334,55 +334,55 @@ async function loadConfront({ eu, oponente }) {
 }
 function confrontsView() {
   const all = state.geral?.confrontos;
-  if (!all) return el("div", {}, noGames(), el("section", {}, el("h2", {}, "Enquanto isso"), el("p", {}, "O guia já tem as dicas de Marth e Peach contra os 26 personagens."), el("button", { class: "primary", onclick: () => { chapter = "confrontos"; tab = "guia"; render(); } }, "Ver todos os confrontos")));
+  if (!all) return el("div", {}, noGames(), el("section", {}, el("h2", {}, "In the meantime"), el("p", {}, "The guide already has tips for Marth and Peach against all 26 characters."), el("button", { class: "primary", onclick: () => { chapter = "confrontos"; tab = "guia"; render(); } }, "See all matchups")));
   const current = all.find((c) => `${c.eu}/${c.oponente}` === confrontKey) ?? all[0];
   if (!confront) loadConfront(current);
   const many = new Set(all.map((c) => c.eu)).size > 1;
-  return el("div", {}, el("section", {}, el("h2", {}, "Seus confrontos"),
-    el("div", {}, all.map((c) => el("button", { class: "clip num", "aria-pressed": String(c === current), onclick: () => { confront = undefined; loadConfront(c); render(); } }, `${many ? `${c.eu} contra ` : ""}${c.oponente}, ${c.vitorias} de ${c.partidas}`))),
-    el("p", { class: "soft" }, "O número é de vitórias e partidas.")),
-    !confront ? el("section", { class: "wait", role: "status", "aria-label": "Carregando o confronto" }, el("i"), el("i"), el("i")) : confront.erro ? el("section", {}, confront.erro) : confrontView(confront));
+  return el("div", {}, el("section", {}, el("h2", {}, "Your matchups"),
+    el("div", {}, all.map((c) => el("button", { class: "clip num", "aria-pressed": String(c === current), onclick: () => { confront = undefined; loadConfront(c); render(); } }, `${many ? `${c.eu} vs ` : ""}${c.oponente}, ${c.vitorias} of ${c.partidas}`))),
+    el("p", { class: "soft" }, "The numbers are wins and matches.")),
+    !confront ? el("section", { class: "wait", role: "status", "aria-label": "Loading the matchup" }, el("i"), el("i"), el("i")) : confront.erro ? el("section", {}, confront.erro) : confrontView(confront));
 }
 function confrontView(c) {
   const n = c.conselhos.numeros, d = c.conselhos.numerosDele;
   return el("section", {},
-    el("div", { class: "versus" }, el("span", { class: "me" }, c.eu), el("i", {}, "contra"), el("span", {}, c.oponente)),
-    el("p", { class: "num" }, `Você venceu ${c.vitorias} de ${games(c.partidas)}, desde ${day(c.desde)}. Você perdeu ${c.mortes} vidas e tirou ${c.kills}.`),
-    c.poucas && el("p", { class: "soft" }, "Ainda são poucas partidas, então leia isto como um começo, não como um padrão."),
-    c.padroes.length ? [el("h3", {}, `Como o ${c.oponente} mais te mata`), patternsView(c.padroes)] : undefined,
-    el("h3", {}, "O que treinar para este confronto"),
-    c.conselhos.prioridades.length ? el("ol", {}, adviceItems(c.conselhos.prioridades)) : el("p", { class: "soft" }, "Nenhum problema se destacou."),
-    c.conselhos.acertos.length ? [el("h3", {}, "O que já funciona"), el("ul", {}, adviceItems(c.conselhos.acertos))] : undefined,
-    el("h3", {}, "Os golpes de cada lado"),
-    el("div", { class: "two" }, moveCounts("Você começa as trocas com", c.voceAbre), moveCounts("Ele começa as trocas com", c.eleAbre), moveCounts("Você mata com", c.voceMata), moveCounts("Ele mata com", c.eleMata)),
-    el("h3", {}, "Números"), el("p", { class: "soft" }, "Você à esquerda, oponente à direita."),
-    duel("Acertou primeiro", n.neutro, d.neutro, pct, 1), duel("Aberturas para matar", n.aberturasPorKill, d.aberturasPorKill, dec), duel("Dano por abertura", n.danoPorAbertura, d.danoPorAbertura, dec),
-    duel("Voltou ao palco", n.recuperacao, d.recuperacao, pct, 1), duel("Tempo no centro", n.centro, d.centro, pct, 1),
-    el("h3", {}, "Fases neste confronto"), picksView(c.eu, c.oponente),
-    el("h3", {}, "Seus hábitos neste confronto"), habitsView(c.habitos),
-    c.golpes.length ? [el("h3", {}, `Golpes do ${c.oponente} para estudar`), el("div", { class: "moves" }, c.golpes.map(moveView))] : undefined,
+    el("div", { class: "versus" }, el("span", { class: "me" }, c.eu), el("i", {}, "vs"), el("span", {}, c.oponente)),
+    el("p", { class: "num" }, `You won ${c.vitorias} of ${games(c.partidas)}, since ${day(c.desde)}. You lost ${c.mortes} stocks and took ${c.kills}.`),
+    c.poucas && el("p", { class: "soft" }, "There are still few matches, so read this as a start, not as a pattern."),
+    c.padroes.length ? [el("h3", {}, `How ${c.oponente} kills you most`), patternsView(c.padroes)] : undefined,
+    el("h3", {}, "What to practice for this matchup"),
+    c.conselhos.prioridades.length ? el("ol", {}, adviceItems(c.conselhos.prioridades)) : el("p", { class: "soft" }, "No problem stood out."),
+    c.conselhos.acertos.length ? [el("h3", {}, "What already works"), el("ul", {}, adviceItems(c.conselhos.acertos))] : undefined,
+    el("h3", {}, "Each side's moves"),
+    el("div", { class: "two" }, moveCounts("You win neutral with", c.voceAbre), moveCounts("They win neutral with", c.eleAbre), moveCounts("You kill with", c.voceMata), moveCounts("They kill with", c.eleMata)),
+    el("h3", {}, "Numbers"), el("p", { class: "soft" }, "You on the left, opponent on the right."),
+    duel("Neutral won", n.neutro, d.neutro, pct, 1), duel("Openings per kill", n.aberturasPorKill, d.aberturasPorKill, dec), duel("Damage per opening", n.danoPorAbertura, d.danoPorAbertura, dec),
+    duel("Recovered", n.recuperacao, d.recuperacao, pct, 1), duel("Time at center stage", n.centro, d.centro, pct, 1),
+    el("h3", {}, "Stages in this matchup"), picksView(c.eu, c.oponente),
+    el("h3", {}, "Your habits in this matchup"), habitsView(c.habitos),
+    c.golpes.length ? [el("h3", {}, `${c.oponente} moves to study`), el("div", { class: "moves" }, c.golpes.map(moveView))] : undefined,
     matchupView(c.notas, c.eu, c.oponente));
 }
 
 // Fases: o que escolher e banir, com os resultados da própria pessoa ao lado.
 let guide, stageMe, stageFoe;
 async function loadGuide() { guide = {}; guide = await (await ask("/fases")).json(); render(); }
-const CONFIDENCE = { alta: "Confiança alta: várias fontes concordam.", media: "Confiança média: poucas fontes, ou elas não concordam em tudo.", baixa: "Confiança baixa: é uma leitura geral do confronto. Seus resultados valem mais." };
-const stageName = (id) => guide.fases.find((f) => f.id === id)?.nome ?? "Outra fase";
+const CONFIDENCE = { alta: "High confidence: several sources agree.", media: "Medium confidence: few sources, or they don't fully agree.", baixa: "Low confidence: this is a general read of the matchup. Your own results matter more." };
+const stageName = (id) => guide.fases.find((f) => f.id === id)?.nome ?? "Another stage";
 function addUp(test) {
   const sum = { partidas: 0, vitorias: 0, mortes: 0, mortesPercentual: 0, kills: 0, killsPercentual: 0 };
   for (const r of state.geral?.fases ?? []) if (test(r)) for (const k in sum) sum[k] += r[k];
   return sum;
 }
 function picksView(me, foe) {
-  if (!guide?.fases) { if (!guide) loadGuide(); return el("p", { class: "soft", role: "status" }, "Carregando as fases…"); }
+  if (!guide?.fases) { if (!guide) loadGuide(); return el("p", { class: "soft", role: "status" }, "Loading stages…"); }
   const tips = guide.confrontos[me]?.[foe];
   const group = (title, tone, items) => el("div", {}, el("h4", { class: tone }, title), items?.length ? el("ol", {}, items.map((i) => {
     const mine = addUp((r) => r.eu === me && r.oponente === foe && r.fase === i.fase);
-    return el("li", {}, el("b", {}, stageName(i.fase) + ". "), i.porque, el("p", { class: "soft num" }, mine.partidas >= 3 ? el("b", {}, `Seu resultado real aqui: ${mine.vitorias} vitórias em ${games(mine.partidas)}.`) : mine.partidas ? `Você só jogou ${games(mine.partidas)} deste confronto aqui.` : "Você ainda não jogou este confronto aqui."));
-  })) : el("p", { class: "soft" }, "Nenhuma se destaca."));
-  return tips ? [el("div", { class: "two" }, group("Escolher", "good", tips.escolher), group("Banir", "bad", tips.banir)), tips.nota && el("p", {}, tips.nota), tips.banir.some((b) => b.fase === 3) && el("p", { class: "soft" }, "Na primeira partida do ranqueado o Pokémon Stadium não aparece. Nela, risque a próxima da lista."), el("p", { class: "soft" }, CONFIDENCE[tips.confianca] ?? CONFIDENCE.baixa)]
-    : el("p", { class: "soft" }, `Ainda não tenho dicas de fase para ${me} contra ${foe}.`);
+    return el("li", {}, el("b", {}, stageName(i.fase) + ". "), i.porque, el("p", { class: "soft num" }, mine.partidas >= 3 ? el("b", {}, `Your actual results here: ${mine.vitorias} wins in ${games(mine.partidas)}.`) : mine.partidas ? `You have only played ${games(mine.partidas)} of this matchup here.` : "You haven't played this matchup here yet."));
+  })) : el("p", { class: "soft" }, "None stands out."));
+  return tips ? [el("div", { class: "two" }, group("Pick", "good", tips.escolher), group("Ban", "bad", tips.banir)), tips.nota && el("p", {}, tips.nota), tips.banir.some((b) => b.fase === 3) && el("p", { class: "soft" }, "Pokémon Stadium is not available in game 1 of ranked. There, strike the next one on the list."), el("p", { class: "soft" }, CONFIDENCE[tips.confianca] ?? CONFIDENCE.baixa)]
+    : el("p", { class: "soft" }, `I don't have stage tips for ${me} vs ${foe} yet.`);
 }
 function choose(label, options, value, set) {
   const select = el("select", {}, options.map((o) => el("option", o === value ? { selected: "" } : {}, o)));
@@ -390,32 +390,32 @@ function choose(label, options, value, set) {
   return el("label", {}, label + " ", select);
 }
 function stagesView() {
-  if (!guide?.fases) { if (!guide) loadGuide(); return el("section", { class: "wait", role: "status", "aria-label": "Carregando as fases" }, el("i"), el("i"), el("i")); }
+  if (!guide?.fases) { if (!guide) loadGuide(); return el("section", { class: "wait", role: "status", "aria-label": "Loading stages" }, el("i"), el("i"), el("i")); }
   const mains = Object.keys(guide.confrontos), latest = state.geral?.confrontos?.find((c) => mains.includes(c.eu));
   stageMe ??= latest?.eu ?? mains[0]; stageFoe ??= latest?.oponente ?? "Fox";
   const about = guide.personagens[stageMe], results = guide.fases.map((f) => [f, addUp((r) => r.eu === stageMe && r.fase === f.id)]).filter(([, r]) => r.partidas).sort((a, b) => b[1].partidas - a[1].partidas);
   const bars = (title, key, note) => { const max = Math.max(...guide.fases.map((f) => f[key])); return el("div", {}, el("h4", {}, title), [...guide.fases].sort((a, b) => b[key] - a[key]).map((f) => el("div", { class: "habit" }, el("span", {}, f.nome), el("span", { class: "soft num" }, f[key]), el("div", { "aria-hidden": "true" }, el("i", { style: `width:${(f[key] / max) * 100}%` })))), el("p", { class: "soft" }, note)); };
   const r = guide.regras;
   return el("div", {},
-    el("section", {}, el("h2", {}, "Qual escolher e qual banir"),
-      el("div", { class: "bar" }, choose("Você:", mains, stageMe, (v) => { stageMe = v; }), choose("Oponente:", Object.keys(guide.confrontos[stageMe]).sort(), stageFoe, (v) => { stageFoe = v; })),
+    el("section", {}, el("h2", {}, "What to pick and what to ban"),
+      el("div", { class: "bar" }, choose("You:", mains, stageMe, (v) => { stageMe = v; }), choose("Opponent:", Object.keys(guide.confrontos[stageMe]).sort(), stageFoe, (v) => { stageFoe = v; })),
       el("div", { style: "margin-top:var(--s5)" }, picksView(stageMe, stageFoe)),
-      about && [el("h3", {}, `${stageMe} em geral`), el("p", {}, about.porque), el("p", { class: "soft" }, `Melhores: ${about.melhores.map(stageName).join(", ")}. Piores: ${about.piores.map(stageName).join(", ")}.`)]),
-    el("section", {}, el("h2", {}, `Seus resultados de ${stageMe} por fase`),
-      results.length ? [table(["Fase", "Vitórias", "Morre com", "Mata com"], results.map(([f, x]) => [f.nome, `${x.vitorias} de ${x.partidas}`, x.mortes ? `${Math.round(x.mortesPercentual / x.mortes)}%` : "–", x.kills ? `${Math.round(x.killsPercentual / x.kills)}%` : "–"])),
-        results.some(([, x]) => x.partidas < 5) && el("p", { class: "soft" }, "Com menos de 5 partidas em uma fase, o resultado ainda pode ser acaso.")]
-        : el("p", { class: "soft" }, "Aparecem aqui quando você jogar contra pessoas com o coach aberto.")),
-    el("section", {}, el("h2", {}, "Tamanho das fases"), el("p", { class: "soft" }, "Os números estão na unidade de distância do jogo. Servem para comparar uma fase com a outra."),
-      el("div", { class: "habits" }, bars("Largura do chão", "chao", "Mais chão dá mais espaço para fugir e para se aproximar."), bars("Da beirada até a morte de lado", "ateLateral", "Quanto menor, mais cedo se morre pelos lados."), bars("Altura até a morte por cima", "ateTopo", "Quanto menor, mais cedo se morre por cima."))),
-    el("section", {}, el("h2", {}, "O que saber de cada fase"), el("div", { class: "habits" }, guide.fases.map((f) => el("div", {}, el("h4", {}, f.nome),
-      el("p", { class: "soft num" }, f.plataformas ? `${f.plataformas} plataformas` : "Sem plataformas"), f.resumo && el("p", {}, f.resumo),
-      f.favorece.length ? [el("b", {}, "Favorece"), list(f.favorece)] : undefined, f.cuidados.length ? [el("b", {}, "Cuidado"), list(f.cuidados)] : undefined)))),
-    r && el("section", {}, el("h2", {}, "Como funciona a escolha"),
-      r.iniciais?.length ? el("p", {}, `Iniciais: ${r.iniciais.map(stageName).join(", ")}.`) : undefined, r.alternativas?.length ? el("p", {}, `Alternativas: ${r.alternativas.map(stageName).join(", ")}.`) : undefined,
-      r.banimentos && el("p", {}, el("b", {}, "Em torneio. "), r.banimentos), r.ranqueado && el("p", {}, el("b", {}, "No Slippi ranqueado. "), r.ranqueado),
-      r.naoEncontrado?.length ? [el("b", {}, "O que não achei"), list(r.naoEncontrado)] : undefined,
+      about && [el("h3", {}, `${stageMe} in general`), el("p", {}, about.porque), el("p", { class: "soft" }, `Best: ${about.melhores.map(stageName).join(", ")}. Worst: ${about.piores.map(stageName).join(", ")}.`)]),
+    el("section", {}, el("h2", {}, `Your ${stageMe} results by stage`),
+      results.length ? [table(["Stage", "Wins", "Dies at", "Kills at"], results.map(([f, x]) => [f.nome, `${x.vitorias} of ${x.partidas}`, x.mortes ? `${Math.round(x.mortesPercentual / x.mortes)}%` : "–", x.kills ? `${Math.round(x.killsPercentual / x.kills)}%` : "–"])),
+        results.some(([, x]) => x.partidas < 5) && el("p", { class: "soft" }, "With fewer than 5 matches on a stage, the result can still be chance.")]
+        : el("p", { class: "soft" }, "They show up here once you play against people with the coach open.")),
+    el("section", {}, el("h2", {}, "Stage sizes"), el("p", { class: "soft" }, "Numbers are in the game's distance units. Use them to compare one stage with another."),
+      el("div", { class: "habits" }, bars("Ground width", "chao", "More ground gives more room to run away and to approach."), bars("From the ledge to the side blast zone", "ateLateral", "The smaller it is, the earlier you die off the side."), bars("Height to the top blast zone", "ateTopo", "The smaller it is, the earlier you die off the top."))),
+    el("section", {}, el("h2", {}, "What to know about each stage"), el("div", { class: "habits" }, guide.fases.map((f) => el("div", {}, el("h4", {}, f.nome),
+      el("p", { class: "soft num" }, f.plataformas ? `${f.plataformas} platforms` : "No platforms"), f.resumo && el("p", {}, f.resumo),
+      f.favorece.length ? [el("b", {}, "Favors"), list(f.favorece)] : undefined, f.cuidados.length ? [el("b", {}, "Watch out"), list(f.cuidados)] : undefined)))),
+    r && el("section", {}, el("h2", {}, "How stage selection works"),
+      r.iniciais?.length ? el("p", {}, `Starters: ${r.iniciais.map(stageName).join(", ")}.`) : undefined, r.alternativas?.length ? el("p", {}, `Counterpicks: ${r.alternativas.map(stageName).join(", ")}.`) : undefined,
+      r.banimentos && el("p", {}, el("b", {}, "In tournament. "), r.banimentos), r.ranqueado && el("p", {}, el("b", {}, "On Slippi ranked. "), r.ranqueado),
+      r.naoEncontrado?.length ? [el("b", {}, "What I couldn't find"), list(r.naoEncontrado)] : undefined,
       guide.limites && el("p", { class: "soft" }, guide.limites),
-      guide.fontes.length ? el("details", {}, el("summary", {}, "Fontes"), el("ul", {}, guide.fontes.map((u) => el("li", {}, el("a", { href: u, target: "_blank", rel: "noopener noreferrer" }, new URL(u).hostname + new URL(u).pathname))))) : undefined));
+      guide.fontes.length ? el("details", {}, el("summary", {}, "Sources"), el("ul", {}, guide.fontes.map((u) => el("li", {}, el("a", { href: u, target: "_blank", rel: "noopener noreferrer" }, new URL(u).hostname + new URL(u).pathname))))) : undefined));
 }
 
 // Guia de leitura. O texto aceita só **negrito** e [link](https://...).
@@ -435,8 +435,8 @@ function weeksView(weeks) {
   return el("div", { class: "patterns" }, weeks.map((w, i) => {
     const box = el("input", { type: "checkbox", id: `week-${i}`, ...(done.includes(i) && { checked: "" }) });
     box.addEventListener("change", () => { try { localStorage.setItem("semanas", JSON.stringify(box.checked ? [...done, i] : done.filter((x) => x !== i))); } catch { /* navegação privada */ } render(); $(`week-${i}`)?.focus(); });
-    return el("article", { class: i === current ? "current" : undefined }, el("div", { class: "count" }, el("b", { class: "num" }, i + 1), el("span", { class: "soft" }, i === current ? "semana de agora" : done.includes(i) ? "feita" : "semana")),
-      el("div", {}, el("h2", {}, w.foco), el("p", {}, w.treino), el("p", { class: "soft" }, "Passe adiante quando: " + w.passe), el("label", { class: "check" }, box, "Já consigo")));
+    return el("article", { class: i === current ? "current" : undefined }, el("div", { class: "count" }, el("b", { class: "num" }, i + 1), el("span", { class: "soft" }, i === current ? "current week" : done.includes(i) ? "done" : "week")),
+      el("div", {}, el("h2", {}, w.foco), el("p", {}, w.treino), el("p", { class: "soft" }, "Move on when: " + w.passe), el("label", { class: "check" }, box, "I can do this")));
   }));
 }
 // Dicas de qualquer confronto, mesmo sem nenhuma partida.
@@ -445,9 +445,9 @@ function anyMatchupView() {
   stageMe ??= latest?.eu ?? mains[0]; stageFoe ??= latest?.oponente ?? "Fox";
   const n = reading.confrontos[stageMe][stageFoe];
   const part = (title, items) => items.length ? el("div", {}, el("h4", {}, title), richList("ul", items)) : undefined;
-  return [el("div", { class: "bar" }, choose("Você:", mains, stageMe, (v) => { stageMe = v; }), choose("Oponente:", Object.keys(reading.confrontos[stageMe]).sort(), stageFoe, (v) => { stageFoe = v; })),
-    el("div", { class: "two", style: "margin-top:var(--s5)" }, part(`O que ${stageMe} busca`, n.seuLado), part(`O que ${stageFoe} busca`, n.ladoDele), part("Golpes para respeitar", n.golpes), part("Treino", n.treino)),
-    el("h3", {}, "Fases"), picksView(stageMe, stageFoe)];
+  return [el("div", { class: "bar" }, choose("You:", mains, stageMe, (v) => { stageMe = v; }), choose("Opponent:", Object.keys(reading.confrontos[stageMe]).sort(), stageFoe, (v) => { stageFoe = v; })),
+    el("div", { class: "two", style: "margin-top:var(--s5)" }, part(`What ${stageMe} wants`, n.seuLado), part(`What ${stageFoe} wants`, n.ladoDele), part("Moves to respect", n.golpes), part("Drills", n.treino)),
+    el("h3", {}, "Stages"), picksView(stageMe, stageFoe)];
 }
 function blockView(b) {
   if (b.p) return el("p", {}, rich(b.p));
@@ -459,24 +459,24 @@ function blockView(b) {
   if (b.golpes) return el("div", { class: "moves" }, b.golpes.map((m) => { const card = moveView(m); card.children[0].after(el("p", {}, m.uso)); return card; }));
   if (b.semanas) return weeksView(b.semanas);
   if (b.confrontos) return anyMatchupView();
-  if (b.faixas) { const top = 2350; return el("div", { class: "ranks" }, b.faixas.map(([name, from, to]) => el("div", { class: "habit" }, el(to ? "span" : "b", {}, name), el("span", { class: "soft num" }, to ? (from ? `${from} a ${to}` : `até ${to}`) : `${from} ou mais`), el("div", { "aria-hidden": "true" }, el("i", { class: to ? undefined : "goal", style: `width:${((to ?? top) / top) * 100}%` }))))); }
+  if (b.faixas) { const top = 2350; return el("div", { class: "ranks" }, b.faixas.map(([name, from, to]) => el("div", { class: "habit" }, el(to ? "span" : "b", {}, name), el("span", { class: "soft num" }, to ? (from ? `${from} to ${to}` : `up to ${to}`) : `${from} or more`), el("div", { "aria-hidden": "true" }, el("i", { class: to ? undefined : "goal", style: `width:${((to ?? top) / top) * 100}%` }))))); }
 }
 function readingView() {
-  if (!reading?.secoes) { if (!reading) loadReading(); return el("section", { class: "wait", role: "status", "aria-label": "Carregando o guia" }, el("i"), el("i"), el("i")); }
+  if (!reading?.secoes) { if (!reading) loadReading(); return el("section", { class: "wait", role: "status", "aria-label": "Loading the guide" }, el("i"), el("i"), el("i")); }
   const section = reading.secoes.find((s) => s.id === chapter) ?? reading.secoes[0];
-  return el("div", {}, el("nav", { class: "chapters", "aria-label": "Partes do guia" }, reading.secoes.map((s) => el("button", { "aria-pressed": String(s === section), onclick: () => { chapter = s.id; render(); } }, s.titulo))),
+  return el("div", {}, el("nav", { class: "chapters", "aria-label": "Guide sections" }, reading.secoes.map((s) => el("button", { "aria-pressed": String(s === section), onclick: () => { chapter = s.id; render(); } }, s.titulo))),
     el("section", {}, el("h2", {}, section.titulo), section.blocos.map(blockView)));
 }
 
 // O que a pessoa escolhe em cada situação. A barra é a frequência, e a parte vermelha é quando apanhou logo depois.
 function habitsView(h) {
-  return [el("p", { class: "soft num" }, `Em ${games(h.partidas)}. A barra mostra quantas vezes você escolheu cada opção. A parte vermelha é quando você apanhou até 1 segundo depois.`),
+  return [el("p", { class: "soft num" }, `In ${games(h.partidas)}. The bar shows how often you chose each option. The red part is when you got hit within 1 second.`),
     el("div", { class: "habits" }, h.grupos.map((g) => el("div", {}, el("h4", {}, g.titulo),
-      g.total ? [g.opcoes.map((o) => el("div", { class: "habit" }, el("span", {}, o.nome), el("span", { class: "soft num" }, `${o.vezes} de ${g.total}, apanhou em ${o.pego}`),
+      g.total ? [g.opcoes.map((o) => el("div", { class: "habit" }, el("span", {}, o.nome), el("span", { class: "soft num" }, `${o.vezes} of ${g.total}, hit ${o.pego}×`),
         el("div", { "aria-hidden": "true" }, el("i", { style: `width:${((o.vezes - o.pego) / g.total) * 100}%` }), el("i", { class: "hit", style: `width:${(o.pego / g.total) * 100}%` })))),
         g.leitura.map((text) => el("p", {}, text)),
-        g.trechos.length ? el("button", { class: "clip", onclick: () => openClips(g.trechos, 0, g.titulo) }, `Ver ${g.trechos.length} em que você apanhou`) : undefined]
-        : el("p", { class: "soft" }, "Não aconteceu ainda."))))];
+        g.trechos.length ? el("button", { class: "clip", onclick: () => openClips(g.trechos, 0, g.titulo) }, `Watch ${g.trechos.length} where you got hit`) : undefined]
+        : el("p", { class: "soft" }, "Hasn't happened yet."))))];
 }
 
 function trainingView(g) {
@@ -484,38 +484,38 @@ function trainingView(g) {
   const n = g.neutro, m = n.mediana;
   const row = (label, key, format) => [label, format(n.voce[key]), format(n.oponente[key]), ...(m ? [m[key] === undefined ? "–" : format(m[key])] : [])];
   return el("div", {},
-    el("section", {}, el("h2", {}, "Seu plano de treino"), el("p", { class: "soft" }, `Os erros que mais se repetem nas suas últimas ${games(g.partidas)} de ${g.personagem}.`),
+    el("section", {}, el("h2", {}, "Your practice plan"), el("p", { class: "soft" }, `The mistakes that repeat most in your last ${games(g.partidas)} with ${g.personagem}.`),
       g.plano.length ? el("div", { class: "patterns" }, g.plano.map((i) => el("article", {},
-        el("div", { class: "count", role: "img", "aria-label": `Em ${i.vezes} de ${i.partidas} partidas` }, el("b", { class: "num" }, i.vezes), el("span", { class: "soft" }, `de ${games(i.partidas)}`)),
-        el("div", {}, el("h2", {}, i.titulo), i.evento ? [el("p", {}, "No Training Mode do UnclePunch, abra ", el("b", {}, i.evento), "."), el("p", {}, i.como), !i.treino.includes("UnclePunch") && el("p", { class: "soft" }, "Na partida: " + i.treino)] : el("p", {}, i.treino)))))
-        : el("p", { class: "soft" }, "Nenhum erro apareceu em duas partidas ou mais.")),
-    el("section", {}, el("h2", {}, "Raio-x dos seus hábitos"), habitsView(g.habitos)),
-    el("section", {}, el("h2", {}, "Como você começa as trocas"), el("p", { class: "soft num" }, `Em ${games(g.partidas)}: ${n.trocas} trocas, ${n.aberturas} aberturas suas e ${n.kills} kills.`),
-      table(["", "Você", "Oponente", ...(m ? [`Mediana de ${g.personagem}`] : [])], [row("Acertou primeiro", "neutro", pct), row("Aberturas para matar", "aberturasPorKill", dec), row("Dano por abertura", "danoPorAbertura", dec), row("Parou em um golpe só", "umGolpe", pct)]),
-      m && el("p", { class: "soft" }, "A mediana é de partidas ranqueadas, do slippi-ranked-stats, de Joey Farah. Em aberturas para matar, menos é melhor."),
-      el("div", { class: "two", style: "margin-top:var(--s5)" }, moveCounts("Você começa com", n.voceAbre), moveCounts("Ele começa com", n.eleAbre))));
+        el("div", { class: "count", role: "img", "aria-label": `In ${i.vezes} of ${i.partidas} matches` }, el("b", { class: "num" }, i.vezes), el("span", { class: "soft" }, `of ${games(i.partidas)}`)),
+        el("div", {}, el("h2", {}, i.titulo), i.evento ? [el("p", {}, "In UnclePunch's Training Mode, open ", el("b", {}, i.evento), "."), el("p", {}, i.como), !i.treino.includes("UnclePunch") && el("p", { class: "soft" }, "In a match: " + i.treino)] : el("p", {}, i.treino)))))
+        : el("p", { class: "soft" }, "No mistake showed up in two or more matches.")),
+    el("section", {}, el("h2", {}, "Habits x-ray"), habitsView(g.habitos)),
+    el("section", {}, el("h2", {}, "How you win neutral"), el("p", { class: "soft num" }, `In ${games(g.partidas)}: ${n.trocas} neutral exchanges, ${n.aberturas} openings for you and ${n.kills} kills.`),
+      table(["", "You", "Opponent", ...(m ? [`${g.personagem} median`] : [])], [row("Neutral won", "neutro", pct), row("Openings per kill", "aberturasPorKill", dec), row("Damage per opening", "danoPorAbertura", dec), row("Stopped at one hit", "umGolpe", pct)]),
+      m && el("p", { class: "soft" }, "The median is from ranked matches, from slippi-ranked-stats by Joey Farah. For openings per kill, lower is better."),
+      el("div", { class: "two", style: "margin-top:var(--s5)" }, moveCounts("You open with", n.voceAbre), moveCounts("They open with", n.eleAbre))));
 }
 
 function overviewView(g) {
-  if (!g) return el("section", {}, el("h2", {}, "Ainda sem histórico"), el("p", { class: "soft" }, "Esta parte usa só partidas contra pessoas."));
+  if (!g) return el("section", {}, el("h2", {}, "No history yet"), el("p", { class: "soft" }, "This part only uses matches against people."));
   const s = g.estilo, m = s.marthOuPeach;
   return el("div", {}, progressView(g.progresso),
-    el("section", {}, el("h2", {}, `Últimas ${g.partidas} partidas de ${g.personagem}`),
-      el("p", { class: "soft" }, `${g.vitorias} vitórias`),
-      g.padroes.length ? [el("h3", {}, "O que mais te mata"), patternsView(g.padroes)] : undefined,
-      el("h3", {}, "O que mais se repete"),
-      g.conselhos.prioridades.length ? el("ol", {}, adviceItems(g.conselhos.prioridades)) : el("p", { class: "soft" }, "Nenhum problema se repete."),
-      el("h3", {}, "O que já é seu ponto forte"),
-      g.conselhos.acertos.length ? el("ul", {}, adviceItems(g.conselhos.acertos)) : el("p", { class: "soft" }, "Ainda nada consistente.")),
-    el("section", {}, el("h2", {}, "Personagem para o seu estilo"),
+    el("section", {}, el("h2", {}, `Last ${g.partidas} matches with ${g.personagem}`),
+      el("p", { class: "soft" }, `${g.vitorias} wins`),
+      g.padroes.length ? [el("h3", {}, "What kills you most"), patternsView(g.padroes)] : undefined,
+      el("h3", {}, "What repeats most"),
+      g.conselhos.prioridades.length ? el("ol", {}, adviceItems(g.conselhos.prioridades)) : el("p", { class: "soft" }, "No problem repeats."),
+      el("h3", {}, "What is already your strength"),
+      g.conselhos.acertos.length ? el("ul", {}, adviceItems(g.conselhos.acertos)) : el("p", { class: "soft" }, "Nothing consistent yet.")),
+    el("section", {}, el("h2", {}, "Character for your style"),
       s.pronto ? [
-        el("p", {}, `Entre Marth e Peach, seu jeito de jogar hoje está mais perto de ${m.sugestao} (Marth ${m.Marth}%, Peach ${m.Peach}%).`),
-        el("p", { class: "soft" }, m.comparacaoJusta ? "Você já jogou bastante com os dois, então a comparação é boa." : "É só um indício: o personagem que você usa muda o seu jeito de jogar. Jogue pelo menos 5 partidas com cada um."),
-        s.tracos.length ? [el("h3", {}, "Seu estilo"), list(s.tracos)] : undefined,
-        el("h3", {}, "Mais parecidos com você"), el("ol", {}, s.ranking.slice(0, 5).map((r) => el("li", {}, `${r.personagem}, ${r.afinidade}%`)))]
-        : el("p", { class: "soft" }, `Preciso de mais ${s.faltam} partidas contra pessoas para falar do seu estilo.`),
-      el("h3", {}, "Resultados por personagem"),
-      table(["Personagem", "Partidas", "Vitórias", "Acertou primeiro"], s.resultados.map((r) => [r.personagem, r.partidas, r.vitorias, pct(r.neutro)]))));
+        el("p", {}, `Between Marth and Peach, the way you play today is closer to ${m.sugestao} (Marth ${m.Marth}%, Peach ${m.Peach}%).`),
+        el("p", { class: "soft" }, m.comparacaoJusta ? "You have played both a good amount, so the comparison is fair." : "This is only a hint: the character you use changes how you play. Play at least 5 matches with each."),
+        s.tracos.length ? [el("h3", {}, "Your style"), list(s.tracos)] : undefined,
+        el("h3", {}, "Closest to you"), el("ol", {}, s.ranking.slice(0, 5).map((r) => el("li", {}, `${r.personagem}, ${r.afinidade}%`)))]
+        : el("p", { class: "soft" }, `I need ${s.faltam} more matches against people to talk about your style.`),
+      el("h3", {}, "Results by character"),
+      table(["Character", "Matches", "Wins", "Neutral won"], s.resultados.map((r) => [r.personagem, r.partidas, r.vitorias, pct(r.neutro)]))));
 }
 
 async function open(arquivo) {
@@ -524,13 +524,13 @@ async function open(arquivo) {
 }
 let everyGame;
 async function showEveryGame() { everyGame = await (await ask("/partidas")).json(); render(); }
-const listView = () => el("section", { class: "games" }, el("h2", {}, "Partidas"), state.partidas.length
-  ? [table(["Quando", "Confronto", "Fase", "Resultado"], (everyGame ?? state.partidas).map((g) => [
-      new Date(g.data).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }),
-      el("button", { class: "link", onclick: () => open(g.arquivo) }, `${g.eu} contra ${g.oponente}`), g.fase,
+const listView = () => el("section", { class: "games" }, el("h2", {}, "Matches"), state.partidas.length
+  ? [table(["When", "Matchup", "Stage", "Result"], (everyGame ?? state.partidas).map((g) => [
+      new Date(g.data).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }),
+      el("button", { class: "link", onclick: () => open(g.arquivo) }, `${g.eu} vs ${g.oponente}`), g.fase,
       el("span", { class: resultClass(g.resultado) }, g.resultado + (g.contraCpu ? " (CPU)" : ""))])),
-    !everyGame && state.totalPartidas > state.partidas.length && el("button", { style: "margin-top:var(--s3)", onclick: showEveryGame }, `Ver todas as ${state.totalPartidas} partidas`)]
-  : el("p", { class: "soft" }, "Nenhuma partida analisada."));
+    !everyGame && state.totalPartidas > state.partidas.length && el("button", { style: "margin-top:var(--s3)", onclick: showEveryGame }, `See all ${state.totalPartidas} matches`)]
+  : el("p", { class: "soft" }, "No matches analyzed."));
 
 async function saveCode(code) {
   const res = await ask("/codigo", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ codigo: code }) });
@@ -538,24 +538,24 @@ async function saveCode(code) {
   if (!res.ok) $("code-error").textContent = body.erro;
 }
 function renderSetup() {
-  if (onPhone && !local) return $("setup").replaceChildren(state.codigo ? "" : el("section", {}, "Informe seu código do Slippi no computador."));
+  if (onPhone && !local) return $("setup").replaceChildren(state.codigo ? "" : el("section", {}, "Enter your Slippi code on the computer."));
   if (local && !state.codigo && !state.sugestoes.length) { setupKey = undefined; return $("setup").replaceChildren(); }
   const key = JSON.stringify([state.codigo, state.sugestoes]);
   if (key === setupKey) return; // não apaga o que a pessoa está digitando
   setupKey = key;
-  $("setup").replaceChildren(state.codigo ? "" : el("section", {}, el("h2", {}, "Qual é o seu código do Slippi?"),
-    el("p", { class: "soft" }, "Ele diz ao coach qual dos jogadores é você. Fica no Slippi Launcher, ao lado do seu nome, e só é guardado neste aparelho."),
+  $("setup").replaceChildren(state.codigo ? "" : el("section", {}, el("h2", {}, "What is your Slippi code?"),
+    el("p", { class: "soft" }, "It tells the coach which player is you. It is in the Slippi Launcher, next to your name, and it is only saved on this device."),
     el("form", { onsubmit: (ev) => { ev.preventDefault(); saveCode(ev.target.codigo.value); } },
-      el("input", { name: "codigo", placeholder: "ABCD#123", "aria-label": "Código do Slippi", autocomplete: "off" }), el("button", { class: "primary" }, "Salvar")),
+      el("input", { name: "codigo", placeholder: "ABCD#123", "aria-label": "Slippi code", autocomplete: "off" }), el("button", { class: "primary" }, "Save")),
     el("p", { id: "code-error", class: "bad", role: "alert" }),
-    state.sugestoes.length ? el("p", {}, "Achei nos seus replays: ", state.sugestoes.map((c) => el("button", { onclick: () => saveCode(c) }, c))) : undefined));
+    state.sugestoes.length ? el("p", {}, "Found in your replays: ", state.sugestoes.map((c) => el("button", { onclick: () => saveCode(c) }, c))) : undefined));
 }
 // O visual acompanha o personagem que a pessoa joga, até ela escolher um.
-const THEMES = { lamina: "Lâmina", petala: "Pétala" };
+const THEMES = { lamina: "Blade", petala: "Petal" };
 const savedTheme = () => { try { return localStorage.getItem("tema"); } catch { return null; } };
 function applyTheme(name) {
   document.documentElement.dataset.tema = name;
-  $("theme").textContent = `Visual: ${THEMES[name]}`;
+  $("theme").textContent = `Theme: ${THEMES[name]}`;
   if (clip && $("player").open) draw();
 }
 function autoTheme() { applyTheme(savedTheme() ?? (state?.ultima?.eu.personagem === "Peach" ? "petala" : "lamina")); }
@@ -571,14 +571,14 @@ $("flower").innerHTML = [[800, 150, 1], [935, 60, .42], [650, 245, .36], [955, 2
 
 function render() {
   if (!chosenTheme) autoTheme();
-  $("status").textContent = state.importando ? `Lendo ${state.importando} partidas antigas…` : state.vivo ? "Partida em andamento" : state.codigo ?? "";
+  $("status").textContent = state.importando ? `Reading ${state.importando} old matches…` : state.vivo ? "Match in progress" : state.codigo ?? "";
   $("recording").hidden = !state.gravacao?.gravando;
   renderSetup();
   $("tabs").replaceChildren(...Object.entries(TABS).map(([k, label]) => el("button", { role: "tab", "aria-selected": String(k === tab), onclick: () => { tab = k; history.replaceState(null, "", "#" + k); if (k === "partida") chosen = undefined; render(); } }, el("span", {}, label))));
   // No celular, a aba aberta fica sempre à vista.
   const open = $("tabs").querySelector("[aria-selected=true]");
   $("tabs").scrollLeft = open.offsetLeft - ($("tabs").clientWidth - open.offsetWidth) / 2;
-  if (state.exemplo && tab !== "vivo") $("setup").replaceChildren(el("section", {}, el("b", {}, "Partida de exemplo. "), "Não é uma partida sua."));
+  if (state.exemplo && tab !== "vivo") $("setup").replaceChildren(el("section", {}, el("b", {}, "Sample match. "), "This is not one of your matches."));
   $("view").replaceChildren({ vivo: liveView, partida: () => reportView(chosen ?? state.ultima), geral: () => overviewView(state.geral), confrontos: confrontsView, treino: () => trainingView(state.geral), fases: stagesView, guia: readingView, golpes: movesView, lista: listView }[tab]());
 }
 // Trechos do replay
@@ -594,13 +594,13 @@ function openClips(clips, first, title) { queue = clips; loadClip(first, title);
 async function loadClip(index, title) {
   turn = index;
   const { arquivo, de, ate, legenda } = queue[index];
-  $("sequence").hidden = queue.length < 2; $("which").textContent = `${index + 1} de ${queue.length}: ${legenda ?? ""}`;
+  $("sequence").hidden = queue.length < 2; $("which").textContent = `${index + 1} of ${queue.length}: ${legenda ?? ""}`;
   $("previous").disabled = index === 0; $("following").disabled = index === queue.length - 1;
   $("clip-moves").replaceChildren(); $("frame").textContent = "";
   video.pause(); hasVideo = false; showSource();
   request = { arquivo, de, ate }; clip = undefined; playing = false;
   $("clip-title").textContent = title;
-  $("clip-status").textContent = "Preparando o trecho…";
+  $("clip-status").textContent = "Preparing the clip…";
   ctx.clearRect(0, 0, $("canvas").width, $("canvas").height);
   if (!$("player").open) $("player").showModal();
   const mine = request;
@@ -616,7 +616,7 @@ async function loadClip(index, title) {
     if (request !== mine) return;
     $("clip-status").textContent = ""; $("seek").max = clip.quadros.length - 1;
     pos = 0; camera = undefined; setPlaying(true);
-  } catch (error) { if (request === mine) $("clip-status").textContent = "Não deu para mostrar: " + error.message; }
+  } catch (error) { if (request === mine) $("clip-status").textContent = "Could not show it: " + error.message; }
 }
 function loadVideo(url) {
   return new Promise((done) => {
@@ -629,12 +629,12 @@ function showSource() {
   const on = videoOn();
   video.hidden = !on; $("canvas").hidden = on; $("legend").hidden = on;
   $("video-tools").hidden = !hasVideo; $("sync").hidden = onPhone;
-  $("source").textContent = on ? "Ver com bonecos" : "Ver o vídeo"; $("sound").textContent = video.muted ? "Ligar som" : "Desligar som";
+  $("source").textContent = on ? "Show stick figures" : "Show the video"; $("sound").textContent = video.muted ? "Sound on" : "Sound off";
 }
 function goTo(frame) { pos = frame; if (hasVideo) video.currentTime = (Math.floor(pos) + 0.5) / 60; draw(); }
 function setPlaying(on) {
   if (videoOn()) { video.playbackRate = speed; if (on) video.play().catch(() => setPlaying(false)); else video.pause(); }
-  playing = on && Boolean(clip); lastTick = undefined; $("play").textContent = playing ? "Pausar" : "Tocar";
+  playing = on && Boolean(clip); lastTick = undefined; $("play").textContent = playing ? "Pause" : "Play";
   if (playing) requestAnimationFrame(tick); else draw();
 }
 function tick(now) {
@@ -698,8 +698,8 @@ function draw() {
   const w = canvas.clientWidth, h = canvas.clientHeight;
   if (canvas.width !== Math.round(w * ratio)) { canvas.width = Math.round(w * ratio); canvas.height = Math.round(h * ratio); }
   $("seek").value = Math.floor(pos);
-  $("clip-moves").replaceChildren(...q.l.filter((p) => p.golpe).map(({ eu, golpe: g }) => el("div", {}, `${eu ? "Você" : "Oponente"}: ${g.nome}, quadro ${g.quadro}. Acerta do ${g.inicio} ao ${g.fim}.`)));
-  $("frame").textContent = `quadro ${Math.floor(pos) + 1} de ${clip.quadros.length}`;
+  $("clip-moves").replaceChildren(...q.l.filter((p) => p.golpe).map(({ eu, golpe: g }) => el("div", {}, `${eu ? "You" : "Opponent"}: ${g.nome}, frame ${g.quadro}. Hits on ${g.inicio} to ${g.fim}.`)));
+  $("frame").textContent = `frame ${Math.floor(pos) + 1} of ${clip.quadros.length}`;
   if (videoOn()) return;
 
   const xs = q.l.map((p) => p.x), ys = q.l.map((p) => p.y);
@@ -737,7 +737,7 @@ function draw() {
   const seen = new Set();
   for (const p of q.l) { if (seen.has(p.eu)) continue; seen.add(p.eu);
     ctx.fillStyle = css(p.eu ? "--you" : "--foe"); ctx.textAlign = p.eu ? "left" : "right";
-    ctx.fillText(`${p.eu ? "Você" : "Oponente"} ${p.pct}%, ${p.vidas} ${p.vidas === 1 ? "vida" : "vidas"}`, p.eu ? 12 : w - 12, h - 10); }
+    ctx.fillText(`${p.eu ? "You" : "Opponent"} ${p.pct}%, ${p.vidas} ${p.vidas === 1 ? "stock" : "stocks"}`, p.eu ? 12 : w - 12, h - 10); }
 }
 $("play").addEventListener("click", () => setPlaying(!playing));
 $("back").addEventListener("click", () => step(-1));
@@ -755,12 +755,12 @@ $("following").addEventListener("click", () => loadClip(turn + 1, $("clip-title"
 $("close").addEventListener("click", () => $("player").close());
 $("player").addEventListener("close", () => { playing = false; video.pause(); request = undefined; });
 addEventListener("resize", () => { if ($("player").open) draw(); });
-const speedButtons = [[1, "Normal"], [0.5, "Lento"], [0.2, "Muito lento"]].map(([v, label]) => el("button", { "aria-pressed": String(v === speed), onclick: (e) => { speed = v; video.playbackRate = v; for (const b of speedButtons) b.setAttribute("aria-pressed", String(b === e.currentTarget)); } }, label));
+const speedButtons = [[1, "Normal"], [0.5, "Slow"], [0.2, "Very slow"]].map(([v, label]) => el("button", { "aria-pressed": String(v === speed), onclick: (e) => { speed = v; video.playbackRate = v; for (const b of speedButtons) b.setAttribute("aria-pressed", String(b === e.currentTarget)); } }, label));
 $("speeds").append(...speedButtons);
 $("ingame").addEventListener("click", async () => {
-  $("clip-status").textContent = "Abrindo no jogo…";
+  $("clip-status").textContent = "Opening in the game…";
   const res = await ask("/abrir-no-jogo", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(request) });
-  $("clip-status").textContent = res.ok ? "O trecho está abrindo no Dolphin de replays." : (await res.json()).erro;
+  $("clip-status").textContent = res.ok ? "The clip is opening in the replay Dolphin." : (await res.json()).erro;
 });
 
 // Acesso pelo celular
@@ -768,28 +768,28 @@ $("ingame").addEventListener("click", async () => {
 async function showCloud(change) {
   const res = await ask("/nuvem", change && { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(change) });
   const c = await res.json();
-  $("cloud").replaceChildren(el("h2", {}, "Ver longe de casa"), ...[
-    !res.ok ? el("p", { class: "bad" }, c.erro) : !c.disponivel ? el("p", { class: "soft" }, "Não achei o OneDrive neste computador.") : [
-      el("p", {}, c.ligado ? `Depois de cada partida, o relatório e os cortes vão para ${c.pasta}. O arquivo Progresso.coach junta todos os relatórios, sem vídeo. No celular, abra esses arquivos na página do coach.` : "Copie o relatório e os cortes de cada partida para o seu OneDrive. A gravação inteira fica só aqui."),
-      el("button", { class: "clip", onclick: () => showCloud({ ligado: !c.ligado }) }, c.ligado ? "Parar de copiar" : "Copiar para o meu OneDrive")]].flat());
+  $("cloud").replaceChildren(el("h2", {}, "Watch away from home"), ...[
+    !res.ok ? el("p", { class: "bad" }, c.erro) : !c.disponivel ? el("p", { class: "soft" }, "I couldn't find OneDrive on this computer.") : [
+      el("p", {}, c.ligado ? `After each match, the report and the clips go to ${c.pasta}. The Progress.coach file gathers every report, without video. On your phone, open these files on the coach page.` : "Copy each match's report and clips to your OneDrive. The full recording stays only here."),
+      el("button", { class: "clip", onclick: () => showCloud({ ligado: !c.ligado }) }, c.ligado ? "Stop copying" : "Copy to my OneDrive")]].flat());
 }
 function showPhone(info) {
-  $("phone-toggle").textContent = info.ligado ? "Desligar o acesso" : "Ligar o acesso";
+  $("phone-toggle").textContent = info.ligado ? "Turn access off" : "Turn access on";
   $("phone-toggle").onclick = () => togglePhone(!info.ligado);
   if (!info.ligado) return $("phone-body").replaceChildren(
-    el("p", {}, "Veja a partida ao vivo, os relatórios e os trechos no celular, na mesma rede Wi-Fi deste computador."),
-    el("p", { class: "soft" }, "Ao ligar, o Windows pode perguntar se o Node.js pode usar a rede. Permita só em redes privadas. Use em casa, não em Wi-Fi público."));
-  if (!info.qr) return $("phone-body").replaceChildren(el("p", {}, "Este computador não está em nenhuma rede. Conecte ao Wi-Fi e tente de novo."));
+    el("p", {}, "Watch the match live, the reports and the clips on your phone, on the same Wi-Fi network as this computer."),
+    el("p", { class: "soft" }, "When you turn it on, Windows may ask if Node.js can use the network. Allow it only on private networks. Use it at home, not on public Wi-Fi."));
+  if (!info.qr) return $("phone-body").replaceChildren(el("p", {}, "This computer is not on any network. Connect to Wi-Fi and try again."));
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"), path = document.createElementNS(svg.namespaceURI, "path");
-  svg.setAttribute("viewBox", `0 0 ${info.qr.tamanho} ${info.qr.tamanho}`); svg.setAttribute("class", "qr"); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "QR code para abrir no celular");
+  svg.setAttribute("viewBox", `0 0 ${info.qr.tamanho} ${info.qr.tamanho}`); svg.setAttribute("class", "qr"); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "QR code to open on the phone");
   path.setAttribute("d", info.qr.d); path.setAttribute("fill", "#000"); path.setAttribute("shape-rendering", "crispEdges"); svg.append(path);
-  $("phone-body").replaceChildren(el("p", {}, "Aponte a câmera do celular para o código. O celular precisa estar no mesmo Wi-Fi."), svg,
-    el("details", {}, el("summary", {}, "Não abriu?"), el("p", {}, "Confira se o Windows permitiu o Node.js em redes privadas e se a sua rede está marcada como privada."), info.links.length > 1 ? [el("p", {}, "Ou tente digitar outro endereço:"), list(info.links.slice(1))] : undefined));
+  $("phone-body").replaceChildren(el("p", {}, "Point your phone camera at the code. The phone needs to be on the same Wi-Fi."), svg,
+    el("details", {}, el("summary", {}, "Didn't open?"), el("p", {}, "Check that Windows allowed Node.js on private networks and that your network is marked as private."), info.links.length > 1 ? [el("p", {}, "Or try typing another address:"), list(info.links.slice(1))] : undefined));
 }
 async function togglePhone(on) {
   const res = await ask("/celular", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ligado: on }) });
   const body = await res.json();
-  if (res.ok) showPhone(body); else $("phone-body").replaceChildren(el("p", { class: "bad" }, "Não deu para ligar: " + body.erro));
+  if (res.ok) showPhone(body); else $("phone-body").replaceChildren(el("p", { class: "bad" }, "Could not turn it on: " + body.erro));
 }
 $("phone").addEventListener("click", async () => { showPhone(await (await ask("/celular")).json()); showCloud(); $("phone-dialog").showModal(); });
 $("phone-close").addEventListener("click", () => $("phone-dialog").close());
@@ -813,7 +813,7 @@ events.addEventListener("vivo", (e) => {
   if (state.vivo && starting) tab = "vivo";
   if (tab === "vivo" || starting) render();
 });
-events.onerror = () => { $("status").textContent = onPhone ? "Sem conexão com o computador. O coach está aberto?" : "O coach foi fechado. Abra de novo o Iniciar coach."; };
+events.onerror = () => { $("status").textContent = onPhone ? "No connection to the computer. Is the coach open?" : "The coach was closed. Open it again with the Melee Coach shortcut."; };
 </script>
 </body>
 </html>

@@ -27,9 +27,9 @@ function lossFallback({ dele, minhasMortes }) {
   const [move, count] = Object.entries(dele.golpesQueMatam).sort((a, b) => b[1] - a[1])[0] ?? [];
   if (!move) return [];
   return [{
-    tipo: "erro", titulo: "O golpe que mais te matou",
-    evidencia: `Seus números foram bons, mas ${moveName(move)} tirou ${count} de ${minhasMortes.length} vidas.`,
-    treino: "Assista a essas mortes e procure o que veio logo antes: de onde ele chegou e o que você estava fazendo.",
+    tipo: "erro", titulo: "The move that killed you most",
+    evidencia: `Your numbers were good, but ${moveName(move)} took ${count} of ${minhasMortes.length} stocks.`,
+    treino: "Watch those deaths and look for what came right before: where they came from and what you were doing.",
     trechos: minhasMortes.filter((d) => d.golpe === move).map((d) => d.trecho),
   }];
 }
@@ -37,7 +37,7 @@ function lossFallback({ dele, minhasMortes }) {
 export function buildReport(game) {
   const conselhos = coach({ meus: game.meus, dele: game.dele, personagem: game.eu.personagem });
   for (const item of [...conselhos.erros, ...conselhos.acertos]) item.trechos = clipsFor(item, game.momentos);
-  if (game.resultado === "derrota" && !conselhos.erros.length) conselhos.prioridades.push(...lossFallback(game));
+  if (game.resultado === "loss" && !conselhos.erros.length) conselhos.prioridades.push(...lossFallback(game));
   // Os golpes do oponente que mais pesaram, para a pessoa estudar com o frame data ao lado.
   const weight = { ...game.dele.golpesQueAbrem };
   for (const [move, n] of Object.entries(game.dele.golpesQueMatam)) weight[move] = (weight[move] ?? 0) + n * 3;
@@ -103,7 +103,7 @@ export class Games {
     return {
       personagem,
       partidas: sameCharacter.length,
-      vitorias: sameCharacter.filter((g) => g.resultado === "vitória").length,
+      vitorias: sameCharacter.filter((g) => g.resultado === "win").length,
       conselhos: summarize(sameCharacter),
       padroes: deathPatterns(sameCharacter),
       // Aqui entram todas as partidas guardadas, uma lista para cada personagem que a pessoa jogou.

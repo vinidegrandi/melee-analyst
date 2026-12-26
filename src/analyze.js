@@ -17,10 +17,10 @@ const READ_FRAMES = 60;
 
 /** Tech no chão. Para dentro ou para fora é em relação ao oponente, como no slippi-js. */
 function techOption(state, p, o) {
-  if (state === 199) return "no lugar";
+  if (state === 199) return "in place";
   if (state !== 200 && state !== 201) return undefined;
   const facing = p.facingDirection === (p.positionX > o.positionX ? -1 : 1);
-  return facing === (state === 200) ? "na direção do oponente" : "para longe do oponente";
+  return facing === (state === 200) ? "toward the opponent" : "away from the opponent";
 }
 
 /** Cair deitado de costas ou de frente, sem tech. */
@@ -34,19 +34,19 @@ const isDying = (s) => s <= 10;
 const isShielding = (s) => s >= 178 && s <= 182;
 
 function ledgeOption(state) {
-  if (state === 254 || state === 255) return "subir";
-  if (state === 256 || state === 257) return "ataque";
-  if (state === 258 || state === 259) return "rolamento";
-  if (state >= 260 && state <= 263) return "pulo";
-  if (state >= 24 && state <= 37) return "soltar";
+  if (state === 254 || state === 255) return "getup";
+  if (state === 256 || state === 257) return "attack";
+  if (state === 258 || state === 259) return "roll";
+  if (state >= 260 && state <= 263) return "jump";
+  if (state >= 24 && state <= 37) return "drop";
   return undefined;
 }
 
 function getupOption(state) {
-  if (state === 186 || state === 194) return "levantar parado";
-  if (state === 187 || state === 195) return "ataque";
-  if (state === 188 || state === 196) return "rolar para frente";
-  if (state === 189 || state === 197) return "rolar para trás";
+  if (state === 186 || state === 194) return "stand up";
+  if (state === 187 || state === 195) return "attack";
+  if (state === 188 || state === 196) return "roll forward";
+  if (state === 189 || state === 197) return "roll back";
   return undefined;
 }
 
@@ -161,7 +161,7 @@ function scanFrames(frames, me, opp, stageId, isPeach) {
       }
       if (MISSED_TECH.has(s) && airStreak >= REACTABLE_AIR_FRAMES) {
         t.techPerdido++;
-        choose(n, p, "sem tech", "techsPego");
+        choose(n, p, "missed tech", "techsPego");
         moments.tech.push(moment(n, n, 60, 60));
       }
       const tech = techOption(s, p, o);
@@ -322,18 +322,18 @@ export function findMe(players, code) {
 
 function readResult(game, me, opp) {
   const winners = game.getWinners().map((w) => w.playerIndex);
-  if (winners.length === 1) return winners[0] === me ? "vitória" : "derrota";
+  if (winners.length === 1) return winners[0] === me ? "win" : "loss";
   // Versões antigas do Slippi não gravam a colocação final; sobra olhar as vidas.
   const last = game.getLatestFrame()?.players;
   const mine = last?.[me]?.post.stocksRemaining;
   const theirs = last?.[opp]?.post.stocksRemaining;
-  if (mine === undefined || theirs === undefined) return "indefinido";
-  if (mine === theirs) return mine === 0 ? "empate" : "indefinido";
-  return mine > theirs ? "vitória" : "derrota";
+  if (mine === undefined || theirs === undefined) return "unknown";
+  if (mine === theirs) return mine === 0 ? "draw" : "unknown";
+  return mine > theirs ? "win" : "loss";
 }
 
 /** Aumente quando a análise mudar, para o histórico ser refeito. */
-export const VERSION = 2;
+export const VERSION = 3;
 
 export const MIN_SECONDS = 30;
 
@@ -347,14 +347,14 @@ export function readCode(text) {
 export function analyzeReplay(file, code) {
   const game = new SlippiGame(file);
   const setup = readSetup(game);
-  if (!setup) return { ignorada: "arquivo sem partida" };
-  if (!setup.umContraUm) return { ignorada: "não é 1 contra 1" };
+  if (!setup) return { ignorada: "the file has no match in it" };
+  if (!setup.umContraUm) return { ignorada: "it is not 1v1" };
   const eu = findMe(setup.jogadores, code);
-  if (!eu) return { ignorada: "não sei qual jogador é você", semCodigo: true, jogadores: setup.jogadores };
+  if (!eu) return { ignorada: "I don't know which player is you", semCodigo: true, jogadores: setup.jogadores };
   const oponente = setup.jogadores.find((p) => p !== eu);
 
   const stats = game.getStats();
-  if (!stats || stats.playableFrameCount < MIN_SECONDS * FPS) return { ignorada: "partida curta demais" };
+  if (!stats || stats.playableFrameCount < MIN_SECONDS * FPS) return { ignorada: "the match is too short" };
   const frames = game.getFrames();
   const common = { stats, frames, stageId: setup.faseId };
   const mine = playerTotals({ ...common, me: eu.indice, opp: oponente.indice, characterId: eu.personagemId });

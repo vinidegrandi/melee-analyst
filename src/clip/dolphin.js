@@ -23,8 +23,8 @@ export class PlaybackDolphin {
 
   async play({ file, from, to }) {
     const exe = this.executable();
-    if (!exe) throw new Error("Não achei o Dolphin de replays. Abra qualquer replay uma vez pelo Slippi Launcher para ele ser instalado.");
-    if (!this.settings.isoPath) throw new Error("O Slippi Launcher ainda não sabe onde está o seu jogo. Escolha o arquivo em Settings, Game.");
+    if (!exe) throw new Error("I couldn't find the replay Dolphin. Open any replay once from the Slippi Launcher so it gets installed.");
+    if (!this.settings.isoPath) throw new Error("The Slippi Launcher doesn't know where your game is yet. Choose the file in Settings, Game.");
 
     // O Dolphin só percebe mudanças no arquivo quando o segundo muda.
     const wait = 1000 - (Date.now() - this.lastWrite);

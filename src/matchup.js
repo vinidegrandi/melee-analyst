@@ -16,20 +16,20 @@ export function explainResult(game, advice) {
   const ladoDele = [];
   const openers = ranked(dele.golpesQueAbrem);
   if (openers.length) {
-    ladoDele.push(`Começou as trocas principalmente com: ${openers.map(([m, n]) => `${moveName(m)}, ${n}x`).join("; ")}.`);
+    ladoDele.push(`Won neutral mostly with: ${openers.map(([m, n]) => `${moveName(m)}, ${n}x`).join("; ")}.`);
   }
   if (theirs.danoPorAbertura !== undefined) {
-    ladoDele.push(`Tirou em média ${Math.round(theirs.danoPorAbertura)}% cada vez que te acertou.`);
+    ladoDele.push(`Dealt ${Math.round(theirs.danoPorAbertura)}% on average per opening on you.`);
   }
   const killers = ranked(dele.golpesQueMatam);
-  if (killers.length) ladoDele.push(`Matou com: ${killers.map(([m, n]) => `${moveName(m)}, ${n}x`).join("; ")}.`);
+  if (killers.length) ladoDele.push(`Killed with: ${killers.map(([m, n]) => `${moveName(m)}, ${n}x`).join("; ")}.`);
 
-  const seuLado = (game.resultado === "derrota" ? advice.prioridades : advice.acertos)
+  const seuLado = (game.resultado === "loss" ? advice.prioridades : advice.acertos)
     .slice(0, 3)
     .map((item) => `${item.titulo}: ${item.evidencia}`);
   const alone = minhasMortes.filter((d) => d.suicidio).length;
-  if (alone && !seuLado.some((s) => s.startsWith("Vidas perdidas"))) {
-    seuLado.push(`Você perdeu ${count(alone, "vida", "vidas")} sem estar em um combo.`);
+  if (alone && !seuLado.some((s) => s.startsWith("Self-destructs"))) {
+    seuLado.push(`You lost ${count(alone, "stock", "stocks")} without being in a combo.`);
   }
 
   const seen = new Set([...openers, ...killers].map(([m]) => m));
@@ -39,7 +39,7 @@ export function explainResult(game, advice) {
     notas: {
       seuLado: notes.seuLado ?? [],
       ladoDele: notes.ladoDele ?? [],
-      golpes: Object.entries(notes.golpes ?? {}).filter(([m]) => seen.has(m)).map(([m, tip]) => `Contra ${moveName(m)}: ${tip}`),
+      golpes: Object.entries(notes.golpes ?? {}).filter(([m]) => seen.has(m)).map(([m, tip]) => `Against ${moveName(m)}: ${tip}`),
       treino: notes.treino ?? [],
     },
   };

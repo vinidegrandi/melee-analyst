@@ -72,7 +72,7 @@ export async function startServer(config, { persist = saveConfig, dolphin, addre
     } catch (error) {
       history.skipped.add(path.basename(file));
       history.unreadable.add(path.basename(file));
-      return { ignorada: `não consegui ler o replay (${error.message})` };
+      return { ignorada: `could not read the replay (${error.message})` };
     }
   };
 
@@ -112,7 +112,7 @@ export async function startServer(config, { persist = saveConfig, dolphin, addre
   watcher.on("fim", (file) => {
     if (history.has(file)) return;
     const result = analyze(file);
-    console.log(result.ignorada ? `Partida ignorada: ${result.ignorada}.` : `Relatório pronto: ${result.eu.personagem} contra ${result.oponente.personagem}, ${result.resultado}.`);
+    console.log(result.ignorada ? `Match skipped: ${result.ignorada}.` : `Report ready: ${result.eu.personagem} vs ${result.oponente.personagem}, ${result.resultado}.`);
     if (!result.ignorada) copies.add(result);
     send("estado", view());
   });
@@ -122,23 +122,23 @@ export async function startServer(config, { persist = saveConfig, dolphin, addre
     const game = history.games.get(arquivo);
     const file = game && replayFile(arquivo);
     const [from, to] = [Number(de), Number(ate)];
-    if (!file) throw Object.assign(new Error("Não achei mais o arquivo deste replay."), { status: 404 });
-    if (!Number.isInteger(from) || !Number.isInteger(to) || to <= from) throw Object.assign(new Error("trecho inválido"), { status: 400 });
+    if (!file) throw Object.assign(new Error("I can't find this replay file anymore."), { status: 404 });
+    if (!Number.isInteger(from) || !Number.isInteger(to) || to <= from) throw Object.assign(new Error("invalid clip range"), { status: 400 });
     return { file, from, to, me: game.eu.indice };
   };
 
   async function readBody(req) {
     // Um site de fora não consegue mandar JSON para cá sem passar pela checagem do navegador.
-    if (req.headers["content-type"] !== "application/json") throw Object.assign(new Error("envie JSON"), { status: 415 });
+    if (req.headers["content-type"] !== "application/json") throw Object.assign(new Error("send JSON"), { status: 415 });
     let body = "";
     for await (const chunk of req) {
       body += chunk;
-      if (body.length > 1000) throw Object.assign(new Error("grande demais"), { status: 413 });
+      if (body.length > 1000) throw Object.assign(new Error("too large"), { status: 413 });
     }
     try {
       return JSON.parse(body);
     } catch {
-      throw Object.assign(new Error("JSON inválido"), { status: 400 });
+      throw Object.assign(new Error("invalid JSON"), { status: 400 });
     }
   }
 
@@ -186,15 +186,15 @@ export async function startServer(config, { persist = saveConfig, dolphin, addre
     if (req.method === "GET" && url.pathname === "/fases") return json(200, stageGuide());
     if (req.method === "GET" && url.pathname === "/confronto") {
       const report = history.confront(config.codigo, url.searchParams.get("eu"), url.searchParams.get("oponente"));
-      return report ? json(200, report) : json(404, { erro: "Você ainda não tem partidas deste confronto." });
+      return report ? json(200, report) : json(404, { erro: "You don't have any matches in this matchup yet." });
     }
     if (req.method === "GET" && url.pathname === "/partida") {
       const game = history.games.get(url.searchParams.get("arquivo"));
-      return game ? json(200, buildReport(game)) : json(404, { erro: "partida não encontrada" });
+      return game ? json(200, buildReport(game)) : json(404, { erro: "match not found" });
     }
     if (req.method === "POST" && url.pathname === "/codigo") {
       const code = readCode((await readBody(req)).codigo);
-      if (!code) return json(400, { erro: "Use o formato ABCD#123." });
+      if (!code) return json(400, { erro: "Use the format ABCD#123." });
       if (!sameCode(code, config.codigo)) {
         config.codigo = code;
         persist({ codigo: code });
@@ -216,11 +216,11 @@ export async function startServer(config, { persist = saveConfig, dolphin, addre
     }
     if (req.method === "GET" && url.pathname.startsWith("/corte/")) {
       const file = recordings.cutFile(url.pathname.slice("/corte/".length));
-      return file ? sendVideo(req, res, file) : json(404, { erro: "não encontrado" });
+      return file ? sendVideo(req, res, file) : json(404, { erro: "not found" });
     }
     if (req.method === "POST" && url.pathname === "/gravacoes") {
       const { dias = cleanup.days, diasCortes = cleanup.clipDays } = await readBody(req);
-      if (![dias, diasCortes].every((n) => Number.isInteger(n) && n >= 0 && n <= 365)) return json(400, { erro: "prazo inválido" });
+      if (![dias, diasCortes].every((n) => Number.isInteger(n) && n >= 0 && n <= 365)) return json(400, { erro: "invalid number of days" });
       cleanup.days = dias;
       cleanup.clipDays = diasCortes;
       persist({ diasGravacao: dias, diasCortes });
@@ -229,10 +229,10 @@ export async function startServer(config, { persist = saveConfig, dolphin, addre
     }
     if (req.method === "POST" && url.pathname === "/ajuste") {
       const { arquivo, segundos } = await readBody(req);
-      if (!history.games.has(arquivo) || !Number.isFinite(segundos)) return json(400, { erro: "ajuste inválido" });
+      if (!history.games.has(arquivo) || !Number.isFinite(segundos)) return json(400, { erro: "invalid adjustment" });
       const { minhasMortes, minhasKills, data } = history.games.get(arquivo);
       const recorded = [...minhasMortes, ...minhasKills].some(({ trecho }) => recordings.source({ arquivo, gameStart: Date.parse(data), from: trecho.de, to: trecho.ate }));
-      if (!recorded) return json(409, { erro: "A gravação desta partida já foi apagada, então o corte não pode mais mudar." });
+      if (!recorded) return json(409, { erro: "This match's recording was already deleted, so the clip can't change anymore." });
       const ajuste = recordings.adjust(arquivo, segundos);
       copies.add(history.games.get(arquivo));
       return json(200, { ajuste });
@@ -241,7 +241,7 @@ export async function startServer(config, { persist = saveConfig, dolphin, addre
     if (!phone && req.method === "GET" && url.pathname === "/nuvem") return json(200, cloudInfo());
     if (!phone && req.method === "POST" && url.pathname === "/nuvem") {
       const { ligado } = await readBody(req);
-      if (ligado && !cloud) return json(400, { erro: "Não achei o OneDrive neste computador." });
+      if (ligado && !cloud) return json(400, { erro: "I couldn't find OneDrive on this computer." });
       if (ligado) copies.enable(history.list());
       else copies.disable();
       persist({ nuvem: Boolean(ligado) });
@@ -259,7 +259,7 @@ export async function startServer(config, { persist = saveConfig, dolphin, addre
       await dolphin.play(findClip(await readBody(req)));
       return json(200, { ok: true });
     }
-    json(404, { erro: "não encontrado" });
+    json(404, { erro: "not found" });
   }
 
   await new Promise((resolve, reject) => {
@@ -269,7 +269,7 @@ export async function startServer(config, { persist = saveConfig, dolphin, addre
   const { port } = server.address();
   const phoneAccess = new PhoneAccess({ port: config.porta && port + 1, handle: respond, addresses });
   if (config.celular) {
-    await phoneAccess.start(config.celular).catch((error) => console.error(`O acesso pelo celular não abriu: ${error.message}`));
+    await phoneAccess.start(config.celular).catch((error) => console.error(`Phone access did not open: ${error.message}`));
   }
   watcher.start();
   const imported = importBacklog().then(() => {

@@ -14,26 +14,26 @@ const share = (move) => ({ t }) => ratio(t.ataques[move] ?? 0, total(t.ataques))
 
 /** O número que diz se cada erro melhorou, com o mesmo título do conselho. `sobe`: maior é melhor. */
 const MEASURES = {
-  "Vidas perdidas sozinho": { nome: "por partida", tipo: "numero", valor: ({ t }) => ratio(t.suicidios, t.partidas) },
-  "Volta ao palco": { nome: "das voltas deram certo", sobe: true, valor: ({ m }) => m.recuperacao },
-  "L-cancel": { nome: "de acerto", sobe: true, valor: ({ m }) => m.lcancel },
-  "Começo das trocas": { nome: "das trocas começadas por você", sobe: true, valor: ({ m }) => m.neutro },
-  "Continuar depois do primeiro acerto": { nome: "dos acertos pararam em um golpe", valor: ({ m }) => m.umGolpe },
-  "Demora para matar": { nome: "de dano no oponente ao morrer", tipo: "dano", valor: ({ m }) => m.percentualKill },
-  "Impedir a volta do oponente": { nome: "das voltas dele impedidas", sobe: true, valor: ({ m }) => m.edgeguard },
-  "Tech no chão": { nome: "de techs perdidos", valor: ({ m }) => m.techPerdido },
-  "Tech previsível": { nome: "na mesma opção", valor: ({ t }) => habit(t.techs) },
-  "Saída da beirada previsível": { nome: "na mesma opção", valor: ({ t }) => habit(t.beirada) },
-  "Levantar previsível": { nome: "na mesma opção", valor: ({ t }) => habit(t.levantar) },
-  "Rolamentos e esquivas demais": { nome: "por minuto", tipo: "numero", valor: ({ m }) => m.esquivasPorMinuto },
-  "Agarrões no vazio": { nome: "dos agarrões pegaram", sobe: true, valor: ({ m }) => m.agarrao },
-  "Posição no palco": { nome: "do tempo mais perto do centro", sobe: true, valor: ({ m }) => m.centro },
-  "Morrendo cedo": { nome: "das mortes antes de 60%", valor: ({ t }) => ratio(t.mortesCedo, t.mortes) },
-  "Marth: forward smash demais": { nome: "dos golpes", valor: share("fsmash") },
-  "Marth: poucos agarrões": { nome: "dos ataques são agarrões", sobe: true, valor: ({ m }) => ratio(m.agarraoN, m.ataquesN + m.agarraoN) },
-  "Peach: down smash demais": { nome: "dos golpes", valor: share("dsmash") },
-  "Peach: pouca flutuação": { nome: "do tempo flutuando", sobe: true, valor: ({ t }) => ratio(t.quadrosFlutuando, t.quadros) },
-  "Peach: poucos nabos": { nome: "por minuto", tipo: "numero", sobe: true, valor: ({ t, m }) => ratio(t.nabos, m.minutos) },
+  "Self-destructs": { nome: "per match", tipo: "numero", valor: ({ t }) => ratio(t.suicidios, t.partidas) },
+  "Recovery": { nome: "of recoveries made it back", sobe: true, valor: ({ m }) => m.recuperacao },
+  "L-cancel": { nome: "success rate", sobe: true, valor: ({ m }) => m.lcancel },
+  "Neutral": { nome: "of neutral exchanges won", sobe: true, valor: ({ m }) => m.neutro },
+  "Punish game": { nome: "of openings stopped at one hit", valor: ({ m }) => m.umGolpe },
+  "Slow to close out stocks": { nome: "on the opponent when they die", tipo: "dano", valor: ({ m }) => m.percentualKill },
+  "Edgeguarding": { nome: "of their recoveries stopped", sobe: true, valor: ({ m }) => m.edgeguard },
+  "Missed techs": { nome: "of techs missed", valor: ({ m }) => m.techPerdido },
+  "Predictable techs": { nome: "on the same option", valor: ({ t }) => habit(t.techs) },
+  "Predictable ledge options": { nome: "on the same option", valor: ({ t }) => habit(t.beirada) },
+  "Predictable getups": { nome: "on the same option", valor: ({ t }) => habit(t.levantar) },
+  "Too many rolls and spot dodges": { nome: "per minute", tipo: "numero", valor: ({ m }) => m.esquivasPorMinuto },
+  "Whiffed grabs": { nome: "of grabs connected", sobe: true, valor: ({ m }) => m.agarrao },
+  "Stage control": { nome: "of the time closer to center stage", sobe: true, valor: ({ m }) => m.centro },
+  "Dying early": { nome: "of deaths before 60%", valor: ({ t }) => ratio(t.mortesCedo, t.mortes) },
+  "Marth: too many fsmashes": { nome: "of attacks", valor: share("fsmash") },
+  "Marth: too few grabs": { nome: "of attacks are grabs", sobe: true, valor: ({ m }) => ratio(m.agarraoN, m.ataquesN + m.agarraoN) },
+  "Peach: too many dsmashes": { nome: "of attacks", valor: share("dsmash") },
+  "Peach: not enough floating": { nome: "of the time floating", sobe: true, valor: ({ t }) => ratio(t.quadrosFlutuando, t.quadros) },
+  "Peach: too few turnips": { nome: "per minute", tipo: "numero", sobe: true, valor: ({ t, m }) => ratio(t.nabos, m.minutos) },
 };
 
 function study(games, personagem) {
@@ -89,13 +89,13 @@ export function progressOf(newestFirst, personagem) {
     const antes = a / before.games.length;
     const agora = b / now.games.length;
     return {
-      titulo: `Morrer para ${moveName(move)}`, nome: "por partida", tipo: "numero", antes, agora,
+      titulo: `Dying to ${moveName(move)}`, nome: "per match", tipo: "numero", antes, agora,
       linha: blocks.map((s) => often(s.games, deathsBy(s.games, move))),
       status: judge({ era: often(before.games, a), ainda: often(now.games, b), antes, agora, margem: 0.3 }),
     };
   });
 
-  const wins = (list) => list.filter((g) => g.resultado === "vitória").length / list.length;
+  const wins = (list) => list.filter((g) => g.resultado === "win").length / list.length;
   return {
     personagem,
     partidas: games.length,

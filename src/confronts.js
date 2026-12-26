@@ -9,7 +9,7 @@ import { moveName } from "./names.js";
 /** Com menos partidas que isto, o relatório avisa que é só um começo. */
 export const FEW_GAMES = 5;
 
-const wins = (games) => games.filter((g) => g.resultado === "vitória").length;
+const wins = (games) => games.filter((g) => g.resultado === "win").length;
 const ranking = (map, limit = 5) => Object.entries(map).sort((a, b) => b[1] - a[1]).slice(0, limit).map(([move, vezes]) => ({ nome: moveName(move), vezes }));
 
 /** Cada par de personagens que a pessoa já jogou, do mais jogado para o menos. */
@@ -46,7 +46,7 @@ export function confrontReport(all, eu, oponente) {
     notas: {
       seuLado: notes.seuLado ?? [],
       ladoDele: notes.ladoDele ?? [],
-      golpes: theirs.filter((m) => notes.golpes?.[m]).slice(0, 4).map((m) => `Contra ${moveName(m)}: ${notes.golpes[m]}`),
+      golpes: theirs.filter((m) => notes.golpes?.[m]).slice(0, 4).map((m) => `Against ${moveName(m)}: ${notes.golpes[m]}`),
       treino: notes.treino ?? [],
     },
   };

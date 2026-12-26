@@ -7,19 +7,19 @@ import { pack, unpack } from "./package.js";
 const MAX_VIDEOS = 16;
 const RECENT = 20;
 /** Todos os relatórios, sem vídeo, em um arquivo só. */
-export const HISTORY_FILE = "Progresso.coach";
+export const HISTORY_FILE = "Progress.coach";
 
 /** A pasta do coach dentro do OneDrive da própria pessoa, se o OneDrive existir neste computador. */
 export function cloudFolder(env = process.env) {
   const base = env.OneDriveConsumer || env.OneDrive;
-  return base && fs.existsSync(base) ? path.join(base, "Coach de Melee") : undefined;
+  return base && fs.existsSync(base) ? path.join(base, "Melee Coach") : undefined;
 }
 
 export function packageName(game) {
   const d = new Date(game.data);
   const two = (n) => String(n).padStart(2, "0");
   const when = `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())} ${two(d.getHours())}h${two(d.getMinutes())}m${two(d.getSeconds())}`;
-  return `${when} ${game.eu.personagem} contra ${game.oponente.personagem}, ${game.resultado}.coach`.replace(/[\\/:*?"<>|]/g, "");
+  return `${when} ${game.eu.personagem} vs ${game.oponente.personagem}, ${game.resultado}.coach`.replace(/[\\/:*?"<>|]/g, "");
 }
 
 /** Copia para a nuvem da pessoa um arquivo por partida. Fica desligado até ela pedir, e só trabalha entre partidas. */
@@ -60,13 +60,13 @@ export class CloudCopy {
       try {
         await this.save(game);
       } catch (error) {
-        console.error(`Não consegui copiar ${game.arquivo} para a nuvem: ${error.message}`);
+        console.error(`Could not copy ${game.arquivo} to the cloud: ${error.message}`);
       }
     }
     try {
       if (this.enabled) this.saveHistory();
     } catch (error) {
-      console.error(`Não consegui copiar o histórico para a nuvem: ${error.message}`);
+      console.error(`Could not copy the history to the cloud: ${error.message}`);
     }
   }
 
@@ -115,7 +115,7 @@ export class CloudCopy {
         }
         done.add(name);
       } catch (error) {
-        console.error(`Não consegui tirar os vídeos de ${name}: ${error.message}`);
+        console.error(`Could not remove the videos from ${name}: ${error.message}`);
       }
       await new Promise((resolve) => setImmediate(resolve));
     }

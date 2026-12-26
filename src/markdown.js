@@ -1,64 +1,64 @@
 import { moveName } from "./names.js";
 
 const time = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
-const bullets = (items) => (items.length ? items.map((i) => `- ${i}`).join("\n") : "- Nada marcante nesta partida.");
+const bullets = (items) => (items.length ? items.map((i) => `- ${i}`).join("\n") : "- Nothing stood out in this match.");
 // Nomes de jogadores vêm do replay; sem isso poderiam virar formatação.
 const plain = (text) => String(text ?? "").replace(/[\\`*_[\]<>#|]/g, "\\$&");
 
 export function describeDeath(d) {
-  const start = `${time(d.segundo)}, com ${d.percentual}%`;
-  const zone = d.zona ? `, saindo por ${{ embaixo: "baixo", lateral: "um dos lados", topo: "cima" }[d.zona]}` : "";
-  if (d.suicidio) return `${start}: caiu sem estar em um combo${zone}.`;
-  const combo = d.golpesNoCombo > 1 ? `, ${d.golpesNoCombo}º golpe de uma sequência que começou com ${moveName(d.abertura)}` : "";
+  const start = `${time(d.segundo)}, at ${d.percentual}%`;
+  const zone = d.zona ? `, dying off the ${{ embaixo: "bottom", lateral: "side", topo: "top" }[d.zona]}` : "";
+  if (d.suicidio) return `${start}: died without being in a combo${zone}.`;
+  const combo = d.golpesNoCombo > 1 ? `, hit ${d.golpesNoCombo} of a combo that started with ${moveName(d.abertura)}` : "";
   // Demorar para morrer depois do último golpe, por baixo ou pelo lado, é não conseguir voltar.
-  const failedReturn = d.zona !== "topo" && d.segundosAteMorrer >= 1.5 ? " Você foi jogado para fora e não conseguiu voltar." : "";
+  const failedReturn = d.zona !== "topo" && d.segundosAteMorrer >= 1.5 ? " You were sent offstage and could not make it back." : "";
   return `${start}: ${moveName(d.golpe)}${combo}${zone}.${failedReturn}`;
 }
 
 /** Dicas gerais do confronto, separadas do que foi medido nesta partida. */
 function matchupSection(notes, mine, theirs) {
   const parts = [
-    [`O que ${mine} busca`, notes.seuLado],
-    [`O que ${theirs} busca`, notes.ladoDele],
-    ["Golpes que te pegaram", notes.golpes],
-    ["Treino", notes.treino],
+    [`What ${mine} wants`, notes.seuLado],
+    [`What ${theirs} wants`, notes.ladoDele],
+    ["Moves that caught you", notes.golpes],
+    ["Drills", notes.treino],
   ].filter(([, items]) => items.length);
   if (!parts.length) return "";
-  return `\n\n## Dicas para ${mine} contra ${theirs}\n\n${parts.map(([title, items]) => `### ${title}\n\n${bullets(items)}`).join("\n\n")}`;
+  return `\n\n## Tips for ${mine} vs ${theirs}\n\n${parts.map(([title, items]) => `### ${title}\n\n${bullets(items)}`).join("\n\n")}`;
 }
 
 export function toMarkdown(report) {
   const { eu, oponente, conselhos, explicacao } = report;
   const advice = (items, withDrill) =>
-    bullets(items.map((i) => `**${i.titulo}.** ${i.evidencia}${withDrill && i.treino ? ` Treino: ${i.treino}` : ""}`));
+    bullets(items.map((i) => `**${i.titulo}.** ${i.evidencia}${withDrill && i.treino ? ` Drill: ${i.treino}` : ""}`));
   const notes = explicacao.notas;
-  return `# ${eu.personagem} contra ${oponente.personagem}: ${report.resultado}
+  return `# ${eu.personagem} vs ${oponente.personagem}: ${report.resultado}
 
-${plain(oponente.nome ?? oponente.codigo ?? "Oponente")} em ${report.fase}, ${time(report.duracao)} de jogo.${report.contraCpu ? " Partida contra a CPU." : ""}
+${plain(oponente.nome ?? oponente.codigo ?? "Opponent")} on ${report.fase}, ${time(report.duracao)} long.${report.contraCpu ? " Match against the CPU." : ""}
 
-## O que treinar agora
+## What to practice now
 
 ${advice(conselhos.prioridades, true)}
 
-## O que você fez certo
+## What you did right
 
 ${advice(conselhos.acertos, false)}
 
-## O que explica o resultado
+## What explains the result
 
-### Do seu lado
+### On your side
 
 ${bullets(explicacao.seuLado)}
 
-### Do lado do oponente
+### On the opponent's side
 
 ${bullets(explicacao.ladoDele)}
 
-${report.padroes.length ? `## O que mais te matou
+${report.padroes.length ? `## What killed you most
 
-${bullets(report.padroes.map((p) => `**${p.titulo}**, ${p.mortes} de ${p.total} mortes. ${p.emComum.join(" ")}`))}
+${bullets(report.padroes.map((p) => `**${p.titulo}**, ${p.mortes} of ${p.total} deaths. ${p.emComum.join(" ")}`))}
 
-` : ""}## Como você morreu
+` : ""}## How you died
 
 ${bullets(report.minhasMortes.map(describeDeath))}${matchupSection(notes, eu.personagem, oponente.personagem)}
 `;

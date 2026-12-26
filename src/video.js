@@ -91,20 +91,20 @@ export class Recordings {
     const expected = Math.min(frames, MAX_SECONDS * FPS);
     const found = await new Promise((resolve, reject) => {
       execFile(this.ffmpeg, ["-v", "error", "-xerror", "-i", file, "-map", "0:v:0", "-f", "framemd5", "-"], { timeout: 120_000, windowsHide: true, maxBuffer: 1e7 }, (error, out, stderr) =>
-        error || stderr ? reject(new Error("o vídeo não abre")) : resolve(out.split("\n").filter((line) => line && !line.startsWith("#")).length));
+        error || stderr ? reject(new Error("the video does not open")) : resolve(out.split("\n").filter((line) => line && !line.startsWith("#")).length));
     }).catch((error) => {
       fs.rmSync(file, { force: true }); // para ser refeito na próxima vez
       throw error;
     });
     if (found < expected - 3) {
       fs.rmSync(file, { force: true });
-      throw new Error("o vídeo está incompleto");
+      throw new Error("the video is incomplete");
     }
   }
 
   /** Devolve o caminho do corte. `gameStart` é a hora em que a partida começou. */
   async cut({ arquivo, gameStart, from, to }) {
-    if (!this.ffmpeg) throw missing("O cortador de vídeo não foi instalado.");
+    if (!this.ffmpeg) throw missing("The video cutter is not installed.");
     const clip = { arquivo, gameStart, from, to };
     const key = `${arquivo}/${from}-${to}`;
     const recording = this.source(clip);
@@ -112,7 +112,7 @@ export class Recordings {
       // A gravação já foi apagada, mas o corte ficou.
       const saved = this.cutFile(readJson(this.savedFile, {})[key] ?? "");
       if (saved) return saved;
-      throw missing("Esta partida não tem gravação.");
+      throw missing("This match has no recording.");
     }
     const seconds = Math.min(MAX_SECONDS, (to - from + 1) / FPS);
     const skip = (this.moment(clip, from) - recording.start) / 1000;
@@ -159,7 +159,7 @@ export class Recordings {
       "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", "-f", "mp4", partial];
     await new Promise((resolve, reject) => {
       const child = execFile(this.ffmpeg, args, { timeout: 120_000, windowsHide: true }, (error, _, stderr) =>
-        error ? reject(new Error(`Não consegui cortar a gravação. ${stderr.trim().split("\n").at(-1) ?? ""}`.trim())) : resolve());
+        error ? reject(new Error(`Could not cut the recording. ${stderr.trim().split("\n").at(-1) ?? ""}`.trim())) : resolve());
       // O jogo tem preferência sobre o corte.
       try {
         os.setPriority(child.pid, os.constants.priority.PRIORITY_LOW);

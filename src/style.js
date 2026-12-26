@@ -7,13 +7,13 @@ const MIN_GAMES_PER_CHARACTER = 5;
 const scale = (x, low, high) => Math.min(1, Math.max(0, ((x ?? low) - low) / (high - low)));
 
 const LABELS = {
-  iniciativa: ["espera o oponente agir", "parte para cima"],
-  aereo: ["luta no chão", "luta no ar"],
-  movimento: ["anda pouco", "se movimenta muito"],
-  velocidade: ["joga com calma", "joga acelerado"],
-  agarrao: ["quase não agarra", "agarra bastante"],
-  distancia: ["cola no oponente", "mantém distância"],
-  defesa: ["quase não defende", "defende bastante"],
+  iniciativa: ["waits for the opponent to act", "goes in first"],
+  aereo: ["fights on the ground", "fights in the air"],
+  movimento: ["moves little", "moves a lot"],
+  velocidade: ["plays patiently", "plays fast"],
+  agarrao: ["rarely grabs", "grabs a lot"],
+  distancia: ["stays close to the opponent", "keeps distance"],
+  defesa: ["rarely shields or dodges", "shields and dodges a lot"],
 };
 
 /** Quanto cada personagem pede de cada traço, de 0 a 1. Avaliação de coach, não medição. */
@@ -50,7 +50,7 @@ function resultsByCharacter(games) {
     return {
       personagem,
       partidas: list.length,
-      vitorias: list.filter((g) => g.resultado === "vitória").length,
+      vitorias: list.filter((g) => g.resultado === "win").length,
       neutro: m.neutro,
       danoPorAbertura: m.danoPorAbertura,
     };

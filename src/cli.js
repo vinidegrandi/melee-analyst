@@ -6,16 +6,16 @@ import { loadConfig } from "./config.js";
 import { toMarkdown } from "./markdown.js";
 import { startServer } from "./server.js";
 
-const HELP = `Uso:
-  npm start -- [opções]                     abre o coach no navegador e acompanha as partidas
-  npm run relatorio -- partida.slp [opções] escreve o relatório de um replay
+const HELP = `Usage:
+  npm start -- [options]                    opens the coach in the browser and follows your matches
+  npm run relatorio -- match.slp [options]  writes the report for one replay
 
-Opções:
-  --codigo ABCD#123   seu código do Slippi
-  --pasta CAMINHO     pasta de replays, se não for a do Slippi Launcher
-  --porta 4455        porta da página
-  --abrir             abre o navegador sozinho
-  --sem-gravar        não abre o OBS`;
+Options:
+  --codigo ABCD#123   your Slippi code
+  --pasta PATH        replay folder, if it is not the Slippi Launcher one
+  --porta 4455        page port
+  --abrir             opens the browser by itself
+  --sem-gravar        does not open OBS`;
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
@@ -41,7 +41,7 @@ if (values.ajuda) {
   }
   const result = analyzeReplay(positionals[1], config.codigo);
   if (result.ignorada) {
-    console.error(`Sem relatório: ${result.ignorada}.${result.semCodigo ? " Use --codigo ABCD#123." : ""}`);
+    console.error(`No report: ${result.ignorada}.${result.semCodigo ? " Use --codigo ABCD#123." : ""}`);
     process.exit(1);
   }
   console.log(toMarkdown(buildReport(result)));
@@ -59,11 +59,11 @@ if (values.ajuda) {
         process.exit(0);
       });
     }
-    console.log(`Coach aberto em ${url}\nLendo replays de ${config.pastaReplays}\nDeixe esta janela aberta enquanto joga.`);
+    console.log(`Coach open at ${url}\nReading replays from ${config.pastaReplays}\nKeep this window open while you play.`);
     if (values.abrir) openBrowser(url);
   } catch (error) {
     if (error.code !== "EADDRINUSE") throw error;
-    console.error(`A porta ${config.porta} já está em uso. O coach talvez já esteja aberto; se não, use --porta 4456.`);
+    console.error(`Port ${config.porta} is already in use. The coach may already be open; if not, use --porta 4456.`);
     process.exit(1);
   }
 }

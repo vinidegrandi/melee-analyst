@@ -1,12 +1,12 @@
 # Roadmap
 
-Os números das abas novas dizem em quantas partidas se apoiam.
+Each tab says how many matches its numbers are based on.
 
-1. **Relatório por confronto.** Como você vai contra Fox, Falco e cada outro personagem: vitórias, o que mais te mata, com que golpe ele começa as trocas e o que treinar para aquele confronto. Feito, na aba **Confrontos**.
-2. **Raio-x dos hábitos.** O que você escolhe no tech, na beirada e ao levantar, e quantas vezes apanhou logo depois. É o que os oponentes mais leem. Feito, na aba **Hábitos e treino**.
-3. **Neutral e treinos.** Aberturas por kill, trocas ganhas e os treinos do Training Mode do UnclePunch para os erros que mais se repetem. Feito, na aba **Hábitos e treino**.
-4. **Fases.** Quais escolher e quais banir em cada confronto, o que cada fase favorece e os seus resultados em cada uma. Feito, na aba **Fases**.
+1. **Matchup report.** How you do against Fox, Falco and every other character: wins, what kills you most, what they win neutral with and what to practice for that matchup. Done, in the **Matchups** tab.
+2. **Habits x-ray.** What you choose on techs, at the ledge and on getup, and how often you got hit right after. It is what opponents read most. Done, in the **Habits & drills** tab.
+3. **Neutral and drills.** Openings per kill, neutral won and the UnclePunch Training Mode events for the mistakes that repeat most. Done, in the **Habits & drills** tab.
+4. **Stages.** What to pick and ban in each matchup, what each stage favors and your results on each one. Done, in the **Stages** tab.
 
-## Ainda sem data
+## No date yet
 
-- DI, Smash DI e a ponta da espada do Marth, que o coach não mede hoje.
+- DI, Smash DI and Marth's tipper, which the coach doesn't measure today.

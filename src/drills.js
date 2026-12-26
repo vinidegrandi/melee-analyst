@@ -4,19 +4,19 @@ const TOP = 3;
 
 /** Eventos do Training Mode do UnclePunch, com o nome que aparece no menu dele. */
 const DRILLS = {
-  "L-cancel": ["L-Cancel Training", "10 minutos com os aéreos que você mais usa. O oponente fica parado, então olhe só para o seu pouso. Aperte L, R ou Z até 7 quadros antes de tocar o chão."],
-  "Continuar depois do primeiro acerto": ["Combo Training", "Escolha uma sequência só. Volte à posição salva e repita até sair 5 vezes seguidas."],
-  "Demora para matar": ["Combo Training", "Comece com o oponente em 80% e treine sempre terminar com um golpe que mata."],
-  "Rolamentos e esquivas demais": ["Wavedash Training", "5 minutos de wavedash para trás. É o que entra no lugar do rolamento."],
-  "Começo das trocas": ["Wavedash Training", "Treine recuar e voltar logo em seguida, para fazer o golpe do oponente falhar."],
-  "Saída da beirada previsível": ["Ledgedash Training", "Ganhe mais uma opção de volta. Troque de lado com o direcional digital."],
-  "Volta ao palco": ["Ledge-Tech Training", "Treina sobreviver quando te acertam colado na beirada, um dos jeitos mais comuns de não voltar."],
-  "Tech no chão": ["Amsah-Tech Training", "É difícil, mas treina o mesmo botão na hora certa. Comece com poucas tentativas por dia."],
-  "Agarrões no vazio": ["Reversal Training", "Treine agarrar logo depois de defender, em vez de arriscar o agarrão no meio da tela."],
-  "Morrendo cedo": ["SDI Training", "Treina escapar do uair do Fox com o Smash DI, para não morrer na primeira sequência."],
-  "Marth: forward smash demais": ["Attack on Shield", "Veja o que acontece depois de cada golpe no escudo, e quais te deixam em segurança."],
-  "Peach: down smash demais": ["Attack on Shield", "Treine os aéreos flutuando no escudo e compare com o down smash."],
-  "Peach: pouca flutuação": ["Training Lab", "Flutue rente ao chão, ataque e caia. Repita sem parar até não precisar pensar no botão."],
+  "L-cancel": ["L-Cancel Training", "10 minutes with the aerials you use most. The opponent stands still, so only watch your landing. Press L, R or Z within the 7 frames before you land."],
+  "Punish game": ["Combo Training", "Pick just one combo. Load the saved position and repeat until you land it 5 times in a row."],
+  "Slow to close out stocks": ["Combo Training", "Start with the opponent at 80% and always practice ending with a move that kills."],
+  "Too many rolls and spot dodges": ["Wavedash Training", "5 minutes of wavedash back. That is what replaces the roll."],
+  "Neutral": ["Wavedash Training", "Practice moving out and right back in, to make the opponent whiff."],
+  "Predictable ledge options": ["Ledgedash Training", "Add one more option from the ledge. Switch sides with the D-pad."],
+  "Recovery": ["Ledge-Tech Training", "Practices surviving when you get hit right at the ledge, one of the most common ways to not make it back."],
+  "Missed techs": ["Amsah-Tech Training", "It is hard, but it trains the same button at the right time. Start with a few tries a day."],
+  "Whiffed grabs": ["Reversal Training", "Practice grabbing right after you shield, instead of gambling on a grab in neutral."],
+  "Dying early": ["SDI Training", "Practices escaping Fox's uair with Smash DI, so you don't die to the first combo."],
+  "Marth: too many fsmashes": ["Attack on Shield", "See what happens after each move on shield, and which ones keep you safe."],
+  "Peach: too many dsmashes": ["Attack on Shield", "Practice float aerials on shield and compare them with dsmash."],
+  "Peach: not enough floating": ["Training Lab", "Float just above the ground, attack and land. Keep repeating until you no longer think about the button."],
 };
 
 export const DRILL_TITLES = Object.keys(DRILLS);

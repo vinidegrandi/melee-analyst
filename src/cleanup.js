@@ -16,7 +16,7 @@ export class Cleanup {
   }
 
   start() {
-    const tick = () => this.run().catch((error) => console.error(`Não consegui limpar as gravações: ${error.message}`));
+    const tick = () => this.run().catch((error) => console.error(`Could not clean up the recordings: ${error.message}`));
     tick();
     this.timer = setInterval(tick, 60 * 60 * 1000);
     this.timer.unref();
@@ -46,15 +46,15 @@ export class Cleanup {
       // O prazo ou o código podem ter mudado durante a conferência.
       if (this.stopped || !this.days || now - recording.end < this.days * DAY) break;
       if (reason) {
-        console.log(`Guardei a gravação ${path.basename(recording.file)}: ${reason}.`);
+        console.log(`Kept the recording ${path.basename(recording.file)}: ${reason}.`);
         continue;
       }
       try {
         fs.unlinkSync(recording.file);
         deleted.push(path.basename(recording.file));
-        console.log(`Apaguei a gravação ${path.basename(recording.file)}. Os cortes dela estão guardados.`);
+        console.log(`Deleted the recording ${path.basename(recording.file)}. Its clips are saved.`);
       } catch (error) {
-        console.error(`Não consegui apagar ${path.basename(recording.file)}: ${error.message}`);
+        console.error(`Could not delete ${path.basename(recording.file)}: ${error.message}`);
       }
     }
     return deleted;
@@ -74,7 +74,7 @@ export class Cleanup {
       try {
         this.recordings.deleteClip(name);
       } catch (error) {
-        console.error(`Não consegui apagar um corte antigo: ${error.message}`);
+        console.error(`Could not delete an old clip: ${error.message}`);
       }
     }
     await this.cloud?.dropVideos(this.history.list().filter(old));
@@ -83,23 +83,23 @@ export class Cleanup {
   /** O que ainda depende desta gravação, ou undefined se ela já pode ser apagada. */
   async keepReason(recording, now) {
     const replays = this.listReplays();
-    if (!replays) return "não achei a pasta de replays";
+    if (!replays) return "the replay folder was not found";
     const during = replays.filter((r) => r.mtimeMs >= recording.start && r.mtimeMs <= recording.end + 60_000);
-    if (during.some((r) => !this.history.isSettled(r.file))) return "há uma partida dela que ainda não foi analisada";
+    if (during.some((r) => !this.history.isSettled(r.file))) return "one of its matches has not been analyzed yet";
     for (const game of this.history.list()) {
       const gameStart = Date.parse(game.data);
       if (gameStart > recording.end || gameStart + game.duracao * 1000 + 10_000 < recording.start) continue;
       // Os cortes desta partida já passaram do prazo deles.
       if (this.isOld(gameStart, now)) continue;
       for (const { de, ate } of reportClips(buildReport(game))) {
-        if (this.stopped || this.isBusy()) return "há uma partida em andamento, vou tentar depois";
+        if (this.stopped || this.isBusy()) return "a match is in progress, trying again later";
         const clip = { arquivo: game.arquivo, gameStart, from: de, to: ate };
         // Um trecho que esta gravação não pegou não depende dela.
         if (this.recordings.source(clip)?.file !== recording.file) continue;
         try {
           await this.recordings.check(await this.recordings.cut(clip), ate - de + 1);
         } catch (error) {
-          return `um corte de ${game.arquivo} não ficou bom (${error.message})`;
+          return `a clip from ${game.arquivo} did not come out right (${error.message})`;
         }
       }
     }

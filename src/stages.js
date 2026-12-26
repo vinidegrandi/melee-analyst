@@ -29,7 +29,7 @@ export function stageResults(games) {
     const sum = (key) => list.reduce((n, g) => n + g.meus[key], 0);
     return {
       eu: list[0].eu.personagem, oponente: list[0].oponente.personagem, fase: IDS[list[0].fase],
-      partidas: list.length, vitorias: list.filter((g) => g.resultado === "vitória").length,
+      partidas: list.length, vitorias: list.filter((g) => g.resultado === "win").length,
       mortes: sum("mortes"), mortesPercentual: sum("mortesPercentual"), kills: sum("kills"), killsPercentual: sum("killsPercentual"),
     };
   });

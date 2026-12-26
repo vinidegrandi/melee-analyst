@@ -40,7 +40,7 @@ test("lê uma derrota de Peach contra Fox", async () => {
   const game = analyzeReplay(await peachLoss(), "aitc#138");
   assert.equal(game.eu.personagem, "Peach");
   assert.equal(game.oponente.personagem, "Fox");
-  assert.equal(game.resultado, "derrota");
+  assert.equal(game.resultado, "loss");
   assert.equal(game.minhasMortes.length, 4);
   assert.equal(game.minhasKills.length, 3);
   assert.equal(game.meus.nabos, 6);
@@ -51,14 +51,14 @@ test("a mesma partida vista do outro lado se inverte", async () => {
   const file = await peachLoss();
   const peach = analyzeReplay(file, "AITC#138");
   const fox = analyzeReplay(file, "AMANDA#0");
-  assert.equal(fox.resultado, "vitória");
+  assert.equal(fox.resultado, "win");
   assert.deepEqual(fox.meus, peach.dele);
   assert.deepEqual(fox.dele, peach.meus);
 });
 
 test("descobre o vencedor em replays sem colocação final", async () => {
-  assert.equal(analyzeReplay(await replay("rollbackFrameTest.slp"), "PHUN#947").resultado, "derrota");
-  assert.equal(analyzeReplay(await replay("placementsTest/same-frame-death.slp"), "LSUK#209").resultado, "empate");
+  assert.equal(analyzeReplay(await replay("rollbackFrameTest.slp"), "PHUN#947").resultado, "loss");
+  assert.equal(analyzeReplay(await replay("placementsTest/same-frame-death.slp"), "LSUK#209").resultado, "draw");
 });
 
 test("separa queda sozinho de morte em combo", async () => {
@@ -72,8 +72,8 @@ test("não cobra tech em queda imediata", async () => {
 });
 
 test("ignora duplas, partidas curtas e código desconhecido", async () => {
-  assert.match(analyzeReplay(await replay("doubles.slp"), "A#1").ignorada, /1 contra 1/);
-  assert.match(analyzeReplay(await replay("wavedash-1.slp"), "LITE#195").ignorada, /curta/);
+  assert.match(analyzeReplay(await replay("doubles.slp"), "A#1").ignorada, /1v1/);
+  assert.match(analyzeReplay(await replay("wavedash-1.slp"), "LITE#195").ignorada, /too short/);
   assert.equal(analyzeReplay(await peachLoss(), "OUTRO#1").semCodigo, true);
 });
 
@@ -108,10 +108,10 @@ test("o relatório mostra os dois lados e neutraliza o nome do oponente", async 
   const game = analyzeReplay(await peachLoss(), "AITC#138");
   game.oponente.nome = "[x](http://mau)";
   const text = toMarkdown(buildReport(game));
-  assert.match(text, /Do seu lado/);
-  assert.match(text, /Do lado do oponente/);
+  assert.match(text, /On your side/);
+  assert.match(text, /On the opponent's side/);
   assert.ok(!text.includes("[x](http"));
-  assert.match(text, /## Dicas para Peach contra Fox/);
+  assert.match(text, /## Tips for Peach vs Fox/);
 });
 
 test("cada morte e cada conselho apontam para um trecho do replay", async () => {
@@ -156,7 +156,7 @@ test("abre o trecho no Dolphin de replays e reaproveita a janela", { skip: proce
     dolphin.process?.kill();
     fs.rmSync(base, { recursive: true, force: true });
   }
-  await assert.rejects(new PlaybackDolphin({ folder: "/nao/existe", settings: {}, dataFolder: base }).play({}), /Não achei o Dolphin/);
+  await assert.rejects(new PlaybackDolphin({ folder: "/nao/existe", settings: {}, dataFolder: base }).play({}), /couldn't find the replay Dolphin/);
 });
 
 test("tem frame data dos 26 personagens, só com links https", () => {
@@ -225,7 +225,7 @@ test("acompanha um replay sendo gravado e gera o relatório no fim", { timeout: 
     assert.ok(lives.length >= 3, `atualizações ao vivo: ${lives.length}`);
     assert.ok(lives[0].segundo < lives.at(-1).segundo);
     assert.equal(lives[0].jogadores.find((p) => p.voce).personagem, "Peach");
-    assert.equal(lives.report.resultado, "derrota");
+    assert.equal(lives.report.resultado, "loss");
   }, { codigo: "AITC#138" });
 });
 
@@ -292,10 +292,10 @@ test("junta as mortes pelo mesmo golpe, em uma partida e em várias", async () =
   const game = { arquivo: "a.slp", ...analyzeReplay(await peachLoss(), "AITC#138") };
   const [bair, ...others] = deathPatterns([game]);
   assert.equal(others.length, 0, "golpe que matou uma vez não é padrão");
-  assert.match(bair.titulo, /bair/);
+  assert.match(bair.titulo, /Bair/);
   assert.deepEqual([bair.mortes, bair.total], [2, 4]);
   assert.deepEqual(bair.trechos.map((t) => t.legenda), ["1:12, 101%", "2:54, 135%"]);
-  assert.ok(bair.emComum.every((fact) => !/todas/.test(fact)), "as duas saíram por lados diferentes");
+  assert.ok(bair.emComum.every((fact) => !/all of them/.test(fact)), "as duas saíram por lados diferentes");
 
   const other = { ...game, arquivo: "b.slp", oponente: { ...game.oponente, personagem: "Falco" } };
   const across = deathPatterns([game, other]);
@@ -335,12 +335,12 @@ test("corta da gravação o mesmo momento do replay", { skip: !hasFfmpeg }, asyn
 
   recordings.adjust("a.slp", 0.5);
   assert.ok(Math.abs(firstWhite(recordings, await ask(240, 419)).white - 30) <= 2, "o ajuste adianta o corte");
-  await assert.rejects(ask(900, 1200), /não tem gravação/);
+  await assert.rejects(ask(900, 1200), /has no recording/);
   assert.equal(recordings.cutFile("../../config.json"), undefined);
 });
 
 test("mostra o vídeo da partida e copia para a nuvem só depois de ligar", { skip: !hasFfmpeg }, async () => {
-  const cloud = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "onedrive-")), "Coach de Melee");
+  const cloud = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "onedrive-")), "Melee Coach");
   await withServer(async (app, pastaReplays) => {
     const recordings = new Recordings({ dataFolder: path.join(pastaReplays, "..", "dados") });
     fakeRecording(recordings, 300, 190);
@@ -361,7 +361,7 @@ test("mostra o vídeo da partida e copia para a nuvem só depois de ligar", { sk
     assert.equal(packed.codigo, "AITC#138");
     assert.equal(packed.replay.byteLength, fs.statSync(path.join(pastaReplays, "Game_1.slp")).size);
     assert.ok(packed.videos.some((v) => v.de === de && v.ate === ate));
-    assert.throws(() => unpack(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.length - 9)), /incompleto/);
+    assert.throws(() => unpack(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.length - 9)), /incomplete/);
   }, { codigo: "AITC#138", cloud, diasCortes: 0, before: async (folder) => fs.copyFileSync(await peachLoss(), path.join(folder, "Game_1.slp")) });
 });
 
@@ -435,7 +435,7 @@ test("só apaga gravação antiga do coach, com os cortes conferidos", { skip: !
   cleanup.clipDays = 30;
   await cleanup.run(later(31));
   assert.deepEqual(fs.readdirSync(recordings.cuts), ["meu.mp4"]);
-  await assert.rejects(recordings.cut(clip), /não tem gravação/);
+  await assert.rejects(recordings.cut(clip), /has no recording/);
   assert.equal(new History(base).list().length, 1);
   assert.ok(fs.existsSync(replayPath));
 });
@@ -477,7 +477,7 @@ test("na nuvem, tira os vídeos antigos e guarda todos os relatórios em um arqu
 test("mostra quais erros sumiram, melhoraram, continuam ou apareceram", () => {
   const death = { golpe: "bair", percentual: 90, suicidio: false };
   const game = (i, { ok, deaths = 0, centro = 50, dodges = 0 }) => ({
-    arquivo: `${i}.slp`, data: new Date(Date.UTC(2026, 0, 1 + i)).toISOString(), resultado: "derrota", eu: { personagem: "Marth" }, oponente: { personagem: "Fox" },
+    arquivo: `${i}.slp`, data: new Date(Date.UTC(2026, 0, 1 + i)).toISOString(), resultado: "loss", eu: { personagem: "Marth" }, oponente: { personagem: "Fox" },
     minhasMortes: Array(deaths).fill(death), dele: emptyTotals(),
     meus: { ...emptyTotals(), partidas: 1, quadros: 7200, lcancelOk: ok, lcancelErro: 100 - ok, quadrosNoCentro: centro, quadrosComparados: 100, rolamentos: dodges },
   });
@@ -489,9 +489,9 @@ test("mostra quais erros sumiram, melhoraram, continuam ou apareceram", () => {
   assert.equal(a["L-cancel"].status, "sumiu");
   assert.deepEqual([a["L-cancel"].antes, a["L-cancel"].agora], [0.4, 0.9]);
   assert.deepEqual(a["L-cancel"].linha, [true, true, false, false]);
-  assert.equal(a["Morrer para aéreo para trás (bair)"].status, "sumiu");
-  assert.equal(a["Posição no palco"].status, "continua");
-  assert.equal(a["Rolamentos e esquivas demais"].status, "novo");
+  assert.equal(a["Dying to bair"].status, "sumiu");
+  assert.equal(a["Stage control"].status, "continua");
+  assert.equal(a["Too many rolls and spot dodges"].status, "novo");
   assert.equal(run({ ok: 40 }, { ok: 60 })["L-cancel"].status, "melhorou");
   assert.equal(run({ ok: 60 }, { ok: 40 })["L-cancel"].status, "piorou");
   assert.equal(run({ ok: 74 }, { ok: 76 })["L-cancel"], undefined, "passar do limite por pouco não é correção");
@@ -523,8 +523,8 @@ test("conta os techs como o slippi-js e só marca que apanhou em escolhas feitas
     const file = await replay(name);
     const { meus, eu, momentos } = analyzeReplay(file, code);
     const { groundTechCount: expected } = new SlippiGame(file).getStats().actionCounts.find((a) => a.playerIndex === eu.indice);
-    assert.deepEqual([meus.techs["na direção do oponente"] ?? 0, meus.techs["para longe do oponente"] ?? 0, meus.techs["no lugar"] ?? 0], [expected.in, expected.away, expected.neutral], name);
-    const pairs = [[{ ...meus.techs, "sem tech": meus.techPerdido }, meus.techsPego], [meus.beirada, meus.beiradaPego], [meus.levantar, meus.levantarPego]];
+    assert.deepEqual([meus.techs["toward the opponent"] ?? 0, meus.techs["away from the opponent"] ?? 0, meus.techs["in place"] ?? 0], [expected.in, expected.away, expected.neutral], name);
+    const pairs = [[{ ...meus.techs, "missed tech": meus.techPerdido }, meus.techsPego], [meus.beirada, meus.beiradaPego], [meus.levantar, meus.levantarPego]];
     for (const [made, hit] of pairs) for (const [option, n] of Object.entries(hit)) assert.ok(n <= made[option], `${name}: ${option}`);
     seen += [...momentos.techPego, ...momentos.beiradaPego, ...momentos.levantarPego].length;
   }
@@ -534,19 +534,19 @@ test("conta os techs como o slippi-js e só marca que apanhou em escolhas feitas
 test("lê hábitos só com vezes suficientes e diz o que custa caro", () => {
   const game = (beirada, beiradaPego) => ({ arquivo: "a.slp", oponente: { personagem: "Fox" }, momentos: { beiradaPego: [{ de: 1, ate: 90 }] }, meus: { ...emptyTotals(), beirada, beiradaPego } });
   const ledge = (games) => habitsOf(games).grupos[1];
-  assert.match(ledge([game({ rolamento: 3 }, {})]).leitura[0], /só 3 vezes/);
-  const read = ledge([game({ rolamento: 7, subir: 3 }, { rolamento: 5 }), game({ rolamento: 3, subir: 3 }, { rolamento: 2 })]);
+  assert.match(ledge([game({ roll: 3 }, {})]).leitura[0], /Only 3 times/);
+  const read = ledge([game({ roll: 7, getup: 3 }, { roll: 5 }), game({ roll: 3, getup: 3 }, { roll: 2 })]);
   assert.deepEqual([read.total, read.opcoes[0].vezes, read.opcoes[0].pego], [16, 10, 7]);
-  assert.match(read.leitura.join(" "), /“rolamento” em 10 de 16.*7 de 10.*“subir” tem dado mais certo: apanhou em 0 de 6/);
+  assert.match(read.leitura.join(" "), /“roll” 10 of 16.*7 of 10.*“getup” has worked better: you got hit 0 of 6/);
   assert.equal(read.trechos.length, 2);
-  const old = { ...emptyTotals(), beirada: { subir: 20 } };
+  const old = { ...emptyTotals(), beirada: { getup: 20 } };
   delete old.techsPego;
   assert.equal(habitsOf([{ meus: old }]).partidas, 0, "análise antiga não entra");
 });
 
 test("junta as partidas de cada confronto e diz quantas são", async () => {
   const game = { arquivo: "a.slp", ...analyzeReplay(await peachLoss(), "AITC#138") };
-  const falco = { ...game, arquivo: "b.slp", resultado: "vitória", oponente: { ...game.oponente, personagem: "Falco" } };
+  const falco = { ...game, arquivo: "b.slp", resultado: "win", oponente: { ...game.oponente, personagem: "Falco" } };
   const all = [game, { ...game, arquivo: "c.slp" }, falco];
   assert.deepEqual(confrontIndex(all).map((c) => [c.oponente, c.partidas, c.vitorias]), [["Fox", 2, 0], ["Falco", 1, 1]]);
   const report = confrontReport(all, "Peach", "Fox");
@@ -596,7 +596,7 @@ test("o guia de fases cobre todos os confrontos de Marth e Peach, sem se contrad
 
 test("soma os resultados por confronto e fase", async () => {
   const game = { arquivo: "a.slp", ...analyzeReplay(await peachLoss(), "AITC#138") };
-  const [first, second, ...rest] = stageResults([game, { ...game, resultado: "vitória" }, { ...game, fase: "Battlefield" }, { ...game, fase: "Hyrule Temple" }]);
+  const [first, second, ...rest] = stageResults([game, { ...game, resultado: "win" }, { ...game, fase: "Battlefield" }, { ...game, fase: "Hyrule Temple" }]);
   assert.equal(rest.length, 0, "fase fora de torneio não entra");
   assert.deepEqual([first.fase, first.partidas, first.vitorias, first.mortes, first.kills], [2, 2, 1, 8, 6]);
   assert.deepEqual([second.fase, second.partidas], [31, 1]);

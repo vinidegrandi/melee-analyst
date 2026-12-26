@@ -17,7 +17,7 @@ export class History extends Games {
         const game = JSON.parse(fs.readFileSync(path.join(this.folder, file), "utf8"));
         this.games.set(game.arquivo, game);
       } catch {
-        console.error(`Análise ilegível, vou refazer: ${file}`);
+        console.error(`Unreadable analysis, redoing it: ${file}`);
       }
     }
   }

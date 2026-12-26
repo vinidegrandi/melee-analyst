@@ -18,10 +18,10 @@ class ObsClient extends EventEmitter {
     client.waiting = new Map();
     client.socket = new WebSocket(`ws://127.0.0.1:${port}`, "obswebsocket.json");
     return new Promise((resolve, reject) => {
-      client.socket.onerror = () => reject(new Error("o OBS não respondeu"));
+      client.socket.onerror = () => reject(new Error("OBS did not respond"));
       client.socket.onclose = () => {
-        reject(new Error("o OBS recusou a conexão"));
-        for (const { fail } of client.waiting.values()) fail(new Error("o OBS fechou"));
+        reject(new Error("OBS refused the connection"));
+        for (const { fail } of client.waiting.values()) fail(new Error("OBS closed"));
         client.emit("fechou");
       };
       client.socket.onmessage = ({ data }) => {
@@ -131,13 +131,13 @@ export class Recorder extends EventEmitter {
         this.client = await ObsClient.connect(this.port, this.password).catch(() => undefined);
       }
       if (this.stopped) return await this.stop();
-      if (!this.client) throw new Error("o OBS não abriu");
-      this.client.once("fechou", () => !this.stopped && this.setState({ gravando: false, erro: "O OBS fechou e parou de gravar." }));
+      if (!this.client) throw new Error("OBS did not open");
+      this.client.once("fechou", () => !this.stopped && this.setState({ gravando: false, erro: "OBS closed and stopped recording." }));
       await this.prepare();
       await this.record();
       this.setState({ gravando: true });
     } catch (error) {
-      this.setState({ gravando: false, erro: `Não estou gravando: ${error.message}.` });
+      this.setState({ gravando: false, erro: `Not recording: ${error.message}.` });
     }
   }
 
@@ -169,7 +169,7 @@ export class Recorder extends EventEmitter {
     let status = await this.client.ask("GetRecordStatus");
     if (!status.outputActive) await this.client.ask("StartRecord");
     for (let i = 0; !(status.outputActive && status.outputDuration > 0); i++) {
-      if (i === 40) throw new Error("a gravação não começou");
+      if (i === 40) throw new Error("the recording did not start");
       await wait(250);
       status = await this.client.ask("GetRecordStatus");
     }

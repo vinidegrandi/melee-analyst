@@ -12,8 +12,8 @@ const exe = path.join("bin", "64bit", "obs64.exe");
 
 /** Põe uma cópia portátil do OBS na pasta do coach. Se a pessoa já tem o OBS, copia os programas dele, sem mexer nas configurações. */
 async function install() {
-  if (process.platform !== "win32") throw new Error("A gravação automática só funciona no Windows.");
-  if (fs.existsSync(path.join(target, exe))) return "O OBS do coach já está instalado.";
+  if (process.platform !== "win32") throw new Error("Automatic recording only works on Windows.");
+  if (fs.existsSync(path.join(target, exe))) return "The coach's OBS is already installed.";
   const partial = `${target}.parcial`;
   fs.rmSync(partial, { recursive: true, force: true });
   const installed = [process.env.ProgramFiles, process.env["ProgramFiles(x86)"]].filter(Boolean).map((p) => path.join(p, "obs-studio")).find((p) => fs.existsSync(path.join(p, exe)));
@@ -21,11 +21,11 @@ async function install() {
     const settings = path.join(installed, "config");
     fs.cpSync(installed, partial, { recursive: true, filter: (from) => from !== settings });
   } else {
-    console.log(`Baixando o OBS ${VERSION} do GitHub oficial...`);
+    console.log(`Downloading OBS ${VERSION} from the official GitHub...`);
     const res = await fetch(URL_ZIP);
-    if (!res.ok) throw new Error(`não consegui baixar o OBS (${res.status})`);
+    if (!res.ok) throw new Error(`could not download OBS (${res.status})`);
     const zip = Buffer.from(await res.arrayBuffer());
-    if (crypto.createHash("sha256").update(zip).digest("hex") !== SHA256) throw new Error("o arquivo baixado não é o esperado; nada foi instalado");
+    if (crypto.createHash("sha256").update(zip).digest("hex") !== SHA256) throw new Error("the downloaded file is not the expected one; nothing was installed");
     fs.mkdirSync(partial, { recursive: true });
     const file = path.join(partial, "obs.zip");
     fs.writeFileSync(file, zip);
@@ -34,12 +34,12 @@ async function install() {
     fs.rmSync(file);
   }
   fs.renameSync(partial, target);
-  return `OBS do coach pronto em ${target}.`;
+  return `The coach's OBS is ready in ${target}.`;
 }
 
 try {
   console.log(await install());
 } catch (error) {
-  console.error(`O OBS não foi instalado: ${error.message}`);
+  console.error(`OBS was not installed: ${error.message}`);
   process.exitCode = 1;
 }

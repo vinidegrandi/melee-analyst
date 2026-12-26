@@ -49,7 +49,7 @@ function analyze(name, { bytes, date }) {
   try {
     result = analyzeReplay(bytes, code);
   } catch {
-    return "não é um replay do Slippi que eu consiga ler";
+    return "it is not a Slippi replay I can read";
   }
   if (result.semCodigo) {
     for (const p of result.jogadores) if (p.codigo) codes.add(p.codigo);
@@ -76,7 +76,7 @@ async function open(files) {
   const problems = [];
   let saved = true;
   for (const [i, file] of files.entries()) {
-    message = `Lendo ${i + 1} de ${files.length}…`;
+    message = `Reading ${i + 1} of ${files.length}…`;
     emitState();
     await new Promise((resolve) => setTimeout(resolve));
     let name = file.name;
@@ -121,9 +121,9 @@ async function open(files) {
   }
   const ok = files.length - problems.length;
   message = [
-    ok && `${ok === 1 ? "1 arquivo aberto" : `${ok} arquivos abertos`}.`,
-    ok && !code && "Falta informar o seu código do Slippi, aqui em cima.",
-    !saved && "O navegador não deixou guardar, então eles somem quando você fechar a página.",
+    ok && `${ok === 1 ? "1 file opened" : `${ok} files opened`}.`,
+    ok && !code && "You still need to enter your Slippi code, above.",
+    !saved && "The browser did not allow saving, so they disappear when you close the page.",
     ...problems,
   ].filter(Boolean).join(" ");
   emitState();
@@ -152,7 +152,7 @@ async function clear() {
   games.games.clear();
   codes = new Set();
   code = undefined;
-  message = "Tudo foi apagado deste aparelho.";
+  message = "Everything was deleted from this device.";
   emitState();
 }
 
@@ -171,20 +171,20 @@ async function answer(url, { method = "GET", body } = {}) {
   if (pathname === "/clipe") {
     if (example) return example.clipes[`${query.de}-${query.ate}`];
     const replay = memory.get(query.arquivo) ?? (await read("replays", query.arquivo));
-    if (!replay) throw new Error("Este relatório veio do histórico, sem o replay. Para ver o trecho, abra também o arquivo desta partida.");
+    if (!replay) throw new Error("This report came from the history, without the replay. To see the clip, open this match's file too.");
     return buildClip({ file: replay.bytes, from: Number(query.de), to: Number(query.ate), me: games.games.get(query.arquivo).eu.indice });
   }
   if (pathname === "/video") {
     const key = `${query.arquivo}/${query.de}-${query.ate}`;
     const bytes = example ? undefined : videos.get(key) ?? (await read("videos", key).catch(() => undefined));
-    if (!bytes) throw new Error("Esta partida não tem gravação.");
+    if (!bytes) throw new Error("This match has no recording.");
     URL.revokeObjectURL(videoUrl);
     videoUrl = URL.createObjectURL(new Blob([bytes], { type: "video/mp4" }));
     return { url: videoUrl };
   }
   if (pathname === "/codigo" && method === "POST") {
     const next = readCode(JSON.parse(body).codigo);
-    if (!next) throw new Error("Use o formato ABCD#123.");
+    if (!next) throw new Error("Use the format ABCD#123.");
     if (!sameCode(next, code)) {
       code = next;
       message = undefined;
@@ -194,7 +194,7 @@ async function answer(url, { method = "GET", body } = {}) {
     }
     return { codigo: code };
   }
-  throw new Error("não encontrado");
+  throw new Error("not found");
 }
 
 window.coachLocal = {
@@ -211,7 +211,7 @@ window.coachLocal = {
   },
   async example() {
     const loaded = await (await fetch("exemplo.json")).json();
-    if (loaded.partida.versao !== VERSION) throw new Error("exemplo antigo");
+    if (loaded.partida.versao !== VERSION) throw new Error("outdated sample");
     example = loaded;
     emitState();
   },

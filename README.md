@@ -1,84 +1,86 @@
 # melee-analyst
 
-Coach de Super Smash Bros. Melee para o Slippi. Ele acompanha a partida enquanto você joga e, quando ela acaba, mostra um relatório em português: o que treinar, o que você fez certo, o que explica o resultado dos dois lados e como você perdeu cada vida. Com o tempo, mostra sua evolução e qual personagem combina com o seu estilo.
+A Super Smash Bros. Melee coach for Slippi. It follows your match while you play and, when it ends, shows a report: what to practice, what you did right, what explains the result on both sides and how you lost each stock. Over time, it shows your progress and which character fits your style.
 
-Ele só lê os replays que o Slippi grava. Não mexe no jogo, e seus dados ficam no seu computador.
+It only reads the replays Slippi saves. It doesn't touch the game, and your data stays on your computer.
 
-## Usar no Windows
+## Using it on Windows
 
-1. Instale o [Node.js](https://nodejs.org) LTS (22 ou mais novo).
-2. Baixe este repositório e abra `Iniciar coach.bat`.
-3. Na página que abrir, informe seu código do Slippi (`ABCD#123`).
-4. Jogue. Deixe a janela preta aberta; o relatório aparece sozinho.
+1. Install [Node.js](https://nodejs.org) LTS (22 or newer).
+2. Download this repository and open `Start coach.bat`.
+3. On the page that opens, enter your Slippi code (`ABCD#123`).
+4. Play. Keep the black window open; the report shows up by itself.
 
-A pasta de replays vem das configurações do Slippi Launcher. Para usar outra: `npm start -- --pasta "C:\caminho"`.
+The replay folder comes from the Slippi Launcher settings. To use another one: `npm start -- --pasta "C:\path"`.
 
-Para um replay só: `npm run relatorio -- partida.slp --codigo ABCD#123`.
+For a single replay: `npm run relatorio -- match.slp --codigo ABCD#123`.
 
-As análises ficam em `dados/partidas`, em `.md` e em `.json`.
+Analyses are saved in `dados/partidas`, as `.md` and `.json`.
 
-## Ver em vez de ler
+## Watch instead of reading
 
-Cada morte e cada conselho tem um botão **Ver**, que mostra o trecho do replay animado na página, com velocidade lenta e quadro a quadro. Os personagens aparecem como bonecos simples, com a posição, o tempo e a direção do replay, e ficam amarelos quando o golpe está na parte que acerta.
+Each death and each piece of advice has a **Watch** button, which shows that part of the replay animated on the page, with slow motion and frame by frame. Characters appear as simple stick figures, with the position, timing and direction from the replay, and turn yellow while a move is active.
 
-Quando o mesmo golpe te mata mais de uma vez, o relatório junta essas mortes, diz o que elas têm em comum e toca os trechos em sequência. A aba **Evolução** faz o mesmo com as suas últimas partidas.
+When the same move kills you more than once, the report groups those deaths, says what they have in common and plays the clips in a row. The **Progress** tab does the same with your latest matches.
 
-**Abrir no jogo** mostra o mesmo trecho com os gráficos do Melee, no Dolphin de replays do Slippi Launcher. Para ver as hitboxes ali, ligue “Optional: Enable Develop Mode” nos Gecko Codes desse Dolphin e use R + direcional digital para a direita.
+**Open in the game** shows the same clip with Melee's graphics, in the Slippi Launcher's replay Dolphin. To see hitboxes there, turn on “Optional: Enable Develop Mode” in that Dolphin's Gecko Codes and use R + D-pad right.
 
-O visual tem dois temas originais, **Lâmina** (azul, abre com Marth) e **Pétala** (rosa, abre com Peach). O botão **Visual** troca de um para o outro.
+There are two original themes, **Blade** (blue, opens with Marth) and **Petal** (pink, opens with Peach). The **Theme** button switches between them.
 
-A aba **Evolução** abre com a sua **progressão**. O coach guarda todos os relatórios para sempre, sem vídeo, e compara as partidas antigas com as últimas: quais erros você corrigiu, quais melhoraram, quais continuam e quais apareceram agora. Ela começa com 10 partidas de um mesmo personagem.
+The **Progress** tab keeps every report forever, without video, and compares your old matches with the latest ones: which mistakes you fixed, which got better, which are still there and which are new. It starts at 10 matches with the same character.
 
-A aba **Confrontos** junta todas as suas partidas contra cada personagem. A aba **Fases** diz quais escolher e quais banir em cada confronto de Marth e Peach, compara o tamanho delas e mostra os seus resultados em cada uma. A aba **Hábitos e treino** mostra o que você escolhe no tech, na beirada e ao levantar, quantas vezes apanhou logo depois, como começam as trocas e qual evento do Training Mode do UnclePunch treina cada erro que se repete. O que vem depois está no [ROADMAP](ROADMAP.md).
+**Matchups** gathers all your matches against each character. **Stages** says what to pick and ban in each Marth and Peach matchup, compares stage sizes and shows your results on each one. **Habits & drills** shows what you choose on techs, at the ledge and on getup, how often you got hit right after, how neutral starts, and which UnclePunch Training Mode event trains each mistake that repeats. What comes next is in the [ROADMAP](ROADMAP.md).
 
-A aba **Guia** traz tudo para ler sem sair do app: Marth ou Peach, o plano das primeiras quatro semanas, técnicas, dicas dos 52 confrontos e o caminho até o Master. O texto fica em `conhecimento/guia.json`.
+**Guide** has everything to read without leaving the app: Marth or Peach, the plan for the first four weeks, techniques, tips for all 52 matchups and the road to Master. The text is in `conhecimento/guia.json`.
 
-A aba **Golpes** tem o frame data dos 26 personagens.
+**Moves** has the frame data of all 26 characters.
 
-## Vídeo das partidas
+## Match video
 
-Quando você abre o coach no Windows, ele abre um OBS só dele e grava enquanto fica aberto: só a janela do jogo, com o som do jogo e sem microfone. Ao fechar o coach, a gravação para. O relatório corta dali os momentos que mostra. Uma partida sem gravação aparece com bonecos simples.
+When you open the coach on Windows, it opens its own OBS and records while it stays open: only the game window, with game sound and no microphone. Closing the coach stops the recording. The report cuts its clips from there. A match without a recording shows stick figures.
 
-- `npm run obs` instala essa cópia do OBS em `obs/`. Um OBS que você já tenha, com as suas configurações, não é alterado.
-- As gravações ficam em `dados/gravacoes` e ocupam cerca de 2 GB por hora. O coach apaga as que têm mais de 7 dias e guarda os cortes. Antes de apagar, ele confere se cada corte está salvo e abre. Só apaga gravações que ele mesmo fez.
-- Os cortes saem 30 dias depois da partida, também dos arquivos no OneDrive. Daí em diante o relatório mostra os bonecos, feitos a partir do replay.
-- Os dois prazos mudam na aba **Ao vivo**, onde também dá para escolher **Nunca**.
-- Se um corte começar cedo ou tarde demais, use **Começar 0,5 s antes** ou **depois**. O ajuste vale para a partida toda.
-- Para abrir sem gravar, use `npm start -- --sem-gravar`.
+- `npm run obs` installs this copy of OBS in `obs/`. An OBS you already have, with your settings, is not changed.
+- Recordings are in `dados/gravacoes` and take about 2 GB per hour. The coach deletes the ones older than 7 days and keeps the clips. Before deleting, it checks that every clip is saved and opens. It only deletes recordings it made itself.
+- Clips are removed 30 days after the match, also from the files in OneDrive. From then on the report shows stick figures, made from the replay.
+- Both limits can be changed in the **Live** tab, where you can also choose **Never**.
+- If a clip starts too early or too late, use **Start 0.5 s earlier** or **later**. The adjustment applies to the whole match.
+- To open without recording, use `npm start -- --sem-gravar`.
 
-Em **Celular**, a opção **Copiar para o meu OneDrive** põe um arquivo por partida na pasta `Coach de Melee`, com o replay e os cortes. Ela começa desligada. O arquivo `Progresso.coach` junta todos os relatórios, sem vídeo, para ver a progressão no celular. A gravação inteira não sai do computador.
+Under **Phone**, **Copy to my OneDrive** puts one file per match in the `Melee Coach` folder, with the replay and the clips. It starts turned off. The `Progress.coach` file gathers every report, without video, to see your progress on the phone. The full recording never leaves the computer.
 
-## No celular, sem o computador
+## On the phone, without the computer
 
-A página publicada em https://vinidegrandi.github.io/melee-analyst/ abre os arquivos da pasta `Coach de Melee` do OneDrive, com vídeo, ou arquivos `.slp` no próprio celular e faz ali o relatório, os trechos e a evolução. A página não envia nada para a internet: replays, vídeos, relatórios e código do Slippi ficam só naquele aparelho. A página traz só o app e uma partida de teste do slippi-js, sem nomes, como exemplo.
+The page published at https://vinidegrandi.github.io/melee-analyst/ opens the files from the `Melee Coach` folder in OneDrive, with video, or `.slp` files on the phone itself, and makes the report, the clips and the progress there. The page sends nothing to the internet: replays, videos, reports and Slippi code stay on that device. The page only carries the app and a slippi-js test match, without names, as a sample.
 
-O GitHub Actions testa e publica a página a cada mudança (`.github/workflows/pagina.yml`). Para montar aqui, use `npm run site`.
+GitHub Actions tests and publishes the page on every change (`.github/workflows/pagina.yml`). To build it here, use `npm run site`.
 
-## No celular, com o computador ligado
+## On the phone, with the computer on
 
-Com o coach aberto no computador, clique em **Celular**, depois em **Ligar**, e aponte a câmera do celular para o QR code. Os dois precisam estar no mesmo Wi-Fi. Se o Windows perguntar, permita o Node.js só em redes privadas.
+With the coach open on the computer, click **Phone**, then **Turn access on**, and point your phone camera at the QR code. Both need to be on the same Wi-Fi. If Windows asks, allow Node.js only on private networks.
 
-O celular mostra a partida ao vivo, os relatórios, os trechos e o frame data. Configurar e abrir trechos no jogo continua só no computador. O acesso começa desligado e exige a chave que está no QR code. A conexão não é criptografada, então use em casa, não em Wi-Fi público. Desligar e ligar de novo cria outra chave.
+The phone shows the live match, the reports, the clips and the frame data. Settings and opening clips in the game stay on the computer. Access starts turned off and requires the key in the QR code. The connection is not encrypted, so use it at home, not on public Wi-Fi. Turning it off and on again creates a new key.
 
-## O que os números significam
+## What the numbers mean
 
-- **Abertura**: cada vez que alguém acerta e começa uma sequência. **Acertou primeiro** é a parte das trocas neutras que você ganhou.
-- **Vida perdida sozinho**: você morreu sem estar em uma sequência do oponente.
-- **Tech perdido**: só conta quando você ficou pelo menos 15 quadros no ar.
-- **Volta ao palco**: só conta quando você foi jogado para fora.
+- **Opening**: each time someone lands a hit and starts a punish. **Neutral won** is the share of neutral exchanges you won.
+- **Self-destruct**: you died without being in an opponent's combo.
+- **Missed tech**: only counts when you were in the air for at least 15 frames.
+- **Recovery**: only counts when you were knocked offstage.
 
-## Limites
+## Limits
 
-- Parte dos limites que separam certo de errado (`src/advice.js`) segue os números de Marth e Peach do [slippi-ranked-stats](https://github.com/Joey-Farah/slippi-ranked-stats). O resto, e os perfis de personagem (`src/style.js`), são critérios de coach.
-- A cor amarela usa a janela do golpe inteiro. Em golpes de vários acertos, há pausas dentro dela que não aparecem.
-- Só analisa partidas 1 contra 1 com mais de 30 segundos. Partidas contra a CPU ganham relatório, mas não entram na evolução nem no estilo.
-- As dicas de fase (`conhecimento/fases.json`) dizem o quanto são confiáveis. Metade dos confrontos tem confiança baixa, e aí os seus resultados valem mais.
-- As dicas de confronto (`conhecimento/matchups.json`) são gerais. Contra personagens menos usados, são só um ponto de partida.
-- O coach não mede DI, Smash DI nem a parte da espada que acertou.
-- O estilo muda com o personagem. A comparação entre Marth e Peach só é justa depois de umas 5 partidas com cada um.
+- Some of the thresholds that separate right from wrong (`src/advice.js`) follow the Marth and Peach numbers in [slippi-ranked-stats](https://github.com/Joey-Farah/slippi-ranked-stats). The rest, and the character profiles (`src/style.js`), are coaching judgment.
+- The yellow color uses the whole active window. Multi-hit moves have gaps inside it that are not shown.
+- It only analyzes 1v1 matches longer than 30 seconds. Matches against the CPU get a report, but don't count for progress or style.
+- Stage tips (`conhecimento/fases.json`) say how reliable they are. Half of the matchups have low confidence, and there your own results matter more.
+- Matchup tips (`conhecimento/matchups.json`) are general. Against less used characters, they are only a starting point.
+- The coach doesn't measure DI, Smash DI or which part of the sword hit.
+- Style changes with the character. The Marth and Peach comparison is only fair after about 5 matches with each.
 
-## Desenvolver
+## Developing
 
-`npm install` e `npm test`. Os testes baixam replays do repositório do slippi-js.
+`npm install` and `npm test`. The tests download replays from the slippi-js repository.
 
-O leitor de replays é o [slippi-js](https://github.com/project-slippi/slippi-js) (LGPL-3.0), usado como dependência. Os contornos das fases são adaptados do [Slippi Lab](https://github.com/frankborden/slippilab) (MIT). A letra dos títulos é a Saira Condensed (OFL). Nenhum código do Training Mode ou do 20XX foi copiado para cá.
+What people see is in English. Code comments, field names and command options are in Portuguese.
+
+The replay parser is [slippi-js](https://github.com/project-slippi/slippi-js) (LGPL-3.0), used as a dependency. Stage outlines are adapted from [Slippi Lab](https://github.com/frankborden/slippilab) (MIT). The heading font is Saira Condensed (OFL). No code from Training Mode or 20XX was copied here.

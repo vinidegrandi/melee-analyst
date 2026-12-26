@@ -24,7 +24,7 @@ export function unpack(buffer) {
   const { replay, videos, ...info } = JSON.parse(text(12, 12 + size));
   let at = 12 + size;
   const take = (length) => {
-    if (at + length > buffer.byteLength) throw new Error("o arquivo está incompleto; espere a nuvem terminar de enviar");
+    if (at + length > buffer.byteLength) throw new Error("the file is incomplete; wait for the cloud to finish uploading");
     return buffer.slice(at, (at += length));
   };
   return { ...info, replay: take(replay), videos: videos.map(({ de, ate, tamanho }) => ({ de, ate, bytes: take(tamanho) })) };

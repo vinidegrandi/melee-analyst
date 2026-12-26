@@ -70,10 +70,10 @@ export class PhoneAccess {
     };
     // Um nome de domínio apontado para cá por um site não passa; só o próprio endereço de rede.
     const host = (req.headers.host ?? "").replace(/:\d+$/, "");
-    if (!this.addresses().includes(host)) return deny("Endereço não permitido.");
+    if (!this.addresses().includes(host)) return deny("Address not allowed.");
     const url = new URL(req.url, "http://localhost");
     if (url.searchParams.has("chave")) {
-      if (!sameKey(url.searchParams.get("chave"), this.key)) return deny("Este link não vale mais. Leia o QR code de novo no computador.");
+      if (!sameKey(url.searchParams.get("chave"), this.key)) return deny("This link is no longer valid. Scan the QR code on the computer again.");
       res.writeHead(303, {
         location: "/",
         "set-cookie": `${COOKIE}=${this.key}; HttpOnly; SameSite=Lax; Path=/; Max-Age=31536000`,
@@ -82,8 +82,8 @@ export class PhoneAccess {
       return res.end();
     }
     const cookie = (req.headers.cookie ?? "").split(/;\s*/).find((c) => c.startsWith(`${COOKIE}=`))?.slice(COOKIE.length + 1);
-    if (!sameKey(cookie, this.key)) return deny("Abra o coach no computador, toque em Celular e leia o QR code.");
-    if (req.method !== "GET") return deny("No celular dá para ver, mas não para mudar.");
+    if (!sameKey(cookie, this.key)) return deny("Open the coach on the computer, press Phone and scan the QR code.");
+    if (req.method !== "GET") return deny("On the phone you can look, but not change anything.");
     return this.handle(req, res, { phone: true });
   }
 }
